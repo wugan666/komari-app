@@ -2210,6 +2210,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sshWelcomeTitle => 'Komari SSH terminal';
 
   @override
+  String get stepUpHint =>
+      '6-digit code; you won\'t be asked again for 5 minutes';
+
+  @override
+  String get stepUpInvalid => 'Wrong code, try again';
+
+  @override
+  String get stepUpTitle => 'Two-factor verification';
+
+  @override
   String get submit => 'Submit';
 
   @override

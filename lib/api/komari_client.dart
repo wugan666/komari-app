@@ -42,6 +42,32 @@ class KomariClient {
 
   bool get isAdmin => instance.isAdmin;
 
+  /// 主控对敏感操作（文件修改、开始上传等）要求 2FA 二次验证时调用：
+  /// 请用户输入验证码并调用 [verifyStepUp]，成功返回 true，原请求随后重试一次。
+  /// 由界面层注册（lib/widgets/step_up.dart）；未注册时直接抛出原错误。
+  static Future<bool> Function(KomariClient client)? stepUpHandler;
+
+  /// admin:exec 的页面自带验证码输入，不走通用二次验证
+  static const _ownTwoFactorFlow = {'admin:exec'};
+
+  Future<bool> _stepUp(KomariException error) async {
+    if (!error.isStepUpRequired || instance.authMode != AuthMode.password) return false;
+    final handler = stepUpHandler;
+    return handler != null && await handler(this);
+  }
+
+  /// POST /api/admin/2fa/verify：验证成功后约 5 分钟内的敏感操作不再要求验证码。
+  Future<void> verifyStepUp(String code) async {
+    await _sendOnce<String>(
+      'POST',
+      '/api/admin/2fa/verify',
+      data: jsonEncode({'code': code}),
+      headers: {'Content-Type': 'application/json'},
+      responseType: ResponseType.plain,
+      timeout: const Duration(seconds: 20),
+    );
+  }
+
   /// 补全协议（默认 https），去掉末尾斜杠。
   static Uri? normalizeBaseUrl(String raw) {
     var text = raw.trim();
@@ -103,7 +129,40 @@ class KomariClient {
       );
 
   /// 发送普通 HTTP 请求（上传、下载等）；非 2xx 抛 KomariException。
+  /// 主控要求 2FA 二次验证时，验证后重试一次（流式请求体无法重发，不重试）。
   Future<Response<T>> send<T>(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Object? data,
+    Map<String, String>? headers,
+    ResponseType responseType = ResponseType.json,
+    Duration? timeout,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+    CancelToken? cancelToken,
+  }) async {
+    Future<Response<T>> once() => _sendOnce<T>(
+      method,
+      path,
+      query: query,
+      data: data,
+      headers: headers,
+      responseType: responseType,
+      timeout: timeout,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+      cancelToken: cancelToken,
+    );
+    try {
+      return await once();
+    } on KomariException catch (e) {
+      if (data is Stream || !await _stepUp(e)) rethrow;
+      return once();
+    }
+  }
+
+  Future<Response<T>> _sendOnce<T>(
     String method,
     String path, {
     Map<String, String>? query,
@@ -138,6 +197,8 @@ class KomariClient {
     final status = response.statusCode ?? 0;
     if (status >= 200 && status < 300) return response;
     final message = errorMessage(response.data);
+    // 主控对敏感操作缺少 2FA 二次验证时也回 401，但会话仍然有效
+    if (KomariException.isStepUpMessage(message)) throw KomariException.twoFactor(message);
     if (status == 401) throw KomariException.unauthorized(message);
     throw KomariException(KomariErrorKind.http, message.isEmpty ? 'HTTP $status' : message, code: status);
   }
@@ -166,14 +227,24 @@ class KomariClient {
   int _requestId = 0;
 
   /// 调用 JSON-RPC 方法，返回 result（任意 JSON）。
+  /// 主控要求 2FA 二次验证时，验证后重试一次。
   Future<dynamic> call(
     String method, [
     Map<String, dynamic>? params,
     Duration timeout = const Duration(seconds: 30),
   ]) async {
+    try {
+      return await _callOnce(method, params, timeout);
+    } on KomariException catch (e) {
+      if (_ownTwoFactorFlow.contains(method) || !await _stepUp(e)) rethrow;
+      return _callOnce(method, params, timeout);
+    }
+  }
+
+  Future<dynamic> _callOnce(String method, Map<String, dynamic>? params, Duration timeout) async {
     final body = <String, dynamic>{'jsonrpc': '2.0', 'id': ++_requestId, 'method': method};
     if (params != null) body['params'] = params;
-    final response = await send<String>(
+    final response = await _sendOnce<String>(
       'POST',
       '/api/rpc2',
       data: jsonEncode(body),

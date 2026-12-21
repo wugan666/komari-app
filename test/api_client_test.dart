@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:komari/api/komari_client.dart';
 import 'package:komari/api/komari_exception.dart';
@@ -9,6 +10,7 @@ import 'package:komari/models/instance.dart';
 /// 本地假主控：只实现测试用到的接口
 class _FakePanel {
   late HttpServer server;
+  bool stepUpGranted = false;
   final requests = <({String method, String path, Map<String, String> headers, String body})>[];
 
   String get base => 'http://127.0.0.1:${server.port}';
@@ -52,6 +54,20 @@ class _FakePanel {
             json(200, {'jsonrpc': '2.0', 'id': id, 'result': 'x' * 100000});
           case 'test:secret':
             json(401, {'status': 'error', 'message': 'Unauthorized.'});
+          case 'admin:fileDelete' || 'admin:exec':
+            if (stepUpGranted) {
+              json(200, {
+                'jsonrpc': '2.0',
+                'id': id,
+                'result': {'ok': true},
+              });
+            } else {
+              json(200, {
+                'jsonrpc': '2.0',
+                'id': id,
+                'error': {'code': -32041, 'message': '2FA code is required'},
+              });
+            }
           default:
             json(200, {
               'jsonrpc': '2.0',
@@ -71,6 +87,23 @@ class _FakePanel {
         }
       case '/api/logout':
         json(200, {'status': 'success'});
+      case '/api/admin/2fa/verify':
+        final code = (jsonDecode(body) as Map<String, dynamic>)['code'];
+        if (code == '123456') {
+          stepUpGranted = true;
+          json(200, {
+            'status': 'success',
+            'data': {'verified': true},
+          });
+        } else {
+          json(401, {'status': 'error', 'message': 'Invalid 2FA code'});
+        }
+      case '/api/admin/client/u1/file/upload':
+        if (stepUpGranted) {
+          json(200, {'status': 'success', 'data': {}});
+        } else {
+          json(401, {'status': 'error', 'message': '2FA code is required'});
+        }
       case '/api/text':
         response
           ..statusCode = 500
@@ -210,6 +243,75 @@ void main() {
       expect(KomariClient.errorMessage({'error': 'c'}), 'c');
       expect(KomariClient.errorMessage(utf8.encode('plain')), 'plain');
       expect(KomariClient.errorMessage(null), '');
+    });
+  });
+
+  group('2fa step-up', () {
+    tearDown(() {
+      KomariClient.stepUpHandler = null;
+      panel.stepUpGranted = false;
+    });
+
+    KomariClient sessionClient() => KomariClient(
+      instance: Instance(id: 'i', name: 'n', baseUrl: panel.base, authMode: AuthMode.password),
+      credential: 'tok123',
+    );
+
+    test('rpc: prompts, verifies, retries once', () async {
+      var prompts = 0;
+      KomariClient.stepUpHandler = (client) async {
+        prompts++;
+        await client.verifyStepUp('123456');
+        return true;
+      };
+      final result = await sessionClient().call('admin:fileDelete', {'uuid': 'u1', 'path': '/tmp/x'});
+      expect(result, {'ok': true});
+      expect(prompts, 1);
+      expect(panel.requests.where((r) => r.path == '/api/admin/2fa/verify').length, 1);
+    });
+
+    test('http 401 with the 2FA message is not "unauthorized" and retries', () async {
+      KomariClient.stepUpHandler = (client) async {
+        await client.verifyStepUp('123456');
+        return true;
+      };
+      final response = await sessionClient().send<String>(
+        'PUT',
+        '/api/admin/client/u1/file/upload',
+        data: [1, 2, 3],
+        responseType: ResponseType.plain,
+      );
+      expect(response.statusCode, 200);
+    });
+
+    test('cancelled prompt rethrows; exec keeps its own flow', () async {
+      var prompts = 0;
+      KomariClient.stepUpHandler = (_) async {
+        prompts++;
+        return false;
+      };
+      final client = sessionClient();
+      await expectLater(
+        client.call('admin:fileDelete'),
+        throwsA(isA<KomariException>().having((e) => e.isStepUpRequired, 'isStepUpRequired', true)),
+      );
+      expect(prompts, 1);
+      await expectLater(client.call('admin:exec'), throwsA(isA<KomariException>()));
+      expect(prompts, 1);
+    });
+
+    test('api keys are never prompted', () async {
+      var prompts = 0;
+      KomariClient.stepUpHandler = (_) async {
+        prompts++;
+        return true;
+      };
+      final client = KomariClient(
+        instance: Instance(id: 'i', name: 'n', baseUrl: panel.base, authMode: AuthMode.apiKey),
+        credential: 'key',
+      );
+      await expectLater(client.call('admin:fileDelete'), throwsA(isA<KomariException>()));
+      expect(prompts, 0);
     });
   });
 

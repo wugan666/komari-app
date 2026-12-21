@@ -68,5 +68,20 @@
     "zh": "这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。",
     "zh_Hant": "這個面板使用 HTTP：密碼和工作階段權杖以明文傳輸，同一網路中的人可以攔截。建議改用 HTTPS。",
     "en": "This panel uses HTTP: passwords and session tokens travel in plain text and anyone on the network can read them. Use HTTPS if you can."
+  },
+  "stepUpTitle": {
+    "zh": "需要两步验证",
+    "zh_Hant": "需要兩步驟驗證",
+    "en": "Two-factor verification"
+  },
+  "stepUpHint": {
+    "zh": "输入 6 位验证码，验证后 5 分钟内不再询问",
+    "zh_Hant": "輸入 6 位數驗證碼，驗證後 5 分鐘內不再詢問",
+    "en": "6-digit code; you won't be asked again for 5 minutes"
+  },
+  "stepUpInvalid": {
+    "zh": "验证码错误，请重新输入",
+    "zh_Hant": "驗證碼錯誤，請重新輸入",
+    "en": "Wrong code, try again"
   }
 }

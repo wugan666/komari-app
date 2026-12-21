@@ -2143,6 +2143,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sshWelcomeTitle => 'Komari SSH 终端';
 
   @override
+  String get stepUpHint => '输入 6 位验证码，验证后 5 分钟内不再询问';
+
+  @override
+  String get stepUpInvalid => '验证码错误，请重新输入';
+
+  @override
+  String get stepUpTitle => '需要两步验证';
+
+  @override
   String get submit => '提交';
 
   @override
@@ -4944,6 +4953,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sshWelcomeTitle => 'Komari SSH 終端機';
+
+  @override
+  String get stepUpHint => '輸入 6 位數驗證碼，驗證後 5 分鐘內不再詢問';
+
+  @override
+  String get stepUpInvalid => '驗證碼錯誤，請重新輸入';
+
+  @override
+  String get stepUpTitle => '需要兩步驟驗證';
 
   @override
   String get submit => '送出';

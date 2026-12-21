@@ -3996,6 +3996,24 @@ abstract class AppLocalizations {
   /// **'Komari SSH 终端'**
   String get sshWelcomeTitle;
 
+  /// No description provided for @stepUpHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入 6 位验证码，验证后 5 分钟内不再询问'**
+  String get stepUpHint;
+
+  /// No description provided for @stepUpInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码错误，请重新输入'**
+  String get stepUpInvalid;
+
+  /// No description provided for @stepUpTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要两步验证'**
+  String get stepUpTitle;
+
   /// No description provided for @submit.
   ///
   /// In zh, this message translates to:

@@ -16,6 +16,11 @@ class KomariException implements Exception {
   bool get isUnauthorized => kind == KomariErrorKind.unauthorized;
   bool get isTwoFactorRequired => kind == KomariErrorKind.twoFactorRequired;
 
+  /// 主控要求为这次敏感操作做 2FA 二次验证（JSON-RPC 错误或 HTTP 401 都带这句）
+  bool get isStepUpRequired => isTwoFactorRequired || isStepUpMessage(message);
+
+  static bool isStepUpMessage(String message) => message.toLowerCase().contains('2fa code is required');
+
   /// 权限不足（游客或 API Key 缺少 scope）
   /// The panel has no such method (JSON-RPC -32601): a feature of a newer
   /// or another build of Komari.
