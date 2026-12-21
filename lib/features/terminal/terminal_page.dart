@@ -10,6 +10,7 @@ import '../../app/navigation.dart';
 import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../models/node.dart';
+import '../../native/terminal_keepalive.dart';
 import '../../state/instances.dart';
 import '../../state/providers.dart';
 import '../../state/settings.dart';
@@ -69,7 +70,26 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
         ..onTwoFactorRequired = _askTwoFactor
         ..onRecoverableFound = _askRecoverable
         ..onFocusKeyboard = _autoFocus
-        ..onUnauthorized = _handleUnauthorized;
+        ..onUnauthorized = _handleUnauthorized
+        ..addListener(_syncKeepAlive);
+    }
+  }
+
+  /// A live session keeps the app alive in the background (see
+  /// [TerminalKeepAlive]); an ended one, or leaving the page, lets go.
+  void _syncKeepAlive() {
+    final session = _session;
+    if (!mounted || session == null) return;
+    if (session.hasSession && !_detached) {
+      final l10n = context.l10n;
+      TerminalKeepAlive.hold(
+        this,
+        widget.node.displayName,
+        channel: l10n.terminalKeepAliveChannel,
+        title: l10n.terminalKeepAliveTitle,
+      );
+    } else {
+      TerminalKeepAlive.release(this);
     }
   }
 
@@ -89,12 +109,21 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _session?.appResumed();
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _session?.appResumed();
+      case AppLifecycleState.hidden || AppLifecycleState.paused:
+        _session?.appPaused();
+      default:
+        break;
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    TerminalKeepAlive.release(this);
+    _session?.removeListener(_syncKeepAlive);
     // 关闭页面时正常结束会话；“断开并保留会话”离开的保留在主控，下次进入可以恢复
     _session?.close(terminate: !_detached);
     _snippets.dispose();
@@ -186,7 +215,19 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
   Future<void> _paste() async {
     final data = await Clipboard.getData(Clipboard.kTextPlain);
     final text = data?.text;
-    if (text == null || text.isEmpty) return;
+    if (text == null || text.isEmpty || !mounted) return;
+    // Every line of a multi-line paste can run as a command: ask first, so a
+    // stray clipboard doesn't execute on a server.
+    final lines = text.trimRight().split(RegExp(r'\r\n|\r|\n')).length;
+    if (lines > 1) {
+      final l10n = context.l10n;
+      final ok = await Dialogs.confirm(
+        title: l10n.terminalPasteTitle,
+        message: l10n.terminalPasteMessage(lines),
+        confirmText: l10n.paste,
+      );
+      if (!ok || !mounted) return;
+    }
     _controller.clearSelection();
     _session?.paste(text);
   }
@@ -216,6 +257,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
 
   void _detach() {
     _detached = true;
+    TerminalKeepAlive.release(this);
     _session?.suspend();
     unawaited(Navigator.of(context).maybePop());
   }

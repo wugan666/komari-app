@@ -17,11 +17,16 @@ class NodesState {
   final String? error;
   final DateTime? updatedAt;
 
-  Node? node(String uuid) => nodes.where((n) => n.uuid == uuid).firstOrNull;
+  // Looked up by every card on every refresh, so built once per state.
+  static final _byUuid = Expando<Map<String, Node>>();
+  static final _groups = Expando<List<String>>();
+
+  Node? node(String uuid) => (_byUuid[this] ??= {for (final n in nodes) n.uuid: n})[uuid];
   NodeStatus? statusOf(String uuid) => status[uuid];
   bool isOnline(String uuid) => status[uuid]?.online ?? false;
 
-  List<String> get groups => nodes.map((n) => n.group).where((g) => g.isNotEmpty).toSet().toList()..sort();
+  List<String> get groups =>
+      _groups[this] ??= nodes.map((n) => n.group).where((g) => g.isNotEmpty).toSet().toList()..sort();
   int get onlineCount => nodes.where((n) => isOnline(n.uuid)).length;
   double get totalUpload => nodes.fold(0, (sum, n) => sum + (status[n.uuid]?.netOut ?? 0));
   double get totalDownload => nodes.fold(0, (sum, n) => sum + (status[n.uuid]?.netIn ?? 0));
@@ -44,7 +49,8 @@ class NodesState {
   );
 }
 
-/// 当前实例的节点与实时状态：前台时每 2 秒刷新状态，每分钟刷新节点信息。
+/// 当前实例的节点与实时状态：前台且有页面在看时每 2 秒刷新状态，每分钟刷新节点信息。
+/// 切到后台，或者看它的页面都不可见（终端、文件、设置等页面盖住时）就停下。
 final nodesProvider = NotifierProvider<NodesNotifier, NodesState>(NodesNotifier.new);
 
 class NodesNotifier extends Notifier<NodesState> {
@@ -53,6 +59,8 @@ class NodesNotifier extends Notifier<NodesState> {
   KomariClient? _client;
   DateTime _nodesFetchedAt = DateTime.fromMillisecondsSinceEpoch(0);
   bool _inFlight = false;
+  bool _foreground = true;
+  bool _watched = true;
 
   @override
   NodesState build() {
@@ -61,9 +69,38 @@ class NodesNotifier extends Notifier<NodesState> {
     _nodesFetchedAt = DateTime.fromMillisecondsSinceEpoch(0);
     ref.onDispose(_dispose);
     if (client == null) return const NodesState(loading: false);
-    _lifecycle = AppLifecycleListener(onResume: _start, onHide: _stop, onPause: _stop);
+    _foreground = true;
+    _watched = true;
+    _lifecycle = AppLifecycleListener(
+      onResume: () => _setForeground(true),
+      onHide: () => _setForeground(false),
+      onPause: () => _setForeground(false),
+    );
+    // Every listener paused (a hidden tab, a covered route) or gone.
+    ref.onCancel(() {
+      _watched = false;
+      _sync();
+    });
+    ref.onResume(() {
+      _watched = true;
+      _sync();
+    });
     _start();
     return const NodesState();
+  }
+
+  void _setForeground(bool value) {
+    _foreground = value;
+    _sync();
+  }
+
+  void _sync() {
+    if (_client == null) return;
+    if (_foreground && _watched) {
+      if (_timer == null) _start();
+    } else {
+      _stop();
+    }
   }
 
   void _start() {

@@ -63,13 +63,12 @@ class TerminalPhase {
   final String message;
 
   bool get isBusy => switch (kind) {
-        TerminalPhaseKind.idle ||
-        TerminalPhaseKind.connecting ||
-        TerminalPhaseKind.waitingAgent ||
-        TerminalPhaseKind.reconnecting =>
-          true,
-        _ => false,
-      };
+    TerminalPhaseKind.idle ||
+    TerminalPhaseKind.connecting ||
+    TerminalPhaseKind.waitingAgent ||
+    TerminalPhaseKind.reconnecting => true,
+    _ => false,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -84,10 +83,10 @@ class TerminalRecoverableSession {
   const TerminalRecoverableSession({required this.requestId, required this.uuid, this.agentConnected});
 
   factory TerminalRecoverableSession.fromJson(Map<String, dynamic> json) => TerminalRecoverableSession(
-        requestId: asString(json['request_id']) ?? '',
-        uuid: asString(json['uuid']) ?? '',
-        agentConnected: asBool(json['agent_connected']),
-      );
+    requestId: asString(json['request_id']) ?? '',
+    uuid: asString(json['uuid']) ?? '',
+    agentConnected: asBool(json['agent_connected']),
+  );
 
   final String requestId;
   final String uuid;
@@ -263,16 +262,42 @@ class TerminalSession extends ChangeNotifier {
     _changed();
   }
 
-  /// App 回到前台：连接已断开时立即重新附着（重连等待中的也不再等）。
+  DateTime? _pausedAt;
+
+  /// App 进入后台：记下时间，回来时判断连接是否可能已经失效。
+  void appPaused() => _pausedAt ??= DateTime.now();
+
+  /// App 回到前台：连接已断开时立即重新附着（重连等待中的也不再等）；
+  /// 离开较久时连接可能已在不知情中失效（iOS 挂起了 App、主控放弃了它），先探测一下。
   void appResumed() {
+    final pausedAt = _pausedAt;
+    _pausedAt = null;
     if (_disposed || !_isActive || _requestId == null || _terminated) return;
     switch (_phase.kind) {
       case TerminalPhaseKind.disconnected:
       case TerminalPhaseKind.reconnecting:
         reconnect();
+      case TerminalPhaseKind.connected when pausedAt != null && DateTime.now().difference(pausedAt) >= probeAfter:
+        _probe();
       default:
         break;
     }
+  }
+
+  /// 离开多久后回来要探测连接
+  static const probeAfter = Duration(seconds: 15);
+
+  /// 发一次心跳，几秒内没有回音就当连接已失效，重新附着原会话。
+  void _probe() {
+    final before = _heartbeatSeq;
+    _sendHeartbeat();
+    if (_heartbeatSeq == before) return;
+    final id = '$_heartbeatSeq';
+    final current = _generation;
+    Timer(const Duration(seconds: 4), () {
+      if (_disposed || !_isActive || current != _generation) return;
+      if (_pendingHeartbeats.containsKey(id)) reconnect();
+    });
   }
 
   /// 页面关闭：[terminate] 为 true 时正常结束会话（terminate 控制帧或 RPC 兜底），否则只断开连接。
@@ -397,9 +422,11 @@ class TerminalSession extends ChangeNotifier {
       _closeSocket();
       if (id != null) {
         // 连接不在时用 RPC 兜底结束（与网页端关闭标签时的处理一致）
-        unawaited(client
-            .call('admin:terminateTerminalSessions', {'request_id': id, 'client_id': _clientId})
-            .then((_) {}, onError: (_) {}));
+        unawaited(
+          client
+              .call('admin:terminateTerminalSessions', {'request_id': id, 'client_id': _clientId})
+              .then((_) {}, onError: (_) {}),
+        );
       }
     }
     _terminated = true;
@@ -624,7 +651,11 @@ class TerminalSession extends ChangeNotifier {
 
     final WebSocketChannel socket;
     try {
-      socket = client.connectWebSocket('/api/admin/client/${node.uuid}/terminal', query: query, pingInterval: pingInterval);
+      socket = client.connectWebSocket(
+        '/api/admin/client/${node.uuid}/terminal',
+        query: query,
+        pingInterval: pingInterval,
+      );
     } catch (e) {
       _setPhase(TerminalPhase.failed(_describeError(e)));
       return;

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
+import 'features/node_detail/detail_cards.dart';
 import 'native/background.dart';
 import 'native/deeplink.dart';
 import 'native/native_bridge.dart';
@@ -14,6 +15,7 @@ import 'state/repository.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final repo = await InstanceRepository.load();
+  migrateNodeDetailLayout(repo.prefs);
   final container = ProviderContainer(
     overrides: [prefsProvider.overrideWithValue(repo.prefs), repositoryProvider.overrideWithValue(repo)],
   );

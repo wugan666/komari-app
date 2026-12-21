@@ -931,6 +931,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hidePassword => 'Hide password';
 
   @override
+  String get instanceHttpWarning =>
+      'This panel uses HTTP: passwords and session tokens travel in plain text and anyone on the network can read them. Use HTTPS if you can.';
+
+  @override
   String get instancesTitle => 'Panels';
 
   @override
@@ -1663,6 +1667,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get securityAppLock => 'App lock';
+
+  @override
+  String get securityAppLockDesc =>
+      'Open Komari with your fingerprint, face or device passcode';
+
+  @override
+  String get securityEnableReason =>
+      'Confirm it is you to turn on the app lock';
+
+  @override
+  String get securityFooter =>
+      'While on, the app switcher shows no snapshot of Komari. Terminals stay connected while locked.';
+
+  @override
+  String get securityLockAfter => 'Lock';
+
+  @override
+  String get securityLockImmediately => 'Immediately after leaving';
+
+  @override
+  String securityLockMinutes(int n) {
+    return '$n min after leaving';
+  }
+
+  @override
+  String get securityLocked => 'Komari is locked';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securityUnavailable =>
+      'Set up a screen lock or biometrics on this device to use the app lock';
+
+  @override
+  String get securityUnlock => 'Unlock';
+
+  @override
+  String get securityUnlockReason => 'Unlock Komari';
+
+  @override
   String get select => 'Select';
 
   @override
@@ -1854,6 +1900,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terminalForbidden => 'No terminal permission';
 
   @override
+  String get terminalKeepAliveChannel => 'Terminal sessions';
+
+  @override
+  String get terminalKeepAliveTitle =>
+      'Terminal stays connected in the background';
+
+  @override
   String get terminalKeptOnServer =>
       'Connection closed. The session is still kept on the panel.';
 
@@ -1891,6 +1944,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminalNodeNotFound => 'Node not found';
+
+  @override
+  String terminalPasteMessage(int n) {
+    return '$n lines will be pasted, and each may run as a command at once.';
+  }
+
+  @override
+  String get terminalPasteTitle => 'Paste several lines?';
 
   @override
   String get terminalReconnect => 'Reconnect';

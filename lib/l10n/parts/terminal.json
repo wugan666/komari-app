@@ -358,5 +358,30 @@
     "zh": "右方向键",
     "zh_Hant": "右方向鍵",
     "en": "Right arrow"
+  },
+  "terminalKeepAliveChannel": {
+    "zh": "终端会话",
+    "zh_Hant": "終端機工作階段",
+    "en": "Terminal sessions"
+  },
+  "terminalKeepAliveTitle": {
+    "zh": "终端在后台保持连接",
+    "zh_Hant": "終端機在背景保持連線",
+    "en": "Terminal stays connected in the background"
+  },
+  "terminalPasteTitle": {
+    "zh": "粘贴多行文本？",
+    "zh_Hant": "貼上多行文字？",
+    "en": "Paste several lines?"
+  },
+  "terminalPasteMessage": {
+    "zh": "将粘贴 {n} 行，每一行都可能被当作命令立即执行。",
+    "zh_Hant": "將貼上 {n} 行，每一行都可能被當作指令立即執行。",
+    "en": "{n} lines will be pasted, and each may run as a command at once.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

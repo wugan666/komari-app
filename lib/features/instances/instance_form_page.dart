@@ -51,6 +51,36 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
       _username.text = existing.username;
       _remember = ref.read(instancesProvider.notifier).passwordOf(existing.id) != null || !widget.relogin;
     }
+    _plainHttp = _isPlainHttp(_url.text);
+    _url.addListener(() {
+      final plain = _isPlainHttp(_url.text);
+      if (plain != _plainHttp) setState(() => _plainHttp = plain);
+    });
+  }
+
+  /// The URL is http:// to a host outside the local network: credentials
+  /// would cross the internet in plain text.
+  bool _plainHttp = false;
+
+  static bool _isPlainHttp(String text) {
+    final uri = KomariClient.normalizeBaseUrl(text);
+    if (uri == null || uri.scheme != 'http') return false;
+    return !_isLocalHost(uri.host);
+  }
+
+  static bool _isLocalHost(String host) {
+    final h = host.toLowerCase().replaceAll(RegExp(r'^\[|\]$'), '');
+    if (h == 'localhost' || h.endsWith('.local') || h.endsWith('.lan') || h.endsWith('.internal')) return true;
+    if (h == '::1' || h.startsWith('fe80:') || RegExp(r'^f[cd][0-9a-f]{2}:').hasMatch(h)) return true;
+    final p = h.split('.').map(int.tryParse).toList();
+    if (p.length != 4 || p.any((n) => n == null)) return false;
+    final a = p[0]!, b = p[1]!;
+    return a == 10 ||
+        a == 127 ||
+        (a == 192 && b == 168) ||
+        (a == 172 && b >= 16 && b <= 31) ||
+        (a == 169 && b == 254) ||
+        (a == 100 && b >= 64 && b <= 127); // CGNAT, Tailscale
   }
 
   @override
@@ -173,6 +203,7 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
       if (widget.relogin) generateSection(items: [ListItem(title: Text(l10n.reloginHint))]),
       if (!widget.relogin)
         generateSection(
+          footer: _plainHttp && _mode != AuthMode.guest ? l10n.instanceHttpWarning : null,
           items: [
             FormRow(
               title: l10n.fieldUrl,

@@ -554,6 +554,7 @@
   "filesViewEdit": "查看 / 编辑",
   "guestFooter": "游客模式只能查看公开节点，不能使用终端、文件管理等管理功能。",
   "hidePassword": "隐藏密码",
+  "instanceHttpWarning": "这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。",
   "instancesTitle": "面板",
   "invalidUrl": "地址无效",
   "loading": "加载中…",
@@ -906,6 +907,25 @@
   "routeTitle": "三网回程",
   "save": "保存",
   "search": "搜索",
+  "securityAppLock": "应用锁",
+  "securityAppLockDesc": "打开 Komari 时需要指纹、面容或设备密码",
+  "securityEnableReason": "验证身份以开启应用锁",
+  "securityFooter": "开启后，最近任务里不再显示 Komari 的画面。锁定期间终端保持连接。",
+  "securityLockAfter": "自动锁定",
+  "securityLockImmediately": "离开后立即",
+  "securityLockMinutes": "离开 {n} 分钟后",
+  "@securityLockMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "securityLocked": "Komari 已锁定",
+  "securityTitle": "安全",
+  "securityUnavailable": "这台设备没有设置锁屏密码或生物识别，无法开启应用锁",
+  "securityUnlock": "解锁",
+  "securityUnlockReason": "解锁 Komari",
   "select": "选择",
   "selectAll": "全选",
   "settingsAbout": "关于",
@@ -983,6 +1003,8 @@
     }
   },
   "terminalForbidden": "没有终端权限",
+  "terminalKeepAliveChannel": "终端会话",
+  "terminalKeepAliveTitle": "终端在后台保持连接",
   "terminalKeptOnServer": "连接已关闭，会话仍保留在主控",
   "terminalKeyAlt": "Alt（粘滞）",
   "terminalKeyCtrl": "Ctrl（粘滞）",
@@ -1002,6 +1024,15 @@
   "terminalNewSession": "新建会话",
   "terminalNoSnippets": "还没有保存的命令",
   "terminalNodeNotFound": "节点不存在",
+  "terminalPasteMessage": "将粘贴 {n} 行，每一行都可能被当作命令立即执行。",
+  "@terminalPasteMessage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalPasteTitle": "粘贴多行文本？",
   "terminalReconnect": "重新连接",
   "terminalReconnectingHint": "连接中断，正在重连（第 {attempt} 次）…",
   "@terminalReconnectingHint": {

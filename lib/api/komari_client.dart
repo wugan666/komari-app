@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -179,8 +180,14 @@ class KomariClient {
       responseType: ResponseType.plain,
       timeout: timeout,
     );
-    return decodeRpc(response.data ?? '');
+    final text = response.data ?? '';
+    // History and file listings can run to megabytes; parse those on another
+    // isolate so the UI keeps its frames.
+    if (text.length > _isolateDecodeThreshold) return Isolate.run(() => decodeRpc(text));
+    return decodeRpc(text);
   }
+
+  static const _isolateDecodeThreshold = 64 * 1024;
 
   static dynamic decodeRpc(String text) {
     final Object? json;

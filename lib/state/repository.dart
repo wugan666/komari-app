@@ -38,13 +38,17 @@ class InstanceRepository {
     }
     final credentials = <String, String>{};
     final passwords = <String, String>{};
+    // One read of the whole store: each keychain / keystore round trip costs
+    // tens of milliseconds at start, two per panel before.
+    var stored = const <String, String>{};
+    try {
+      stored = await secureStorage.readAll();
+    } catch (_) {}
     for (final instance in list) {
-      try {
-        final c = await secureStorage.read(key: '${instance.id}.credential');
-        if (c != null) credentials[instance.id] = c;
-        final pw = await secureStorage.read(key: '${instance.id}.password');
-        if (pw != null) passwords[instance.id] = pw;
-      } catch (_) {}
+      final c = stored['${instance.id}.credential'];
+      if (c != null) credentials[instance.id] = c;
+      final pw = stored['${instance.id}.password'];
+      if (pw != null) passwords[instance.id] = pw;
     }
     var selected = p.getString(_selectedKey);
     if (!list.any((i) => i.id == selected)) selected = list.isEmpty ? null : list.first.id;

@@ -1,5 +1,9 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../flclash/dashboard/dashboard.dart';
 import '../../flclash/ui/ui.dart';
@@ -277,6 +281,7 @@ const nodeDetailDefaults = <DashboardSlot>[
   DashboardSlot('usage', _large),
   DashboardSlot('speed', _medium),
   DashboardSlot('live', _medium),
+  DashboardSlot('info', _large),
   DashboardSlot('cpuChart', _medium),
   DashboardSlot('memoryChart', _medium),
   DashboardSlot('networkChart', _medium),
@@ -285,8 +290,26 @@ const nodeDetailDefaults = <DashboardSlot>[
   DashboardSlot('diskChart', _medium),
   DashboardSlot('pingChart', _large),
   DashboardSlot('pingTable', _large),
-  DashboardSlot('info', _large),
 ];
+
+/// Moves the system information card of a saved node layout from the end,
+/// where it used to sit by default, to just below the live figures, once.
+void migrateNodeDetailLayout(SharedPreferences prefs) {
+  const done = 'dashboard.layout.node.infoAfterLive';
+  if (prefs.getBool(done) ?? false) return;
+  unawaited(prefs.setBool(done, true));
+  final key = DashboardLayoutStore.keyOf('node');
+  final raw = prefs.getString(key);
+  if (raw == null) return;
+  try {
+    final list = (jsonDecode(raw) as List).cast<Map<String, dynamic>>();
+    final ids = [for (final slot in list) slot['id']];
+    final live = ids.indexOf('live');
+    if (ids.isEmpty || ids.last != 'info' || live < 0) return;
+    list.insert(live + 1, list.removeLast());
+    unawaited(prefs.setString(key, jsonEncode(list)));
+  } catch (_) {}
+}
 
 /// Colors for lines that have no meaning of their own, such as ping tasks.
 const _palette = [

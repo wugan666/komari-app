@@ -9,6 +9,7 @@ import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../native/background.dart';
 import '../../native/push.dart';
+import '../../state/app_lock.dart';
 import '../../state/instances.dart';
 import '../../state/notify_settings.dart';
 import '../../state/settings.dart';
@@ -145,6 +146,7 @@ class SettingsPage extends ConsumerWidget {
               ),
             ],
           ),
+          if (AppLockNotifier.supported) const _SecuritySection(),
           // Desktop has neither push nor background checks.
           if (_isIos) const _IosPushSection() else if (BackgroundService.supported) const _AndroidNotifySection(),
           generateSection(
@@ -185,6 +187,44 @@ class SettingsPage extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SecuritySection extends ConsumerWidget {
+  const _SecuritySection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final lock = ref.watch(appLockProvider);
+    final notifier = ref.read(appLockProvider.notifier);
+    String afterLabel(Duration d) =>
+        d == Duration.zero ? l10n.securityLockImmediately : l10n.securityLockMinutes(d.inMinutes);
+    return generateSection(
+      title: l10n.securityTitle,
+      footer: l10n.securityFooter,
+      items: [
+        ListItem.toggle(
+          leading: const GlyphIcon(AppGlyphs.lock),
+          title: Text(l10n.securityAppLock),
+          subtitle: Text(l10n.securityAppLockDesc),
+          value: lock.enabled,
+          onChanged: (v) async {
+            final result = await notifier.setEnabled(v, reason: l10n.securityEnableReason);
+            if (result == AppLockResult.unavailable) Dialogs.error(l10n.securityUnavailable);
+          },
+        ),
+        if (lock.enabled)
+          ListItem<Duration>.options(
+            leading: const GlyphIcon(AppGlyphs.clock),
+            title: Text(l10n.securityLockAfter),
+            options: AppLockSettings.choices,
+            value: AppLockSettings.choices.contains(lock.after) ? lock.after : Duration.zero,
+            textBuilder: afterLabel,
+            onChanged: (v) => unawaited(notifier.setAfter(v)),
+          ),
+      ],
     );
   }
 }

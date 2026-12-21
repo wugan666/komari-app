@@ -184,6 +184,8 @@ abstract final class BackgroundService {
           importance: Importance.high,
           priority: Priority.high,
           groupKey: instance.id,
+          // Node names stay off a locked screen.
+          visibility: NotificationVisibility.private,
         ),
       ),
     );

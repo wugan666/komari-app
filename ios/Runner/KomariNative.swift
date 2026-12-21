@@ -14,6 +14,10 @@ final class KomariNative {
   private var widget: FlutterMethodChannel?
   private var deviceToken: String?
   private var pendingTap: String?
+  /// 有终端会话时，进入后台申请一段后台时间（约 30 秒），短暂切走不断开
+  private var terminalsOpen = false
+  private var terminalTask: UIBackgroundTaskIdentifier = .invalid
+  private var observingLifecycle = false
 
   /// TestFlight / App Store（Release）用正式环境，Debug 用开发环境
   private var environment: String {
@@ -59,6 +63,28 @@ final class KomariNative {
     }
     self.push = push
 
+    let terminal = FlutterMethodChannel(name: "komari/terminal", binaryMessenger: messenger)
+    terminal.setMethodCallHandler { [weak self] call, result in
+      guard let self else { return result(nil) }
+      if call.method == "update", let args = call.arguments as? [String: Any] {
+        self.terminalsOpen = (args["active"] as? Bool) ?? false
+        if !self.terminalsOpen { self.endTerminalTask() }
+        result(nil)
+      } else {
+        result(FlutterMethodNotImplemented)
+      }
+    }
+    if !observingLifecycle {
+      observingLifecycle = true
+      let center = NotificationCenter.default
+      center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+        self?.beginTerminalTask()
+      }
+      center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
+        self?.endTerminalTask()
+      }
+    }
+
     let widget = FlutterMethodChannel(name: "komari/widget", binaryMessenger: messenger)
     widget.setMethodCallHandler { call, result in
       if call.method == "sync", let args = call.arguments as? [String: Any] {
@@ -99,6 +125,21 @@ final class KomariNative {
     } else {
       pendingTap = uuid
     }
+  }
+
+  // MARK: - 终端后台时间
+
+  private func beginTerminalTask() {
+    guard terminalsOpen, terminalTask == .invalid else { return }
+    terminalTask = UIApplication.shared.beginBackgroundTask(withName: "terminal") { [weak self] in
+      self?.endTerminalTask()
+    }
+  }
+
+  private func endTerminalTask() {
+    guard terminalTask != .invalid else { return }
+    UIApplication.shared.endBackgroundTask(terminalTask)
+    terminalTask = .invalid
   }
 }
 

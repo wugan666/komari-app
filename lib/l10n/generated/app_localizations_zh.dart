@@ -914,6 +914,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hidePassword => '隐藏密码';
 
   @override
+  String get instanceHttpWarning =>
+      '这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。';
+
+  @override
   String get instancesTitle => '面板';
 
   @override
@@ -1616,6 +1620,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get search => '搜索';
 
   @override
+  String get securityAppLock => '应用锁';
+
+  @override
+  String get securityAppLockDesc => '打开 Komari 时需要指纹、面容或设备密码';
+
+  @override
+  String get securityEnableReason => '验证身份以开启应用锁';
+
+  @override
+  String get securityFooter => '开启后，最近任务里不再显示 Komari 的画面。锁定期间终端保持连接。';
+
+  @override
+  String get securityLockAfter => '自动锁定';
+
+  @override
+  String get securityLockImmediately => '离开后立即';
+
+  @override
+  String securityLockMinutes(int n) {
+    return '离开 $n 分钟后';
+  }
+
+  @override
+  String get securityLocked => 'Komari 已锁定';
+
+  @override
+  String get securityTitle => '安全';
+
+  @override
+  String get securityUnavailable => '这台设备没有设置锁屏密码或生物识别，无法开启应用锁';
+
+  @override
+  String get securityUnlock => '解锁';
+
+  @override
+  String get securityUnlockReason => '解锁 Komari';
+
+  @override
   String get select => '选择';
 
   @override
@@ -1804,6 +1846,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terminalForbidden => '没有终端权限';
 
   @override
+  String get terminalKeepAliveChannel => '终端会话';
+
+  @override
+  String get terminalKeepAliveTitle => '终端在后台保持连接';
+
+  @override
   String get terminalKeptOnServer => '连接已关闭，会话仍保留在主控';
 
   @override
@@ -1840,6 +1888,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get terminalNodeNotFound => '节点不存在';
+
+  @override
+  String terminalPasteMessage(int n) {
+    return '将粘贴 $n 行，每一行都可能被当作命令立即执行。';
+  }
+
+  @override
+  String get terminalPasteTitle => '粘贴多行文本？';
 
   @override
   String get terminalReconnect => '重新连接';
@@ -3184,6 +3240,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hidePassword => '隱藏密碼';
 
   @override
+  String get instanceHttpWarning =>
+      '這個面板使用 HTTP：密碼和工作階段權杖以明文傳輸，同一網路中的人可以攔截。建議改用 HTTPS。';
+
+  @override
   String get instancesTitle => '面板';
 
   @override
@@ -3886,6 +3946,44 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get search => '搜尋';
 
   @override
+  String get securityAppLock => '應用程式鎖';
+
+  @override
+  String get securityAppLockDesc => '開啟 Komari 時需要指紋、臉孔或裝置密碼';
+
+  @override
+  String get securityEnableReason => '驗證身分以開啟應用程式鎖';
+
+  @override
+  String get securityFooter => '開啟後，最近使用的應用程式中不再顯示 Komari 的畫面。鎖定期間終端機保持連線。';
+
+  @override
+  String get securityLockAfter => '自動鎖定';
+
+  @override
+  String get securityLockImmediately => '離開後立即';
+
+  @override
+  String securityLockMinutes(int n) {
+    return '離開 $n 分鐘後';
+  }
+
+  @override
+  String get securityLocked => 'Komari 已鎖定';
+
+  @override
+  String get securityTitle => '安全';
+
+  @override
+  String get securityUnavailable => '這台裝置沒有設定螢幕鎖定密碼或生物辨識，無法開啟應用程式鎖';
+
+  @override
+  String get securityUnlock => '解鎖';
+
+  @override
+  String get securityUnlockReason => '解鎖 Komari';
+
+  @override
   String get select => '選擇';
 
   @override
@@ -4074,6 +4172,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get terminalForbidden => '沒有終端機權限';
 
   @override
+  String get terminalKeepAliveChannel => '終端機工作階段';
+
+  @override
+  String get terminalKeepAliveTitle => '終端機在背景保持連線';
+
+  @override
   String get terminalKeptOnServer => '連線已關閉，工作階段仍保留在主控';
 
   @override
@@ -4110,6 +4214,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get terminalNodeNotFound => '節點不存在';
+
+  @override
+  String terminalPasteMessage(int n) {
+    return '將貼上 $n 行，每一行都可能被當作指令立即執行。';
+  }
+
+  @override
+  String get terminalPasteTitle => '貼上多行文字？';
 
   @override
   String get terminalReconnect => '重新連線';

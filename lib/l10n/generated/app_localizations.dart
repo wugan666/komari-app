@@ -1752,6 +1752,12 @@ abstract class AppLocalizations {
   /// **'隐藏密码'**
   String get hidePassword;
 
+  /// No description provided for @instanceHttpWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。'**
+  String get instanceHttpWarning;
+
   /// No description provided for @instancesTitle.
   ///
   /// In zh, this message translates to:
@@ -3072,6 +3078,78 @@ abstract class AppLocalizations {
   /// **'搜索'**
   String get search;
 
+  /// No description provided for @securityAppLock.
+  ///
+  /// In zh, this message translates to:
+  /// **'应用锁'**
+  String get securityAppLock;
+
+  /// No description provided for @securityAppLockDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开 Komari 时需要指纹、面容或设备密码'**
+  String get securityAppLockDesc;
+
+  /// No description provided for @securityEnableReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证身份以开启应用锁'**
+  String get securityEnableReason;
+
+  /// No description provided for @securityFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启后，最近任务里不再显示 Komari 的画面。锁定期间终端保持连接。'**
+  String get securityFooter;
+
+  /// No description provided for @securityLockAfter.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动锁定'**
+  String get securityLockAfter;
+
+  /// No description provided for @securityLockImmediately.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开后立即'**
+  String get securityLockImmediately;
+
+  /// No description provided for @securityLockMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开 {n} 分钟后'**
+  String securityLockMinutes(int n);
+
+  /// No description provided for @securityLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'Komari 已锁定'**
+  String get securityLocked;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'安全'**
+  String get securityTitle;
+
+  /// No description provided for @securityUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台设备没有设置锁屏密码或生物识别，无法开启应用锁'**
+  String get securityUnavailable;
+
+  /// No description provided for @securityUnlock.
+  ///
+  /// In zh, this message translates to:
+  /// **'解锁'**
+  String get securityUnlock;
+
+  /// No description provided for @securityUnlockReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'解锁 Komari'**
+  String get securityUnlockReason;
+
   /// No description provided for @select.
   ///
   /// In zh, this message translates to:
@@ -3432,6 +3510,18 @@ abstract class AppLocalizations {
   /// **'没有终端权限'**
   String get terminalForbidden;
 
+  /// No description provided for @terminalKeepAliveChannel.
+  ///
+  /// In zh, this message translates to:
+  /// **'终端会话'**
+  String get terminalKeepAliveChannel;
+
+  /// No description provided for @terminalKeepAliveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'终端在后台保持连接'**
+  String get terminalKeepAliveTitle;
+
   /// No description provided for @terminalKeptOnServer.
   ///
   /// In zh, this message translates to:
@@ -3503,6 +3593,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'节点不存在'**
   String get terminalNodeNotFound;
+
+  /// No description provided for @terminalPasteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将粘贴 {n} 行，每一行都可能被当作命令立即执行。'**
+  String terminalPasteMessage(int n);
+
+  /// No description provided for @terminalPasteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴多行文本？'**
+  String get terminalPasteTitle;
 
   /// No description provided for @terminalReconnect.
   ///

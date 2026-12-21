@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/prism_ui.dart';
 
+import '../features/lock/lock_gate.dart';
 import '../l10n/l10n.dart';
 import '../shell/root_page.dart';
 import '../state/settings.dart';
@@ -38,7 +39,11 @@ class KomariApp extends ConsumerWidget {
       liquidGlass: settings.liquidGlass ? LiquidGlassQuality.standard : null,
       builder: (context, child) {
         final size = MediaQuery.sizeOf(context);
-        return ViewScope(size: size, isMobile: size.width < 600, child: child!);
+        return ViewScope(
+          size: size,
+          isMobile: size.width < 600,
+          child: LockGate(child: child!),
+        );
       },
       onGenerateRoute: (routeSettings) => HomeRoute(settings: routeSettings, builder: (_) => const AppRoot()),
     );
