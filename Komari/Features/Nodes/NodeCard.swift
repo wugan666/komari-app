@@ -29,10 +29,8 @@ struct NodeCard: View {
                     Label(Format.speed(status.net_out), systemImage: "arrow.up").foregroundStyle(.orange)
                     Label(Format.speed(status.net_in), systemImage: "arrow.down").foregroundStyle(.blue)
                     Spacer()
-                    if let limit = node.traffic_limit, limit > 0 {
-                        let used = status.trafficUsed(type: node.traffic_limit_type)
-                        Text(verbatim: "\(Format.bytes(used, digits: 0))/\(Format.bytes(Double(limit), digits: 0))")
-                            .foregroundStyle(Double(limit) > 0 && used / Double(limit) > 0.9 ? Color.red : Color.secondary)
+                    if let quota = quota(status) {
+                        Text(verbatim: quota.text).foregroundStyle(quota.high ? Color.red : Color.secondary)
                     }
                     Label(Format.uptime(status.uptime), systemImage: "clock").foregroundStyle(.secondary)
                 }
@@ -49,6 +47,15 @@ struct NodeCard: View {
         }
         .padding(.vertical, 4)
         .opacity(online ? 1 : 0.7)
+    }
+}
+
+extension NodeCard {
+    fileprivate func quota(_ status: NodeStatus) -> (text: String, high: Bool)? {
+        guard let limit = node.traffic_limit, limit > 0 else { return nil }
+        let total = Double(limit)
+        let used: Double = status.trafficUsed(type: node.traffic_limit_type)
+        return (Format.bytes(used, digits: 0) + "/" + Format.bytes(total, digits: 0), used / total > 0.9)
     }
 }
 

@@ -96,18 +96,35 @@ struct NodeDetailView: View {
             StatTile(title: "下载", value: Format.speed(status?.net_in), icon: "arrow.down", tint: .blue)
             StatTile(title: "总上传", value: Format.bytes(status?.net_total_up), icon: "arrow.up.circle", tint: .orange)
             StatTile(title: "总下载", value: Format.bytes(status?.net_total_down), icon: "arrow.down.circle", tint: .blue)
-            StatTile(title: "负载", value: [status?.load, status?.load5, status?.load15].map { Format.number($0) }.joined(separator: " / "), icon: "gauge.with.dots.needle.33percent", tint: .purple)
+            StatTile(title: "负载", value: loadText, icon: "gauge.with.dots.needle.33percent", tint: .purple)
             StatTile(title: "运行时间", value: Format.uptime(status?.uptime), icon: "clock", tint: .green)
-            StatTile(title: "进程", value: status?.process.map { String(Int($0)) } ?? "–", icon: "list.bullet", tint: .teal)
-            StatTile(title: "TCP / UDP", value: "\(status?.connections.map { String(Int($0)) } ?? "–") / \(status?.connections_udp.map { String(Int($0)) } ?? "–")", icon: "network", tint: .indigo)
+            StatTile(title: "进程", value: countText(status?.process), icon: "list.bullet", tint: .teal)
+            StatTile(title: "TCP / UDP", value: countText(status?.connections) + " / " + countText(status?.connections_udp), icon: "network", tint: .indigo)
             if let temp = status?.temp, temp > 0 {
                 StatTile(title: "温度", value: String(format: "%.0f °C", temp), icon: "thermometer.medium", tint: .red)
             }
-            if let limit = node.traffic_limit, limit > 0, let status {
-                let used = status.trafficUsed(type: node.traffic_limit_type)
-                StatTile(title: "流量配额", value: "\(Format.bytes(used, digits: 1)) / \(Format.bytes(Double(limit), digits: 0))", icon: "chart.pie", tint: used / Double(limit) > 0.9 ? .red : .mint)
+            if let quota = quotaText(node) {
+                StatTile(title: "流量配额", value: quota.text, icon: "chart.pie", tint: quota.high ? .red : .mint)
             }
         }
+    }
+
+    private var loadText: String {
+        let values: [Double?] = [status?.load, status?.load5, status?.load15]
+        return values.map { Format.number($0) }.joined(separator: " / ")
+    }
+
+    private func countText(_ value: Double?) -> String {
+        guard let value else { return "–" }
+        return String(Int(value))
+    }
+
+    private func quotaText(_ node: Node) -> (text: String, high: Bool)? {
+        guard let limit = node.traffic_limit, limit > 0, let status else { return nil }
+        let total = Double(limit)
+        let used: Double = status.trafficUsed(type: node.traffic_limit_type)
+        let text: String = Format.bytes(used, digits: 1) + " / " + Format.bytes(total, digits: 0)
+        return (text, used / total > 0.9)
     }
 
     private func historySection(_ node: Node) -> some View {
@@ -243,7 +260,7 @@ private struct InfoSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("系统信息").font(.headline).padding(.bottom, 8)
-            row("CPU", node.cpu_name.map { name in node.cpu_cores.map { "\(name) × \($0)" } ?? name })
+            row("CPU", cpuText)
             row("架构", node.arch)
             row("虚拟化", node.virtualization)
             row("系统", node.os)
@@ -255,9 +272,7 @@ private struct InfoSection: View {
             row("Agent", node.version.map { $0.hasPrefix("rs-") ? "\($0) (Rust)" : $0 })
             if let ip = node.ipv4, !ip.isEmpty { row("IPv4", ip) }
             if let ip = node.ipv6, !ip.isEmpty { row("IPv6", ip) }
-            if let price = node.price, price != 0 {
-                row("价格", "\(node.currency ?? "")\(Format.number(price))" + (node.billing_cycle.map { $0 > 0 ? " / \($0)d" : "" } ?? ""))
-            }
+            if let price = priceText { row("价格", price) }
             if let date = node.expiresAt, node.daysLeft != nil { row("到期", Format.dateTime(date)) }
             if let group = node.group, !group.isEmpty { row("分组", group) }
             if !node.tagList.isEmpty { row("标签", node.tagList.joined(separator: ", ")) }
@@ -267,6 +282,19 @@ private struct InfoSection: View {
         }
         .padding()
         .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var cpuText: String? {
+        guard let name = node.cpu_name else { return nil }
+        guard let cores = node.cpu_cores else { return name }
+        return name + " × " + String(cores)
+    }
+
+    private var priceText: String? {
+        guard let price = node.price, price != 0 else { return nil }
+        var text: String = (node.currency ?? "") + Format.number(price)
+        if let cycle = node.billing_cycle, cycle > 0 { text += " / " + String(cycle) + "d" }
+        return text
     }
 
     @ViewBuilder

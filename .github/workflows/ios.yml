@@ -36,6 +36,7 @@ jobs:
 
       - name: Generate project
         run: |
+          defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES
           brew install xcodegen
           xcodegen generate
 

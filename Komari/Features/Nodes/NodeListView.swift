@@ -122,10 +122,13 @@ struct NodeListView: View {
         case .cpu: list.sort { (status[$0.uuid]?.cpu ?? -1) > (status[$1.uuid]?.cpu ?? -1) }
         case .ram: list.sort { (status[$0.uuid]?.ramFraction ?? -1) > (status[$1.uuid]?.ramFraction ?? -1) }
         case .network:
-            list.sort {
-                ((status[$0.uuid]?.net_in ?? 0) + (status[$0.uuid]?.net_out ?? 0)) >
-                    ((status[$1.uuid]?.net_in ?? 0) + (status[$1.uuid]?.net_out ?? 0))
+            func speed(_ node: Node) -> Double {
+                guard let item = status[node.uuid] else { return 0 }
+                let down: Double = item.net_in ?? 0
+                let up: Double = item.net_out ?? 0
+                return down + up
             }
+            list.sort { speed($0) > speed($1) }
         case .expiry: list.sort { ($0.expiresAt ?? .distantFuture) < ($1.expiresAt ?? .distantFuture) }
         }
         if onlineFirst {
