@@ -287,7 +287,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailChartProcesses => 'Processes history';
 
   @override
-  String get detailChartTemperature => 'Temperature history';
+  String get detailChartTemperature => 'GPU temperature history';
 
   @override
   String get detailConnections => 'Connections';
@@ -1387,15 +1387,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nodesGridView => 'Grid';
 
   @override
-  String get nodesGroup => 'Group';
+  String get nodesLayout => 'Layout';
 
   @override
-  String nodesGroupFilter(String group) {
-    return 'Group $group';
-  }
+  String get nodesLayoutCards => 'Cards';
 
   @override
-  String get nodesListView => 'List';
+  String get nodesLayoutCompact => 'Compact';
 
   @override
   String get nodesMemory => 'RAM';

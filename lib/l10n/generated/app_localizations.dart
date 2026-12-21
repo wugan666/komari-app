@@ -597,7 +597,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailChartTemperature.
   ///
   /// In zh, this message translates to:
-  /// **'温度历史'**
+  /// **'GPU 温度历史'**
   String get detailChartTemperature;
 
   /// No description provided for @detailConnections.
@@ -2592,23 +2592,23 @@ abstract class AppLocalizations {
   /// **'网格'**
   String get nodesGridView;
 
-  /// No description provided for @nodesGroup.
+  /// No description provided for @nodesLayout.
   ///
   /// In zh, this message translates to:
-  /// **'分组'**
-  String get nodesGroup;
+  /// **'显示方式'**
+  String get nodesLayout;
 
-  /// No description provided for @nodesGroupFilter.
+  /// No description provided for @nodesLayoutCards.
   ///
   /// In zh, this message translates to:
-  /// **'分组 {group}'**
-  String nodesGroupFilter(String group);
+  /// **'卡片'**
+  String get nodesLayoutCards;
 
-  /// No description provided for @nodesListView.
+  /// No description provided for @nodesLayoutCompact.
   ///
   /// In zh, this message translates to:
-  /// **'列表'**
-  String get nodesListView;
+  /// **'紧凑'**
+  String get nodesLayoutCompact;
 
   /// No description provided for @nodesMemory.
   ///

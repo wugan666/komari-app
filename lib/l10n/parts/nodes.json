@@ -34,11 +34,6 @@
     "zh_Hant": "到期時間",
     "en": "Expiration date"
   },
-  "nodesGroup": {
-    "zh": "分组",
-    "zh_Hant": "群組",
-    "en": "Group"
-  },
   "nodesAllGroups": {
     "zh": "全部分组",
     "zh_Hant": "全部群組",
@@ -53,11 +48,6 @@
     "zh": "在线优先",
     "zh_Hant": "線上優先",
     "en": "Online first"
-  },
-  "nodesListView": {
-    "zh": "列表",
-    "zh_Hant": "列表",
-    "en": "List"
   },
   "nodesGridView": {
     "zh": "网格",
@@ -80,16 +70,6 @@
     "en": "Region {region}",
     "placeholders": {
       "region": {
-        "type": "String"
-      }
-    }
-  },
-  "nodesGroupFilter": {
-    "zh": "分组 {group}",
-    "zh_Hant": "群組 {group}",
-    "en": "Group {group}",
-    "placeholders": {
-      "group": {
         "type": "String"
       }
     }
@@ -128,5 +108,20 @@
     "zh": "磁盘",
     "zh_Hant": "磁碟",
     "en": "Disk"
+  },
+  "nodesLayout": {
+    "zh": "显示方式",
+    "zh_Hant": "顯示方式",
+    "en": "Layout"
+  },
+  "nodesLayoutCards": {
+    "zh": "卡片",
+    "zh_Hant": "卡片",
+    "en": "Cards"
+  },
+  "nodesLayoutCompact": {
+    "zh": "紧凑",
+    "zh_Hant": "緊湊",
+    "en": "Compact"
   }
 }

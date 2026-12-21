@@ -82,16 +82,10 @@ class _NodesPageState extends ConsumerState<NodesPage> {
 
   void _syncKeywords() {
     final l10n = context.l10n;
-    final group = _group;
     final region = _region;
     final status = _status;
+    // The group shows as the selected chip over the list, not as a keyword.
     _keywords.value = [
-      if (group != null)
-        ScaffoldKeyword(
-          key: 'group',
-          label: l10n.nodesGroupFilter(_groupLabel(group)),
-          onDeleted: () => _setGroup(null),
-        ),
       if (region != null)
         ScaffoldKeyword(
           key: 'region',
@@ -132,6 +126,21 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     NodeListPrefs.setLayout(ref.read(prefsProvider), layout);
   }
 
+  static Glyph _layoutGlyph(NodeLayout layout) => switch (layout) {
+    NodeLayout.list => AppGlyphs.appsList,
+    NodeLayout.grid => AppGlyphs.dashboard,
+    NodeLayout.compact => AppGlyphs.textShort,
+  };
+
+  String _layoutLabel(NodeLayout layout) {
+    final l10n = context.l10n;
+    return switch (layout) {
+      NodeLayout.list => l10n.nodesLayoutCards,
+      NodeLayout.grid => l10n.nodesGridView,
+      NodeLayout.compact => l10n.nodesLayoutCompact,
+    };
+  }
+
   String _sortLabel(NodeSort sort) {
     final l10n = context.l10n;
     return switch (sort) {
@@ -147,8 +156,6 @@ class _NodesPageState extends ConsumerState<NodesPage> {
 
   List<PopupMenuItem> _menu(NodesState state) {
     final l10n = context.l10n;
-    final groups = state.groups;
-    final hasUngrouped = state.nodes.any((node) => node.group.isEmpty);
     return [
       PopupMenuItem(
         label: l10n.sort,
@@ -170,31 +177,6 @@ class _NodesPageState extends ConsumerState<NodesPage> {
         keepsOpen: true,
         onPressed: () => _setOnlineFirst(!_onlineFirst),
       ),
-      if (groups.isNotEmpty)
-        PopupMenuItem(
-          label: l10n.nodesGroup,
-          glyph: AppGlyphs.layers,
-          detail: _group == null ? l10n.nodesAllGroups : _groupLabel(_group!),
-          subItems: [
-            PopupMenuItem(
-              label: l10n.nodesAllGroups,
-              checked: _group == null,
-              onPressed: () => _setGroup(null),
-            ),
-            for (final group in groups)
-              PopupMenuItem(
-                label: group,
-                checked: group == _group,
-                onPressed: () => _setGroup(group),
-              ),
-            if (hasUngrouped)
-              PopupMenuItem(
-                label: l10n.nodesUngrouped,
-                checked: _group == NodeFilters.ungrouped,
-                onPressed: () => _setGroup(NodeFilters.ungrouped),
-              ),
-          ],
-        ),
       PopupMenuItem(
         label: l10n.refresh,
         glyph: AppGlyphs.refresh,
@@ -218,7 +200,6 @@ class _NodesPageState extends ConsumerState<NodesPage> {
       onlineFirst: _onlineFirst,
     );
     final nodes = query.apply(state);
-    final grid = _layout == NodeLayout.grid;
     final Widget body;
     if (state.nodes.isEmpty && state.loading) {
       body = const LoadingView();
@@ -233,20 +214,35 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     } else if (nodes.isEmpty) {
       body = EmptyView(label: l10n.nodesNoMatch);
     } else {
-      body = _NodeCollection(nodes: nodes, state: state, grid: grid);
+      body = _NodeCollection(
+        nodes: nodes,
+        state: state,
+        layout: _layout,
+        group: _group,
+        groupLabel: _groupLabel,
+        onGroup: _setGroup,
+      );
     }
     return Scaffold(
       title: l10n.navNodes,
       searchState: AppBarSearchState(
-        query: _search,
         onSearch: (value) => setState(() => _search = value),
       ),
       keywords: _keywords,
       iconActions: [
         IconButtonData(
-          glyph: grid ? AppGlyphs.appsList : AppGlyphs.dashboard,
-          tooltip: grid ? l10n.nodesListView : l10n.nodesGridView,
-          onPressed: () => _setLayout(grid ? NodeLayout.list : NodeLayout.grid),
+          glyph: _layoutGlyph(_layout),
+          tooltip: l10n.nodesLayout,
+          onPressed: null,
+          menuItems: () => [
+            for (final layout in NodeLayout.values)
+              PopupMenuItem(
+                label: _layoutLabel(layout),
+                glyph: _layoutGlyph(layout),
+                checked: layout == _layout,
+                onPressed: () => _setLayout(layout),
+              ),
+          ],
         ),
       ],
       menuItems: _menu(state),
@@ -255,34 +251,48 @@ class _NodesPageState extends ConsumerState<NodesPage> {
   }
 }
 
-/// The nodes as full-width rows, or as cards several to a row.
+/// The nodes as cards (one or two to a row), a grid of smaller cards, or
+/// compact rows, under the summary and a row of group chips.
 class _NodeCollection extends StatelessWidget {
   const _NodeCollection({
     required this.nodes,
     required this.state,
-    required this.grid,
+    required this.layout,
+    required this.group,
+    required this.groupLabel,
+    required this.onGroup,
   });
 
   final List<Node> nodes;
   final NodesState state;
-  final bool grid;
+  final NodeLayout layout;
+  final String? group;
+  final String Function(String group) groupLabel;
+  final ValueChanged<String?> onGroup;
 
   @override
   Widget build(BuildContext context) {
+    final groups = [
+      ...state.groups,
+      if (state.nodes.any((node) => node.group.isEmpty)) NodeFilters.ungrouped,
+    ];
+    // A lone "ungrouped" chip filters nothing, so chips need a real group.
+    final showGroups = state.groups.isNotEmpty;
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final side = dashboardSideOf(width);
         final gap = width < 640 ? 10.0 : 14.0;
         final inner = width - side * 2;
-        final int columns;
-        if (grid) {
-          columns = (inner / 280).floor().clamp(2, 6);
-        } else {
-          columns = inner >= 1100 ? 2 : 1;
-        }
+        final columns = switch (layout) {
+          NodeLayout.grid => (inner / 280).floor().clamp(2, 6),
+          NodeLayout.compact => inner >= 900 ? 2 : 1,
+          NodeLayout.list => inner >= 1100 ? 2 : 1,
+        };
+        final rowGap = layout == NodeLayout.compact ? 6.0 : gap;
         final rows = (nodes.length / columns).ceil();
-        final wide = !grid && inner / columns >= 600;
+        final wide = layout == NodeLayout.list && inner / columns >= 600;
+        final header = showGroups ? 2 : 1;
         return CustomScrollView(
           controller: sheetScrollController(context),
           slivers: [
@@ -294,13 +304,22 @@ class _NodeCollection extends StatelessWidget {
                 16 + context.bottomInset,
               ),
               sliver: SliverList.separated(
-                itemCount: rows + 1,
-                separatorBuilder: (context, index) => SizedBox(height: gap),
+                itemCount: rows + header,
+                separatorBuilder: (context, index) =>
+                    SizedBox(height: index < header ? gap : rowGap),
                 itemBuilder: (context, index) {
                   if (index == 0) {
                     return _Summary(nodes: nodes, state: state);
                   }
-                  final row = index - 1;
+                  if (index == 1 && showGroups) {
+                    return _GroupChips(
+                      groups: groups,
+                      selected: group,
+                      label: groupLabel,
+                      onSelected: onGroup,
+                    );
+                  }
+                  final row = index - header;
                   final start = row * columns;
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -326,9 +345,62 @@ class _NodeCollection extends StatelessWidget {
   Widget _card(BuildContext context, Node node, bool wide) {
     final status = state.statusOf(node.uuid);
     void open() => pushPage(context, NodeDetailPage(uuid: node.uuid));
-    return grid
-        ? NodeGridCard(node: node, status: status, onTap: open)
-        : NodeCard(node: node, status: status, wide: wide, onTap: open);
+    return switch (layout) {
+      NodeLayout.grid => NodeGridCard(node: node, status: status, onTap: open),
+      NodeLayout.compact => NodeCompactRow(
+        node: node,
+        status: status,
+        onTap: open,
+      ),
+      NodeLayout.list => NodeCard(
+        node: node,
+        status: status,
+        wide: wide,
+        onTap: open,
+      ),
+    };
+  }
+}
+
+/// "All" and each group, as the Komari page lists them; one tap filters.
+class _GroupChips extends StatelessWidget {
+  const _GroupChips({
+    required this.groups,
+    required this.selected,
+    required this.label,
+    required this.onSelected,
+  });
+
+  final List<String> groups;
+  final String? selected;
+  final String Function(String group) label;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = dashboardSideOf(MediaQuery.sizeOf(context).width);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      // Scroll out to the screen's edges rather than clip at the padding.
+      clipBehavior: Clip.none,
+      child: Row(
+        spacing: 8,
+        children: [
+          Chip(
+            label: context.l10n.nodesAllGroups,
+            selected: selected == null,
+            onPressed: () => onSelected(null),
+          ),
+          for (final group in groups)
+            Chip(
+              label: label(group),
+              selected: group == selected,
+              onPressed: () => onSelected(group == selected ? null : group),
+            ),
+          SizedBox(width: side - 8),
+        ],
+      ),
+    );
   }
 }
 

@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../state/instances.dart';
 import '../../util/json.dart';
 import '../../widgets/dialogs.dart';
+import '../../widgets/value_text.dart';
 
 /// 一键部署指令：移植自 komari-web 的 servers/installCommand.ts、useInstallOptions.ts、InstallOptionFields.tsx。
 /// 平台、功能开关与「勾选后才生效」的输入项与网页一致；主控地址使用当前实例的地址。
@@ -292,7 +293,7 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
           ]),
         generateSection(items: [
           if (widget.nodeName.isNotEmpty)
-            ListItem(title: Text(l10n.manageNodeLabel), trailing: Text(widget.nodeName)),
+            ListItem(title: Text(l10n.manageNodeLabel), trailing: ValueText(widget.nodeName)),
           DecorationListItem(
             title: SegmentedControl<InstallPlatform>(
               segments: const [

@@ -30,7 +30,11 @@ class Instance {
   final bool notify;
 
   bool get isAdmin => authMode != AuthMode.guest;
-  String get displayHost => Uri.tryParse(baseUrl)?.host ?? baseUrl;
+  String get displayHost {
+    final uri = Uri.tryParse(baseUrl);
+    if (uri == null || uri.host.isEmpty) return baseUrl;
+    return uri.hasPort ? '${uri.host}:${uri.port}' : uri.host;
+  }
   String get displayName => name.isEmpty ? displayHost : name;
 
   static String newId() {

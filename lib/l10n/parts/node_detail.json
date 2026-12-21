@@ -355,9 +355,9 @@
     "en": "GPU history"
   },
   "detailChartTemperature": {
-    "zh": "温度历史",
-    "zh_Hant": "溫度歷史",
-    "en": "Temperature history"
+    "zh": "GPU 温度历史",
+    "zh_Hant": "GPU 溫度歷史",
+    "en": "GPU temperature history"
   },
   "detailChartPing": {
     "zh": "延迟",

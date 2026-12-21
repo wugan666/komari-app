@@ -8,6 +8,7 @@ import '../../models/node.dart';
 import '../../state/instances.dart';
 import '../manage/manage_widgets.dart';
 import 'traffic_models.dart';
+import '../../widgets/value_text.dart';
 
 /// 周期与限额表单（校验与网页 handleConfigSave 一致）：admin:updateClientTrafficConfig。保存成功后 pop(true)。
 class TrafficConfigPage extends ConsumerStatefulWidget {
@@ -212,7 +213,7 @@ class _TrafficConfigPageState extends ConsumerState<TrafficConfigPage> {
                   ),
                 ),
               if (_mode == 'fixed_days')
-                ListItem(title: Text(l10n.trafficAnchorDate), trailing: Text(_anchorDate), onTap: _pickAnchor),
+                ListItem(title: Text(l10n.trafficAnchorDate), trailing: ValueText(_anchorDate), onTap: _pickAnchor),
               if (_mode != 'agent')
                 FormRow(
                   title: l10n.trafficTimezone,

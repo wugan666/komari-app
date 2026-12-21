@@ -18,6 +18,7 @@ import '../manage/manage_widgets.dart';
 import 'traffic_chart.dart';
 import 'traffic_forms.dart';
 import 'traffic_models.dart';
+import '../../widgets/value_text.dart';
 
 /// 单个节点的流量管理（对应网页 servers/TrafficButton.tsx）：
 /// admin:getClientTraffic 当期用量与周期、admin:updateClientTrafficConfig 周期与限额、
@@ -386,7 +387,7 @@ class _TrafficPageState extends ConsumerState<TrafficPage> {
         ),
         ListItem(
           title: Text(l10n.trafficLast30Days),
-          trailing: Text(
+          trailing: ValueText(
             '↑ ${TrafficText.formatBytes(totalUp)}  ↓ ${TrafficText.formatBytes(totalDown)}',
             style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
           ),
@@ -401,7 +402,7 @@ class _TrafficPageState extends ConsumerState<TrafficPage> {
   Widget _config(TrafficLedger ledger) {
     final l10n = context.l10n;
     final mode = ledger.mode;
-    Widget row(String title, String value) => ListItem(title: Text(title), trailing: Text(value));
+    Widget row(String title, String value) => ListItem(title: Text(title), trailing: ValueText(value));
     return generateSection(title: l10n.trafficCycleAndLimit, items: [
       row(l10n.trafficMode, TrafficText.modeTitle(l10n, mode)),
       if (mode == 'monthly') row(l10n.trafficResetDay, l10n.trafficDayOfMonth(ledger.resetDay)),

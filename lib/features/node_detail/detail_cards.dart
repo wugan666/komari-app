@@ -227,7 +227,7 @@ final nodeDetailCards = <DashboardCardSpec>[
         HistorySeries(
           label: context.l10n.detailTemperature,
           color: _palette[3],
-          points: metrics.points('temperature'),
+          points: metrics.points('gpu.temperature'),
         ),
       ],
       format: (value) => [value.round(), '°C'].join(' '),

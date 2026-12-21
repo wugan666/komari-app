@@ -9,7 +9,8 @@ enum NodeSort { weight, name, cpu, memory, network, traffic, expiry }
 /// The filters the overview opens the list with.
 enum NodeStatusFilter { online, offline, expiring, trafficAlert }
 
-enum NodeLayout { list, grid }
+/// Cards (the default), a grid of smaller cards, or one compact row a node.
+enum NodeLayout { list, grid, compact }
 
 abstract final class NodeFilters {
   /// The group filter that keeps the nodes in no group.
@@ -156,9 +157,10 @@ abstract final class NodeListPrefs {
       prefs.getBool(_onlineFirst) ?? true;
 
   static NodeLayout layout(SharedPreferences prefs) =>
-      prefs.getString(_layout) == NodeLayout.grid.name
-      ? NodeLayout.grid
-      : NodeLayout.list;
+      NodeLayout.values.firstWhere(
+        (layout) => layout.name == prefs.getString(_layout),
+        orElse: () => NodeLayout.list,
+      );
 
   static void setSort(SharedPreferences prefs, NodeSort sort) =>
       prefs.setString(_sort, sort.name);

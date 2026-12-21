@@ -315,7 +315,8 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
             : l10n.routeProbe;
     final enabled = !busy && remaining <= 0 && !(_detail == null && _loading);
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      // Clear of the section footer above it.
+      padding: const EdgeInsets.only(top: 24, bottom: 8),
       child: SizedBox(
         width: double.infinity,
         child: FilledButton(

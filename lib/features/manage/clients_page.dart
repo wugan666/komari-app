@@ -290,7 +290,8 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
       body = PrismReorderableListView(
         padding: context.listInsets.page(top: context.contentTopPadding, bottom: 16 + context.bottomInset),
         header: _error == null ? null : InlineNotice(message: _error.toString()),
-        footer: searching ? null : l10n.manageClientsFooter(_clients.length),
+        // The hint points at the sort button, which shows for two or more.
+        footer: searching || _clients.length < 2 ? null : l10n.manageClientsFooter(_clients.length),
         itemCount: list.length,
         itemBuilder: (_, index) => _row(list, index, onlineSet),
         proxyDecorator: (_, index, animation) => commonProxyDecorator(_row(list, index, onlineSet), index, animation),

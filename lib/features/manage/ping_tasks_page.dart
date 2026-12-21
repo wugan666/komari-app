@@ -15,6 +15,7 @@ import '../../util/json.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/status.dart';
 import 'manage_widgets.dart';
+import '../../widgets/value_text.dart';
 
 /// 延迟监测任务（对应网页 /admin/ping）：admin:getAllPingTasks 列表、拖拽排序（admin:orderPingTask）、
 /// 添加 / 编辑（admin:addPingTask / admin:editPingTask）、删除（admin:deletePingTask）。
@@ -159,7 +160,7 @@ class _PingTasksPageState extends ConsumerState<PingTasksPage> {
                 style: caption,
               ),
             ]),
-            trailing: Text(l10n.manageSeconds(task.interval), style: caption),
+            trailing: ValueText(l10n.manageSeconds(task.interval), style: caption),
             onPressed: () => _edit(task),
           ),
         ),
@@ -183,7 +184,7 @@ class _PingTasksPageState extends ConsumerState<PingTasksPage> {
       body = PrismReorderableListView(
         padding: context.listInsets.page(top: context.contentTopPadding, bottom: 16 + context.bottomInset),
         header: _error == null ? null : InlineNotice(message: _error.toString()),
-        footer: l10n.manageSortFooter,
+        footer: _tasks.length < 2 ? null : l10n.manageSortFooter,
         itemCount: _tasks.length,
         itemBuilder: (_, index) => _row(index, nodes),
         proxyDecorator: (_, index, animation) => commonProxyDecorator(_row(index, nodes), index, animation),
@@ -346,7 +347,7 @@ class _PingTaskEditPageState extends ConsumerState<PingTaskEditPage> {
             ListItem(
               title: Text(l10n.manageServers),
               trailing: Row(mainAxisSize: MainAxisSize.min, spacing: 4, children: [
-                Text(l10n.manageSelectedCount(_clients.length, total)),
+                ValueText(l10n.manageSelectedCount(_clients.length, total)),
                 const GlyphIcon(AppGlyphs.chevronForward),
               ]),
               onTap: () => pushPage(

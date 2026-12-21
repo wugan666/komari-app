@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../api/komari_client.dart';
+import '../../api/komari_exception.dart';
 import '../../models/metrics.dart';
 import '../dashboard/speed_history.dart';
 
@@ -26,11 +27,16 @@ class NodeMetrics extends ChangeNotifier {
     'connections.udp',
     'process.count',
     'gpu.usage',
-    'temperature',
+    'gpu.temperature',
     'ping.latency_ms',
   ];
 
   static const _period = Duration(seconds: 60);
+
+  /// Keys each panel turned down as unknown, left out of its later queries:
+  /// controllers of other versions name some metrics differently, and one
+  /// unknown key fails the whole query.
+  static final _unknown = <String, Set<String>>{};
 
   MetricRange _range = MetricRange.hour1;
   Map<String, List<MetricSeries>> _series = const {};
@@ -80,7 +86,7 @@ class NodeMetrics extends ChangeNotifier {
     _notify();
     try {
       final results = await Future.wait([
-        client.queryMetrics(uuid: uuid, keys: keys, hours: range.hours),
+        _query(range.hours),
         client
             .pingStats(uuid: uuid, hours: range.hours)
             .catchError((Object _) => <PingMetricStat>[]),
@@ -104,6 +110,23 @@ class NodeMetrics extends ChangeNotifier {
     _loading = false;
     _loaded = true;
     _notify();
+  }
+
+  Future<List<MetricSeries>> _query(int hours) async {
+    final unknown = _unknown.putIfAbsent(client.origin, () => {});
+    while (true) {
+      final wanted = [
+        for (final key in keys)
+          if (!unknown.contains(key)) key,
+      ];
+      try {
+        return await client.queryMetrics(uuid: uuid, keys: wanted, hours: hours);
+      } on KomariException catch (error) {
+        final key = RegExp(r'unknown metric key: (\S+)').firstMatch(error.message)?.group(1);
+        if (key == null || !wanted.contains(key)) rethrow;
+        unknown.add(key);
+      }
+    }
   }
 
   /// The points of [key] that carry a value.

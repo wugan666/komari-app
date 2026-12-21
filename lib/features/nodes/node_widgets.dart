@@ -374,3 +374,111 @@ class UsageRow extends StatelessWidget {
     );
   }
 }
+
+/// One node in a single line: flag, name, online dot, CPU and memory bars
+/// and the current speeds, so a phone shows a dozen at once.
+class NodeCompactRow extends StatelessWidget {
+  const NodeCompactRow({
+    super.key,
+    required this.node,
+    required this.status,
+    this.onTap,
+  });
+
+  final Node node;
+  final NodeStatus? status;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final status = this.status;
+    final online = status?.online ?? false;
+    final label = DashboardText.label(context);
+    final figures = label.copyWith(
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    Widget meter(String name, double value, String text) => SizedBox(
+      width: 48,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: 3,
+        children: [
+          Text(
+            online ? text : name,
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            style: figures,
+          ),
+          DashboardUsageBar(value: online ? value : 0, height: 4),
+        ],
+      ),
+    );
+    return DashboardCard(
+      onTap: onTap,
+      semanticLabel: node.displayName,
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      child: Opacity(
+        opacity: online || status == null ? 1 : 0.72,
+        child: Row(
+          spacing: 10,
+          children: [
+            RegionFlag(node.region, size: 20),
+            Expanded(
+              child: Row(
+                spacing: 6,
+                children: [
+                  OnlineDot(online: online),
+                  Flexible(
+                    child: Text(
+                      node.displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyle.subheadline.of(
+                        context,
+                        emphasized: true,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            meter(
+              l10n.nodesCpu,
+              status?.cpuFraction ?? 0,
+              'CPU ${Format.ratio(status?.cpuFraction)}',
+            ),
+            meter(
+              l10n.nodesMemory,
+              status?.ramFraction ?? 0,
+              'RAM ${Format.ratio(status?.ramFraction)}',
+            ),
+            SizedBox(
+              width: 82,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    online ? '↑ ${Format.speed(status!.netOut)}' : '–',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: figures,
+                  ),
+                  if (online)
+                    Text(
+                      '↓ ${Format.speed(status!.netIn)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: figures,
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

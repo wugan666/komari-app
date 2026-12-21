@@ -14,6 +14,7 @@ import '../../state/notify_settings.dart';
 import '../../state/settings.dart';
 import '../../widgets/dialogs.dart';
 import '../instances/instances_page.dart';
+import '../../widgets/value_text.dart';
 
 const _seedColors = <int>[
   0xFF2563EB, // 蓝
@@ -153,7 +154,7 @@ class SettingsPage extends ConsumerWidget {
               ListItem(
                 leading: const GlyphIcon(AppGlyphs.info),
                 title: Text(l10n.settingsVersion),
-                trailing: Text(info == null ? '' : '${info.version} (${info.buildNumber})'),
+                trailing: ValueText(info == null ? '' : '${info.version} (${info.buildNumber})'),
               ),
               ListItem(
                 leading: const GlyphIcon(AppGlyphs.code),

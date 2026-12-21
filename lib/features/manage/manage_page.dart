@@ -19,6 +19,7 @@ import '../traffic/traffic_page.dart';
 import 'clients_page.dart';
 import 'node_picker_page.dart';
 import 'ping_tasks_page.dart';
+import '../../widgets/value_text.dart';
 
 /// 管理 tab 首页：节点管理、批量命令、延迟监测，按节点打开的工具，以及面板信息。
 class ManagePage extends ConsumerStatefulWidget {
@@ -100,19 +101,19 @@ class _ManagePageState extends ConsumerState<ManagePage> {
         ]),
         if (client != null && instance != null)
           generateSection(title: l10n.manageInstanceInfo, items: [
-            ListItem(title: Text(l10n.manageInstanceName), trailing: Text(instance.displayName)),
+            ListItem(title: Text(l10n.manageInstanceName), trailing: ValueText(instance.displayName)),
             ListItem(
               title: Text(l10n.manageInstanceAddress),
               trailing: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 220),
-                child: Text(client.baseUri.toString(), maxLines: 1, overflow: TextOverflow.ellipsis),
+                child: ValueText(client.baseUri.toString()),
               ),
               onTap: () => Dialogs.copy(client.baseUri.toString()),
             ),
-            ListItem(title: Text(l10n.manageInstanceAuth), trailing: Text(_authLabel(instance.authMode))),
+            ListItem(title: Text(l10n.manageInstanceAuth), trailing: ValueText(_authLabel(instance.authMode))),
             ListItem(
               title: Text(l10n.manageInstanceNodes),
-              trailing: Text(l10n.manageOnlineCount(nodes.onlineCount, nodes.nodes.length)),
+              trailing: ValueText(l10n.manageOnlineCount(nodes.onlineCount, nodes.nodes.length)),
             ),
             FutureBuilder<Map<String, dynamic>>(
               future: _versionOf(client),
@@ -126,7 +127,7 @@ class _ManagePageState extends ConsumerState<ManagePage> {
                         : (hash.isEmpty ? version : '$version (${hash.length > 7 ? hash.substring(0, 7) : hash})');
                 return ListItem(
                   title: Text(l10n.manageInstanceVersion),
-                  trailing: Text(text),
+                  trailing: ValueText(text),
                   onTap: version == null ? null : () => Dialogs.copy(text),
                 );
               },

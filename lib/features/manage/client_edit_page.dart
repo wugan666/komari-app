@@ -7,6 +7,7 @@ import '../../models/node.dart';
 import '../../state/instances.dart';
 import '../../util/dates.dart';
 import 'manage_widgets.dart';
+import '../../widgets/value_text.dart';
 
 /// 编辑节点信息 + 账单：合并网页 EditButton.tsx（名称 / 分组 / 标签 / 私有备注 / 公开备注 / 隐藏）
 /// 与 BillingButton.tsx（价格 / 货币 / 计费周期 / 到期时间 / 自动续费）的字段，键名相同。
@@ -275,7 +276,7 @@ class _ClientEditPageState extends ConsumerState<ClientEditPage> {
             if (_hasExpiry)
               ListItem(
                 title: Text(l10n.manageExpiry),
-                trailing: Text(_expiry.toString()),
+                trailing: ValueText(_expiry.toString()),
                 onTap: _pickExpiry,
               ),
             if (_hasExpiry)

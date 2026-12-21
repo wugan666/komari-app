@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -39,7 +40,27 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       (AppGlyphs.settings, l10n.navSettings, const SettingsPage()),
     ];
     final index = _index.clamp(0, items.length - 1);
-    final body = IndexedStack(index: index, children: [for (final item in items) item.$3]);
+    // As FlClash hosts its tabs: one off screen stops its animations and its
+    // focus, so it neither asks for frames nor takes keys meant for the tab
+    // in view.
+    final body = IndexedStack(
+      index: index,
+      children: [
+        for (final (i, item) in items.indexed)
+          PageActivityScope(
+            // Keeps each page's state when the manage tab comes or goes.
+            key: ValueKey(item.$3.runtimeType),
+            isActive: i == index,
+            child: TickerMode(
+              enabled: i == index,
+              child: ExcludeFocus(
+                excluding: i != index,
+                child: _OffScreen(hidden: i != index, child: item.$3),
+              ),
+            ),
+          ),
+      ],
+    );
     final isMobile = ViewScope.isMobileOf(context);
     if (!isMobile) {
       return Surface(
@@ -93,5 +114,37 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         ],
       ),
     );
+  }
+}
+
+/// A tab off screen measures as nowhere, as a page kept alive off screen in
+/// FlClash's page view does. Prism lifts the bar items of every page under a
+/// pushed route into the overlay, and lifts none that rest nowhere; a hidden
+/// tab's would otherwise show over the tab in view, and stay there while its
+/// paused tickers hold their motion still.
+class _OffScreen extends SingleChildRenderObjectWidget {
+  const _OffScreen({required this.hidden, super.child});
+
+  final bool hidden;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderOffScreen(hidden);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderOffScreen renderObject) => renderObject.hidden = hidden;
+}
+
+class _RenderOffScreen extends RenderProxyBox {
+  _RenderOffScreen(this.hidden);
+
+  bool hidden;
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    if (hidden) {
+      transform.setZero();
+    } else {
+      super.applyPaintTransform(child, transform);
+    }
   }
 }

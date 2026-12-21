@@ -285,7 +285,8 @@ class _ExecViewState extends ConsumerState<_ExecView> {
         ],
       ),
       Padding(
-        padding: const EdgeInsets.only(top: 12),
+        // Clear of the section footer above it.
+        padding: const EdgeInsets.only(top: 24, bottom: 8),
         child: Row(
           children: [
             Expanded(
@@ -395,9 +396,14 @@ class _ExecViewState extends ConsumerState<_ExecView> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.all(10),
-                child: SelectableText(
-                  displayed,
-                  style: _mono(AppTextStyle.caption1.of(context)).copyWith(color: scheme.onSurface),
+                // A field can't size itself to unbounded width, so the
+                // output is plain text made selectable.
+                child: SelectionArea(
+                  child: Text(
+                    displayed,
+                    softWrap: false,
+                    style: _mono(AppTextStyle.caption1.of(context)).copyWith(color: scheme.onSurface),
+                  ),
                 ),
               ),
             ),

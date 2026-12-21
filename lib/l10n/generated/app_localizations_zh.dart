@@ -286,7 +286,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailChartProcesses => '进程数历史';
 
   @override
-  String get detailChartTemperature => '温度历史';
+  String get detailChartTemperature => 'GPU 温度历史';
 
   @override
   String get detailConnections => '连接数';
@@ -1360,15 +1360,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nodesGridView => '网格';
 
   @override
-  String get nodesGroup => '分组';
+  String get nodesLayout => '显示方式';
 
   @override
-  String nodesGroupFilter(String group) {
-    return '分组 $group';
-  }
+  String get nodesLayoutCards => '卡片';
 
   @override
-  String get nodesListView => '列表';
+  String get nodesLayoutCompact => '紧凑';
 
   @override
   String get nodesMemory => '内存';
@@ -2558,7 +2556,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get detailChartProcesses => '處理程序數歷史';
 
   @override
-  String get detailChartTemperature => '溫度歷史';
+  String get detailChartTemperature => 'GPU 溫度歷史';
 
   @override
   String get detailConnections => '連線數';
@@ -3632,15 +3630,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nodesGridView => '網格';
 
   @override
-  String get nodesGroup => '群組';
+  String get nodesLayout => '顯示方式';
 
   @override
-  String nodesGroupFilter(String group) {
-    return '群組 $group';
-  }
+  String get nodesLayoutCards => '卡片';
 
   @override
-  String get nodesListView => '列表';
+  String get nodesLayoutCompact => '緊湊';
 
   @override
   String get nodesMemory => '記憶體';

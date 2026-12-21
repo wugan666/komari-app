@@ -187,7 +187,7 @@
   "detailChartPing": "延迟",
   "detailChartPingDesc": "各探测任务的延迟曲线",
   "detailChartProcesses": "进程数历史",
-  "detailChartTemperature": "温度历史",
+  "detailChartTemperature": "GPU 温度历史",
   "detailConnections": "连接数",
   "detailCores": "{count} 核",
   "@detailCores": {
@@ -770,16 +770,9 @@
   "nodesEmpty": "暂无节点",
   "nodesExpiringFilter": "30 天内到期",
   "nodesGridView": "网格",
-  "nodesGroup": "分组",
-  "nodesGroupFilter": "分组 {group}",
-  "@nodesGroupFilter": {
-    "placeholders": {
-      "group": {
-        "type": "String"
-      }
-    }
-  },
-  "nodesListView": "列表",
+  "nodesLayout": "显示方式",
+  "nodesLayoutCards": "卡片",
+  "nodesLayoutCompact": "紧凑",
   "nodesMemory": "内存",
   "nodesNoMatch": "没有匹配的节点",
   "nodesOnlineFirst": "在线优先",

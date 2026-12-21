@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../state/instances.dart';
 import '../../state/nodes.dart';
 import '../../widgets/status.dart';
+import '../instances/instance_form_page.dart';
 import '../instances/instances_page.dart';
 import 'dashboard_cards.dart';
 
@@ -60,9 +61,14 @@ class DashboardPage extends ConsumerWidget {
                       ref.read(instancesProvider.notifier).select(instance.id),
           ),
         PopupMenuItem(
+          label: l10n.addInstance,
+          glyph: AppGlyphs.add,
+          section: const PopupMenuSection(),
+          onPressed: () => pushPage(context, const InstanceFormPage()),
+        ),
+        PopupMenuItem(
           label: l10n.dashManagePanels,
           glyph: AppGlyphs.settings,
-          section: const PopupMenuSection(),
           onPressed: () => pushPage(context, const InstancesPage()),
         ),
       ],
