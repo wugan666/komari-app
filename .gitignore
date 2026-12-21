@@ -1,0 +1,13 @@
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+Payload/
+*.ipa
+*.xcarchive
+.DS_Store
+xcuserdata/
+.swiftpm/
+Komari/Info.plist
+KomariWidget/Info.plist
+*.entitlements
