@@ -1,0 +1,547 @@
+{
+  "sshTitle": {
+    "zh": "SSH 终端",
+    "zh_Hant": "SSH 終端機",
+    "en": "SSH terminal"
+  },
+  "sshEntryHint": {
+    "zh": "空白终端，ssh 连接任意服务器 / VPS",
+    "zh_Hant": "空白終端機，ssh 連線任意伺服器 / VPS",
+    "en": "A blank terminal to ssh into any server or VPS"
+  },
+  "sshConnectNode": {
+    "zh": "SSH 连接",
+    "zh_Hant": "SSH 連線",
+    "en": "SSH connect"
+  },
+  "sshWelcomeTitle": {
+    "zh": "Komari SSH 终端",
+    "zh_Hant": "Komari SSH 終端機",
+    "en": "Komari SSH terminal"
+  },
+  "sshWelcomeHint": {
+    "zh": "输入 ssh root@服务器IP 连接服务器，help 查看全部命令",
+    "zh_Hant": "輸入 ssh root@伺服器IP 連線伺服器，help 查看全部指令",
+    "en": "Type ssh root@SERVER_IP to connect, or help for all commands"
+  },
+  "sshCommandNotFound": {
+    "zh": "{command}：找不到命令，输入 help 查看可用命令",
+    "zh_Hant": "{command}：找不到指令，輸入 help 查看可用指令",
+    "en": "{command}: command not found (type help for the list)",
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHelpTitle": {
+    "zh": "可用命令：",
+    "zh_Hant": "可用指令：",
+    "en": "Commands:"
+  },
+  "sshHelpSsh": {
+    "zh": "连接服务器；不写用户名时用 root，-i 指定 App 里保存的密钥",
+    "zh_Hant": "連線伺服器；不寫使用者名稱時用 root，-i 指定 App 裡儲存的金鑰",
+    "en": "Connect to a server; the user defaults to root, -i picks a key saved in the app"
+  },
+  "sshHelpCopyId": {
+    "zh": "把 App 里的公钥装到服务器上，之后免密码登录",
+    "zh_Hant": "把 App 裡的公開金鑰裝到伺服器上，之後免密碼登入",
+    "en": "Install the app's public keys on a server for password-less login"
+  },
+  "sshHelpKeygen": {
+    "zh": "生成 Ed25519 密钥，保存在 App 里",
+    "zh_Hant": "產生 Ed25519 金鑰，儲存在 App 裡",
+    "en": "Generate an Ed25519 key, saved in the app"
+  },
+  "sshHelpKeygenList": {
+    "zh": "列出 App 里的密钥",
+    "zh_Hant": "列出 App 裡的金鑰",
+    "en": "List the keys saved in the app"
+  },
+  "sshHelpKeygenRemove": {
+    "zh": "删除已知主机记录（服务器重装后用）",
+    "zh_Hant": "刪除已知主機記錄（伺服器重灌後用）",
+    "en": "Forget a host's key (after reinstalling the server)"
+  },
+  "sshHelpHistory": {
+    "zh": "查看 / 清空命令历史",
+    "zh_Hant": "查看 / 清空指令歷史",
+    "en": "Show or clear the command history"
+  },
+  "sshHelpClear": {
+    "zh": "清屏",
+    "zh_Hant": "清除畫面",
+    "en": "Clear the screen"
+  },
+  "sshHelpExit": {
+    "zh": "关闭终端",
+    "zh_Hant": "關閉終端機",
+    "en": "Close the terminal"
+  },
+  "sshHelpKeys": {
+    "zh": "快捷键：↑↓ 历史  Tab 补全  Ctrl+C 取消  Ctrl+L 清屏",
+    "zh_Hant": "快速鍵：↑↓ 歷史  Tab 補全  Ctrl+C 取消  Ctrl+L 清除畫面",
+    "en": "Keys: ↑↓ history  Tab complete  Ctrl+C cancel  Ctrl+L clear"
+  },
+  "sshKeygenOnlyEd25519": {
+    "zh": "这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入",
+    "zh_Hant": "這裡只能產生 ed25519 金鑰；RSA 等金鑰請在「SSH 金鑰」頁匯入",
+    "en": "Only ed25519 keys can be generated here; import RSA and other keys on the SSH keys page"
+  },
+  "sshKnownHostRemoved": {
+    "zh": "已删除 {host} 的主机密钥记录",
+    "zh_Hant": "已刪除 {host} 的主機金鑰記錄",
+    "en": "Removed the host key of {host}",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKnownHostNotFound": {
+    "zh": "已知主机里没有 {host}",
+    "zh_Hant": "已知主機裡沒有 {host}",
+    "en": "{host} is not in the known hosts",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshNoKeys": {
+    "zh": "还没有密钥",
+    "zh_Hant": "還沒有金鑰",
+    "en": "No keys yet"
+  },
+  "sshKeyEncrypted": {
+    "zh": "已加密",
+    "zh_Hant": "已加密",
+    "en": "encrypted"
+  },
+  "sshKeyNameInvalid": {
+    "zh": "名称只能用字母、数字、点、下划线和减号，最多 40 个字符",
+    "zh_Hant": "名稱只能用字母、數字、點、底線和減號，最多 40 個字元",
+    "en": "Use letters, digits, dots, underscores or hyphens, up to 40 characters"
+  },
+  "sshKeyExists": {
+    "zh": "已经有名为 {name} 的密钥",
+    "zh_Hant": "已經有名為 {name} 的金鑰",
+    "en": "A key named {name} already exists",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeySaved": {
+    "zh": "私钥已保存在 App 里，名称 {name}（用 ssh -i {name} 指定）",
+    "zh_Hant": "私鑰已儲存在 App 裡，名稱 {name}（用 ssh -i {name} 指定）",
+    "en": "The private key is saved in the app as {name} (pick it with ssh -i {name})",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshPublicKeyLabel": {
+    "zh": "公钥：",
+    "zh_Hant": "公開金鑰：",
+    "en": "Public key:"
+  },
+  "sshKeygenNext": {
+    "zh": "执行 ssh-copy-id -i {name} root@服务器IP 把公钥装到服务器",
+    "zh_Hant": "執行 ssh-copy-id -i {name} root@伺服器IP 把公開金鑰裝到伺服器",
+    "en": "Run ssh-copy-id -i {name} root@SERVER_IP to install it on a server",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConnecting": {
+    "zh": "正在连接 {host}…",
+    "zh_Hant": "正在連線 {host}…",
+    "en": "Connecting to {host}…",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyNotFound": {
+    "zh": "警告：App 里没有名为 {name} 的密钥",
+    "zh_Hant": "警告：App 裡沒有名為 {name} 的金鑰",
+    "en": "Warning: no key named {name} in the app",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshPassphrasePrompt": {
+    "zh": "输入密钥 {name} 的口令（留空跳过）：",
+    "zh_Hant": "輸入金鑰 {name} 的密碼（留空跳過）：",
+    "en": "Enter passphrase for key '{name}' (empty to skip): ",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyLoadFailed": {
+    "zh": "无法读取密钥 {name}：口令错误或格式不支持",
+    "zh_Hant": "無法讀取金鑰 {name}：密碼錯誤或格式不支援",
+    "en": "Load key '{name}': incorrect passphrase or unsupported format",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostKeyRevoked": {
+    "zh": "{host} 的 {type} 主机密钥已被吊销，拒绝连接。",
+    "zh_Hant": "{host} 的 {type} 主機金鑰已被撤銷，拒絕連線。",
+    "en": "The {type} host key for {host} has been revoked.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostKeyChanged": {
+    "zh": "服务器发来的 {type} 主机密钥与上次记录的不同：可能有人在窃听（中间人攻击），也可能是服务器重装过。\n服务器发来的指纹是 {fingerprint}。\n为安全起见已拒绝连接。",
+    "zh_Hant": "伺服器傳來的 {type} 主機金鑰與上次記錄的不同：可能有人在竊聽（中間人攻擊），也可能是伺服器重灌過。\n伺服器傳來的指紋是 {fingerprint}。\n為安全起見已拒絕連線。",
+    "en": "The {type} host key sent by the server differs from the one recorded earlier. Someone could be eavesdropping (a man-in-the-middle attack), or the server was reinstalled.\nThe fingerprint the server sent is {fingerprint}.\nThe connection was refused for safety.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "fingerprint": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostKeyChangedFix": {
+    "zh": "确认服务器重装过的话，执行 ssh-keygen -R {host} 删除旧记录后再连接。",
+    "zh_Hant": "確認伺服器重灌過的話，執行 ssh-keygen -R {host} 刪除舊記錄後再連線。",
+    "en": "If you know the server was reinstalled, run ssh-keygen -R {host} and connect again.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostUnknown": {
+    "zh": "无法确认主机 {host} 的真实性（第一次连接）。",
+    "zh_Hant": "無法確認主機 {host} 的真實性（第一次連線）。",
+    "en": "The authenticity of host '{host}' can't be established (first connection).",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostFingerprint": {
+    "zh": "{type} 密钥指纹是 {fingerprint}。",
+    "zh_Hant": "{type} 金鑰指紋是 {fingerprint}。",
+    "en": "{type} key fingerprint is {fingerprint}.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "fingerprint": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostConfirm": {
+    "zh": "确定要继续连接吗 (yes/no)? ",
+    "zh_Hant": "確定要繼續連線嗎 (yes/no)? ",
+    "en": "Are you sure you want to continue connecting (yes/no)? "
+  },
+  "sshHostConfirmAgain": {
+    "zh": "请输入 yes 或 no：",
+    "zh_Hant": "請輸入 yes 或 no：",
+    "en": "Please type 'yes' or 'no': "
+  },
+  "sshHostAdded": {
+    "zh": "已把 {host}（{type}）永久加入已知主机列表。",
+    "zh_Hant": "已把 {host}（{type}）永久加入已知主機列表。",
+    "en": "Permanently added '{host}' ({type}) to the list of known hosts.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "sshAuthFailedHint": {
+    "zh": "用户名、密码或密钥不对。可以用 -i 指定密钥，或在“SSH 密钥”页导入密钥。",
+    "zh_Hant": "使用者名稱、密碼或金鑰不對。可以用 -i 指定金鑰，或在「SSH 金鑰」頁匯入金鑰。",
+    "en": "Wrong user, password or key. Pick a key with -i, or import one on the SSH keys page."
+  },
+  "sshCopyIdNoKeys": {
+    "zh": "App 里还没有密钥：先执行 ssh-keygen 生成一把",
+    "zh_Hant": "App 裡還沒有金鑰：先執行 ssh-keygen 產生一把",
+    "en": "No keys in the app yet: run ssh-keygen first"
+  },
+  "sshCopyIdAdded": {
+    "zh": "已添加 {count} 把公钥到服务器。",
+    "zh_Hant": "已新增 {count} 把公開金鑰到伺服器。",
+    "en": "Number of key(s) added: {count}.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sshCopyIdAlready": {
+    "zh": "服务器上已经有这些公钥，无需添加。",
+    "zh_Hant": "伺服器上已經有這些公開金鑰，無需新增。",
+    "en": "The keys are already installed on the server."
+  },
+  "sshCopyIdNext": {
+    "zh": "现在可以直接 ssh {target}，不用再输密码。",
+    "zh_Hant": "現在可以直接 ssh {target}，不用再輸入密碼。",
+    "en": "Now try ssh {target}: no password needed.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sshCopyIdFailed": {
+    "zh": "安装公钥失败：{message}",
+    "zh_Hant": "安裝公開金鑰失敗：{message}",
+    "en": "Could not install the keys: {message}",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConnectionClosed": {
+    "zh": "与 {host} 的连接已关闭。按 ↑ 回车可以重新连接。",
+    "zh_Hant": "與 {host} 的連線已關閉。按 ↑ Enter 可以重新連線。",
+    "en": "Connection to {host} closed. Press ↑ and Enter to reconnect.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConnectionLost": {
+    "zh": "与 {host} 的连接已断开：{error}。按 ↑ 回车可以重新连接。",
+    "zh_Hant": "與 {host} 的連線已中斷：{error}。按 ↑ Enter 可以重新連線。",
+    "en": "Connection to {host} lost: {error}. Press ↑ and Enter to reconnect.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sshRecent": {
+    "zh": "最近连接",
+    "zh_Hant": "最近連線",
+    "en": "Recent"
+  },
+  "sshNoRecent": {
+    "zh": "还没有连接记录",
+    "zh_Hant": "還沒有連線記錄",
+    "en": "No recent connections"
+  },
+  "sshTmuxNeedsConnection": {
+    "zh": "连上服务器后可用",
+    "zh_Hant": "連上伺服器後可用",
+    "en": "Available once connected"
+  },
+  "sshKeysTitle": {
+    "zh": "SSH 密钥",
+    "zh_Hant": "SSH 金鑰",
+    "en": "SSH keys"
+  },
+  "sshDisconnect": {
+    "zh": "断开连接",
+    "zh_Hant": "中斷連線",
+    "en": "Disconnect"
+  },
+  "sshLeaveTitle": {
+    "zh": "断开 SSH 连接？",
+    "zh_Hant": "中斷 SSH 連線？",
+    "en": "Disconnect SSH?"
+  },
+  "sshLeaveMessage": {
+    "zh": "离开页面会断开与服务器的连接。服务器上用 tmux 运行的程序不受影响。",
+    "zh_Hant": "離開頁面會中斷與伺服器的連線。伺服器上用 tmux 執行的程式不受影響。",
+    "en": "Leaving closes the connection. Programs running in tmux on the server keep running."
+  },
+  "sshStatusLocal": {
+    "zh": "本地",
+    "zh_Hant": "本機",
+    "en": "Local"
+  },
+  "sshStatusConnecting": {
+    "zh": "正在连接 {target}",
+    "zh_Hant": "正在連線 {target}",
+    "en": "Connecting to {target}",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyNameTitle": {
+    "zh": "密钥名称",
+    "zh_Hant": "金鑰名稱",
+    "en": "Key name"
+  },
+  "sshKeyName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "sshKeyNameHint": {
+    "zh": "连接时用 ssh -i 名称 指定",
+    "zh_Hant": "連線時用 ssh -i 名稱 指定",
+    "en": "Used as ssh -i NAME"
+  },
+  "sshKeyNotPrivate": {
+    "zh": "没有找到私钥（应以 -----BEGIN … PRIVATE KEY----- 开头）",
+    "zh_Hant": "沒有找到私鑰（應以 -----BEGIN … PRIVATE KEY----- 開頭）",
+    "en": "No private key found (it should start with -----BEGIN … PRIVATE KEY-----)"
+  },
+  "sshKeyPassphraseTitle": {
+    "zh": "私钥口令",
+    "zh_Hant": "私鑰密碼",
+    "en": "Key passphrase"
+  },
+  "sshKeyPassphrase": {
+    "zh": "口令（只用来校验，不会保存）",
+    "zh_Hant": "密碼（只用來驗證，不會儲存）",
+    "en": "Passphrase (only checked, never saved)"
+  },
+  "sshKeyImported": {
+    "zh": "已导入密钥 {name}",
+    "zh_Hant": "已匯入金鑰 {name}",
+    "en": "Imported key {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyImportFailed": {
+    "zh": "导入失败：{error}",
+    "zh_Hant": "匯入失敗：{error}",
+    "en": "Import failed: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sshCopyPublicKey": {
+    "zh": "复制公钥",
+    "zh_Hant": "複製公開金鑰",
+    "en": "Copy public key"
+  },
+  "sshPublicKeyHint": {
+    "zh": "把公钥加到服务器的 ~/.ssh/authorized_keys，或在 SSH 终端执行 ssh-copy-id -i {name} root@服务器IP。",
+    "zh_Hant": "把公開金鑰加到伺服器的 ~/.ssh/authorized_keys，或在 SSH 終端機執行 ssh-copy-id -i {name} root@伺服器IP。",
+    "en": "Add the public key to ~/.ssh/authorized_keys on a server, or run ssh-copy-id -i {name} root@SERVER_IP in the SSH terminal.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyDeleteTitle": {
+    "zh": "删除密钥？",
+    "zh_Hant": "刪除金鑰？",
+    "en": "Delete key?"
+  },
+  "sshKeyDeleteMessage": {
+    "zh": "删除后无法恢复，只认 {name} 的服务器需要改用其他方式登录。",
+    "zh_Hant": "刪除後無法復原，只認 {name} 的伺服器需要改用其他方式登入。",
+    "en": "This can't be undone. Servers that only accept {name} will need another way to log in.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKnownHostDeleteTitle": {
+    "zh": "删除已知主机？",
+    "zh_Hant": "刪除已知主機？",
+    "en": "Forget host?"
+  },
+  "sshKnownHostDeleteMessage": {
+    "zh": "下次连接 {host} 时会重新询问是否信任它的主机密钥。",
+    "zh_Hant": "下次連線 {host} 時會重新詢問是否信任它的主機金鑰。",
+    "en": "You will be asked to trust the host key of {host} on the next connection.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyGenerate": {
+    "zh": "生成 Ed25519 密钥",
+    "zh_Hant": "產生 Ed25519 金鑰",
+    "en": "Generate Ed25519 key"
+  },
+  "sshKeyPaste": {
+    "zh": "从剪贴板导入",
+    "zh_Hant": "從剪貼簿匯入",
+    "en": "Import from clipboard"
+  },
+  "sshKeyImportFile": {
+    "zh": "从文件导入",
+    "zh_Hant": "從檔案匯入",
+    "en": "Import from file"
+  },
+  "sshKeyAdd": {
+    "zh": "添加密钥",
+    "zh_Hant": "新增金鑰",
+    "en": "Add key"
+  },
+  "sshKeysSection": {
+    "zh": "密钥",
+    "zh_Hant": "金鑰",
+    "en": "Keys"
+  },
+  "sshNoKeysHint": {
+    "zh": "生成或导入私钥后可以免密码登录；没有密钥也能用密码登录",
+    "zh_Hant": "產生或匯入私鑰後可以免密碼登入；沒有金鑰也能用密碼登入",
+    "en": "Generate or import a key for password-less login; passwords work without one"
+  },
+  "sshKnownHostsSection": {
+    "zh": "已知主机",
+    "zh_Hant": "已知主機",
+    "en": "Known hosts"
+  },
+  "sshNoKnownHosts": {
+    "zh": "还没有确认过的服务器",
+    "zh_Hant": "還沒有確認過的伺服器",
+    "en": "No servers confirmed yet"
+  },
+  "sshHashedHost": {
+    "zh": "（已哈希的主机名）",
+    "zh_Hant": "（已雜湊的主機名稱）",
+    "en": "(hashed host name)"
+  },
+  "sshKeysSecurityNote": {
+    "zh": "私钥保存在系统钥匙串里（iOS Keychain / Android Keystore 加密），不会上传到任何地方；登录密码从不保存。已知主机记录每台服务器的公钥指纹，用来发现中间人攻击。",
+    "zh_Hant": "私鑰儲存在系統鑰匙圈裡（iOS Keychain / Android Keystore 加密），不會上傳到任何地方；登入密碼從不儲存。已知主機記錄每台伺服器的公開金鑰指紋，用來發現中間人攻擊。",
+    "en": "Private keys are kept in the system keychain (iOS Keychain / Android Keystore encryption) and never uploaded; login passwords are never saved. Known hosts record each server's key fingerprint to detect man-in-the-middle attacks."
+  }
+}

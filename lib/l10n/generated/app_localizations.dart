@@ -3474,6 +3474,480 @@ abstract class AppLocalizations {
   /// **'排序'**
   String get sort;
 
+  /// No description provided for @sshAuthFailedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名、密码或密钥不对。可以用 -i 指定密钥，或在“SSH 密钥”页导入密钥。'**
+  String get sshAuthFailedHint;
+
+  /// No description provided for @sshCommandNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'{command}：找不到命令，输入 help 查看可用命令'**
+  String sshCommandNotFound(String command);
+
+  /// No description provided for @sshConnectNode.
+  ///
+  /// In zh, this message translates to:
+  /// **'SSH 连接'**
+  String get sshConnectNode;
+
+  /// No description provided for @sshConnecting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在连接 {host}…'**
+  String sshConnecting(String host);
+
+  /// No description provided for @sshConnectionClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'与 {host} 的连接已关闭。按 ↑ 回车可以重新连接。'**
+  String sshConnectionClosed(String host);
+
+  /// No description provided for @sshConnectionLost.
+  ///
+  /// In zh, this message translates to:
+  /// **'与 {host} 的连接已断开：{error}。按 ↑ 回车可以重新连接。'**
+  String sshConnectionLost(String host, String error);
+
+  /// No description provided for @sshCopyIdAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已添加 {count} 把公钥到服务器。'**
+  String sshCopyIdAdded(int count);
+
+  /// No description provided for @sshCopyIdAlready.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器上已经有这些公钥，无需添加。'**
+  String get sshCopyIdAlready;
+
+  /// No description provided for @sshCopyIdFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'安装公钥失败：{message}'**
+  String sshCopyIdFailed(String message);
+
+  /// No description provided for @sshCopyIdNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在可以直接 ssh {target}，不用再输密码。'**
+  String sshCopyIdNext(String target);
+
+  /// No description provided for @sshCopyIdNoKeys.
+  ///
+  /// In zh, this message translates to:
+  /// **'App 里还没有密钥：先执行 ssh-keygen 生成一把'**
+  String get sshCopyIdNoKeys;
+
+  /// No description provided for @sshCopyPublicKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制公钥'**
+  String get sshCopyPublicKey;
+
+  /// No description provided for @sshDisconnect.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开连接'**
+  String get sshDisconnect;
+
+  /// No description provided for @sshEntryHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'空白终端，ssh 连接任意服务器 / VPS'**
+  String get sshEntryHint;
+
+  /// No description provided for @sshHashedHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'（已哈希的主机名）'**
+  String get sshHashedHost;
+
+  /// No description provided for @sshHelpClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清屏'**
+  String get sshHelpClear;
+
+  /// No description provided for @sshHelpCopyId.
+  ///
+  /// In zh, this message translates to:
+  /// **'把 App 里的公钥装到服务器上，之后免密码登录'**
+  String get sshHelpCopyId;
+
+  /// No description provided for @sshHelpExit.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭终端'**
+  String get sshHelpExit;
+
+  /// No description provided for @sshHelpHistory.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看 / 清空命令历史'**
+  String get sshHelpHistory;
+
+  /// No description provided for @sshHelpKeygen.
+  ///
+  /// In zh, this message translates to:
+  /// **'生成 Ed25519 密钥，保存在 App 里'**
+  String get sshHelpKeygen;
+
+  /// No description provided for @sshHelpKeygenList.
+  ///
+  /// In zh, this message translates to:
+  /// **'列出 App 里的密钥'**
+  String get sshHelpKeygenList;
+
+  /// No description provided for @sshHelpKeygenRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除已知主机记录（服务器重装后用）'**
+  String get sshHelpKeygenRemove;
+
+  /// No description provided for @sshHelpKeys.
+  ///
+  /// In zh, this message translates to:
+  /// **'快捷键：↑↓ 历史  Tab 补全  Ctrl+C 取消  Ctrl+L 清屏'**
+  String get sshHelpKeys;
+
+  /// No description provided for @sshHelpSsh.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接服务器；不写用户名时用 root，-i 指定 App 里保存的密钥'**
+  String get sshHelpSsh;
+
+  /// No description provided for @sshHelpTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'可用命令：'**
+  String get sshHelpTitle;
+
+  /// No description provided for @sshHostAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已把 {host}（{type}）永久加入已知主机列表。'**
+  String sshHostAdded(String host, String type);
+
+  /// No description provided for @sshHostConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要继续连接吗 (yes/no)? '**
+  String get sshHostConfirm;
+
+  /// No description provided for @sshHostConfirmAgain.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入 yes 或 no：'**
+  String get sshHostConfirmAgain;
+
+  /// No description provided for @sshHostFingerprint.
+  ///
+  /// In zh, this message translates to:
+  /// **'{type} 密钥指纹是 {fingerprint}。'**
+  String sshHostFingerprint(String type, String fingerprint);
+
+  /// No description provided for @sshHostKeyChanged.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器发来的 {type} 主机密钥与上次记录的不同：可能有人在窃听（中间人攻击），也可能是服务器重装过。\n服务器发来的指纹是 {fingerprint}。\n为安全起见已拒绝连接。'**
+  String sshHostKeyChanged(String type, String fingerprint);
+
+  /// No description provided for @sshHostKeyChangedFix.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认服务器重装过的话，执行 ssh-keygen -R {host} 删除旧记录后再连接。'**
+  String sshHostKeyChangedFix(String host);
+
+  /// No description provided for @sshHostKeyRevoked.
+  ///
+  /// In zh, this message translates to:
+  /// **'{host} 的 {type} 主机密钥已被吊销，拒绝连接。'**
+  String sshHostKeyRevoked(String type, String host);
+
+  /// No description provided for @sshHostUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法确认主机 {host} 的真实性（第一次连接）。'**
+  String sshHostUnknown(String host);
+
+  /// No description provided for @sshKeyAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加密钥'**
+  String get sshKeyAdd;
+
+  /// No description provided for @sshKeyDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复，只认 {name} 的服务器需要改用其他方式登录。'**
+  String sshKeyDeleteMessage(String name);
+
+  /// No description provided for @sshKeyDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除密钥？'**
+  String get sshKeyDeleteTitle;
+
+  /// No description provided for @sshKeyEncrypted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加密'**
+  String get sshKeyEncrypted;
+
+  /// No description provided for @sshKeyExists.
+  ///
+  /// In zh, this message translates to:
+  /// **'已经有名为 {name} 的密钥'**
+  String sshKeyExists(String name);
+
+  /// No description provided for @sshKeyGenerate.
+  ///
+  /// In zh, this message translates to:
+  /// **'生成 Ed25519 密钥'**
+  String get sshKeyGenerate;
+
+  /// No description provided for @sshKeyImportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入失败：{error}'**
+  String sshKeyImportFailed(String error);
+
+  /// No description provided for @sshKeyImportFile.
+  ///
+  /// In zh, this message translates to:
+  /// **'从文件导入'**
+  String get sshKeyImportFile;
+
+  /// No description provided for @sshKeyImported.
+  ///
+  /// In zh, this message translates to:
+  /// **'已导入密钥 {name}'**
+  String sshKeyImported(String name);
+
+  /// No description provided for @sshKeyLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取密钥 {name}：口令错误或格式不支持'**
+  String sshKeyLoadFailed(String name);
+
+  /// No description provided for @sshKeyName.
+  ///
+  /// In zh, this message translates to:
+  /// **'名称'**
+  String get sshKeyName;
+
+  /// No description provided for @sshKeyNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接时用 ssh -i 名称 指定'**
+  String get sshKeyNameHint;
+
+  /// No description provided for @sshKeyNameInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'名称只能用字母、数字、点、下划线和减号，最多 40 个字符'**
+  String get sshKeyNameInvalid;
+
+  /// No description provided for @sshKeyNameTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'密钥名称'**
+  String get sshKeyNameTitle;
+
+  /// No description provided for @sshKeyNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'警告：App 里没有名为 {name} 的密钥'**
+  String sshKeyNotFound(String name);
+
+  /// No description provided for @sshKeyNotPrivate.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到私钥（应以 -----BEGIN … PRIVATE KEY----- 开头）'**
+  String get sshKeyNotPrivate;
+
+  /// No description provided for @sshKeyPassphrase.
+  ///
+  /// In zh, this message translates to:
+  /// **'口令（只用来校验，不会保存）'**
+  String get sshKeyPassphrase;
+
+  /// No description provided for @sshKeyPassphraseTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'私钥口令'**
+  String get sshKeyPassphraseTitle;
+
+  /// No description provided for @sshKeyPaste.
+  ///
+  /// In zh, this message translates to:
+  /// **'从剪贴板导入'**
+  String get sshKeyPaste;
+
+  /// No description provided for @sshKeySaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'私钥已保存在 App 里，名称 {name}（用 ssh -i {name} 指定）'**
+  String sshKeySaved(String name);
+
+  /// No description provided for @sshKeygenNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'执行 ssh-copy-id -i {name} root@服务器IP 把公钥装到服务器'**
+  String sshKeygenNext(String name);
+
+  /// No description provided for @sshKeygenOnlyEd25519.
+  ///
+  /// In zh, this message translates to:
+  /// **'这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入'**
+  String get sshKeygenOnlyEd25519;
+
+  /// No description provided for @sshKeysSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'密钥'**
+  String get sshKeysSection;
+
+  /// No description provided for @sshKeysSecurityNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'私钥保存在系统钥匙串里（iOS Keychain / Android Keystore 加密），不会上传到任何地方；登录密码从不保存。已知主机记录每台服务器的公钥指纹，用来发现中间人攻击。'**
+  String get sshKeysSecurityNote;
+
+  /// No description provided for @sshKeysTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'SSH 密钥'**
+  String get sshKeysTitle;
+
+  /// No description provided for @sshKnownHostDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'下次连接 {host} 时会重新询问是否信任它的主机密钥。'**
+  String sshKnownHostDeleteMessage(String host);
+
+  /// No description provided for @sshKnownHostDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除已知主机？'**
+  String get sshKnownHostDeleteTitle;
+
+  /// No description provided for @sshKnownHostNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'已知主机里没有 {host}'**
+  String sshKnownHostNotFound(String host);
+
+  /// No description provided for @sshKnownHostRemoved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已删除 {host} 的主机密钥记录'**
+  String sshKnownHostRemoved(String host);
+
+  /// No description provided for @sshKnownHostsSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'已知主机'**
+  String get sshKnownHostsSection;
+
+  /// No description provided for @sshLeaveMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开页面会断开与服务器的连接。服务器上用 tmux 运行的程序不受影响。'**
+  String get sshLeaveMessage;
+
+  /// No description provided for @sshLeaveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开 SSH 连接？'**
+  String get sshLeaveTitle;
+
+  /// No description provided for @sshNoKeys.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有密钥'**
+  String get sshNoKeys;
+
+  /// No description provided for @sshNoKeysHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'生成或导入私钥后可以免密码登录；没有密钥也能用密码登录'**
+  String get sshNoKeysHint;
+
+  /// No description provided for @sshNoKnownHosts.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有确认过的服务器'**
+  String get sshNoKnownHosts;
+
+  /// No description provided for @sshNoRecent.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有连接记录'**
+  String get sshNoRecent;
+
+  /// No description provided for @sshPassphrasePrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入密钥 {name} 的口令（留空跳过）：'**
+  String sshPassphrasePrompt(String name);
+
+  /// No description provided for @sshPublicKeyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'把公钥加到服务器的 ~/.ssh/authorized_keys，或在 SSH 终端执行 ssh-copy-id -i {name} root@服务器IP。'**
+  String sshPublicKeyHint(String name);
+
+  /// No description provided for @sshPublicKeyLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'公钥：'**
+  String get sshPublicKeyLabel;
+
+  /// No description provided for @sshRecent.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近连接'**
+  String get sshRecent;
+
+  /// No description provided for @sshStatusConnecting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在连接 {target}'**
+  String sshStatusConnecting(String target);
+
+  /// No description provided for @sshStatusLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地'**
+  String get sshStatusLocal;
+
+  /// No description provided for @sshTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'SSH 终端'**
+  String get sshTitle;
+
+  /// No description provided for @sshTmuxNeedsConnection.
+  ///
+  /// In zh, this message translates to:
+  /// **'连上服务器后可用'**
+  String get sshTmuxNeedsConnection;
+
+  /// No description provided for @sshWelcomeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入 ssh root@服务器IP 连接服务器，help 查看全部命令'**
+  String get sshWelcomeHint;
+
+  /// No description provided for @sshWelcomeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Komari SSH 终端'**
+  String get sshWelcomeTitle;
+
   /// No description provided for @submit.
   ///
   /// In zh, this message translates to:

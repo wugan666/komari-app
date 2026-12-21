@@ -20,6 +20,7 @@ import 'terminal_key_bar.dart';
 import 'terminal_session.dart';
 import 'terminal_snippets.dart';
 import 'terminal_theme.dart';
+import 'terminal_tools.dart';
 
 /// 节点网页终端：xterm 渲染，协议与官方网页面板一致（见 terminal_session.dart）。
 /// 移植自 Komari/Features/Terminal/TerminalScreen.swift。
@@ -44,17 +45,6 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
   /// 通过“断开并保留会话”离开：关闭页面时不结束会话
   bool _detached = false;
 
-  (int, ColorStyle)? _themeKey;
-  ThemeData? _theme;
-
-  /// 硬件键盘快捷键：不占用 Ctrl+A / Ctrl+V（终端里分别是行首与字面输入），复制用 Ctrl+Shift+C 或 ⌘C。
-  /// 粘贴在 [_handleKeyEvent] 里处理，好走统一的换行转换。
-  static final _shortcuts = <ShortcutActivator, Intent>{
-    const SingleActivator(LogicalKeyboardKey.keyC, control: true, shift: true): CopySelectionTextIntent.copy,
-    const SingleActivator(LogicalKeyboardKey.keyC, meta: true): CopySelectionTextIntent.copy,
-    const SingleActivator(LogicalKeyboardKey.keyA, meta: true): const SelectAllTextIntent(SelectionChangedCause.keyboard),
-  };
-
   @override
   void initState() {
     super.initState();
@@ -71,12 +61,10 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
         ..onRecoverableFound = _askRecoverable
         ..onFocusKeyboard = _autoFocus
         ..onUnauthorized = _handleUnauthorized
-        ..tmuxPrefixByte = prefs.getString(_tmuxPrefixKey) == 'a' ? 0x01 : 0x02
+        ..tmuxPrefixByte = TmuxPrefix.load(prefs)
         ..addListener(_syncKeepAlive);
     }
   }
-
-  static const _tmuxPrefixKey = 'terminal.tmuxPrefix';
 
   // MARK: - tmux
   //
@@ -91,117 +79,28 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
       Dialogs.banner(l10n.tmuxNotAtShell(session.foregroundProcess ?? ''), level: BannerLevel.warning);
       return;
     }
-    final name = await Dialogs.input(
-      title: l10n.tmuxStartTitle,
-      value: 'main',
-      label: l10n.tmuxSessionName,
-      hint: l10n.tmuxSessionNameHint,
-      validator: (value) =>
-          RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(value?.trim() ?? '') ? null : l10n.tmuxSessionNameInvalid,
-    );
+    final name = await askTmuxSessionName(l10n);
     if (name == null || !mounted) return;
-    session.runSnippet('tmux new-session -A -s ${name.trim()}');
-  }
-
-  /// tmux 自己弹出输入行时（重命名、确认关闭）把软键盘叫出来
-  void _tmuxKeys(String keys, {bool typing = false}) {
-    _session?.sendTmuxKeys(keys);
-    if (typing) _viewKey.currentState?.requestKeyboard();
+    session.runSnippet('tmux new-session -A -s $name');
   }
 
   void _setTmuxPrefix(int byte) {
     final session = _session;
     if (session == null || session.tmuxPrefixByte == byte) return;
     setState(() => session.tmuxPrefixByte = byte);
-    unawaited(ref.read(prefsProvider).setString(_tmuxPrefixKey, byte == 0x01 ? 'a' : 'b'));
+    unawaited(TmuxPrefix.save(ref.read(prefsProvider), byte));
   }
 
   List<PopupMenuItem> _tmuxMenu() {
-    final l10n = context.l10n;
-    final prefix = _session?.tmuxPrefixByte ?? 0x02;
-    return [
-      PopupMenuItem(label: l10n.tmuxStart, glyph: AppGlyphs.add, onPressed: () => unawaited(_startTmux())),
-      PopupMenuItem(
-        label: l10n.tmuxSession,
-        glyph: AppGlyphs.layers,
-        subItems: [
-          PopupMenuItem(label: l10n.tmuxSwitchSession, onPressed: () => _tmuxKeys('s')),
-          PopupMenuItem(label: l10n.tmuxRenameSession, onPressed: () => _tmuxKeys(r'$', typing: true)),
-          PopupMenuItem(label: l10n.tmuxDetach, onPressed: () => _tmuxKeys('d')),
-        ],
-      ),
-      PopupMenuItem(
-        label: l10n.tmuxWindow,
-        glyph: AppGlyphs.appsList,
-        subItems: [
-          PopupMenuItem(label: l10n.tmuxNewWindow, onPressed: () => _tmuxKeys('c')),
-          PopupMenuItem(label: l10n.tmuxPrevWindow, onPressed: () => _tmuxKeys('p')),
-          PopupMenuItem(label: l10n.tmuxNextWindow, onPressed: () => _tmuxKeys('n')),
-          PopupMenuItem(label: l10n.tmuxRenameWindow, onPressed: () => _tmuxKeys(',', typing: true)),
-          PopupMenuItem(label: l10n.tmuxCloseWindow, danger: true, onPressed: () => _tmuxKeys('&', typing: true)),
-        ],
-      ),
-      PopupMenuItem(
-        label: l10n.tmuxPane,
-        glyph: AppGlyphs.split,
-        subItems: [
-          PopupMenuItem(label: l10n.tmuxSplitRight, onPressed: () => _tmuxKeys('%')),
-          PopupMenuItem(label: l10n.tmuxSplitDown, onPressed: () => _tmuxKeys('"')),
-          PopupMenuItem(label: l10n.tmuxNextPane, onPressed: () => _tmuxKeys('o')),
-          PopupMenuItem(label: l10n.tmuxZoomPane, onPressed: () => _tmuxKeys('z')),
-          PopupMenuItem(label: l10n.tmuxClosePane, danger: true, onPressed: () => _tmuxKeys('x', typing: true)),
-        ],
-      ),
-      PopupMenuItem(label: l10n.tmuxScroll, glyph: AppGlyphs.arrowUp, onPressed: () => _tmuxKeys('[')),
-      PopupMenuItem(
-        label: l10n.tmuxMouse,
-        glyph: AppGlyphs.status,
-        detail: l10n.tmuxMouseHint,
-        onPressed: () => _session?.runTmuxCommand('set -g mouse on'),
-      ),
-      PopupMenuItem(
-        label: l10n.tmuxPrefix,
-        glyph: AppGlyphs.keyboard,
-        detail: prefix == 0x01 ? 'Ctrl+A' : 'Ctrl+B',
-        subItems: [
-          PopupMenuItem(label: 'Ctrl+B', checked: prefix == 0x02, onPressed: () => _setTmuxPrefix(0x02)),
-          PopupMenuItem(label: 'Ctrl+A', checked: prefix == 0x01, onPressed: () => _setTmuxPrefix(0x01)),
-        ],
-      ),
-    ];
-  }
-
-  // MARK: - 双指缩放字号
-
-  final _pointers = <int, Offset>{};
-  double? _pinchDistance;
-  double _pinchFontSize = TerminalFontSize.defaultValue;
-
-  double get _pointerSpread {
-    final points = _pointers.values.toList();
-    return (points[0] - points[1]).distance;
-  }
-
-  void _onPointerDown(PointerDownEvent event) {
-    _pointers[event.pointer] = event.position;
-    if (_pointers.length == 2) {
-      _pinchDistance = _pointerSpread;
-      _pinchFontSize = _fontSize;
-    }
-  }
-
-  void _onPointerMove(PointerMoveEvent event) {
-    if (!_pointers.containsKey(event.pointer)) return;
-    _pointers[event.pointer] = event.position;
-    final start = _pinchDistance;
-    if (_pointers.length != 2 || start == null || start < 20) return;
-    // 每半号一档，免得手指抖动时反复重排
-    _setFontSize((_pinchFontSize * _pointerSpread / start * 2).round() / 2);
-  }
-
-  void _onPointerEnd(PointerEvent event) {
-    _pointers.remove(event.pointer);
-    if (_pointers.length < 2) _pinchDistance = null;
+    final session = _session;
+    if (session == null) return const [];
+    return tmuxMenuItems(
+      l10n: context.l10n,
+      input: session,
+      onStart: () => unawaited(_startTmux()),
+      requestKeyboard: () => _viewKey.currentState?.requestKeyboard(),
+      onPrefix: _setTmuxPrefix,
+    );
   }
 
   /// A live session keeps the app alive in the background (see
@@ -414,42 +313,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
     ];
   }
 
-  List<PopupMenuItem> _fontMenu() {
-    final l10n = context.l10n;
-    final size = _fontSize;
-    return [
-      PopupMenuItem(
-        label: l10n.terminalFontIncrease,
-        glyph: AppGlyphs.add,
-        section: PopupMenuSection(title: l10n.terminalFontSizeValue(size.round())),
-        onPressed: size >= TerminalFontSize.max ? null : () => _setFontSize(size + 1),
-      ),
-      PopupMenuItem(
-        label: l10n.terminalFontDecrease,
-        glyph: AppGlyphs.remove,
-        onPressed: size <= TerminalFontSize.min ? null : () => _setFontSize(size - 1),
-      ),
-      PopupMenuItem(
-        label: l10n.terminalFontReset,
-        glyph: AppGlyphs.reset,
-        onPressed: size == TerminalFontSize.defaultValue ? null : () => _setFontSize(TerminalFontSize.defaultValue),
-      ),
-    ];
-  }
-
-  ThemeData _darkTheme(AppSettings settings) {
-    final key = (settings.seedColor, settings.colorStyle);
-    final cached = _theme;
-    if (cached != null && _themeKey == key) return cached;
-    _themeKey = key;
-    return _theme = ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: Color(settings.seedColor),
-        brightness: Brightness.dark,
-        style: settings.colorStyle,
-      ),
-    );
-  }
+  List<PopupMenuItem> _fontMenu() => terminalFontMenu(context.l10n, _fontSize, _setFontSize);
 
   // MARK: - 界面
 
@@ -477,7 +341,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Theme(
-        data: _darkTheme(settings),
+        data: terminalDarkTheme(settings),
         child: ListenableBuilder(
           listenable: session,
           child: _buildBody(session),
@@ -530,11 +394,9 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
                 removeBottom: true,
                 removeLeft: true,
                 removeRight: true,
-                child: Listener(
-                  onPointerDown: _onPointerDown,
-                  onPointerMove: _onPointerMove,
-                  onPointerUp: _onPointerEnd,
-                  onPointerCancel: _onPointerEnd,
+                child: TerminalPinchZoom(
+                  fontSize: _fontSize,
+                  onChanged: _setFontSize,
                   child: TerminalView(
                   session.terminal,
                   key: _viewKey,
@@ -549,7 +411,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
                   padding: const EdgeInsets.fromLTRB(4, 2, 2, 0),
                   keyboardAppearance: Brightness.dark,
                   deleteDetection: true,
-                  shortcuts: _shortcuts,
+                  shortcuts: terminalShortcuts,
                   onKeyEvent: _handleKeyEvent,
                 ),
                 ),
@@ -562,7 +424,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
                 listenable: _controller,
                 builder: (context, _) => _controller.selection == null
                     ? const SizedBox.shrink()
-                    : _SelectionBar(
+                    : TerminalSelectionBar(
                         copyLabel: l10n.copy,
                         pasteLabel: l10n.paste,
                         onCopy: _copySelection,
@@ -803,60 +665,6 @@ class _NoticeCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// 选中文字后出现在右上角的小工具条：复制、粘贴、取消选择
-class _SelectionBar extends StatelessWidget {
-  const _SelectionBar({
-    required this.copyLabel,
-    required this.pasteLabel,
-    required this.closeLabel,
-    required this.onCopy,
-    required this.onPaste,
-    required this.onClear,
-  });
-
-  final String copyLabel;
-  final String pasteLabel;
-  final String closeLabel;
-  final VoidCallback onCopy;
-  final VoidCallback onPaste;
-  final VoidCallback onClear;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget item({required Widget child, required String label, required VoidCallback onTap}) => Semantics(
-          button: true,
-          label: label,
-          excludeSemantics: true,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), child: child),
-          ),
-        );
-    final textStyle = AppTextStyle.footnote.of(context, emphasized: true).copyWith(color: TerminalColors.foreground);
-    return ExcludeFocus(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: TerminalColors.key,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: TerminalColors.border),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          item(label: copyLabel, onTap: onCopy, child: Text(copyLabel, style: textStyle)),
-          Container(width: 1, height: 18, color: TerminalColors.border),
-          item(label: pasteLabel, onTap: onPaste, child: Text(pasteLabel, style: textStyle)),
-          Container(width: 1, height: 18, color: TerminalColors.border),
-          item(
-            label: closeLabel,
-            onTap: onClear,
-            child: const GlyphIcon(AppGlyphs.close, size: 14, color: TerminalColors.foreground),
-          ),
-        ]),
       ),
     );
   }

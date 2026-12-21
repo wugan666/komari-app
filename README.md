@@ -16,6 +16,11 @@
   - 适配 Codex、Claude Code 这类全屏程序：修正了 xterm.dart 的多处转义序列问题，支持同步输出（2026）、模式查询与颜色查询；软键盘弹出 / 收起时尺寸稳定后才调整一次，不再反复重绘
   - tmux 菜单：新建或接入会话、会话与窗口列表、新建 / 切换 / 重命名 / 关闭窗口、分屏、切换 / 放大窗格、滚动查看、一键开启触摸操作，前缀键可选 Ctrl+B / Ctrl+A；全部用按键完成，原版 Komari 也能用
   - 切到其他 App 时保持连接：安卓用前台服务（通知栏显示“终端在后台保持连接”）；iOS 有约 30 秒后台时间，更久时回来自动接回原会话（主控保留 30 分钟，期间命令照常运行）
+- SSH 终端：打开是一个空白终端，输入 `ssh root@服务器IP` 就能连上任意服务器 / VPS，不经过 Komari 主控、不需要装 Agent（设置 → 工具，或节点详情 ⋯ → SSH 连接自动填好 IP）
+  - 用纯 Dart 的 [dartssh2](https://github.com/TerminalStudio/dartssh2) 实现，各平台一致；支持 `ssh [-p 端口] [-i 密钥] [用户@]主机 [命令]` 的常用写法、密码 / 键盘交互 / 公钥登录、命令历史、Tab 补全
+  - 主机指纹与 OpenSSH 相同的处理：首次连接询问 yes/no，之后校验，指纹变化时拒绝连接（`ssh-keygen -R 主机` 删除旧记录）
+  - 密钥：`ssh-keygen` 生成 Ed25519，或从剪贴板 / 文件导入（支持加密私钥）；`ssh-copy-id` 一条命令把公钥装到服务器，之后免密登录。私钥存在系统钥匙串，密码从不保存
+  - 与节点终端共用工具栏、tmux 菜单、双指缩放和后台保持连接
 - 文件管理：浏览、搜索、预览和编辑文本、上传（大文件分块）、下载分享、新建、重命名、移动、复制、删除、权限 / 属主
 - 批量命令：多选节点同时执行，按节点查看输出和退出码，历史记录
 - 管理：节点编辑与排序、安装命令（Go 版 / Rust 版 Agent）、延迟监测任务、流量周期（配置、校准、重置、日用量）、三网回程
@@ -34,6 +39,7 @@ App 同时支持 [wugan666/komari](https://github.com/wugan666/komari) 和原版
 | 功能 | 原版 1.7.0 | 说明 |
 | --- | --- | --- |
 | 概览、节点、详情、历史、延迟、终端、文件、批量命令、节点管理、延迟任务、流量周期、安卓通知、小组件 | 支持 | |
+| SSH 终端 | 支持 | 不经过主控，App 直接连服务器 |
 | 三网回程 | 不支持 | 仅 wugan666/komari |
 | iOS 推送 | 不支持 | 仅 wugan666/komari 3.3.3+ |
 | 生成 Agent 安装命令 | 不支持 | 需要主控提供 Agent 安装包；原版请在网页面板复制 |
@@ -110,6 +116,7 @@ iOS 首次配置（只需一次）：
 | `lib/features/*` | 各功能页面 |
 | `lib/flclash` | 从 FlClash 复用 / 改编的组件（见 `lib/flclash/NOTICE.md`） |
 | `third_party/xterm` | 打过补丁的 xterm.dart 4.0.0（MIT，改动见 `third_party/xterm/KOMARI.md`） |
+| `lib/features/ssh` | SSH 终端：迷你 shell、行编辑器、ssh 参数解析、密钥与已知主机 |
 | `lib/native` | 后台轮询与通知、推送、小组件、深链接 |
 | `android/app/src/main/kotlin` | 安卓桌面小组件 |
 | `ios/Runner`、`ios/KomariWidget` | APNs / 小组件同步通道；WidgetKit 小组件（Swift） |
@@ -120,6 +127,7 @@ iOS 首次配置（只需一次）：
 - [FlClash](https://github.com/concord-net/FlClash) 与 [prism_ui](https://github.com/chen08209/prism_ui)：界面组件（GPL-3.0）
 - [Yanami](https://github.com/icylian/Yanami)：功能与交互参考；应用图标也来自 Yanami（MIT）
 - [xterm.dart](https://github.com/TerminalStudio/xterm.dart)：终端模拟（MIT，仓库内为修改版）
+- [dartssh2](https://github.com/TerminalStudio/dartssh2)：SSH 客户端（MIT）；[pinenacl](https://github.com/ilap/pinenacl-dart)：生成 Ed25519 密钥（MIT）
 
 ## 许可证
 

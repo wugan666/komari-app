@@ -1878,6 +1878,311 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sort => 'Sort';
 
   @override
+  String get sshAuthFailedHint =>
+      'Wrong user, password or key. Pick a key with -i, or import one on the SSH keys page.';
+
+  @override
+  String sshCommandNotFound(String command) {
+    return '$command: command not found (type help for the list)';
+  }
+
+  @override
+  String get sshConnectNode => 'SSH connect';
+
+  @override
+  String sshConnecting(String host) {
+    return 'Connecting to $host…';
+  }
+
+  @override
+  String sshConnectionClosed(String host) {
+    return 'Connection to $host closed. Press ↑ and Enter to reconnect.';
+  }
+
+  @override
+  String sshConnectionLost(String host, String error) {
+    return 'Connection to $host lost: $error. Press ↑ and Enter to reconnect.';
+  }
+
+  @override
+  String sshCopyIdAdded(int count) {
+    return 'Number of key(s) added: $count.';
+  }
+
+  @override
+  String get sshCopyIdAlready =>
+      'The keys are already installed on the server.';
+
+  @override
+  String sshCopyIdFailed(String message) {
+    return 'Could not install the keys: $message';
+  }
+
+  @override
+  String sshCopyIdNext(String target) {
+    return 'Now try ssh $target: no password needed.';
+  }
+
+  @override
+  String get sshCopyIdNoKeys => 'No keys in the app yet: run ssh-keygen first';
+
+  @override
+  String get sshCopyPublicKey => 'Copy public key';
+
+  @override
+  String get sshDisconnect => 'Disconnect';
+
+  @override
+  String get sshEntryHint => 'A blank terminal to ssh into any server or VPS';
+
+  @override
+  String get sshHashedHost => '(hashed host name)';
+
+  @override
+  String get sshHelpClear => 'Clear the screen';
+
+  @override
+  String get sshHelpCopyId =>
+      'Install the app\'s public keys on a server for password-less login';
+
+  @override
+  String get sshHelpExit => 'Close the terminal';
+
+  @override
+  String get sshHelpHistory => 'Show or clear the command history';
+
+  @override
+  String get sshHelpKeygen => 'Generate an Ed25519 key, saved in the app';
+
+  @override
+  String get sshHelpKeygenList => 'List the keys saved in the app';
+
+  @override
+  String get sshHelpKeygenRemove =>
+      'Forget a host\'s key (after reinstalling the server)';
+
+  @override
+  String get sshHelpKeys =>
+      'Keys: ↑↓ history  Tab complete  Ctrl+C cancel  Ctrl+L clear';
+
+  @override
+  String get sshHelpSsh =>
+      'Connect to a server; the user defaults to root, -i picks a key saved in the app';
+
+  @override
+  String get sshHelpTitle => 'Commands:';
+
+  @override
+  String sshHostAdded(String host, String type) {
+    return 'Permanently added \'$host\' ($type) to the list of known hosts.';
+  }
+
+  @override
+  String get sshHostConfirm =>
+      'Are you sure you want to continue connecting (yes/no)? ';
+
+  @override
+  String get sshHostConfirmAgain => 'Please type \'yes\' or \'no\': ';
+
+  @override
+  String sshHostFingerprint(String type, String fingerprint) {
+    return '$type key fingerprint is $fingerprint.';
+  }
+
+  @override
+  String sshHostKeyChanged(String type, String fingerprint) {
+    return 'The $type host key sent by the server differs from the one recorded earlier. Someone could be eavesdropping (a man-in-the-middle attack), or the server was reinstalled.\nThe fingerprint the server sent is $fingerprint.\nThe connection was refused for safety.';
+  }
+
+  @override
+  String sshHostKeyChangedFix(String host) {
+    return 'If you know the server was reinstalled, run ssh-keygen -R $host and connect again.';
+  }
+
+  @override
+  String sshHostKeyRevoked(String type, String host) {
+    return 'The $type host key for $host has been revoked.';
+  }
+
+  @override
+  String sshHostUnknown(String host) {
+    return 'The authenticity of host \'$host\' can\'t be established (first connection).';
+  }
+
+  @override
+  String get sshKeyAdd => 'Add key';
+
+  @override
+  String sshKeyDeleteMessage(String name) {
+    return 'This can\'t be undone. Servers that only accept $name will need another way to log in.';
+  }
+
+  @override
+  String get sshKeyDeleteTitle => 'Delete key?';
+
+  @override
+  String get sshKeyEncrypted => 'encrypted';
+
+  @override
+  String sshKeyExists(String name) {
+    return 'A key named $name already exists';
+  }
+
+  @override
+  String get sshKeyGenerate => 'Generate Ed25519 key';
+
+  @override
+  String sshKeyImportFailed(String error) {
+    return 'Import failed: $error';
+  }
+
+  @override
+  String get sshKeyImportFile => 'Import from file';
+
+  @override
+  String sshKeyImported(String name) {
+    return 'Imported key $name';
+  }
+
+  @override
+  String sshKeyLoadFailed(String name) {
+    return 'Load key \'$name\': incorrect passphrase or unsupported format';
+  }
+
+  @override
+  String get sshKeyName => 'Name';
+
+  @override
+  String get sshKeyNameHint => 'Used as ssh -i NAME';
+
+  @override
+  String get sshKeyNameInvalid =>
+      'Use letters, digits, dots, underscores or hyphens, up to 40 characters';
+
+  @override
+  String get sshKeyNameTitle => 'Key name';
+
+  @override
+  String sshKeyNotFound(String name) {
+    return 'Warning: no key named $name in the app';
+  }
+
+  @override
+  String get sshKeyNotPrivate =>
+      'No private key found (it should start with -----BEGIN … PRIVATE KEY-----)';
+
+  @override
+  String get sshKeyPassphrase => 'Passphrase (only checked, never saved)';
+
+  @override
+  String get sshKeyPassphraseTitle => 'Key passphrase';
+
+  @override
+  String get sshKeyPaste => 'Import from clipboard';
+
+  @override
+  String sshKeySaved(String name) {
+    return 'The private key is saved in the app as $name (pick it with ssh -i $name)';
+  }
+
+  @override
+  String sshKeygenNext(String name) {
+    return 'Run ssh-copy-id -i $name root@SERVER_IP to install it on a server';
+  }
+
+  @override
+  String get sshKeygenOnlyEd25519 =>
+      'Only ed25519 keys can be generated here; import RSA and other keys on the SSH keys page';
+
+  @override
+  String get sshKeysSection => 'Keys';
+
+  @override
+  String get sshKeysSecurityNote =>
+      'Private keys are kept in the system keychain (iOS Keychain / Android Keystore encryption) and never uploaded; login passwords are never saved. Known hosts record each server\'s key fingerprint to detect man-in-the-middle attacks.';
+
+  @override
+  String get sshKeysTitle => 'SSH keys';
+
+  @override
+  String sshKnownHostDeleteMessage(String host) {
+    return 'You will be asked to trust the host key of $host on the next connection.';
+  }
+
+  @override
+  String get sshKnownHostDeleteTitle => 'Forget host?';
+
+  @override
+  String sshKnownHostNotFound(String host) {
+    return '$host is not in the known hosts';
+  }
+
+  @override
+  String sshKnownHostRemoved(String host) {
+    return 'Removed the host key of $host';
+  }
+
+  @override
+  String get sshKnownHostsSection => 'Known hosts';
+
+  @override
+  String get sshLeaveMessage =>
+      'Leaving closes the connection. Programs running in tmux on the server keep running.';
+
+  @override
+  String get sshLeaveTitle => 'Disconnect SSH?';
+
+  @override
+  String get sshNoKeys => 'No keys yet';
+
+  @override
+  String get sshNoKeysHint =>
+      'Generate or import a key for password-less login; passwords work without one';
+
+  @override
+  String get sshNoKnownHosts => 'No servers confirmed yet';
+
+  @override
+  String get sshNoRecent => 'No recent connections';
+
+  @override
+  String sshPassphrasePrompt(String name) {
+    return 'Enter passphrase for key \'$name\' (empty to skip): ';
+  }
+
+  @override
+  String sshPublicKeyHint(String name) {
+    return 'Add the public key to ~/.ssh/authorized_keys on a server, or run ssh-copy-id -i $name root@SERVER_IP in the SSH terminal.';
+  }
+
+  @override
+  String get sshPublicKeyLabel => 'Public key:';
+
+  @override
+  String get sshRecent => 'Recent';
+
+  @override
+  String sshStatusConnecting(String target) {
+    return 'Connecting to $target';
+  }
+
+  @override
+  String get sshStatusLocal => 'Local';
+
+  @override
+  String get sshTitle => 'SSH terminal';
+
+  @override
+  String get sshTmuxNeedsConnection => 'Available once connected';
+
+  @override
+  String get sshWelcomeHint =>
+      'Type ssh root@SERVER_IP to connect, or help for all commands';
+
+  @override
+  String get sshWelcomeTitle => 'Komari SSH terminal';
+
+  @override
   String get submit => 'Submit';
 
   @override

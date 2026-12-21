@@ -23,3 +23,5 @@ Changes are marked `komari:` in the source:
 - DECRQM (`CSI ? Ps $ p`) is answered.
 - `TerminalView.resizeDebounce`: after the first size, the terminal resizes
   only once the view keeps a size for that long.
+- `unicodeV11` (character widths) is exported, for the app's local line
+  editor.

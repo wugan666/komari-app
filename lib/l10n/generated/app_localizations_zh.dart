@@ -1826,6 +1826,298 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sort => '排序';
 
   @override
+  String get sshAuthFailedHint => '用户名、密码或密钥不对。可以用 -i 指定密钥，或在“SSH 密钥”页导入密钥。';
+
+  @override
+  String sshCommandNotFound(String command) {
+    return '$command：找不到命令，输入 help 查看可用命令';
+  }
+
+  @override
+  String get sshConnectNode => 'SSH 连接';
+
+  @override
+  String sshConnecting(String host) {
+    return '正在连接 $host…';
+  }
+
+  @override
+  String sshConnectionClosed(String host) {
+    return '与 $host 的连接已关闭。按 ↑ 回车可以重新连接。';
+  }
+
+  @override
+  String sshConnectionLost(String host, String error) {
+    return '与 $host 的连接已断开：$error。按 ↑ 回车可以重新连接。';
+  }
+
+  @override
+  String sshCopyIdAdded(int count) {
+    return '已添加 $count 把公钥到服务器。';
+  }
+
+  @override
+  String get sshCopyIdAlready => '服务器上已经有这些公钥，无需添加。';
+
+  @override
+  String sshCopyIdFailed(String message) {
+    return '安装公钥失败：$message';
+  }
+
+  @override
+  String sshCopyIdNext(String target) {
+    return '现在可以直接 ssh $target，不用再输密码。';
+  }
+
+  @override
+  String get sshCopyIdNoKeys => 'App 里还没有密钥：先执行 ssh-keygen 生成一把';
+
+  @override
+  String get sshCopyPublicKey => '复制公钥';
+
+  @override
+  String get sshDisconnect => '断开连接';
+
+  @override
+  String get sshEntryHint => '空白终端，ssh 连接任意服务器 / VPS';
+
+  @override
+  String get sshHashedHost => '（已哈希的主机名）';
+
+  @override
+  String get sshHelpClear => '清屏';
+
+  @override
+  String get sshHelpCopyId => '把 App 里的公钥装到服务器上，之后免密码登录';
+
+  @override
+  String get sshHelpExit => '关闭终端';
+
+  @override
+  String get sshHelpHistory => '查看 / 清空命令历史';
+
+  @override
+  String get sshHelpKeygen => '生成 Ed25519 密钥，保存在 App 里';
+
+  @override
+  String get sshHelpKeygenList => '列出 App 里的密钥';
+
+  @override
+  String get sshHelpKeygenRemove => '删除已知主机记录（服务器重装后用）';
+
+  @override
+  String get sshHelpKeys => '快捷键：↑↓ 历史  Tab 补全  Ctrl+C 取消  Ctrl+L 清屏';
+
+  @override
+  String get sshHelpSsh => '连接服务器；不写用户名时用 root，-i 指定 App 里保存的密钥';
+
+  @override
+  String get sshHelpTitle => '可用命令：';
+
+  @override
+  String sshHostAdded(String host, String type) {
+    return '已把 $host（$type）永久加入已知主机列表。';
+  }
+
+  @override
+  String get sshHostConfirm => '确定要继续连接吗 (yes/no)? ';
+
+  @override
+  String get sshHostConfirmAgain => '请输入 yes 或 no：';
+
+  @override
+  String sshHostFingerprint(String type, String fingerprint) {
+    return '$type 密钥指纹是 $fingerprint。';
+  }
+
+  @override
+  String sshHostKeyChanged(String type, String fingerprint) {
+    return '服务器发来的 $type 主机密钥与上次记录的不同：可能有人在窃听（中间人攻击），也可能是服务器重装过。\n服务器发来的指纹是 $fingerprint。\n为安全起见已拒绝连接。';
+  }
+
+  @override
+  String sshHostKeyChangedFix(String host) {
+    return '确认服务器重装过的话，执行 ssh-keygen -R $host 删除旧记录后再连接。';
+  }
+
+  @override
+  String sshHostKeyRevoked(String type, String host) {
+    return '$host 的 $type 主机密钥已被吊销，拒绝连接。';
+  }
+
+  @override
+  String sshHostUnknown(String host) {
+    return '无法确认主机 $host 的真实性（第一次连接）。';
+  }
+
+  @override
+  String get sshKeyAdd => '添加密钥';
+
+  @override
+  String sshKeyDeleteMessage(String name) {
+    return '删除后无法恢复，只认 $name 的服务器需要改用其他方式登录。';
+  }
+
+  @override
+  String get sshKeyDeleteTitle => '删除密钥？';
+
+  @override
+  String get sshKeyEncrypted => '已加密';
+
+  @override
+  String sshKeyExists(String name) {
+    return '已经有名为 $name 的密钥';
+  }
+
+  @override
+  String get sshKeyGenerate => '生成 Ed25519 密钥';
+
+  @override
+  String sshKeyImportFailed(String error) {
+    return '导入失败：$error';
+  }
+
+  @override
+  String get sshKeyImportFile => '从文件导入';
+
+  @override
+  String sshKeyImported(String name) {
+    return '已导入密钥 $name';
+  }
+
+  @override
+  String sshKeyLoadFailed(String name) {
+    return '无法读取密钥 $name：口令错误或格式不支持';
+  }
+
+  @override
+  String get sshKeyName => '名称';
+
+  @override
+  String get sshKeyNameHint => '连接时用 ssh -i 名称 指定';
+
+  @override
+  String get sshKeyNameInvalid => '名称只能用字母、数字、点、下划线和减号，最多 40 个字符';
+
+  @override
+  String get sshKeyNameTitle => '密钥名称';
+
+  @override
+  String sshKeyNotFound(String name) {
+    return '警告：App 里没有名为 $name 的密钥';
+  }
+
+  @override
+  String get sshKeyNotPrivate => '没有找到私钥（应以 -----BEGIN … PRIVATE KEY----- 开头）';
+
+  @override
+  String get sshKeyPassphrase => '口令（只用来校验，不会保存）';
+
+  @override
+  String get sshKeyPassphraseTitle => '私钥口令';
+
+  @override
+  String get sshKeyPaste => '从剪贴板导入';
+
+  @override
+  String sshKeySaved(String name) {
+    return '私钥已保存在 App 里，名称 $name（用 ssh -i $name 指定）';
+  }
+
+  @override
+  String sshKeygenNext(String name) {
+    return '执行 ssh-copy-id -i $name root@服务器IP 把公钥装到服务器';
+  }
+
+  @override
+  String get sshKeygenOnlyEd25519 => '这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入';
+
+  @override
+  String get sshKeysSection => '密钥';
+
+  @override
+  String get sshKeysSecurityNote =>
+      '私钥保存在系统钥匙串里（iOS Keychain / Android Keystore 加密），不会上传到任何地方；登录密码从不保存。已知主机记录每台服务器的公钥指纹，用来发现中间人攻击。';
+
+  @override
+  String get sshKeysTitle => 'SSH 密钥';
+
+  @override
+  String sshKnownHostDeleteMessage(String host) {
+    return '下次连接 $host 时会重新询问是否信任它的主机密钥。';
+  }
+
+  @override
+  String get sshKnownHostDeleteTitle => '删除已知主机？';
+
+  @override
+  String sshKnownHostNotFound(String host) {
+    return '已知主机里没有 $host';
+  }
+
+  @override
+  String sshKnownHostRemoved(String host) {
+    return '已删除 $host 的主机密钥记录';
+  }
+
+  @override
+  String get sshKnownHostsSection => '已知主机';
+
+  @override
+  String get sshLeaveMessage => '离开页面会断开与服务器的连接。服务器上用 tmux 运行的程序不受影响。';
+
+  @override
+  String get sshLeaveTitle => '断开 SSH 连接？';
+
+  @override
+  String get sshNoKeys => '还没有密钥';
+
+  @override
+  String get sshNoKeysHint => '生成或导入私钥后可以免密码登录；没有密钥也能用密码登录';
+
+  @override
+  String get sshNoKnownHosts => '还没有确认过的服务器';
+
+  @override
+  String get sshNoRecent => '还没有连接记录';
+
+  @override
+  String sshPassphrasePrompt(String name) {
+    return '输入密钥 $name 的口令（留空跳过）：';
+  }
+
+  @override
+  String sshPublicKeyHint(String name) {
+    return '把公钥加到服务器的 ~/.ssh/authorized_keys，或在 SSH 终端执行 ssh-copy-id -i $name root@服务器IP。';
+  }
+
+  @override
+  String get sshPublicKeyLabel => '公钥：';
+
+  @override
+  String get sshRecent => '最近连接';
+
+  @override
+  String sshStatusConnecting(String target) {
+    return '正在连接 $target';
+  }
+
+  @override
+  String get sshStatusLocal => '本地';
+
+  @override
+  String get sshTitle => 'SSH 终端';
+
+  @override
+  String get sshTmuxNeedsConnection => '连上服务器后可用';
+
+  @override
+  String get sshWelcomeHint => '输入 ssh root@服务器IP 连接服务器，help 查看全部命令';
+
+  @override
+  String get sshWelcomeTitle => 'Komari SSH 终端';
+
+  @override
   String get submit => '提交';
 
   @override
@@ -4277,6 +4569,298 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sort => '排序';
+
+  @override
+  String get sshAuthFailedHint => '使用者名稱、密碼或金鑰不對。可以用 -i 指定金鑰，或在「SSH 金鑰」頁匯入金鑰。';
+
+  @override
+  String sshCommandNotFound(String command) {
+    return '$command：找不到指令，輸入 help 查看可用指令';
+  }
+
+  @override
+  String get sshConnectNode => 'SSH 連線';
+
+  @override
+  String sshConnecting(String host) {
+    return '正在連線 $host…';
+  }
+
+  @override
+  String sshConnectionClosed(String host) {
+    return '與 $host 的連線已關閉。按 ↑ Enter 可以重新連線。';
+  }
+
+  @override
+  String sshConnectionLost(String host, String error) {
+    return '與 $host 的連線已中斷：$error。按 ↑ Enter 可以重新連線。';
+  }
+
+  @override
+  String sshCopyIdAdded(int count) {
+    return '已新增 $count 把公開金鑰到伺服器。';
+  }
+
+  @override
+  String get sshCopyIdAlready => '伺服器上已經有這些公開金鑰，無需新增。';
+
+  @override
+  String sshCopyIdFailed(String message) {
+    return '安裝公開金鑰失敗：$message';
+  }
+
+  @override
+  String sshCopyIdNext(String target) {
+    return '現在可以直接 ssh $target，不用再輸入密碼。';
+  }
+
+  @override
+  String get sshCopyIdNoKeys => 'App 裡還沒有金鑰：先執行 ssh-keygen 產生一把';
+
+  @override
+  String get sshCopyPublicKey => '複製公開金鑰';
+
+  @override
+  String get sshDisconnect => '中斷連線';
+
+  @override
+  String get sshEntryHint => '空白終端機，ssh 連線任意伺服器 / VPS';
+
+  @override
+  String get sshHashedHost => '（已雜湊的主機名稱）';
+
+  @override
+  String get sshHelpClear => '清除畫面';
+
+  @override
+  String get sshHelpCopyId => '把 App 裡的公開金鑰裝到伺服器上，之後免密碼登入';
+
+  @override
+  String get sshHelpExit => '關閉終端機';
+
+  @override
+  String get sshHelpHistory => '查看 / 清空指令歷史';
+
+  @override
+  String get sshHelpKeygen => '產生 Ed25519 金鑰，儲存在 App 裡';
+
+  @override
+  String get sshHelpKeygenList => '列出 App 裡的金鑰';
+
+  @override
+  String get sshHelpKeygenRemove => '刪除已知主機記錄（伺服器重灌後用）';
+
+  @override
+  String get sshHelpKeys => '快速鍵：↑↓ 歷史  Tab 補全  Ctrl+C 取消  Ctrl+L 清除畫面';
+
+  @override
+  String get sshHelpSsh => '連線伺服器；不寫使用者名稱時用 root，-i 指定 App 裡儲存的金鑰';
+
+  @override
+  String get sshHelpTitle => '可用指令：';
+
+  @override
+  String sshHostAdded(String host, String type) {
+    return '已把 $host（$type）永久加入已知主機列表。';
+  }
+
+  @override
+  String get sshHostConfirm => '確定要繼續連線嗎 (yes/no)? ';
+
+  @override
+  String get sshHostConfirmAgain => '請輸入 yes 或 no：';
+
+  @override
+  String sshHostFingerprint(String type, String fingerprint) {
+    return '$type 金鑰指紋是 $fingerprint。';
+  }
+
+  @override
+  String sshHostKeyChanged(String type, String fingerprint) {
+    return '伺服器傳來的 $type 主機金鑰與上次記錄的不同：可能有人在竊聽（中間人攻擊），也可能是伺服器重灌過。\n伺服器傳來的指紋是 $fingerprint。\n為安全起見已拒絕連線。';
+  }
+
+  @override
+  String sshHostKeyChangedFix(String host) {
+    return '確認伺服器重灌過的話，執行 ssh-keygen -R $host 刪除舊記錄後再連線。';
+  }
+
+  @override
+  String sshHostKeyRevoked(String type, String host) {
+    return '$host 的 $type 主機金鑰已被撤銷，拒絕連線。';
+  }
+
+  @override
+  String sshHostUnknown(String host) {
+    return '無法確認主機 $host 的真實性（第一次連線）。';
+  }
+
+  @override
+  String get sshKeyAdd => '新增金鑰';
+
+  @override
+  String sshKeyDeleteMessage(String name) {
+    return '刪除後無法復原，只認 $name 的伺服器需要改用其他方式登入。';
+  }
+
+  @override
+  String get sshKeyDeleteTitle => '刪除金鑰？';
+
+  @override
+  String get sshKeyEncrypted => '已加密';
+
+  @override
+  String sshKeyExists(String name) {
+    return '已經有名為 $name 的金鑰';
+  }
+
+  @override
+  String get sshKeyGenerate => '產生 Ed25519 金鑰';
+
+  @override
+  String sshKeyImportFailed(String error) {
+    return '匯入失敗：$error';
+  }
+
+  @override
+  String get sshKeyImportFile => '從檔案匯入';
+
+  @override
+  String sshKeyImported(String name) {
+    return '已匯入金鑰 $name';
+  }
+
+  @override
+  String sshKeyLoadFailed(String name) {
+    return '無法讀取金鑰 $name：密碼錯誤或格式不支援';
+  }
+
+  @override
+  String get sshKeyName => '名稱';
+
+  @override
+  String get sshKeyNameHint => '連線時用 ssh -i 名稱 指定';
+
+  @override
+  String get sshKeyNameInvalid => '名稱只能用字母、數字、點、底線和減號，最多 40 個字元';
+
+  @override
+  String get sshKeyNameTitle => '金鑰名稱';
+
+  @override
+  String sshKeyNotFound(String name) {
+    return '警告：App 裡沒有名為 $name 的金鑰';
+  }
+
+  @override
+  String get sshKeyNotPrivate => '沒有找到私鑰（應以 -----BEGIN … PRIVATE KEY----- 開頭）';
+
+  @override
+  String get sshKeyPassphrase => '密碼（只用來驗證，不會儲存）';
+
+  @override
+  String get sshKeyPassphraseTitle => '私鑰密碼';
+
+  @override
+  String get sshKeyPaste => '從剪貼簿匯入';
+
+  @override
+  String sshKeySaved(String name) {
+    return '私鑰已儲存在 App 裡，名稱 $name（用 ssh -i $name 指定）';
+  }
+
+  @override
+  String sshKeygenNext(String name) {
+    return '執行 ssh-copy-id -i $name root@伺服器IP 把公開金鑰裝到伺服器';
+  }
+
+  @override
+  String get sshKeygenOnlyEd25519 => '這裡只能產生 ed25519 金鑰；RSA 等金鑰請在「SSH 金鑰」頁匯入';
+
+  @override
+  String get sshKeysSection => '金鑰';
+
+  @override
+  String get sshKeysSecurityNote =>
+      '私鑰儲存在系統鑰匙圈裡（iOS Keychain / Android Keystore 加密），不會上傳到任何地方；登入密碼從不儲存。已知主機記錄每台伺服器的公開金鑰指紋，用來發現中間人攻擊。';
+
+  @override
+  String get sshKeysTitle => 'SSH 金鑰';
+
+  @override
+  String sshKnownHostDeleteMessage(String host) {
+    return '下次連線 $host 時會重新詢問是否信任它的主機金鑰。';
+  }
+
+  @override
+  String get sshKnownHostDeleteTitle => '刪除已知主機？';
+
+  @override
+  String sshKnownHostNotFound(String host) {
+    return '已知主機裡沒有 $host';
+  }
+
+  @override
+  String sshKnownHostRemoved(String host) {
+    return '已刪除 $host 的主機金鑰記錄';
+  }
+
+  @override
+  String get sshKnownHostsSection => '已知主機';
+
+  @override
+  String get sshLeaveMessage => '離開頁面會中斷與伺服器的連線。伺服器上用 tmux 執行的程式不受影響。';
+
+  @override
+  String get sshLeaveTitle => '中斷 SSH 連線？';
+
+  @override
+  String get sshNoKeys => '還沒有金鑰';
+
+  @override
+  String get sshNoKeysHint => '產生或匯入私鑰後可以免密碼登入；沒有金鑰也能用密碼登入';
+
+  @override
+  String get sshNoKnownHosts => '還沒有確認過的伺服器';
+
+  @override
+  String get sshNoRecent => '還沒有連線記錄';
+
+  @override
+  String sshPassphrasePrompt(String name) {
+    return '輸入金鑰 $name 的密碼（留空跳過）：';
+  }
+
+  @override
+  String sshPublicKeyHint(String name) {
+    return '把公開金鑰加到伺服器的 ~/.ssh/authorized_keys，或在 SSH 終端機執行 ssh-copy-id -i $name root@伺服器IP。';
+  }
+
+  @override
+  String get sshPublicKeyLabel => '公開金鑰：';
+
+  @override
+  String get sshRecent => '最近連線';
+
+  @override
+  String sshStatusConnecting(String target) {
+    return '正在連線 $target';
+  }
+
+  @override
+  String get sshStatusLocal => '本機';
+
+  @override
+  String get sshTitle => 'SSH 終端機';
+
+  @override
+  String get sshTmuxNeedsConnection => '連上伺服器後可用';
+
+  @override
+  String get sshWelcomeHint => '輸入 ssh root@伺服器IP 連線伺服器，help 查看全部指令';
+
+  @override
+  String get sshWelcomeTitle => 'Komari SSH 終端機';
 
   @override
   String get submit => '送出';

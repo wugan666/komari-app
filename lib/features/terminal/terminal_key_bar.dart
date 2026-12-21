@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
-import 'terminal_session.dart';
+import 'terminal_input.dart';
 import 'terminal_theme.dart';
 
 /// 键盘上方 / 屏幕底部的辅助键栏：Esc、Tab、粘滞 Ctrl/Alt、方向键、Home/End、PgUp/PgDn 与常用符号。
@@ -10,7 +10,7 @@ import 'terminal_theme.dart';
 class TerminalKeyBar extends StatelessWidget {
   const TerminalKeyBar({super.key, required this.session, required this.onToggleKeyboard});
 
-  final TerminalSession session;
+  final TerminalInput session;
   final VoidCallback onToggleKeyboard;
 
   static const keys = <TerminalBarKey>[
@@ -98,7 +98,7 @@ class TerminalKeyBar extends StatelessWidget {
         child: const GlyphIcon(AppGlyphs.arrowUp, size: 16),
       );
 
-  static Widget _label(TerminalBarKey key, AppLocalizations l10n, TerminalSession session) => switch (key.kind) {
+  static Widget _label(TerminalBarKey key, AppLocalizations l10n, TerminalInput session) => switch (key.kind) {
         TerminalBarKeyKind.up => _arrow(0),
         TerminalBarKeyKind.right => _arrow(1),
         TerminalBarKeyKind.down => _arrow(2),

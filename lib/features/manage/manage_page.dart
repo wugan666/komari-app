@@ -14,6 +14,7 @@ import '../../widgets/dialogs.dart';
 import '../exec/exec_page.dart';
 import '../files/files_page.dart';
 import '../return_route/return_route_page.dart';
+import '../ssh/ssh_terminal_page.dart';
 import '../terminal/terminal_page.dart';
 import '../traffic/traffic_page.dart';
 import 'clients_page.dart';
@@ -94,6 +95,12 @@ class _ManagePageState extends ConsumerState<ManagePage> {
             ),
           ]),
         generateSection(title: l10n.manageTools, items: [
+          ListItem.open(
+            leading: const GlyphIcon(AppGlyphs.link),
+            title: Text(l10n.sshTitle),
+            subtitle: Text(l10n.sshEntryHint),
+            widget: const SshTerminalPage(),
+          ),
           if (isAdmin) _tool(AppGlyphs.keyboard, l10n.manageTerminal, (node) => TerminalPage(node: node)),
           if (isAdmin) _tool(AppGlyphs.resourceBox, l10n.manageFiles, (node) => FilesPage(node: node)),
           if (isAdmin) _tool(AppGlyphs.dataUsage, l10n.manageTraffic, (node) => TrafficPage(node: node)),

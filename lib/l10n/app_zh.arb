@@ -990,6 +990,289 @@
   "showMore": "展开",
   "showPassword": "显示密码",
   "sort": "排序",
+  "sshAuthFailedHint": "用户名、密码或密钥不对。可以用 -i 指定密钥，或在“SSH 密钥”页导入密钥。",
+  "sshCommandNotFound": "{command}：找不到命令，输入 help 查看可用命令",
+  "@sshCommandNotFound": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConnectNode": "SSH 连接",
+  "sshConnecting": "正在连接 {host}…",
+  "@sshConnecting": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConnectionClosed": "与 {host} 的连接已关闭。按 ↑ 回车可以重新连接。",
+  "@sshConnectionClosed": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConnectionLost": "与 {host} 的连接已断开：{error}。按 ↑ 回车可以重新连接。",
+  "@sshConnectionLost": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sshCopyIdAdded": "已添加 {count} 把公钥到服务器。",
+  "@sshCopyIdAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sshCopyIdAlready": "服务器上已经有这些公钥，无需添加。",
+  "sshCopyIdFailed": "安装公钥失败：{message}",
+  "@sshCopyIdFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "sshCopyIdNext": "现在可以直接 ssh {target}，不用再输密码。",
+  "@sshCopyIdNext": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sshCopyIdNoKeys": "App 里还没有密钥：先执行 ssh-keygen 生成一把",
+  "sshCopyPublicKey": "复制公钥",
+  "sshDisconnect": "断开连接",
+  "sshEntryHint": "空白终端，ssh 连接任意服务器 / VPS",
+  "sshHashedHost": "（已哈希的主机名）",
+  "sshHelpClear": "清屏",
+  "sshHelpCopyId": "把 App 里的公钥装到服务器上，之后免密码登录",
+  "sshHelpExit": "关闭终端",
+  "sshHelpHistory": "查看 / 清空命令历史",
+  "sshHelpKeygen": "生成 Ed25519 密钥，保存在 App 里",
+  "sshHelpKeygenList": "列出 App 里的密钥",
+  "sshHelpKeygenRemove": "删除已知主机记录（服务器重装后用）",
+  "sshHelpKeys": "快捷键：↑↓ 历史  Tab 补全  Ctrl+C 取消  Ctrl+L 清屏",
+  "sshHelpSsh": "连接服务器；不写用户名时用 root，-i 指定 App 里保存的密钥",
+  "sshHelpTitle": "可用命令：",
+  "sshHostAdded": "已把 {host}（{type}）永久加入已知主机列表。",
+  "@sshHostAdded": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostConfirm": "确定要继续连接吗 (yes/no)? ",
+  "sshHostConfirmAgain": "请输入 yes 或 no：",
+  "sshHostFingerprint": "{type} 密钥指纹是 {fingerprint}。",
+  "@sshHostFingerprint": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "fingerprint": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostKeyChanged": "服务器发来的 {type} 主机密钥与上次记录的不同：可能有人在窃听（中间人攻击），也可能是服务器重装过。\n服务器发来的指纹是 {fingerprint}。\n为安全起见已拒绝连接。",
+  "@sshHostKeyChanged": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "fingerprint": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostKeyChangedFix": "确认服务器重装过的话，执行 ssh-keygen -R {host} 删除旧记录后再连接。",
+  "@sshHostKeyChangedFix": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostKeyRevoked": "{host} 的 {type} 主机密钥已被吊销，拒绝连接。",
+  "@sshHostKeyRevoked": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshHostUnknown": "无法确认主机 {host} 的真实性（第一次连接）。",
+  "@sshHostUnknown": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyAdd": "添加密钥",
+  "sshKeyDeleteMessage": "删除后无法恢复，只认 {name} 的服务器需要改用其他方式登录。",
+  "@sshKeyDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyDeleteTitle": "删除密钥？",
+  "sshKeyEncrypted": "已加密",
+  "sshKeyExists": "已经有名为 {name} 的密钥",
+  "@sshKeyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyGenerate": "生成 Ed25519 密钥",
+  "sshKeyImportFailed": "导入失败：{error}",
+  "@sshKeyImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyImportFile": "从文件导入",
+  "sshKeyImported": "已导入密钥 {name}",
+  "@sshKeyImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyLoadFailed": "无法读取密钥 {name}：口令错误或格式不支持",
+  "@sshKeyLoadFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyName": "名称",
+  "sshKeyNameHint": "连接时用 ssh -i 名称 指定",
+  "sshKeyNameInvalid": "名称只能用字母、数字、点、下划线和减号，最多 40 个字符",
+  "sshKeyNameTitle": "密钥名称",
+  "sshKeyNotFound": "警告：App 里没有名为 {name} 的密钥",
+  "@sshKeyNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeyNotPrivate": "没有找到私钥（应以 -----BEGIN … PRIVATE KEY----- 开头）",
+  "sshKeyPassphrase": "口令（只用来校验，不会保存）",
+  "sshKeyPassphraseTitle": "私钥口令",
+  "sshKeyPaste": "从剪贴板导入",
+  "sshKeySaved": "私钥已保存在 App 里，名称 {name}（用 ssh -i {name} 指定）",
+  "@sshKeySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeygenNext": "执行 ssh-copy-id -i {name} root@服务器IP 把公钥装到服务器",
+  "@sshKeygenNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeygenOnlyEd25519": "这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入",
+  "sshKeysSection": "密钥",
+  "sshKeysSecurityNote": "私钥保存在系统钥匙串里（iOS Keychain / Android Keystore 加密），不会上传到任何地方；登录密码从不保存。已知主机记录每台服务器的公钥指纹，用来发现中间人攻击。",
+  "sshKeysTitle": "SSH 密钥",
+  "sshKnownHostDeleteMessage": "下次连接 {host} 时会重新询问是否信任它的主机密钥。",
+  "@sshKnownHostDeleteMessage": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKnownHostDeleteTitle": "删除已知主机？",
+  "sshKnownHostNotFound": "已知主机里没有 {host}",
+  "@sshKnownHostNotFound": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKnownHostRemoved": "已删除 {host} 的主机密钥记录",
+  "@sshKnownHostRemoved": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKnownHostsSection": "已知主机",
+  "sshLeaveMessage": "离开页面会断开与服务器的连接。服务器上用 tmux 运行的程序不受影响。",
+  "sshLeaveTitle": "断开 SSH 连接？",
+  "sshNoKeys": "还没有密钥",
+  "sshNoKeysHint": "生成或导入私钥后可以免密码登录；没有密钥也能用密码登录",
+  "sshNoKnownHosts": "还没有确认过的服务器",
+  "sshNoRecent": "还没有连接记录",
+  "sshPassphrasePrompt": "输入密钥 {name} 的口令（留空跳过）：",
+  "@sshPassphrasePrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshPublicKeyHint": "把公钥加到服务器的 ~/.ssh/authorized_keys，或在 SSH 终端执行 ssh-copy-id -i {name} root@服务器IP。",
+  "@sshPublicKeyHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshPublicKeyLabel": "公钥：",
+  "sshRecent": "最近连接",
+  "sshStatusConnecting": "正在连接 {target}",
+  "@sshStatusConnecting": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sshStatusLocal": "本地",
+  "sshTitle": "SSH 终端",
+  "sshTmuxNeedsConnection": "连上服务器后可用",
+  "sshWelcomeHint": "输入 ssh root@服务器IP 连接服务器，help 查看全部命令",
+  "sshWelcomeTitle": "Komari SSH 终端",
   "submit": "提交",
   "switchInstance": "切换面板",
   "terminalAdminRequired": "终端需要管理员账号或带终端权限的 API Key",

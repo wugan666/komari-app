@@ -13,6 +13,7 @@ import '../dashboard/speed_history.dart';
 import '../files/files_page.dart';
 import '../nodes/node_widgets.dart';
 import '../return_route/return_route_page.dart';
+import '../ssh/ssh_terminal_page.dart';
 import '../terminal/terminal_page.dart';
 import '../traffic/traffic_page.dart';
 import 'detail_cards.dart';
@@ -85,8 +86,15 @@ class _NodeDetailPageState extends ConsumerState<NodeDetailPage> {
 
   List<PopupMenuItem> _menu(BuildContext context, Node node, bool admin) {
     final l10n = context.l10n;
+    final ip = node.ipv4 ?? node.ipv6;
     return [
       if (admin) ...[
+        if (ip != null && ip.isNotEmpty)
+          PopupMenuItem(
+            label: l10n.sshConnectNode,
+            glyph: AppGlyphs.link,
+            onPressed: () => pushPage(context, SshTerminalPage(initialInput: 'ssh root@$ip')),
+          ),
         PopupMenuItem(
           label: l10n.detailTraffic,
           glyph: AppGlyphs.dataUsage,

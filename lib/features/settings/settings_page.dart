@@ -15,6 +15,8 @@ import '../../state/notify_settings.dart';
 import '../../state/settings.dart';
 import '../../widgets/dialogs.dart';
 import '../instances/instances_page.dart';
+import '../ssh/ssh_keys_page.dart';
+import '../ssh/ssh_terminal_page.dart';
 import '../../widgets/value_text.dart';
 
 const _seedColors = <int>[
@@ -76,6 +78,22 @@ class SettingsPage extends ConsumerWidget {
                 title: Text(l10n.settingsManageInstances),
                 subtitle: instance == null ? null : Text(instance.displayName),
                 widget: const InstancesPage(),
+              ),
+            ],
+          ),
+          generateSection(
+            title: l10n.manageTools,
+            items: [
+              ListItem.open(
+                leading: const GlyphIcon(AppGlyphs.keyboard),
+                title: Text(l10n.sshTitle),
+                subtitle: Text(l10n.sshEntryHint),
+                widget: const SshTerminalPage(),
+              ),
+              ListItem.open(
+                leading: const GlyphIcon(AppGlyphs.key),
+                title: Text(l10n.sshKeysTitle),
+                widget: const SshKeysPage(),
               ),
             ],
           ),
