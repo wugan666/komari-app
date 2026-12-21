@@ -1,7 +1,7 @@
 name: komari
 description: Komari server monitor client for Android and iOS.
 publish_to: none
-version: 2.0.0+20
+version: 2.0.1+21
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
@@ -52,6 +52,7 @@ flutter_launcher_icons:
   ios: true
   image_path: assets/icon.png
   remove_alpha_ios: true
-  adaptive_icon_background: assets/icon.png
+  adaptive_icon_background: "#21D6DB"
   adaptive_icon_foreground: assets/icon_foreground.png
+  adaptive_icon_foreground_inset: 0
   min_sdk_android: 24

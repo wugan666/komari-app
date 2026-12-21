@@ -92,7 +92,7 @@ iOS 首次配置（只需一次）：
 
 - [Komari](https://github.com/komari-monitor/komari)
 - [FlClash](https://github.com/concord-net/FlClash) 与 [prism_ui](https://github.com/chen08209/prism_ui)：界面组件（GPL-3.0）
-- [Yanami](https://github.com/icylian/Yanami)：功能与交互参考
+- [Yanami](https://github.com/icylian/Yanami)：功能与交互参考；应用图标也来自 Yanami（MIT）
 - [xterm.dart](https://github.com/TerminalStudio/xterm.dart)：终端模拟
 
 ## 许可证
