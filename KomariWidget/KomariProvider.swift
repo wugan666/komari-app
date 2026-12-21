@@ -29,13 +29,22 @@ struct KomariEntry: TimelineEntry {
         total: 6,
         upload: 1_250_000,
         download: 3_400_000,
-        rows: (1...8).map { index in
-            WidgetNodeRow(id: "\(index)", name: "Server \(index)", region: "🌐", online: index != 6,
-                          cpu: Double(index * 9 % 80), ram: Double(index * 13 % 90) / 100,
-                          netIn: Double(index) * 120_000, netOut: Double(index) * 40_000)
-        },
+        rows: placeholderRows(),
         error: nil
     )
+
+    private static func placeholderRows() -> [WidgetNodeRow] {
+        var rows: [WidgetNodeRow] = []
+        for index in 1...8 {
+            let value = Double(index)
+            let cpu: Double = (value * 9).truncatingRemainder(dividingBy: 80)
+            let ram: Double = (value * 13).truncatingRemainder(dividingBy: 90) / 100
+            rows.append(WidgetNodeRow(id: String(index), name: "Server " + String(index), region: "🌐",
+                                      online: index != 6, cpu: cpu, ram: ram,
+                                      netIn: value * 120_000, netOut: value * 40_000))
+        }
+        return rows
+    }
 }
 
 struct KomariProvider: AppIntentTimelineProvider {
