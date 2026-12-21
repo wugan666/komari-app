@@ -47,7 +47,15 @@
   "authGuest": "游客",
   "authMode": "登录方式",
   "authPassword": "账号密码",
+  "autostartHint": "小米、华为、OPPO、vivo 等系统还要允许 Komari 自启动、后台运行",
+  "autostartTitle": "自启动与后台管理",
   "back": "返回",
+  "batteryAllowed": "已允许，不受电池优化限制",
+  "batteryPromptAction": "去允许",
+  "batteryPromptMessage": "通知靠后台每 15 分钟检查一次。系统的电池优化会推迟甚至停掉检查，导致提醒延迟或收不到。",
+  "batteryPromptTitle": "允许后台运行？",
+  "batteryRestricted": "受电池优化限制，提醒可能延迟或收不到。点按解除",
+  "batteryTitle": "后台运行",
   "cancel": "取消",
   "clearSearch": "清除搜索",
   "close": "关闭",
@@ -1628,6 +1636,36 @@
   "trafficWaitingBaseline": "等待节点首次上报，已保存的校准值会立即生效",
   "trafficWaitingReset": "等待周期重置",
   "twoFactorRequired": "需要两步验证码",
+  "updateAuto": "自动检查更新",
+  "updateAutoDesc": "启动时检查 GitHub 上的新版本，每 12 小时最多一次",
+  "updateAvailableTitle": "发现新版本 {version}",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCheck": "检查更新",
+  "updateDownload": "下载",
+  "updateFailed": "检查更新失败：{error}",
+  "@updateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "updateLater": "以后再说",
+  "updateLatest": "已是最新版本（{version}）",
+  "@updateLatest": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateSkip": "跳过此版本",
   "upload": "上传",
   "welcomeSubtitle": "添加你的 Komari 面板地址开始监控服务器。",
   "welcomeTitle": "欢迎使用 Komari"

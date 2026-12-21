@@ -50,7 +50,8 @@ class KomariClient {
     }
     if (text.isEmpty) return null;
     final lower = text.toLowerCase();
-    if (!lower.startsWith('http://') && !lower.startsWith('https://')) text = 'https://$text';
+    // "https://" 去掉斜杠后只剩 "https:"，不能再补成 https://https:
+    if (!lower.startsWith('http:') && !lower.startsWith('https:')) text = 'https://$text';
     final uri = Uri.tryParse(text);
     if (uri == null || uri.host.isEmpty) return null;
     return uri;

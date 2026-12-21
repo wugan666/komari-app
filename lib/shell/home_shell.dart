@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,11 +9,13 @@ import '../features/dashboard/dashboard_page.dart';
 import '../features/manage/manage_page.dart';
 import '../features/nodes/nodes_page.dart';
 import '../features/settings/settings_page.dart';
+import '../features/settings/update_dialog.dart';
 import '../flclash/ui/ui.dart';
 import '../l10n/l10n.dart';
 import '../native/native_bridge.dart';
 import '../state/instances.dart';
 import '../state/nodes.dart';
+import '../state/update_check.dart';
 
 /// 主界面：手机底部悬浮导航（NavigationDock），平板 / 横屏左侧边栏。
 class HomeShell extends ConsumerStatefulWidget {
@@ -22,6 +27,17 @@ class HomeShell extends ConsumerStatefulWidget {
 
 class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // 启动稳定后再查新版本，不和首屏加载抢网络；调试和测试时不查
+    if (!kDebugMode) {
+      Future<void>.delayed(const Duration(seconds: 3), () {
+        if (mounted) unawaited(checkForUpdateOnLaunch(ref.read(updateCheckerProvider)));
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

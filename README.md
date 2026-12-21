@@ -17,6 +17,7 @@
   - tmux 菜单：新建或接入会话、会话与窗口列表、新建 / 切换 / 重命名 / 关闭窗口、分屏、切换 / 放大窗格、滚动查看、一键开启触摸操作，前缀键可选 Ctrl+B / Ctrl+A；全部用按键完成，原版 Komari 也能用
   - 切到其他 App 时保持连接：安卓用前台服务（通知栏显示“终端在后台保持连接”）；iOS 有约 30 秒后台时间，更久时回来自动接回原会话（主控保留 30 分钟，期间命令照常运行）
 - SSH 终端：打开是一个空白终端，输入 `ssh root@服务器IP` 就能连上任意服务器 / VPS，不经过 Komari 主控、不需要装 Agent（设置 → 工具，或节点详情 ⋯ → SSH 连接自动填好 IP）
+- 新版本提醒：启动时检查 GitHub Release（每 12 小时最多一次，可在 设置 → 关于 关闭），安卓直接下载对应架构的 APK
   - 用纯 Dart 的 [dartssh2](https://github.com/TerminalStudio/dartssh2) 实现，各平台一致；支持 `ssh [-p 端口] [-i 密钥] [用户@]主机 [命令]` 的常用写法、密码 / 键盘交互 / 公钥登录、命令历史、Tab 补全
   - 主机指纹与 OpenSSH 相同的处理：首次连接询问 yes/no，之后校验，指纹变化时拒绝连接（`ssh-keygen -R 主机` 删除旧记录）
   - 密钥：`ssh-keygen` 生成 Ed25519，或从剪贴板 / 文件导入（支持加密私钥）；`ssh-copy-id` 一条命令把公钥装到服务器，之后免密登录。私钥存在系统钥匙串，密码从不保存
@@ -62,7 +63,7 @@ App 同时支持 [wugan666/komari](https://github.com/wugan666/komari) 和原版
 | `Komari-<版本>-linux-x64.tar.gz` | 解压后运行 `komari/komari`，需要 GTK 3 和 libsecret（密码保存在系统钥匙环） |
 
 - iOS 签名版通过 **TestFlight** 分发。未签名 IPA 收不到推送，小组件读取凭据也可能受限。
-- 安卓收不到通知时，请在系统设置里允许 Komari 后台运行并关闭电池优化。
+- 安卓收不到通知时：设置 → 通知 里看“后台运行”是否已允许，并在“自启动与后台管理”里允许 Komari 自启动（小米、华为、OPPO、vivo 等系统默认会限制）。
 - macOS 版未签名：第一次打开请在“应用程序”里右键 Komari →“打开”，或运行 `xattr -cr /Applications/Komari.app`。
 - Windows 版未签名，SmartScreen 提示时点“更多信息 → 仍要运行”。
 
@@ -83,27 +84,10 @@ flutter analyze && flutter test
 - **Android**：在本机运行 `tool/build_android.sh`，输出到 `build/dist/`，再用 `gh release upload` 上传到 Release。发布签名读取 `KOMARI_KEY_PROPERTIES` 指向的 `key.properties`（默认 `~/.config/komari-app/key.properties`，内容为 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`）；找不到时用 debug 签名。**签名密钥丢失后无法再发布可覆盖安装的更新，请妥善备份。**
 - **Linux**：在 `tool/build_android.sh` 之后运行 `tool/build_linux.sh`，把 tar.gz 放进 `build/dist/` 并重算 `SHA256SUMS.txt`。
 - **Windows / macOS**：CI（`.github/workflows/desktop.yml`）在推送 `v*` 标签或手动触发时构建，并附加到 Release。
-- **iOS**：CI（`.github/workflows/ios.yml`）只在推送 `v*` 标签或手动触发时运行，构建未签名 IPA 并附加到 Release；配置了下面的 Secrets 时还会归档、签名并上传 TestFlight。构建号使用 CI 运行编号。
+- **iOS**：CI（`.github/workflows/ios.yml`）只在推送 `v*` 标签或手动触发时运行，构建未签名 IPA 并附加到 Release；配置了 Secrets 时还会归档、签名并上传 TestFlight。构建号使用 CI 运行编号。
+- **日常检查**：推送到 main 或提交 PR 时，CI（`.github/workflows/check.yml`）只跑本地化检查、`flutter analyze` 和 `flutter test`，不构建安装包。
 
-iOS 首次配置（只需一次）：
-
-1. **注册标识符**（Apple Developer → Certificates, Identifiers & Profiles）：
-   - App Group：`group.com.wugan666.komari`
-   - App ID `com.wugan666.komari`：勾选 Push Notifications 和 App Groups（选上面的 Group）
-   - App ID `com.wugan666.komari.widget`：勾选 App Groups（同一个 Group）
-2. **创建 App 记录**：App Store Connect → 我的 App → 新建 App，平台 iOS，套装 ID 选 `com.wugan666.komari`。
-3. **创建 App Store Connect API 密钥**：用户和访问 → 集成 → App Store Connect API，角色选 **Admin**（云端自动签名需要创建证书和描述文件）。记下 Issuer ID、Key ID，下载 `AuthKey_<KeyID>.p8`。
-4. **设置仓库 Secrets**：
-
-   ```sh
-   gh secret set APPLE_TEAM_ID -R wugan666/komari-app --body "<Team ID>"
-   gh secret set ASC_KEY_ID    -R wugan666/komari-app --body "<Key ID>"
-   gh secret set ASC_ISSUER_ID -R wugan666/komari-app --body "<Issuer ID>"
-   gh secret set ASC_KEY_P8    -R wugan666/komari-app < AuthKey_<KeyID>.p8
-   ```
-
-5. **APNs 推送密钥**：Keys → 新建，勾选 Apple Push Notifications service (APNs)，下载 `.p8` 并记下 Key ID。然后在 Komari 面板「通知 → iOS 推送」中填写 Team ID、Key ID、Bundle ID（`com.wugan666.komari`）和密钥内容并启用。
-6. 打标签发布：`git tag v2.0.0 && git push origin v2.0.0`。
+iOS 签名和 TestFlight 的首次配置（Apple 开发者账号、标识符、API 密钥、仓库 Secrets、推送密钥）见 [docs/ios-testflight.md](docs/ios-testflight.md)。
 
 小组件 target 由 `tool/add_ios_widget.rb`（xcodeproj gem）加入 `ios/Runner.xcodeproj`，脚本可重复执行。
 

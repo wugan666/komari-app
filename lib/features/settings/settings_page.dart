@@ -8,15 +8,18 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../native/background.dart';
+import '../../native/background_running.dart';
 import '../../native/push.dart';
 import '../../state/app_lock.dart';
 import '../../state/instances.dart';
 import '../../state/notify_settings.dart';
 import '../../state/settings.dart';
+import '../../state/update_check.dart';
 import '../../widgets/dialogs.dart';
 import '../instances/instances_page.dart';
 import '../ssh/ssh_keys_page.dart';
 import '../ssh/ssh_terminal_page.dart';
+import 'update_dialog.dart';
 import '../../widgets/value_text.dart';
 
 const _seedColors = <int>[
@@ -177,6 +180,14 @@ class SettingsPage extends ConsumerWidget {
                 title: Text(l10n.settingsVersion),
                 trailing: ValueText(info == null ? '' : '${info.version} (${info.buildNumber})'),
               ),
+              const UpdateCheckItem(),
+              ListItem.toggle(
+                leading: const GlyphIcon(AppGlyphs.autoCheckUpdate),
+                title: Text(l10n.updateAuto),
+                subtitle: Text(l10n.updateAutoDesc),
+                value: ref.watch(updateAutoProvider),
+                onChanged: (v) => unawaited(ref.read(updateAutoProvider.notifier).set(v)),
+              ),
               ListItem(
                 leading: const GlyphIcon(AppGlyphs.code),
                 title: Text(l10n.settingsSourceCode),
@@ -270,6 +281,15 @@ class _AndroidNotifySection extends ConsumerWidget {
             onChanged: (v) async {
               if (v) await BackgroundService.requestPermission();
               await ref.read(instancesProvider.notifier).update(instance.copyWith(notify: v));
+              // 电池优化会推迟甚至停掉后台检查：开通知时顺便请求放行
+              if (v && !await BackgroundRunning.isUnrestricted()) {
+                final ok = await Dialogs.confirm(
+                  title: l10n.batteryPromptTitle,
+                  message: l10n.batteryPromptMessage,
+                  confirmText: l10n.batteryPromptAction,
+                );
+                if (ok) await BackgroundRunning.requestUnrestricted();
+              }
             },
           ),
         ListItem.toggle(
@@ -290,12 +310,73 @@ class _AndroidNotifySection extends ConsumerWidget {
           value: types.traffic,
           onChanged: (v) => typesNotifier.update(types.copyWith(traffic: v)),
         ),
+        const _BackgroundRunningItem(),
+        ListItem(
+          leading: const GlyphIcon(AppGlyphs.power),
+          title: Text(l10n.autostartTitle),
+          subtitle: Text(l10n.autostartHint),
+          trailing: const GlyphIcon(AppGlyphs.openExternal),
+          onTap: () => unawaited(BackgroundRunning.openAutostartSettings()),
+        ),
         ListItem(
           leading: const GlyphIcon(AppGlyphs.refresh),
           title: Text(l10n.settingsNotifyCheckNow),
           onTap: () => unawaited(BackgroundService.runNow()),
         ),
       ],
+    );
+  }
+}
+
+/// 电池优化状态；从系统设置回来时刷新
+class _BackgroundRunningItem extends StatefulWidget {
+  const _BackgroundRunningItem();
+
+  @override
+  State<_BackgroundRunningItem> createState() => _BackgroundRunningItemState();
+}
+
+class _BackgroundRunningItemState extends State<_BackgroundRunningItem> with WidgetsBindingObserver {
+  bool? _unrestricted;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_refresh());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refresh());
+  }
+
+  Future<void> _refresh() async {
+    final value = await BackgroundRunning.isUnrestricted();
+    if (mounted && value != _unrestricted) setState(() => _unrestricted = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final unrestricted = _unrestricted;
+    return ListItem(
+      leading: const GlyphIcon(AppGlyphs.bolt),
+      title: Text(l10n.batteryTitle),
+      subtitle: unrestricted == null ? null : Text(unrestricted ? l10n.batteryAllowed : l10n.batteryRestricted),
+      trailing: unrestricted == null
+          ? null
+          : GlyphIcon(
+              unrestricted ? AppGlyphs.checkCircle : AppGlyphs.warning,
+              color: unrestricted ? null : context.colorScheme.error,
+            ),
+      onTap: unrestricted == false ? () => unawaited(BackgroundRunning.requestUnrestricted()) : null,
     );
   }
 }

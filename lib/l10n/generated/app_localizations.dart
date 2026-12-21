@@ -174,11 +174,59 @@ abstract class AppLocalizations {
   /// **'账号密码'**
   String get authPassword;
 
+  /// No description provided for @autostartHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'小米、华为、OPPO、vivo 等系统还要允许 Komari 自启动、后台运行'**
+  String get autostartHint;
+
+  /// No description provided for @autostartTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'自启动与后台管理'**
+  String get autostartTitle;
+
   /// No description provided for @back.
   ///
   /// In zh, this message translates to:
   /// **'返回'**
   String get back;
+
+  /// No description provided for @batteryAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已允许，不受电池优化限制'**
+  String get batteryAllowed;
+
+  /// No description provided for @batteryPromptAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去允许'**
+  String get batteryPromptAction;
+
+  /// No description provided for @batteryPromptMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知靠后台每 15 分钟检查一次。系统的电池优化会推迟甚至停掉检查，导致提醒延迟或收不到。'**
+  String get batteryPromptMessage;
+
+  /// No description provided for @batteryPromptTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许后台运行？'**
+  String get batteryPromptTitle;
+
+  /// No description provided for @batteryRestricted.
+  ///
+  /// In zh, this message translates to:
+  /// **'受电池优化限制，提醒可能延迟或收不到。点按解除'**
+  String get batteryRestricted;
+
+  /// No description provided for @batteryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'后台运行'**
+  String get batteryTitle;
 
   /// No description provided for @cancel.
   ///
@@ -5092,6 +5140,60 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'需要两步验证码'**
   String get twoFactorRequired;
+
+  /// No description provided for @updateAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动检查更新'**
+  String get updateAuto;
+
+  /// No description provided for @updateAutoDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动时检查 GitHub 上的新版本，每 12 小时最多一次'**
+  String get updateAutoDesc;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发现新版本 {version}'**
+  String updateAvailableTitle(String version);
+
+  /// No description provided for @updateCheck.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新'**
+  String get updateCheck;
+
+  /// No description provided for @updateDownload.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载'**
+  String get updateDownload;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新失败：{error}'**
+  String updateFailed(String error);
+
+  /// No description provided for @updateLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'以后再说'**
+  String get updateLater;
+
+  /// No description provided for @updateLatest.
+  ///
+  /// In zh, this message translates to:
+  /// **'已是最新版本（{version}）'**
+  String updateLatest(String version);
+
+  /// No description provided for @updateSkip.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过此版本'**
+  String get updateSkip;
 
   /// No description provided for @upload.
   ///

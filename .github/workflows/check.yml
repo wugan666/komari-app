@@ -1,0 +1,42 @@
+name: Check
+
+# 平时推送和 PR 只做静态分析和单元测试（几分钟，不构建安装包）；
+# 构建和发布仍然只在推送 v* 标签时由 ios.yml / desktop.yml 运行。
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Localizations are up to date
+        run: |
+          python3 tool/l10n.py
+          git diff --exit-code -- lib/l10n
+
+      - run: flutter analyze
+
+      - run: flutter test

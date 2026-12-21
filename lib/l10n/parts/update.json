@@ -1,0 +1,102 @@
+{
+  "updateCheck": {
+    "zh": "检查更新",
+    "zh_Hant": "檢查更新",
+    "en": "Check for updates"
+  },
+  "updateAuto": {
+    "zh": "自动检查更新",
+    "zh_Hant": "自動檢查更新",
+    "en": "Check for updates automatically"
+  },
+  "updateAutoDesc": {
+    "zh": "启动时检查 GitHub 上的新版本，每 12 小时最多一次",
+    "zh_Hant": "啟動時檢查 GitHub 上的新版本，每 12 小時最多一次",
+    "en": "Looks for a new GitHub release at launch, at most every 12 hours"
+  },
+  "updateLatest": {
+    "zh": "已是最新版本（{version}）",
+    "zh_Hant": "已是最新版本（{version}）",
+    "en": "You are on the latest version ({version})",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateFailed": {
+    "zh": "检查更新失败：{error}",
+    "zh_Hant": "檢查更新失敗：{error}",
+    "en": "Could not check for updates: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAvailableTitle": {
+    "zh": "发现新版本 {version}",
+    "zh_Hant": "發現新版本 {version}",
+    "en": "Version {version} is available",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownload": {
+    "zh": "下载",
+    "zh_Hant": "下載",
+    "en": "Download"
+  },
+  "updateLater": {
+    "zh": "以后再说",
+    "zh_Hant": "以後再說",
+    "en": "Later"
+  },
+  "updateSkip": {
+    "zh": "跳过此版本",
+    "zh_Hant": "略過此版本",
+    "en": "Skip this version"
+  },
+  "batteryTitle": {
+    "zh": "后台运行",
+    "zh_Hant": "背景執行",
+    "en": "Background running"
+  },
+  "batteryAllowed": {
+    "zh": "已允许，不受电池优化限制",
+    "zh_Hant": "已允許，不受電池最佳化限制",
+    "en": "Allowed, not limited by battery optimization"
+  },
+  "batteryRestricted": {
+    "zh": "受电池优化限制，提醒可能延迟或收不到。点按解除",
+    "zh_Hant": "受電池最佳化限制，提醒可能延遲或收不到。點按解除",
+    "en": "Limited by battery optimization: alerts may come late or not at all. Tap to allow"
+  },
+  "autostartTitle": {
+    "zh": "自启动与后台管理",
+    "zh_Hant": "自動啟動與背景管理",
+    "en": "Auto-start and background"
+  },
+  "autostartHint": {
+    "zh": "小米、华为、OPPO、vivo 等系统还要允许 Komari 自启动、后台运行",
+    "zh_Hant": "小米、華為、OPPO、vivo 等系統還要允許 Komari 自動啟動、背景執行",
+    "en": "Xiaomi, Huawei, OPPO, vivo and similar systems also need Komari allowed to auto-start and run in the background"
+  },
+  "batteryPromptTitle": {
+    "zh": "允许后台运行？",
+    "zh_Hant": "允許背景執行？",
+    "en": "Allow background running?"
+  },
+  "batteryPromptMessage": {
+    "zh": "通知靠后台每 15 分钟检查一次。系统的电池优化会推迟甚至停掉检查，导致提醒延迟或收不到。",
+    "zh_Hant": "通知靠背景每 15 分鐘檢查一次。系統的電池最佳化會延後甚至停止檢查，導致提醒延遲或收不到。",
+    "en": "Alerts come from a background check every 15 minutes. Battery optimization can delay or stop it, so alerts arrive late or not at all."
+  },
+  "batteryPromptAction": {
+    "zh": "去允许",
+    "zh_Hant": "前往允許",
+    "en": "Allow"
+  }
+}

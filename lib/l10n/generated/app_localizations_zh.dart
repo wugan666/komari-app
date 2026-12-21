@@ -56,7 +56,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authPassword => '账号密码';
 
   @override
+  String get autostartHint => '小米、华为、OPPO、vivo 等系统还要允许 Komari 自启动、后台运行';
+
+  @override
+  String get autostartTitle => '自启动与后台管理';
+
+  @override
   String get back => '返回';
+
+  @override
+  String get batteryAllowed => '已允许，不受电池优化限制';
+
+  @override
+  String get batteryPromptAction => '去允许';
+
+  @override
+  String get batteryPromptMessage =>
+      '通知靠后台每 15 分钟检查一次。系统的电池优化会推迟甚至停掉检查，导致提醒延迟或收不到。';
+
+  @override
+  String get batteryPromptTitle => '允许后台运行？';
+
+  @override
+  String get batteryRestricted => '受电池优化限制，提醒可能延迟或收不到。点按解除';
+
+  @override
+  String get batteryTitle => '后台运行';
 
   @override
   String get cancel => '取消';
@@ -2740,6 +2765,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get twoFactorRequired => '需要两步验证码';
 
   @override
+  String get updateAuto => '自动检查更新';
+
+  @override
+  String get updateAutoDesc => '启动时检查 GitHub 上的新版本，每 12 小时最多一次';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return '发现新版本 $version';
+  }
+
+  @override
+  String get updateCheck => '检查更新';
+
+  @override
+  String get updateDownload => '下载';
+
+  @override
+  String updateFailed(String error) {
+    return '检查更新失败：$error';
+  }
+
+  @override
+  String get updateLater => '以后再说';
+
+  @override
+  String updateLatest(String version) {
+    return '已是最新版本（$version）';
+  }
+
+  @override
+  String get updateSkip => '跳过此版本';
+
+  @override
   String get upload => '上传';
 
   @override
@@ -2801,7 +2859,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get authPassword => '帳號密碼';
 
   @override
+  String get autostartHint => '小米、華為、OPPO、vivo 等系統還要允許 Komari 自動啟動、背景執行';
+
+  @override
+  String get autostartTitle => '自動啟動與背景管理';
+
+  @override
   String get back => '返回';
+
+  @override
+  String get batteryAllowed => '已允許，不受電池最佳化限制';
+
+  @override
+  String get batteryPromptAction => '前往允許';
+
+  @override
+  String get batteryPromptMessage =>
+      '通知靠背景每 15 分鐘檢查一次。系統的電池最佳化會延後甚至停止檢查，導致提醒延遲或收不到。';
+
+  @override
+  String get batteryPromptTitle => '允許背景執行？';
+
+  @override
+  String get batteryRestricted => '受電池最佳化限制，提醒可能延遲或收不到。點按解除';
+
+  @override
+  String get batteryTitle => '背景執行';
 
   @override
   String get cancel => '取消';
@@ -5483,6 +5566,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get twoFactorRequired => '需要兩步驟驗證碼';
+
+  @override
+  String get updateAuto => '自動檢查更新';
+
+  @override
+  String get updateAutoDesc => '啟動時檢查 GitHub 上的新版本，每 12 小時最多一次';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return '發現新版本 $version';
+  }
+
+  @override
+  String get updateCheck => '檢查更新';
+
+  @override
+  String get updateDownload => '下載';
+
+  @override
+  String updateFailed(String error) {
+    return '檢查更新失敗：$error';
+  }
+
+  @override
+  String get updateLater => '以後再說';
+
+  @override
+  String updateLatest(String version) {
+    return '已是最新版本（$version）';
+  }
+
+  @override
+  String get updateSkip => '略過此版本';
 
   @override
   String get upload => '上傳';

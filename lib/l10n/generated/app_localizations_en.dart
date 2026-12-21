@@ -56,7 +56,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPassword => 'Password';
 
   @override
+  String get autostartHint =>
+      'Xiaomi, Huawei, OPPO, vivo and similar systems also need Komari allowed to auto-start and run in the background';
+
+  @override
+  String get autostartTitle => 'Auto-start and background';
+
+  @override
   String get back => 'Back';
+
+  @override
+  String get batteryAllowed => 'Allowed, not limited by battery optimization';
+
+  @override
+  String get batteryPromptAction => 'Allow';
+
+  @override
+  String get batteryPromptMessage =>
+      'Alerts come from a background check every 15 minutes. Battery optimization can delay or stop it, so alerts arrive late or not at all.';
+
+  @override
+  String get batteryPromptTitle => 'Allow background running?';
+
+  @override
+  String get batteryRestricted =>
+      'Limited by battery optimization: alerts may come late or not at all. Tap to allow';
+
+  @override
+  String get batteryTitle => 'Background running';
 
   @override
   String get cancel => 'Cancel';
@@ -2827,6 +2854,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get twoFactorRequired => 'A 2FA code is required';
+
+  @override
+  String get updateAuto => 'Check for updates automatically';
+
+  @override
+  String get updateAutoDesc =>
+      'Looks for a new GitHub release at launch, at most every 12 hours';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'Version $version is available';
+  }
+
+  @override
+  String get updateCheck => 'Check for updates';
+
+  @override
+  String get updateDownload => 'Download';
+
+  @override
+  String updateFailed(String error) {
+    return 'Could not check for updates: $error';
+  }
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String updateLatest(String version) {
+    return 'You are on the latest version ($version)';
+  }
+
+  @override
+  String get updateSkip => 'Skip this version';
 
   @override
   String get upload => 'Upload';
