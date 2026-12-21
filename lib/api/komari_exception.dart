@@ -17,9 +17,19 @@ class KomariException implements Exception {
   bool get isTwoFactorRequired => kind == KomariErrorKind.twoFactorRequired;
 
   /// 权限不足（游客或 API Key 缺少 scope）
+  /// The panel has no such method (JSON-RPC -32601): a feature of a newer
+  /// or another build of Komari.
+  bool get isUnsupported => kind == KomariErrorKind.rpc && code == -32601;
+
+  /// The text for [isUnsupported], set from the app's localizations.
+  static String unsupportedText = 'This panel does not support this feature';
+
   bool get isPermissionDenied =>
       (kind == KomariErrorKind.rpc && code == -32041) || (kind == KomariErrorKind.http && code == 403);
 
   @override
-  String toString() => message.isNotEmpty ? message : '${kind.name}${code == null ? '' : ' $code'}';
+  String toString() {
+    if (isUnsupported) return unsupportedText;
+    return message.isNotEmpty ? message : '${kind.name}${code == null ? '' : ' $code'}';
+  }
 }

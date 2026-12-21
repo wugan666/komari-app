@@ -223,5 +223,10 @@
     "zh": "提交",
     "zh_Hant": "送出",
     "en": "Submit"
+  },
+  "serverUnsupported": {
+    "zh": "当前主控不支持此功能",
+    "zh_Hant": "目前主控不支援此功能",
+    "en": "This panel does not support this feature"
   }
 }

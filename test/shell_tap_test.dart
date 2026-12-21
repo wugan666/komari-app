@@ -91,11 +91,13 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> _checkTopBar(WidgetTester tester) async {
-  // Layout: a menu of three; compact rows replace the cards.
-  await _tap(tester, find.byTooltip('Layout'));
-  await _tap(tester, find.text('Compact'));
+  // Style lives in the menu, as FlClash's: rows replace the cards.
+  await _tap(tester, find.byTooltip('More'));
+  await _tap(tester, find.text('Style'));
+  await _tap(tester, find.text('List'));
   expect(find.byType(NodeCompactRow), findsNWidgets(3));
-  await _tap(tester, find.byTooltip('Layout'));
+  await _tap(tester, find.byTooltip('More'));
+  await _tap(tester, find.text('Style'));
   await _tap(tester, find.text('Cards'));
   expect(find.byType(NodeCard), findsNWidgets(3));
 
@@ -134,7 +136,14 @@ void main() {
     // The overview is in view; the nodes tab, with its layout button, is not.
     // A button lifted into the overlay has left the tabs' stack.
     bool liftedOut() {
-      final button = tester.renderObject(find.byTooltip('Layout', skipOffstage: false).first);
+      final button = tester.renderObject(
+        find
+            .descendant(
+              of: find.byType(NodesPage, skipOffstage: false),
+              matching: find.byTooltip('Search', skipOffstage: false),
+            )
+            .first,
+      );
       for (RenderObject? up = button.parent; up != null; up = up.parent) {
         if (up is RenderIndexedStack) return false;
       }
@@ -160,5 +169,18 @@ void main() {
     expect(cards, findsNWidgets(3));
     expect(tester.getSize(cards.at(1)).height, tester.getSize(cards.at(0)).height);
     expect(tester.getTopLeft(cards.at(1)).dy, tester.getTopLeft(cards.at(0)).dy);
+  });
+
+  testWidgets('size and icon style from the menu change the cards', (tester) async {
+    await _pumpNodes(tester);
+    expect(find.byType(NodeFooter), findsNWidgets(3));
+    await _tap(tester, find.byTooltip('More'));
+    await _tap(tester, find.text('Size'));
+    await _tap(tester, find.text('Compact'));
+    expect(find.byType(NodeFooter), findsNothing);
+    await _tap(tester, find.byTooltip('More'));
+    await _tap(tester, find.text('Icon style'));
+    await _tap(tester, find.text('Region code'));
+    expect(find.text('JP'), findsOneWidget);
   });
 }

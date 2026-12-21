@@ -1106,6 +1106,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageInstallOptions => 'Install options';
 
   @override
+  String get manageInstallUnsupported =>
+      'This panel does not support install commands in the app (it serves no agent packages). On the original Komari, copy the command from the web panel.';
+
+  @override
   String get manageInstanceAddress => 'Address';
 
   @override
@@ -1379,6 +1383,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nodesCpu => 'CPU';
 
   @override
+  String get nodesDensity => 'Layout';
+
+  @override
   String get nodesDisk => 'Disk';
 
   @override
@@ -1391,13 +1398,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nodesGridView => 'Grid';
 
   @override
-  String get nodesLayout => 'Layout';
+  String get nodesHideOffline => 'Hide offline nodes';
+
+  @override
+  String get nodesIconCode => 'Region code';
+
+  @override
+  String get nodesIconFlag => 'Flag';
+
+  @override
+  String get nodesIconHidden => 'Hidden';
+
+  @override
+  String get nodesIconStyle => 'Icon style';
 
   @override
   String get nodesLayoutCards => 'Cards';
 
   @override
-  String get nodesLayoutCompact => 'Compact';
+  String get nodesLayoutCompact => 'List';
+
+  @override
+  String get nodesLoose => 'Loose';
 
   @override
   String get nodesMemory => 'RAM';
@@ -1412,6 +1434,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String nodesRegionFilter(String region) {
     return 'Region $region';
   }
+
+  @override
+  String get nodesSize => 'Size';
 
   @override
   String get nodesSortCpu => 'CPU';
@@ -1433,6 +1458,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nodesSortTraffic => 'Traffic';
+
+  @override
+  String get nodesStandard => 'Standard';
+
+  @override
+  String get nodesStyle => 'Style';
+
+  @override
+  String get nodesTight => 'Compact';
 
   @override
   String get nodesTrafficAlertFilter => 'Traffic ≥ 80%';
@@ -1533,7 +1567,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routeErrUnsupported =>
-      'The panel doesn\'t support return route tests yet.';
+      'This panel does not support return route tests (the original Komari has no such feature).';
 
   @override
   String get routeFailCollection =>
@@ -1713,6 +1747,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAll => 'Select all';
+
+  @override
+  String get serverUnsupported => 'This panel does not support this feature';
 
   @override
   String get settingsAbout => 'About';

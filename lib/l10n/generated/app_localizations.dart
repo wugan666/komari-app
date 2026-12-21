@@ -2076,6 +2076,12 @@ abstract class AppLocalizations {
   /// **'安装选项'**
   String get manageInstallOptions;
 
+  /// No description provided for @manageInstallUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前主控不支持在 App 中生成安装命令（主控没有提供 Agent 安装包）。原版 Komari 请在网页面板中复制安装命令。'**
+  String get manageInstallUnsupported;
+
   /// No description provided for @manageInstanceAddress.
   ///
   /// In zh, this message translates to:
@@ -2574,6 +2580,12 @@ abstract class AppLocalizations {
   /// **'CPU'**
   String get nodesCpu;
 
+  /// No description provided for @nodesDensity.
+  ///
+  /// In zh, this message translates to:
+  /// **'布局'**
+  String get nodesDensity;
+
   /// No description provided for @nodesDisk.
   ///
   /// In zh, this message translates to:
@@ -2598,11 +2610,35 @@ abstract class AppLocalizations {
   /// **'网格'**
   String get nodesGridView;
 
-  /// No description provided for @nodesLayout.
+  /// No description provided for @nodesHideOffline.
   ///
   /// In zh, this message translates to:
-  /// **'显示方式'**
-  String get nodesLayout;
+  /// **'隐藏离线节点'**
+  String get nodesHideOffline;
+
+  /// No description provided for @nodesIconCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'地区代码'**
+  String get nodesIconCode;
+
+  /// No description provided for @nodesIconFlag.
+  ///
+  /// In zh, this message translates to:
+  /// **'国旗'**
+  String get nodesIconFlag;
+
+  /// No description provided for @nodesIconHidden.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏'**
+  String get nodesIconHidden;
+
+  /// No description provided for @nodesIconStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'图标样式'**
+  String get nodesIconStyle;
 
   /// No description provided for @nodesLayoutCards.
   ///
@@ -2613,8 +2649,14 @@ abstract class AppLocalizations {
   /// No description provided for @nodesLayoutCompact.
   ///
   /// In zh, this message translates to:
-  /// **'紧凑'**
+  /// **'列表'**
   String get nodesLayoutCompact;
+
+  /// No description provided for @nodesLoose.
+  ///
+  /// In zh, this message translates to:
+  /// **'宽松'**
+  String get nodesLoose;
 
   /// No description provided for @nodesMemory.
   ///
@@ -2639,6 +2681,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'地区 {region}'**
   String nodesRegionFilter(String region);
+
+  /// No description provided for @nodesSize.
+  ///
+  /// In zh, this message translates to:
+  /// **'尺寸'**
+  String get nodesSize;
 
   /// No description provided for @nodesSortCpu.
   ///
@@ -2681,6 +2729,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'流量'**
   String get nodesSortTraffic;
+
+  /// No description provided for @nodesStandard.
+  ///
+  /// In zh, this message translates to:
+  /// **'标准'**
+  String get nodesStandard;
+
+  /// No description provided for @nodesStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'风格'**
+  String get nodesStyle;
+
+  /// No description provided for @nodesTight.
+  ///
+  /// In zh, this message translates to:
+  /// **'紧凑'**
+  String get nodesTight;
 
   /// No description provided for @nodesTrafficAlertFilter.
   ///
@@ -2859,7 +2925,7 @@ abstract class AppLocalizations {
   /// No description provided for @routeErrUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'主控尚未提供回程检测功能。'**
+  /// **'当前主控不支持三网回程（原版 Komari 没有这个功能）。'**
   String get routeErrUnsupported;
 
   /// No description provided for @routeFailCollection.
@@ -3161,6 +3227,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'全选'**
   String get selectAll;
+
+  /// No description provided for @serverUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前主控不支持此功能'**
+  String get serverUnsupported;
 
   /// No description provided for @settingsAbout.
   ///

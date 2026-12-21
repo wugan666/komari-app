@@ -9,8 +9,11 @@ enum NodeSort { weight, name, cpu, memory, network, traffic, expiry }
 /// The filters the overview opens the list with.
 enum NodeStatusFilter { online, offline, expiring, trafficAlert }
 
-/// Cards (the default), a grid of smaller cards, or one compact row a node.
+/// 风格: cards (the default), a grid of smaller cards, or one row a node.
 enum NodeLayout { list, grid, compact }
+
+/// 布局: how many to a row and how far apart, as FlClash's ProxiesLayout.
+enum NodeDensity { loose, standard, tight }
 
 abstract final class NodeFilters {
   /// The group filter that keeps the nodes in no group.
@@ -26,6 +29,7 @@ class NodeQuery {
     this.status,
     this.sort = NodeSort.weight,
     this.onlineFirst = true,
+    this.hideOffline = false,
   });
 
   final String search;
@@ -34,6 +38,7 @@ class NodeQuery {
   final NodeStatusFilter? status;
   final NodeSort sort;
   final bool onlineFirst;
+  final bool hideOffline;
 
   bool _matches(Node node, NodesState state) {
     final group = this.group;
@@ -46,6 +51,7 @@ class NodeQuery {
     }
     final region = this.region;
     if (region != null && regionFlag(node.region) != region) return false;
+    if (hideOffline && !state.isOnline(node.uuid)) return false;
     final status = state.statusOf(node.uuid);
     switch (this.status) {
       case NodeStatusFilter.online when !(status?.online ?? false):
@@ -142,6 +148,44 @@ abstract final class NodeListPrefs {
   static const _group = 'nodes.group';
   static const _onlineFirst = 'nodes.onlineFirst';
   static const _layout = 'nodes.layout';
+  static const _density = 'nodes.density';
+  static const _size = 'nodes.size';
+  static const _icon = 'nodes.icon';
+  static const _hideOffline = 'nodes.hideOffline';
+
+  static T _enum<T extends Enum>(
+    SharedPreferences prefs,
+    String key,
+    List<T> values,
+    T fallback,
+  ) => values.firstWhere(
+    (value) => value.name == prefs.getString(key),
+    orElse: () => fallback,
+  );
+
+  static NodeDensity density(SharedPreferences prefs) =>
+      _enum(prefs, _density, NodeDensity.values, NodeDensity.standard);
+
+  static NodeCardSize size(SharedPreferences prefs) =>
+      _enum(prefs, _size, NodeCardSize.values, NodeCardSize.standard);
+
+  static NodeIconStyle icon(SharedPreferences prefs) =>
+      _enum(prefs, _icon, NodeIconStyle.values, NodeIconStyle.flag);
+
+  static bool hideOffline(SharedPreferences prefs) =>
+      prefs.getBool(_hideOffline) ?? false;
+
+  static void setDensity(SharedPreferences prefs, NodeDensity value) =>
+      prefs.setString(_density, value.name);
+
+  static void setSize(SharedPreferences prefs, NodeCardSize value) =>
+      prefs.setString(_size, value.name);
+
+  static void setIcon(SharedPreferences prefs, NodeIconStyle value) =>
+      prefs.setString(_icon, value.name);
+
+  static void setHideOffline(SharedPreferences prefs, bool value) =>
+      prefs.setBool(_hideOffline, value);
 
   static NodeSort sort(SharedPreferences prefs) => NodeSort.values.firstWhere(
     (sort) => sort.name == prefs.getString(_sort),

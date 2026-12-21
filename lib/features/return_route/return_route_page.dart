@@ -294,6 +294,7 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
     if (text.contains('already running') || text.contains('limit of four')) return l10n.routeErrBusy;
     if (text.contains('node is offline')) return _failure('offline');
     if (text.contains('Linux')) return _failure('unsupported_platform');
+    if (error is KomariException && error.isUnsupported) return l10n.routeErrUnsupported;
     if (error is KomariException && (error.isPermissionDenied || error.isUnauthorized)) return l10n.routeErrPermission;
     final lower = text.toLowerCase();
     if (lower.contains('not found') || lower.contains('not registered') || lower.contains('unknown method')) {

@@ -109,19 +109,69 @@
     "zh_Hant": "磁碟",
     "en": "Disk"
   },
-  "nodesLayout": {
-    "zh": "显示方式",
-    "zh_Hant": "顯示方式",
-    "en": "Layout"
-  },
   "nodesLayoutCards": {
     "zh": "卡片",
     "zh_Hant": "卡片",
     "en": "Cards"
   },
   "nodesLayoutCompact": {
+    "zh": "列表",
+    "zh_Hant": "列表",
+    "en": "List"
+  },
+  "nodesStyle": {
+    "zh": "风格",
+    "zh_Hant": "風格",
+    "en": "Style"
+  },
+  "nodesDensity": {
+    "zh": "布局",
+    "zh_Hant": "版面",
+    "en": "Layout"
+  },
+  "nodesSize": {
+    "zh": "尺寸",
+    "zh_Hant": "尺寸",
+    "en": "Size"
+  },
+  "nodesIconStyle": {
+    "zh": "图标样式",
+    "zh_Hant": "圖示樣式",
+    "en": "Icon style"
+  },
+  "nodesLoose": {
+    "zh": "宽松",
+    "zh_Hant": "寬鬆",
+    "en": "Loose"
+  },
+  "nodesStandard": {
+    "zh": "标准",
+    "zh_Hant": "標準",
+    "en": "Standard"
+  },
+  "nodesTight": {
     "zh": "紧凑",
     "zh_Hant": "緊湊",
     "en": "Compact"
+  },
+  "nodesIconFlag": {
+    "zh": "国旗",
+    "zh_Hant": "國旗",
+    "en": "Flag"
+  },
+  "nodesIconCode": {
+    "zh": "地区代码",
+    "zh_Hant": "地區代碼",
+    "en": "Region code"
+  },
+  "nodesIconHidden": {
+    "zh": "隐藏",
+    "zh_Hant": "隱藏",
+    "en": "Hidden"
+  },
+  "nodesHideOffline": {
+    "zh": "隐藏离线节点",
+    "zh_Hant": "隱藏離線節點",
+    "en": "Hide offline nodes"
   }
 }

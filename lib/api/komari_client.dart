@@ -304,7 +304,8 @@ class KomariClient {
   Future<void> logout() async {
     if (instance.authMode != AuthMode.password) return;
     try {
-      await send<dynamic>('POST', '/api/logout', timeout: const Duration(seconds: 10));
+      // Komari serves logout on GET only (original and fork alike).
+      await send<dynamic>('GET', '/api/logout', timeout: const Duration(seconds: 10));
     } catch (_) {}
   }
 }

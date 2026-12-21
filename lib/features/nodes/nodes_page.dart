@@ -38,6 +38,10 @@ class _NodesPageState extends ConsumerState<NodesPage> {
   late NodeSort _sort;
   late bool _onlineFirst;
   late NodeLayout _layout;
+  late NodeDensity _density;
+  late NodeCardSize _size;
+  late NodeIconStyle _icon;
+  late bool _hideOffline;
 
   /// Whether the group came from the overview, and so is not kept.
   late bool _groupGiven;
@@ -53,6 +57,10 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     _sort = NodeListPrefs.sort(prefs);
     _onlineFirst = NodeListPrefs.onlineFirst(prefs);
     _layout = NodeListPrefs.layout(prefs);
+    _density = NodeListPrefs.density(prefs);
+    _size = NodeListPrefs.size(prefs);
+    _icon = NodeListPrefs.icon(prefs);
+    _hideOffline = NodeListPrefs.hideOffline(prefs);
   }
 
   @override
@@ -126,12 +134,6 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     NodeListPrefs.setLayout(ref.read(prefsProvider), layout);
   }
 
-  static Glyph _layoutGlyph(NodeLayout layout) => switch (layout) {
-    NodeLayout.list => AppGlyphs.appsList,
-    NodeLayout.grid => AppGlyphs.dashboard,
-    NodeLayout.compact => AppGlyphs.textShort,
-  };
-
   String _layoutLabel(NodeLayout layout) {
     final l10n = context.l10n;
     return switch (layout) {
@@ -154,35 +156,132 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     };
   }
 
+  /// One option of the menu as a submenu of choices, as FlClash's.
+  PopupMenuItem _options<T>({
+    required Glyph glyph,
+    required String label,
+    required List<T> options,
+    required T value,
+    required String Function(T option) textOf,
+    required ValueSetter<T> onSelected,
+    PopupMenuSection? section,
+  }) => PopupMenuItem(
+    glyph: glyph,
+    label: label,
+    detail: textOf(value),
+    section: section,
+    subItems: [
+      for (final option in options)
+        PopupMenuItem(
+          label: textOf(option),
+          checked: option == value,
+          onPressed: () => onSelected(option),
+        ),
+    ],
+  );
+
+  String _densityLabel(NodeDensity density) {
+    final l10n = context.l10n;
+    return switch (density) {
+      NodeDensity.loose => l10n.nodesLoose,
+      NodeDensity.standard => l10n.nodesStandard,
+      NodeDensity.tight => l10n.nodesTight,
+    };
+  }
+
+  String _sizeLabel(NodeCardSize size) {
+    final l10n = context.l10n;
+    return switch (size) {
+      NodeCardSize.loose => l10n.nodesLoose,
+      NodeCardSize.standard => l10n.nodesStandard,
+      NodeCardSize.compact => l10n.nodesTight,
+    };
+  }
+
+  String _iconLabel(NodeIconStyle icon) {
+    final l10n = context.l10n;
+    return switch (icon) {
+      NodeIconStyle.flag => l10n.nodesIconFlag,
+      NodeIconStyle.code => l10n.nodesIconCode,
+      NodeIconStyle.hidden => l10n.nodesIconHidden,
+    };
+  }
+
+  /// 风格, 排序, 布局, 尺寸 and 图标样式, as FlClash's proxies page offers
+  /// them, then what to show. Seven rows, all in view: a prism menu shows
+  /// seven and scrolls to the first ticked one. (The list refreshes itself
+  /// every two seconds.)
   List<PopupMenuItem> _menu(NodesState state) {
     final l10n = context.l10n;
+    final prefs = ref.read(prefsProvider);
     return [
-      PopupMenuItem(
-        label: l10n.sort,
+      _options(
+        glyph: AppGlyphs.appsList,
+        label: l10n.nodesStyle,
+        section: const PopupMenuSection(),
+        options: NodeLayout.values,
+        value: _layout,
+        textOf: _layoutLabel,
+        onSelected: _setLayout,
+      ),
+      _options(
         glyph: AppGlyphs.sort,
-        detail: _sortLabel(_sort),
-        subItems: [
-          for (final sort in NodeSort.values)
-            PopupMenuItem(
-              label: _sortLabel(sort),
-              checked: sort == _sort,
-              onPressed: () => _setSort(sort),
-            ),
-        ],
+        label: l10n.sort,
+        options: NodeSort.values,
+        value: _sort,
+        textOf: _sortLabel,
+        onSelected: _setSort,
+      ),
+      _options(
+        glyph: AppGlyphs.dashboard,
+        label: l10n.nodesDensity,
+        options: NodeDensity.values,
+        value: _density,
+        textOf: _densityLabel,
+        onSelected: (v) {
+          setState(() => _density = v);
+          NodeListPrefs.setDensity(prefs, v);
+        },
+      ),
+      _options(
+        glyph: AppGlyphs.textSize,
+        label: l10n.nodesSize,
+        options: NodeCardSize.values,
+        value: _size,
+        textOf: _sizeLabel,
+        onSelected: (v) {
+          setState(() => _size = v);
+          NodeListPrefs.setSize(prefs, v);
+        },
+      ),
+      _options(
+        glyph: AppGlyphs.iconTile,
+        label: l10n.nodesIconStyle,
+        options: NodeIconStyle.values,
+        value: _icon,
+        textOf: _iconLabel,
+        onSelected: (v) {
+          setState(() => _icon = v);
+          NodeListPrefs.setIcon(prefs, v);
+        },
       ),
       PopupMenuItem(
         label: l10n.nodesOnlineFirst,
         glyph: AppGlyphs.status,
         checked: _onlineFirst,
         keepsOpen: true,
+        section: const PopupMenuSection(),
         onPressed: () => _setOnlineFirst(!_onlineFirst),
       ),
       PopupMenuItem(
-        label: l10n.refresh,
-        glyph: AppGlyphs.refresh,
-        section: const PopupMenuSection(),
-        onPressed: () =>
-            ref.read(nodesProvider.notifier).refresh(forceNodes: true),
+        label: l10n.nodesHideOffline,
+        glyph: AppGlyphs.eyeOff,
+        checked: _hideOffline,
+        keepsOpen: true,
+        onPressed: () {
+          setState(() => _hideOffline = !_hideOffline);
+          NodeListPrefs.setHideOffline(prefs, _hideOffline);
+        },
       ),
     ];
   }
@@ -198,6 +297,7 @@ class _NodesPageState extends ConsumerState<NodesPage> {
       status: _status,
       sort: _sort,
       onlineFirst: _onlineFirst,
+      hideOffline: _hideOffline,
     );
     final nodes = query.apply(state);
     final Widget body;
@@ -218,6 +318,9 @@ class _NodesPageState extends ConsumerState<NodesPage> {
         nodes: nodes,
         state: state,
         layout: _layout,
+        density: _density,
+        size: _size,
+        icon: _icon,
         group: _group,
         groupLabel: _groupLabel,
         onGroup: _setGroup,
@@ -229,35 +332,24 @@ class _NodesPageState extends ConsumerState<NodesPage> {
         onSearch: (value) => setState(() => _search = value),
       ),
       keywords: _keywords,
-      iconActions: [
-        IconButtonData(
-          glyph: _layoutGlyph(_layout),
-          tooltip: l10n.nodesLayout,
-          onPressed: null,
-          menuItems: () => [
-            for (final layout in NodeLayout.values)
-              PopupMenuItem(
-                label: _layoutLabel(layout),
-                glyph: _layoutGlyph(layout),
-                checked: layout == _layout,
-                onPressed: () => _setLayout(layout),
-              ),
-          ],
-        ),
-      ],
       menuItems: _menu(state),
       body: body,
     );
   }
 }
 
-/// The nodes as cards (one or two to a row), a grid of smaller cards, or
-/// compact rows, under the summary and a row of group chips.
+/// The nodes in the chosen style (cards, a grid of smaller cards, or rows),
+/// under the summary and a row of group chips. The layout sets how many to a
+/// row and how far apart, the size what each card shows, as FlClash's
+/// proxies page.
 class _NodeCollection extends StatelessWidget {
   const _NodeCollection({
     required this.nodes,
     required this.state,
     required this.layout,
+    required this.density,
+    required this.size,
+    required this.icon,
     required this.group,
     required this.groupLabel,
     required this.onGroup,
@@ -266,9 +358,15 @@ class _NodeCollection extends StatelessWidget {
   final List<Node> nodes;
   final NodesState state;
   final NodeLayout layout;
+  final NodeDensity density;
+  final NodeCardSize size;
+  final NodeIconStyle icon;
   final String? group;
   final String Function(String group) groupLabel;
   final ValueChanged<String?> onGroup;
+
+  /// Below this a grid card trades its rings for bars.
+  static const _ringCardWidth = 170.0;
 
   @override
   Widget build(BuildContext context) {
@@ -282,77 +380,111 @@ class _NodeCollection extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final side = dashboardSideOf(width);
-        final gap = width < 640 ? 10.0 : 14.0;
+        final narrowView = width < 640;
+        final gap = switch (density) {
+          NodeDensity.loose => narrowView ? 16.0 : 20.0,
+          NodeDensity.standard => narrowView ? 10.0 : 14.0,
+          NodeDensity.tight => narrowView ? 6.0 : 8.0,
+        };
         final inner = width - side * 2;
-        final columns = switch (layout) {
+        final base = switch (layout) {
           NodeLayout.grid => (inner / 280).floor().clamp(2, 6),
           NodeLayout.compact => inner >= 900 ? 2 : 1,
           NodeLayout.list => inner >= 1100 ? 2 : 1,
         };
-        final rowGap = layout == NodeLayout.compact ? 6.0 : gap;
+        // One more to a row when tight, one fewer when loose (FlClash's
+        // getProxiesColumns), as long as each card keeps room for itself.
+        final minWidth = switch (layout) {
+          NodeLayout.grid => 96.0,
+          NodeLayout.compact => 260.0,
+          NodeLayout.list => 280.0,
+        };
+        var columns = switch (density) {
+          NodeDensity.loose => base - 1,
+          NodeDensity.standard => base,
+          NodeDensity.tight => base + 1,
+        }.clamp(1, 8);
+        double cellOf(int n) => (inner - gap * (n - 1)) / n;
+        while (columns > 1 && cellOf(columns) < minWidth) {
+          columns--;
+        }
+        final cell = cellOf(columns);
+        final rowGap = layout == NodeLayout.compact
+            ? (gap * 0.6).roundToDouble()
+            : gap;
         final rows = (nodes.length / columns).ceil();
-        final wide = layout == NodeLayout.list && inner / columns >= 600;
+        final wide = layout == NodeLayout.list && cell >= 600;
+        final narrow = layout == NodeLayout.grid && cell < _ringCardWidth;
         final header = showGroups ? 2 : 1;
-        return CustomScrollView(
-          controller: sheetScrollController(context),
-          slivers: [
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                side,
-                context.contentTopPadding,
-                side,
-                16 + context.bottomInset,
-              ),
-              sliver: SliverList.separated(
-                itemCount: rows + header,
-                separatorBuilder: (context, index) =>
-                    SizedBox(height: index < header ? gap : rowGap),
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return _Summary(nodes: nodes, state: state);
-                  }
-                  if (index == 1 && showGroups) {
-                    return _GroupChips(
-                      groups: groups,
-                      selected: group,
-                      label: groupLabel,
-                      onSelected: onGroup,
+        return NodeCardStyle(
+          size: size,
+          icon: icon,
+          child: CustomScrollView(
+            controller: sheetScrollController(context),
+            slivers: [
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  side,
+                  context.contentTopPadding,
+                  side,
+                  16 + context.bottomInset,
+                ),
+                sliver: SliverList.separated(
+                  itemCount: rows + header,
+                  separatorBuilder: (context, index) =>
+                      SizedBox(height: index < header ? gap : rowGap),
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      return _Summary(nodes: nodes, state: state);
+                    }
+                    if (index == 1 && showGroups) {
+                      return _GroupChips(
+                        groups: groups,
+                        selected: group,
+                        label: groupLabel,
+                        onSelected: onGroup,
+                      );
+                    }
+                    final row = index - header;
+                    final start = row * columns;
+                    final cards = Row(
+                      crossAxisAlignment: columns > 1
+                          ? CrossAxisAlignment.stretch
+                          : CrossAxisAlignment.start,
+                      spacing: gap,
+                      children: [
+                        for (var i = start; i < start + columns; i++)
+                          Expanded(
+                            child: i < nodes.length
+                                ? _card(context, nodes[i], wide, narrow)
+                                : const SizedBox.shrink(),
+                          ),
+                      ],
                     );
-                  }
-                  final row = index - header;
-                  final start = row * columns;
-                  final cards = Row(
-                    crossAxisAlignment: columns > 1
-                        ? CrossAxisAlignment.stretch
-                        : CrossAxisAlignment.start,
-                    spacing: gap,
-                    children: [
-                      for (var i = start; i < start + columns; i++)
-                        Expanded(
-                          child: i < nodes.length
-                              ? _card(context, nodes[i], wide)
-                              : const SizedBox.shrink(),
-                        ),
-                    ],
-                  );
-                  // Cards side by side take the tallest one's height, as a
-                  // footer that wraps to a second line would leave them
-                  // ragged.
-                  return columns > 1 ? IntrinsicHeight(child: cards) : cards;
-                },
+                    // Cards side by side take the tallest one's height, as a
+                    // footer that wraps to a second line would leave them
+                    // ragged.
+                    return columns > 1 ? IntrinsicHeight(child: cards) : cards;
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
   }
 
-  Widget _card(BuildContext context, Node node, bool wide) {
+  Widget _card(BuildContext context, Node node, bool wide, bool narrow) {
     final status = state.statusOf(node.uuid);
     void open() => pushPage(context, NodeDetailPage(uuid: node.uuid));
     return switch (layout) {
-      NodeLayout.grid => NodeGridCard(node: node, status: status, onTap: open),
+      NodeLayout.grid => NodeGridCard(
+        node: node,
+        status: status,
+        narrow: narrow,
+        onTap: open,
+      ),
       NodeLayout.compact => NodeCompactRow(
         node: node,
         status: status,
@@ -457,7 +589,8 @@ String _systemLine(Node node) => [
   if (node.cpuCores case final cores?) '$cores C',
 ].where((part) => part.isNotEmpty).join(' · ');
 
-/// The name of a node, its flag and whether it is online.
+/// The name of a node, its region and whether it is online; the compact
+/// size leaves out the system line.
 class _NodeTitle extends StatelessWidget {
   const _NodeTitle({required this.node, required this.status});
 
@@ -466,126 +599,66 @@ class _NodeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = NodeCardStyle.sizeOf(context) == NodeCardSize.compact;
     final online = status?.online ?? false;
+    final name = Row(
+      spacing: 6,
+      children: [
+        OnlineDot(online: online),
+        Flexible(
+          child: Text(
+            node.displayName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: compact
+                ? AppTextStyle.subheadline.of(context, emphasized: true)
+                : AppTextStyle.headline.of(context),
+          ),
+        ),
+      ],
+    );
     final system = _systemLine(node);
     return Row(
       spacing: 10,
       children: [
-        RegionFlag(node.region, size: 24),
+        ...regionIcons(context, node.region, size: compact ? 20 : 24),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            spacing: 2,
-            children: [
-              Row(
-                spacing: 6,
-                children: [
-                  OnlineDot(online: online),
-                  Flexible(
-                    child: Text(
-                      node.displayName,
+          child: compact
+              ? name
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 2,
+                  children: [
+                    name,
+                    Text(
+                      online || status == null
+                          ? (system.isEmpty ? ' ' : system)
+                          : [
+                              context.l10n.offline,
+                              shortTime(status?.time ?? node.lastSeenAt),
+                            ].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.headline.of(context),
+                      style: DashboardText.label(context),
                     ),
-                  ),
-                ],
-              ),
-              Text(
-                online || status == null
-                    ? (system.isEmpty ? ' ' : system)
-                    : [
-                        context.l10n.offline,
-                        shortTime(status?.time ?? node.lastSeenAt),
-                      ].join(' · '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: DashboardText.label(context),
-              ),
-            ],
-          ),
+                  ],
+                ),
         ),
       ],
     );
   }
 }
 
-/// The tags of a node on one line, clipped where they run out of room.
-class _TagLine extends StatelessWidget {
-  const _TagLine({required this.tags});
-
-  final List<NodeTag> tags;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 20,
-      child: ClipRect(
-        child: OverflowBox(
-          alignment: AlignmentDirectional.centerStart,
-          maxWidth: double.infinity,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 4,
-            children: [for (final tag in tags) NodeTagChip(tag)],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Speed both ways, the traffic and the uptime, as small figures.
-class _Footer extends StatelessWidget {
-  const _Footer({required this.node, required this.status});
-
-  final Node node;
-  final NodeStatus? status;
-
-  @override
-  Widget build(BuildContext context) {
-    final status = this.status;
-    final style = DashboardText.label(context);
-    Widget item(Glyph glyph, String text, {Color? color}) => Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 3,
-      children: [
-        GlyphIcon(glyph, size: 13, color: color ?? style.color),
-        Text(text, maxLines: 1, style: style),
-      ],
-    );
-    final days = node.daysLeft;
-    return Wrap(
-      spacing: 12,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        item(
-          AppGlyphs.arrowUp,
-          Format.speed(status?.netOut),
-          color: DashboardColors.of(context).series2,
-        ),
-        item(
-          AppGlyphs.arrowDown,
-          Format.speed(status?.netIn),
-          color: context.colorScheme.primary,
-        ),
-        if (status != null)
-          item(
-            AppGlyphs.dataUsage,
-            Format.bytes((status.netTotalUp ?? 0) + (status.netTotalDown ?? 0)),
-          ),
-        if (status?.uptime case final uptime? when status!.online)
-          item(AppGlyphs.clock, Format.uptime(uptime)),
-        if (days != null) ExpiryChip(daysLeft: days, short: true),
-      ],
-    );
-  }
-}
+double _spacingOf(NodeCardSize size) => switch (size) {
+  NodeCardSize.compact => 8,
+  NodeCardSize.standard => 12,
+  NodeCardSize.loose => 14,
+};
 
 /// A node as a full-width card: its title, its usage and its traffic, with
-/// the usage beside the title when [wide].
+/// the usage beside the title when [wide]. Compact keeps the title and the
+/// usage; loose adds load, processes and connections.
 class NodeCard extends StatelessWidget {
   const NodeCard({
     super.key,
@@ -603,9 +676,11 @@ class NodeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final size = NodeCardStyle.sizeOf(context);
     final status = this.status;
     final online = status?.online ?? false;
     final tags = NodeTag.of(node);
+    final spacing = _spacingOf(size);
     final usage = [
       UsageRow(
         label: l10n.nodesCpu,
@@ -627,10 +702,34 @@ class NodeCard extends StatelessWidget {
       ),
     ];
     final title = _NodeTitle(node: node, status: status);
+    final top = wide
+        ? Row(
+            spacing: 16,
+            children: [
+              Expanded(flex: 4, child: title),
+              for (final row in usage) Expanded(flex: 2, child: row),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: spacing,
+            children: [
+              title,
+              Row(
+                spacing: 12,
+                children: [for (final row in usage) Expanded(child: row)],
+              ),
+            ],
+          );
     return DashboardCard(
       onTap: onTap,
       semanticLabel: node.displayName,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: switch (size) {
+        NodeCardSize.compact => const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        NodeCardSize.standard => const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        NodeCardSize.loose => const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      },
       child: Opacity(
         opacity: online || status == null ? 1 : 0.72,
         // Stretched to a taller neighbour's height, the footer keeps to
@@ -639,44 +738,34 @@ class NodeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           mainAxisSize: MainAxisSize.min,
-          spacing: 12,
+          spacing: spacing,
           children: [
-            if (wide)
-              Row(
-                spacing: 16,
-                children: [
-                  Expanded(flex: 4, child: title),
-                  for (final row in usage) Expanded(flex: 2, child: row),
-                ],
-              )
-            else
+            top,
+            if (size != NodeCardSize.compact)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
-                spacing: 12,
+                spacing: spacing,
                 children: [
-                  title,
+                  if (size == NodeCardSize.loose)
+                    NodeDetailsLine(status: status),
                   Row(
-                    spacing: 12,
-                    children: [for (final row in usage) Expanded(child: row)],
+                    spacing: 10,
+                    children: [
+                      Expanded(
+                        child: NodeFooter(node: node, status: status),
+                      ),
+                      if (tags.isNotEmpty)
+                        Flexible(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: NodeTagLine(tags: tags),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
-            Row(
-              spacing: 10,
-              children: [
-                Expanded(
-                  child: _Footer(node: node, status: status),
-                ),
-                if (tags.isNotEmpty)
-                  Flexible(
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: _TagLine(tags: tags),
-                    ),
-                  ),
-              ],
-            ),
           ],
         ),
       ),
@@ -684,31 +773,61 @@ class NodeCard extends StatelessWidget {
   }
 }
 
-/// A node as a card in a grid, its usage as three rings.
+/// A node as a card in a grid, its usage as three rings (bars when the
+/// card is [narrow]). Compact keeps the title and the usage; loose has
+/// larger rings and adds load, processes and connections.
 class NodeGridCard extends StatelessWidget {
   const NodeGridCard({
     super.key,
     required this.node,
     required this.status,
+    this.narrow = false,
     this.onTap,
   });
 
   final Node node;
   final NodeStatus? status;
+
+  /// Too narrow for three rings side by side.
+  final bool narrow;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final size = NodeCardStyle.sizeOf(context);
     final status = this.status;
     final online = status?.online ?? false;
     final tags = NodeTag.of(node);
+    final spacing = _spacingOf(size);
     double of(double Function(NodeStatus status) read) =>
         online ? read(status!) : 0;
+    final usage = [
+      (l10n.nodesCpu, of((s) => s.cpuFraction), Format.percent(status?.cpu)),
+      (
+        l10n.nodesMemory,
+        of((s) => s.ramFraction),
+        Format.ratio(status?.ramFraction),
+      ),
+      (
+        l10n.nodesDisk,
+        of((s) => s.diskFraction),
+        Format.ratio(status?.diskFraction),
+      ),
+    ];
+    final ring = switch (size) {
+      NodeCardSize.compact => 42.0,
+      NodeCardSize.standard => 52.0,
+      NodeCardSize.loose => 60.0,
+    };
     return DashboardCard(
       onTap: onTap,
       semanticLabel: node.displayName,
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      padding: EdgeInsets.all(switch (size) {
+        NodeCardSize.compact => 12,
+        NodeCardSize.standard => 14,
+        NodeCardSize.loose => 16,
+      }),
       child: Opacity(
         opacity: online || status == null ? 1 : 0.72,
         // Stretched to a taller neighbour's height, the footer keeps to
@@ -717,51 +836,57 @@ class NodeGridCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           mainAxisSize: MainAxisSize.min,
-          spacing: 12,
+          spacing: spacing,
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
-              spacing: 12,
+              spacing: spacing,
               children: [
                 _NodeTitle(node: node, status: status),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Flexible(
-                      child: UsageRing(
-                        value: of((s) => s.cpuFraction),
-                        label: l10n.nodesCpu,
-                        size: 52,
-                      ),
-                    ),
-                    Flexible(
-                      child: UsageRing(
-                        value: of((s) => s.ramFraction),
-                        label: l10n.nodesMemory,
-                        size: 52,
-                      ),
-                    ),
-                    Flexible(
-                      child: UsageRing(
-                        value: of((s) => s.diskFraction),
-                        label: l10n.nodesDisk,
-                        size: 52,
-                      ),
-                    ),
-                  ],
-                ),
+                if (narrow)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 6,
+                    children: [
+                      for (final (label, value, text) in usage)
+                        UsageRow(
+                          label: label,
+                          value: value,
+                          detail: online ? text : '–',
+                          stacked: true,
+                        ),
+                    ],
+                  )
+                else
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      for (final (label, value, _) in usage)
+                        Flexible(
+                          child: UsageRing(
+                            value: value,
+                            label: label,
+                            size: ring,
+                          ),
+                        ),
+                    ],
+                  ),
               ],
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              spacing: 12,
-              children: [
-                _Footer(node: node, status: status),
-                _TagLine(tags: tags),
-              ],
-            ),
+            if (size != NodeCardSize.compact)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                spacing: spacing,
+                children: [
+                  if (size == NodeCardSize.loose)
+                    NodeDetailsLine(status: status),
+                  NodeFooter(node: node, status: status),
+                  NodeTagLine(tags: tags),
+                ],
+              ),
           ],
         ),
       ),

@@ -375,8 +375,210 @@ class UsageRow extends StatelessWidget {
   }
 }
 
-/// One node in two lines: its flag, name and uptime, then CPU, memory and
-/// disk with the current speeds, so a phone shows about nine at once.
+/// 尺寸: how much each card shows, as FlClash's ProxyCardType.
+enum NodeCardSize { loose, standard, compact }
+
+/// 图标样式: a node's region as its flag, as its code, or not at all.
+enum NodeIconStyle { flag, code, hidden }
+
+/// What the node list's cards show, as its menu sets.
+class NodeCardStyle extends InheritedWidget {
+  const NodeCardStyle({
+    super.key,
+    this.size = NodeCardSize.standard,
+    this.icon = NodeIconStyle.flag,
+    required super.child,
+  });
+
+  final NodeCardSize size;
+  final NodeIconStyle icon;
+
+  static NodeCardStyle? _of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<NodeCardStyle>();
+
+  static NodeCardSize sizeOf(BuildContext context) =>
+      _of(context)?.size ?? NodeCardSize.standard;
+
+  static NodeIconStyle iconOf(BuildContext context) =>
+      _of(context)?.icon ?? NodeIconStyle.flag;
+
+  @override
+  bool updateShouldNotify(NodeCardStyle oldWidget) =>
+      size != oldWidget.size || icon != oldWidget.icon;
+}
+
+/// The letters of a region, from its code or its flag: "JP" for 🇯🇵.
+String regionCode(String region) {
+  final runes = region.runes.toList();
+  if (runes.isNotEmpty && runes.every((r) => r >= 0x1F1E6 && r <= 0x1F1FF)) {
+    return String.fromCharCodes(runes.map((r) => r - 0x1F1E6 + 0x41));
+  }
+  final letters = region.replaceAll(RegExp('[^A-Za-z]'), '');
+  return letters.length <= 3
+      ? letters.toUpperCase()
+      : letters.substring(0, 3).toUpperCase();
+}
+
+/// The region icon of a card, as the list's icon style asks; none when it
+/// is hidden, so that a row keeps no gap for it.
+List<Widget> regionIcons(
+  BuildContext context,
+  String region, {
+  double size = 18,
+}) {
+  switch (NodeCardStyle.iconOf(context)) {
+    case NodeIconStyle.hidden:
+      return const [];
+    case NodeIconStyle.flag:
+      return [RegionFlag(region, size: size)];
+    case NodeIconStyle.code:
+      final code = regionCode(region);
+      final scheme = context.colorScheme;
+      return [
+        Container(
+          height: size,
+          constraints: BoxConstraints(minWidth: size * 1.3),
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(size * 0.22),
+          ),
+          child: Text(
+            code.isEmpty ? '–' : code,
+            maxLines: 1,
+            textScaler: TextScaler.noScaling,
+            style: TextStyle(
+              fontSize: size * 0.5,
+              height: 1,
+              fontWeight: FontWeight.w700,
+              color: scheme.onSurfaceVariant,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ];
+  }
+}
+
+/// The tags of a node on one line, clipped where they run out of room.
+class NodeTagLine extends StatelessWidget {
+  const NodeTagLine({super.key, required this.tags});
+
+  final List<NodeTag> tags;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 20,
+      child: ClipRect(
+        child: OverflowBox(
+          alignment: AlignmentDirectional.centerStart,
+          maxWidth: double.infinity,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 4,
+            children: [for (final tag in tags) NodeTagChip(tag)],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Speed both ways, the traffic and the uptime, as small figures.
+class NodeFooter extends StatelessWidget {
+  const NodeFooter({
+    super.key,
+    required this.node,
+    required this.status,
+    this.speeds = true,
+  });
+
+  final Node node;
+  final NodeStatus? status;
+
+  /// Without the speeds where the card shows them already.
+  final bool speeds;
+
+  @override
+  Widget build(BuildContext context) {
+    final status = this.status;
+    final style = DashboardText.label(context);
+    Widget item(Glyph glyph, String text, {Color? color}) => Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 3,
+      children: [
+        GlyphIcon(glyph, size: 13, color: color ?? style.color),
+        Text(text, maxLines: 1, style: style),
+      ],
+    );
+    final days = node.daysLeft;
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (speeds) ...[
+          item(
+            AppGlyphs.arrowUp,
+            Format.speed(status?.netOut),
+            color: DashboardColors.of(context).series2,
+          ),
+          item(
+            AppGlyphs.arrowDown,
+            Format.speed(status?.netIn),
+            color: context.colorScheme.primary,
+          ),
+        ],
+        if (status != null)
+          item(
+            AppGlyphs.dataUsage,
+            Format.bytes((status.netTotalUp ?? 0) + (status.netTotalDown ?? 0)),
+          ),
+        if (status?.uptime case final uptime? when status!.online)
+          item(AppGlyphs.clock, Format.uptime(uptime)),
+        if (days != null) ExpiryChip(daysLeft: days, short: true),
+      ],
+    );
+  }
+}
+
+/// Load, processes and connections, for the loose cards.
+class NodeDetailsLine extends StatelessWidget {
+  const NodeDetailsLine({super.key, required this.status});
+
+  final NodeStatus? status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final status = this.status;
+    final online = status?.online ?? false;
+    String count(double? value) =>
+        value == null ? '–' : value.round().toString();
+    final parts = online
+        ? [
+            '${l10n.detailLoad} ${status!.load?.toStringAsFixed(2) ?? '–'}',
+            '${l10n.detailProcesses} ${count(status.process)}',
+            '${l10n.detailConnections} ${count(status.connections)} / ${count(status.connectionsUdp)}',
+            if (status.temp case final temp? when temp > 0) '${temp.round()}°C',
+          ]
+        : const ['–'];
+    return Text(
+      parts.join(' · '),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: DashboardText.label(
+        context,
+      ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+    );
+  }
+}
+
+/// One node as a row of the list style. Standard: its name and uptime over
+/// CPU, memory and disk with the speeds, about nine to a phone screen;
+/// compact: one line; loose: a third line of load, traffic and expiry.
 class NodeCompactRow extends StatelessWidget {
   const NodeCompactRow({
     super.key,
@@ -392,6 +594,7 @@ class NodeCompactRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final size = NodeCardStyle.sizeOf(context);
     final status = this.status;
     final online = status?.online ?? false;
     final label = DashboardText.label(context);
@@ -399,13 +602,11 @@ class NodeCompactRow extends StatelessWidget {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final uptime = online ? status!.uptime : null;
-    Widget meter(String name, double? value, String text) => Expanded(
-      child: UsageRow(
-        label: name,
-        value: online ? value ?? 0 : 0,
-        detail: online ? text : '–',
-        stacked: true,
-      ),
+    Widget meter(String name, double? value, String text) => UsageRow(
+      label: name,
+      value: online ? value ?? 0 : 0,
+      detail: online ? text : '–',
+      stacked: true,
     );
     Widget speed(String arrow, double? value) => Text(
       '$arrow ${Format.speed(online ? value : null)}',
@@ -414,74 +615,99 @@ class NodeCompactRow extends StatelessWidget {
       softWrap: false,
       style: figures,
     );
-    return DashboardCard(
-      onTap: onTap,
-      semanticLabel: node.displayName,
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-      child: Opacity(
-        opacity: online || status == null ? 1 : 0.72,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          spacing: 8,
-          children: [
-            Row(
-              spacing: 8,
-              children: [
-                RegionFlag(node.region, size: 18),
-                OnlineDot(online: online),
-                Expanded(
-                  child: Text(
-                    node.displayName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyle.subheadline.of(
-                      context,
-                      emphasized: true,
-                    ),
-                  ),
-                ),
-                if (uptime != null)
-                  Text(Format.uptime(uptime), style: figures)
-                else if (status != null)
-                  Text(l10n.offline, style: label),
-              ],
-            ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              spacing: 12,
-              children: [
-                meter(
-                  l10n.nodesCpu,
-                  status?.cpuFraction,
-                  Format.percent(status?.cpu),
-                ),
-                meter(
-                  l10n.nodesMemory,
-                  status?.ramFraction,
-                  Format.ratio(status?.ramFraction),
-                ),
-                meter(
+    final speeds = SizedBox(
+      width: 80,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [speed('↑', status?.netOut), speed('↓', status?.netIn)],
+      ),
+    );
+    final name = Text(
+      node.displayName,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppTextStyle.subheadline.of(context, emphasized: true),
+    );
+    final cpu = meter(
+      l10n.nodesCpu,
+      status?.cpuFraction,
+      Format.percent(status?.cpu),
+    );
+    final ram = meter(
+      l10n.nodesMemory,
+      status?.ramFraction,
+      Format.ratio(status?.ramFraction),
+    );
+    final Widget body;
+    if (size == NodeCardSize.compact) {
+      body = Row(
+        spacing: 10,
+        children: [
+          ...regionIcons(context, node.region, size: 18),
+          OnlineDot(online: online),
+          Expanded(child: name),
+          SizedBox(width: 60, child: cpu),
+          SizedBox(width: 60, child: ram),
+          speeds,
+        ],
+      );
+    } else {
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: 8,
+        children: [
+          Row(
+            spacing: 8,
+            children: [
+              ...regionIcons(context, node.region, size: 18),
+              OnlineDot(online: online),
+              Expanded(child: name),
+              if (uptime != null)
+                Text(Format.uptime(uptime), style: figures)
+              else if (status != null)
+                Text(l10n.offline, style: label),
+            ],
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            spacing: 12,
+            children: [
+              Expanded(child: cpu),
+              Expanded(child: ram),
+              Expanded(
+                child: meter(
                   l10n.nodesDisk,
                   status?.diskFraction,
                   Format.ratio(status?.diskFraction),
                 ),
-                SizedBox(
-                  width: 80,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      speed('↑', status?.netOut),
-                      speed('↓', status?.netIn),
-                    ],
-                  ),
+              ),
+              speeds,
+            ],
+          ),
+          if (size == NodeCardSize.loose)
+            Row(
+              spacing: 10,
+              children: [
+                Expanded(child: NodeDetailsLine(status: status)),
+                Flexible(
+                  child: NodeFooter(node: node, status: status, speeds: false),
                 ),
               ],
             ),
-          ],
-        ),
-      ),
+        ],
+      );
+    }
+    return DashboardCard(
+      onTap: onTap,
+      semanticLabel: node.displayName,
+      padding: switch (size) {
+        NodeCardSize.compact => const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        NodeCardSize.standard => const EdgeInsets.fromLTRB(14, 10, 14, 12),
+        NodeCardSize.loose => const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      },
+      child: Opacity(opacity: online || status == null ? 1 : 0.72, child: body),
     );
   }
 }

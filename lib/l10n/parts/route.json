@@ -270,9 +270,9 @@
     "en": "Your session expired or you don't have permission. Please sign in again."
   },
   "routeErrUnsupported": {
-    "zh": "主控尚未提供回程检测功能。",
-    "zh_Hant": "主控尚未提供回程檢測功能。",
-    "en": "The panel doesn't support return route tests yet."
+    "zh": "当前主控不支持三网回程（原版 Komari 没有这个功能）。",
+    "zh_Hant": "目前主控不支援三網回程（原版 Komari 沒有這個功能）。",
+    "en": "This panel does not support return route tests (the original Komari has no such feature)."
   },
   "routeErrGeneric": {
     "zh": "暂时无法读取回程数据，请稍后重试。",

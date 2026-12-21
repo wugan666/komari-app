@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:komari/api/komari_client.dart';
+import 'package:komari/api/komari_exception.dart';
 import 'package:komari/models/metrics.dart';
 import 'package:komari/models/node.dart';
 import 'package:komari/native/alerts.dart';
@@ -223,5 +224,14 @@ void main() {
       );
       expect(alerts.single.kind, AlertKind.traffic);
     });
+  });
+
+  test('a method the panel lacks reads as unsupported', () {
+    expect(
+      () => KomariClient.decodeRpc('{"jsonrpc":"2.0","id":1,"error":{"code":-32601,"message":"method not found"}}'),
+      throwsA(isA<KomariException>()
+          .having((e) => e.isUnsupported, 'isUnsupported', isTrue)
+          .having((e) => e.toString(), 'text', KomariException.unsupportedText)),
+    );
   });
 }

@@ -664,5 +664,10 @@
     "zh": "反选",
     "zh_Hant": "反向選取",
     "en": "Invert selection"
+  },
+  "manageInstallUnsupported": {
+    "zh": "当前主控不支持在 App 中生成安装命令（主控没有提供 Agent 安装包）。原版 Komari 请在网页面板中复制安装命令。",
+    "zh_Hant": "目前主控不支援在 App 中產生安裝指令（主控沒有提供 Agent 安裝包）。原版 Komari 請在網頁面板中複製安裝指令。",
+    "en": "This panel does not support install commands in the app (it serves no agent packages). On the original Komari, copy the command from the web panel."
   }
 }

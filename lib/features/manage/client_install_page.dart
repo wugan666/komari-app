@@ -1,15 +1,18 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart' show ResponseType;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../api/komari_exception.dart';
 import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../state/instances.dart';
 import '../../util/json.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/value_text.dart';
+import 'manage_widgets.dart';
 
 /// 一键部署指令：移植自 komari-web 的 servers/installCommand.ts、useInstallOptions.ts、InstallOptionFields.tsx。
 /// 平台、功能开关与「勾选后才生效」的输入项与网页一致；主控地址使用当前实例的地址。
@@ -156,10 +159,33 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
   final _options = InstallOptions();
   final _controllers = {for (final f in InstallField.values) f: TextEditingController()};
 
+  /// Whether the panel serves the agent packages the commands download
+  /// (wugan666/komari does, at /download/agent; the original Komari doesn't).
+  bool _served = true;
+
   @override
   void initState() {
     super.initState();
     unawaited(_checkSnapshotBackend());
+    unawaited(_checkAgentPackages());
+  }
+
+  Future<void> _checkAgentPackages() async {
+    final client = ref.read(clientProvider);
+    if (client == null) return;
+    try {
+      await client.send<String>(
+        'GET',
+        '/download/agent/install.sh',
+        responseType: ResponseType.plain,
+        timeout: const Duration(seconds: 10),
+      );
+    } on KomariException catch (e) {
+      // Only a clear "not here" counts; a network hiccup leaves the commands.
+      if (e.kind == KomariErrorKind.http && e.code == 404 && mounted) {
+        setState(() => _served = false);
+      }
+    } catch (_) {}
   }
 
   @override
@@ -291,6 +317,14 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
               ),
             ),
           ]),
+        if (!_served)
+          InlineNotice(
+            message: l10n.manageInstallUnsupported,
+            level: BannerLevel.info,
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          ),
+        // The commands download from the panel: nothing to show without it.
+        if (_served) ...[
         generateSection(items: [
           if (widget.nodeName.isNotEmpty)
             ListItem(title: Text(l10n.manageNodeLabel), trailing: ValueText(widget.nodeName)),
@@ -348,6 +382,7 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
             ),
           ],
         ),
+        ],
       ]),
     );
   }

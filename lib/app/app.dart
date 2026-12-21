@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/prism_ui.dart';
 
+import '../api/komari_exception.dart';
 import '../features/lock/lock_gate.dart';
 import '../l10n/l10n.dart';
 import '../shell/root_page.dart';
@@ -39,6 +40,7 @@ class KomariApp extends ConsumerWidget {
       liquidGlass: settings.liquidGlass ? LiquidGlassQuality.standard : null,
       builder: (context, child) {
         final size = MediaQuery.sizeOf(context);
+        KomariException.unsupportedText = context.l10n.serverUnsupported;
         return ViewScope(
           size: size,
           isMobile: size.width < 600,

@@ -1088,6 +1088,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get manageInstallOptions => '安装选项';
 
   @override
+  String get manageInstallUnsupported =>
+      '当前主控不支持在 App 中生成安装命令（主控没有提供 Agent 安装包）。原版 Komari 请在网页面板中复制安装命令。';
+
+  @override
   String get manageInstanceAddress => '地址';
 
   @override
@@ -1352,6 +1356,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nodesCpu => 'CPU';
 
   @override
+  String get nodesDensity => '布局';
+
+  @override
   String get nodesDisk => '磁盘';
 
   @override
@@ -1364,13 +1371,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nodesGridView => '网格';
 
   @override
-  String get nodesLayout => '显示方式';
+  String get nodesHideOffline => '隐藏离线节点';
+
+  @override
+  String get nodesIconCode => '地区代码';
+
+  @override
+  String get nodesIconFlag => '国旗';
+
+  @override
+  String get nodesIconHidden => '隐藏';
+
+  @override
+  String get nodesIconStyle => '图标样式';
 
   @override
   String get nodesLayoutCards => '卡片';
 
   @override
-  String get nodesLayoutCompact => '紧凑';
+  String get nodesLayoutCompact => '列表';
+
+  @override
+  String get nodesLoose => '宽松';
 
   @override
   String get nodesMemory => '内存';
@@ -1385,6 +1407,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String nodesRegionFilter(String region) {
     return '地区 $region';
   }
+
+  @override
+  String get nodesSize => '尺寸';
 
   @override
   String get nodesSortCpu => 'CPU';
@@ -1406,6 +1431,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nodesSortTraffic => '流量';
+
+  @override
+  String get nodesStandard => '标准';
+
+  @override
+  String get nodesStyle => '风格';
+
+  @override
+  String get nodesTight => '紧凑';
 
   @override
   String get nodesTrafficAlertFilter => '流量用量 ≥ 80%';
@@ -1499,7 +1533,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routeErrPermission => '登录已失效或没有权限，请重新登录。';
 
   @override
-  String get routeErrUnsupported => '主控尚未提供回程检测功能。';
+  String get routeErrUnsupported => '当前主控不支持三网回程（原版 Komari 没有这个功能）。';
 
   @override
   String get routeFailCollection => '节点采集没有完成，请检查 Agent 的运行状态。';
@@ -1662,6 +1696,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get selectAll => '全选';
+
+  @override
+  String get serverUnsupported => '当前主控不支持此功能';
 
   @override
   String get settingsAbout => '关于';
@@ -3414,6 +3451,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get manageInstallOptions => '安裝選項';
 
   @override
+  String get manageInstallUnsupported =>
+      '目前主控不支援在 App 中產生安裝指令（主控沒有提供 Agent 安裝包）。原版 Komari 請在網頁面板中複製安裝指令。';
+
+  @override
   String get manageInstanceAddress => '位址';
 
   @override
@@ -3678,6 +3719,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nodesCpu => 'CPU';
 
   @override
+  String get nodesDensity => '版面';
+
+  @override
   String get nodesDisk => '磁碟';
 
   @override
@@ -3690,13 +3734,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nodesGridView => '網格';
 
   @override
-  String get nodesLayout => '顯示方式';
+  String get nodesHideOffline => '隱藏離線節點';
+
+  @override
+  String get nodesIconCode => '地區代碼';
+
+  @override
+  String get nodesIconFlag => '國旗';
+
+  @override
+  String get nodesIconHidden => '隱藏';
+
+  @override
+  String get nodesIconStyle => '圖示樣式';
 
   @override
   String get nodesLayoutCards => '卡片';
 
   @override
-  String get nodesLayoutCompact => '緊湊';
+  String get nodesLayoutCompact => '列表';
+
+  @override
+  String get nodesLoose => '寬鬆';
 
   @override
   String get nodesMemory => '記憶體';
@@ -3711,6 +3770,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String nodesRegionFilter(String region) {
     return '地區 $region';
   }
+
+  @override
+  String get nodesSize => '尺寸';
 
   @override
   String get nodesSortCpu => 'CPU';
@@ -3732,6 +3794,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get nodesSortTraffic => '流量';
+
+  @override
+  String get nodesStandard => '標準';
+
+  @override
+  String get nodesStyle => '風格';
+
+  @override
+  String get nodesTight => '緊湊';
 
   @override
   String get nodesTrafficAlertFilter => '流量用量 ≥ 80%';
@@ -3825,7 +3896,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get routeErrPermission => '登入已失效或沒有權限，請重新登入。';
 
   @override
-  String get routeErrUnsupported => '主控尚未提供回程檢測功能。';
+  String get routeErrUnsupported => '目前主控不支援三網回程（原版 Komari 沒有這個功能）。';
 
   @override
   String get routeFailCollection => '節點採集沒有完成，請檢查 Agent 的執行狀態。';
@@ -3988,6 +4059,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get selectAll => '全選';
+
+  @override
+  String get serverUnsupported => '目前主控不支援此功能';
 
   @override
   String get settingsAbout => '關於';
