@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart' show SharePlus, ShareParams, XFile;
 
@@ -95,10 +97,12 @@ class _FilesBrowserState extends State<_FilesBrowser> {
     } else if (entry.byteSize > FilesApi.maxEditableBytes) {
       unawaited(_offerDownload(entry));
     } else {
-      unawaited(pushPage(
-        context,
-        FilesEditorPage(api: _c.api, path: entry.path, name: entry.displayName, knownSize: entry.size),
-      ));
+      unawaited(
+        pushPage(
+          context,
+          FilesEditorPage(api: _c.api, path: entry.path, name: entry.displayName, knownSize: entry.size),
+        ),
+      );
     }
   }
 
@@ -123,13 +127,34 @@ class _FilesBrowserState extends State<_FilesBrowser> {
   Future<void> _download(List<FilesEntry> items) async {
     final files = await _c.download(items);
     if (files == null || files.isEmpty || !mounted) return;
+    if (Platform.isLinux || Platform.isWindows || Platform.isMacOS) {
+      await _saveToDisk(files);
+      return;
+    }
     final box = context.findRenderObject();
     final origin = box is RenderBox && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
     try {
-      await SharePlus.instance.share(ShareParams(
-        files: [for (final f in files) XFile(f.path)],
-        sharePositionOrigin: origin,
-      ));
+      await SharePlus.instance.share(
+        ShareParams(files: [for (final f in files) XFile(f.path)], sharePositionOrigin: origin),
+      );
+    } catch (e) {
+      _showError(e);
+    }
+  }
+
+  /// 桌面端没有可用的分享面板（share_plus 在 Linux 上不支持文件）：复制到「下载」文件夹，
+  /// 系统没有下载文件夹时让用户选一个文件夹
+  Future<void> _saveToDisk(List<File> files) async {
+    try {
+      var folder = await getDownloadsDirectory();
+      if (folder == null || folder.path.isEmpty) {
+        final picked = await FilePicker.pickDirectory(dialogTitle: _l10n.filesSaveTo);
+        if (picked == null) return;
+        folder = Directory(picked.toFilePath());
+      }
+      final saved = await FilesApi.saveCopies(files, folder);
+      if (!mounted) return;
+      Dialogs.success(_l10n.filesSavedTo(saved.length == 1 ? saved.first.path : folder.path));
     } catch (e) {
       _showError(e);
     }
@@ -147,12 +172,9 @@ class _FilesBrowserState extends State<_FilesBrowser> {
     final sources = <FilesUploadSource>[];
     for (final file in picked) {
       final size = file.lengthSync() ?? await file.length() ?? 0;
-      sources.add(FilesUploadSource(
-        name: file.name,
-        size: size,
-        openRead: file.readAsByteStream,
-        readAll: file.readAsBytes,
-      ));
+      sources.add(
+        FilesUploadSource(name: file.name, size: size, openRead: file.readAsByteStream, readAll: file.readAsBytes),
+      );
     }
     await _c.upload(sources);
   }
@@ -254,8 +276,8 @@ class _FilesBrowserState extends State<_FilesBrowser> {
       message: single == null
           ? _l10n.filesDeleteItemsMessage(items.length)
           : single.isDirectory
-              ? _l10n.filesDeleteFolderMessage(single.displayName)
-              : _l10n.filesDeleteFileMessage(single.displayName),
+          ? _l10n.filesDeleteFolderMessage(single.displayName)
+          : _l10n.filesDeleteFileMessage(single.displayName),
       confirmText: _l10n.delete,
       destructive: true,
     );
@@ -311,31 +333,31 @@ class _FilesBrowserState extends State<_FilesBrowser> {
   }
 
   List<PopupMenuItem> _matchMenu(FilesSearchMatch match) => [
-        PopupMenuItem(
-          glyph: AppGlyphs.chevronForward,
-          label: _l10n.filesOpenEnclosing,
-          onPressed: () => _c.navigate(FilesPath.dirname(match.path)),
-        ),
-        PopupMenuItem(glyph: AppGlyphs.link, label: _l10n.filesCopyPath, onPressed: () => Dialogs.copy(match.path)),
-      ];
+    PopupMenuItem(
+      glyph: AppGlyphs.chevronForward,
+      label: _l10n.filesOpenEnclosing,
+      onPressed: () => _c.navigate(FilesPath.dirname(match.path)),
+    ),
+    PopupMenuItem(glyph: AppGlyphs.link, label: _l10n.filesCopyPath, onPressed: () => Dialogs.copy(match.path)),
+  ];
 
   List<PopupMenuItem> _addMenu() => [
-        PopupMenuItem(glyph: AppGlyphs.add, label: _l10n.filesNewFolder, onPressed: _newFolder),
-        PopupMenuItem(glyph: AppGlyphs.compose, label: _l10n.filesNewFile, onPressed: _newFile),
-        PopupMenuItem(
-          glyph: AppGlyphs.upload,
-          label: _l10n.filesUploadFile,
-          onPressed: _c.transferring ? null : _pickAndUpload,
-        ),
-      ];
+    PopupMenuItem(glyph: AppGlyphs.add, label: _l10n.filesNewFolder, onPressed: _newFolder),
+    PopupMenuItem(glyph: AppGlyphs.compose, label: _l10n.filesNewFile, onPressed: _newFile),
+    PopupMenuItem(
+      glyph: AppGlyphs.upload,
+      label: _l10n.filesUploadFile,
+      onPressed: _c.transferring ? null : _pickAndUpload,
+    ),
+  ];
 
   List<PopupMenuItem> _overflowMenu() {
     final l10n = _l10n;
     String sortLabel(FilesSortKey key) => switch (key) {
-          FilesSortKey.name => l10n.filesSortName,
-          FilesSortKey.size => l10n.filesSortSize,
-          FilesSortKey.modified => l10n.filesSortModified,
-        };
+      FilesSortKey.name => l10n.filesSortName,
+      FilesSortKey.size => l10n.filesSortSize,
+      FilesSortKey.modified => l10n.filesSortModified,
+    };
     return [
       PopupMenuItem(
         glyph: AppGlyphs.sort,
@@ -389,7 +411,8 @@ class _FilesBrowserState extends State<_FilesBrowser> {
   // MARK: 界面
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(listenable: _c, builder: (context, _) => _buildScaffold(context));
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _c, builder: (context, _) => _buildScaffold(context));
 
   Widget _buildScaffold(BuildContext context) {
     final l10n = context.l10n;
@@ -476,13 +499,15 @@ class _FilesBrowserState extends State<_FilesBrowser> {
           slivers: [
             if (loadError != null)
               SliverToBoxAdapter(
-                child: generateSection(items: [
-                  ListItem(
-                    leading: GlyphIcon(AppGlyphs.warning, color: context.colorScheme.error),
-                    title: Text(filesErrorText(l10n, loadError)),
-                    onTap: _c.reload,
-                  ),
-                ]),
+                child: generateSection(
+                  items: [
+                    ListItem(
+                      leading: GlyphIcon(AppGlyphs.warning, color: context.colorScheme.error),
+                      title: Text(filesErrorText(l10n, loadError)),
+                      onTap: _c.reload,
+                    ),
+                  ],
+                ),
               ),
             if (hasQuery)
               ..._buildSearchSlivers(context, visible)
@@ -500,14 +525,14 @@ class _FilesBrowserState extends State<_FilesBrowser> {
   }
 
   Widget _buildEntryRow(FilesEntry entry) => FilesEntryRow(
-        key: ValueKey(entry.path),
-        entry: entry,
-        selecting: _c.selecting,
-        selected: _c.selected.contains(entry.path),
-        onTap: () => _open(entry),
-        onToggle: () => _c.toggleSelected(entry.path),
-        menuBuilder: (_) => _entryMenu(entry),
-      );
+    key: ValueKey(entry.path),
+    entry: entry,
+    selecting: _c.selecting,
+    selected: _c.selected.contains(entry.path),
+    onTap: () => _open(entry),
+    onToggle: () => _c.toggleSelected(entry.path),
+    menuBuilder: (_) => _entryMenu(entry),
+  );
 
   List<Widget> _buildSearchSlivers(BuildContext context, List<FilesEntry> visible) {
     final l10n = context.l10n;
@@ -515,27 +540,26 @@ class _FilesBrowserState extends State<_FilesBrowser> {
     final results = _c.searchResults;
     return [
       SliverToBoxAdapter(
-        child: generateSection(items: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: SegmentedControl<bool>(
-              segments: [(false, l10n.filesSearchName), (true, l10n.filesSearchContent)],
-              value: _c.searchContent,
-              onChanged: _c.setSearchContent,
+        child: generateSection(
+          items: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: SegmentedControl<bool>(
+                segments: [(false, l10n.filesSearchName), (true, l10n.filesSearchContent)],
+                value: _c.searchContent,
+                onChanged: _c.setSearchContent,
+              ),
             ),
-          ),
-          if (_c.searching)
-            ListItem(
-              leading: const ActivityIndicator(size: 18),
-              title: Text(l10n.filesSearching),
-            )
-          else if (results == null)
-            ListItem(
-              leading: const GlyphIcon(AppGlyphs.search),
-              title: Text(l10n.filesSearchSubdirectories(query)),
-              onTap: _c.runSearch,
-            ),
-        ]),
+            if (_c.searching)
+              ListItem(leading: const ActivityIndicator(size: 18), title: Text(l10n.filesSearching))
+            else if (results == null)
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.search),
+                title: Text(l10n.filesSearchSubdirectories(query)),
+                onTap: _c.runSearch,
+              ),
+          ],
+        ),
       ),
       if (results != null && results.isEmpty)
         SliverToBoxAdapter(

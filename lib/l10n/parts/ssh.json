@@ -543,5 +543,25 @@
     "zh": "私钥保存在系统钥匙串里（iOS Keychain / Android Keystore 加密），不会上传到任何地方；登录密码从不保存。已知主机记录每台服务器的公钥指纹，用来发现中间人攻击。",
     "zh_Hant": "私鑰儲存在系統鑰匙圈裡（iOS Keychain / Android Keystore 加密），不會上傳到任何地方；登入密碼從不儲存。已知主機記錄每台伺服器的公開金鑰指紋，用來發現中間人攻擊。",
     "en": "Private keys are kept in the system keychain (iOS Keychain / Android Keystore encryption) and never uploaded; login passwords are never saved. Known hosts record each server's key fingerprint to detect man-in-the-middle attacks."
+  },
+  "sshKeysLoadFailed": {
+    "zh": "无法读取已保存的密钥",
+    "zh_Hant": "無法讀取已儲存的金鑰",
+    "en": "Couldn't read saved keys"
+  },
+  "sshKeysLoadFailedHint": {
+    "zh": "为避免覆盖已保存的私钥，读取成功前不能添加或删除密钥。点按重试。",
+    "zh_Hant": "為避免覆蓋已儲存的私鑰，讀取成功前不能新增或刪除金鑰。點按重試。",
+    "en": "To avoid overwriting saved keys, keys can't be added or deleted until they are read. Tap to retry."
+  },
+  "sshKeyStoreUnavailable": {
+    "zh": "无法访问密钥存储，未做任何更改：{error}",
+    "zh_Hant": "無法存取金鑰儲存區，未做任何變更：{error}",
+    "en": "Key storage is unavailable; nothing was changed: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

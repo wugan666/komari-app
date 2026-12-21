@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/komari_client.dart';
 import '../models/instance.dart';
+import '../native/background.dart';
 import '../native/native_bridge.dart';
+import '../native/push.dart';
 import 'providers.dart';
 
 class InstancesState {
@@ -45,6 +47,10 @@ final instancesProvider = NotifierProvider<InstancesNotifier, InstancesState>(In
 class InstancesNotifier extends Notifier<InstancesState> {
   bool _relogging = false;
 
+  /// Panels whose re-login the user backed out of: no prompt (nor silent
+  /// attempt, which would hammer the login) until this passes.
+  final _quietUntil = <String, DateTime>{};
+
   @override
   InstancesState build() {
     final repo = ref.watch(repositoryProvider);
@@ -69,7 +75,10 @@ class InstancesNotifier extends Notifier<InstancesState> {
     unawaited(NativeBridge.syncInstances(repo));
   }
 
-  Future<void> select(String id) => _persist(state.list, id);
+  Future<void> select(String id) {
+    state = state.copyWith(clearRelogin: true);
+    return _persist(state.list, id);
+  }
 
   /// 新增或更新（按 id），并切换到它
   Future<void> save(Instance instance, {String? credential, String? password}) async {
@@ -83,8 +92,11 @@ class InstancesNotifier extends Notifier<InstancesState> {
     } else {
       list.add(instance);
     }
+    _quietUntil.remove(instance.id);
     state = state.copyWith(clearRelogin: true);
     await _persist(list, instance.id, bump: true);
+    // Android 13+ drops a panel's alerts until the app may post them.
+    if (index < 0 && instance.notify) unawaited(BackgroundService.ensurePermission());
   }
 
   Future<void> update(Instance instance) async {
@@ -95,11 +107,17 @@ class InstancesNotifier extends Notifier<InstancesState> {
   Future<void> delete(String id) async {
     final repo = ref.read(repositoryProvider);
     final instance = state.list.where((i) => i.id == id).firstOrNull;
-    if (instance != null) unawaited(clientFor(instance).logout());
+    if (instance != null) {
+      final client = clientFor(instance);
+      // The device leaves the panel's push list while the login still works.
+      unawaited(PushService.unregister(client).whenComplete(client.logout));
+    }
+    _quietUntil.remove(id);
     await repo.removeSecrets(id);
     final list = state.list.where((i) => i.id != id).toList();
     final selected = state.selectedId == id ? (list.isEmpty ? null : list.first.id) : state.selectedId;
     await _persist(list, selected, bump: true);
+    if (list.isEmpty) unawaited(NativeBridge.clearSummary());
   }
 
   Future<void> reorder(int oldIndex, int newIndex) async {
@@ -109,12 +127,19 @@ class InstancesNotifier extends Notifier<InstancesState> {
     await _persist(list, state.selectedId);
   }
 
-  void dismissRelogin() => state = state.copyWith(clearRelogin: true);
+  /// The re-login page closed without signing in.
+  void dismissRelogin() {
+    final instance = state.relogin ?? state.selected;
+    if (instance != null) _quietUntil[instance.id] = DateTime.now().add(const Duration(minutes: 10));
+    state = state.copyWith(clearRelogin: true);
+  }
 
   /// 会话失效：记住了密码就静默重新登录，否则请用户重新登录
   Future<void> handleUnauthorized() async {
     final instance = state.selected;
     if (instance == null || _relogging || state.relogin != null) return;
+    final quiet = _quietUntil[instance.id];
+    if (quiet != null && DateTime.now().isBefore(quiet)) return;
     final password = passwordOf(instance.id);
     final base = KomariClient.normalizeBaseUrl(instance.baseUrl);
     if (instance.authMode != AuthMode.password || password == null || base == null) {
@@ -135,10 +160,19 @@ class InstancesNotifier extends Notifier<InstancesState> {
   }
 }
 
-/// 当前实例的客户端；没有实例时为 null
+/// 当前实例的客户端；没有实例时为 null。
+///
+/// Rebuilt only when what a request depends on changes: another panel, its
+/// address, how it signs in, or new credentials (revision). Renaming it or
+/// turning its alerts on keeps the client, and so the live data and history.
 final clientProvider = Provider<KomariClient?>((ref) {
-  final s = ref.watch(instancesProvider);
-  final instance = s.selected;
-  if (instance == null) return null;
+  final key = ref.watch(
+    instancesProvider.select((s) {
+      final i = s.selected;
+      return i == null ? null : (i.id, i.baseUrl, i.authMode, i.username, s.revision);
+    }),
+  );
+  if (key == null) return null;
+  final instance = ref.read(instancesProvider).selected!;
   return KomariClient(instance: instance, credential: ref.read(repositoryProvider).credential(instance.id));
 });

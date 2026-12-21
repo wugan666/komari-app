@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -55,7 +56,8 @@ class _Route {
   bool get reached => asBool(json['reached']) ?? false;
   List<_Hop> get hops => asList(json['hops']).map((h) => _Hop(asMap(h))).toList();
   String get error => asString(json['error']) ?? '';
-  _Classification? get classification => json['classification'] == null ? null : _Classification(asMap(json['classification']));
+  _Classification? get classification =>
+      json['classification'] == null ? null : _Classification(asMap(json['classification']));
   String get changedFrom => asString(json['changed_from']) ?? '';
   int get responseCount => hops.where((h) => h.ip.isNotEmpty || h.masked).length;
 }
@@ -99,6 +101,9 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
   String? _error;
   int _generation = 0;
   Timer? _poll;
+
+  /// 连续轮询失败次数，用于退避
+  int _pollFailures = 0;
   Timer? _tick;
   final Set<String> _expanded = {};
 
@@ -160,25 +165,37 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
       _error = null;
     });
     try {
-      final result = _Detail(asMap(await client.call('public:getReturnRouteHistory', {
-        'uuid': widget.node.uuid,
-        'city': _city,
-        'id': _selected,
-      })));
+      final result = _Detail(
+        asMap(
+          await client.call('public:getReturnRouteHistory', {'uuid': widget.node.uuid, 'city': _city, 'id': _selected}),
+        ),
+      );
       if (version != _generation || !mounted) return;
       setState(() => _detail = result);
       _syncTick();
-      if (result.latestAttempt?.state == 'pending') {
-        _poll = Timer(const Duration(seconds: 3), () {
-          _poll = null;
-          if (mounted) unawaited(_load());
-        });
-      }
+      _pollFailures = 0;
+      if (result.latestAttempt?.state == 'pending') _schedulePoll(const Duration(seconds: 3));
     } catch (e) {
-      if (version == _generation && mounted) setState(() => _error = _requestError(e));
+      if (version == _generation && mounted) {
+        setState(() => _error = _requestError(e));
+        // 采集仍在进行时不能停止轮询，否则页面一直停在采集中：按 3、6、12、24、30 秒退避重试
+        if (_pending) {
+          _schedulePoll(Duration(seconds: math.min(30, 3 << math.min(_pollFailures, 4))));
+          _pollFailures++;
+        }
+      }
     } finally {
       if (version == _generation && mounted) setState(() => _loading = false);
     }
+  }
+
+  /// 页面销毁后 _poll 已取消；回调里再检查一次 mounted
+  void _schedulePoll(Duration delay) {
+    _poll?.cancel();
+    _poll = Timer(delay, () {
+      _poll = null;
+      if (mounted) unawaited(_load());
+    });
   }
 
   /// admin:probeReturnRoute { uuid, city } → 采集任务，随后读取并轮询结果
@@ -312,8 +329,8 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
     final label = busy
         ? l10n.routeProbing
         : remaining > 0
-            ? l10n.routeRetryAfter(remaining)
-            : l10n.routeProbe;
+        ? l10n.routeRetryAfter(remaining)
+        : l10n.routeProbe;
     final enabled = !busy && remaining <= 0 && !(_detail == null && _loading);
     return Padding(
       // Clear of the section footer above it.
@@ -322,10 +339,14 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
         width: double.infinity,
         child: FilledButton(
           onPressed: enabled ? _probe : null,
-          child: Row(mainAxisSize: MainAxisSize.min, spacing: 8, children: [
-            if (busy) const ActivityIndicator(size: 16) else const GlyphIcon(AppGlyphs.nodeGroup, size: 18),
-            Text(label),
-          ]),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
+            children: [
+              if (busy) const ActivityIndicator(size: 16) else const GlyphIcon(AppGlyphs.nodeGroup, size: 18),
+              Text(label),
+            ],
+          ),
         ),
       ),
     );
@@ -340,30 +361,37 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
     return DecorationListItem(
       title: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 6, children: [
-          Row(spacing: 8, children: [
-            DecoratedBox(
-              decoration: ShapeDecoration(
-                color: tone.opacity15,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  side: BorderSide(color: tone.opacity30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 6,
+          children: [
+            Row(
+              spacing: 8,
+              children: [
+                DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: tone.opacity15,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                      side: BorderSide(color: tone.opacity30),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    child: Text(
+                      (classification?.label ?? '').isEmpty ? '—' : classification!.label,
+                      style: AppTextStyle.subheadline.of(context, emphasized: true).copyWith(color: tone),
+                    ),
+                  ),
                 ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: Text(
-                  (classification?.label ?? '').isEmpty ? '—' : classification!.label,
-                  style: AppTextStyle.subheadline.of(context, emphasized: true).copyWith(color: tone),
-                ),
-              ),
+                if ((classification?.grade ?? '').isNotEmpty) Text(classification!.grade, style: caption),
+              ],
             ),
-            if ((classification?.grade ?? '').isNotEmpty) Text(classification!.grade, style: caption),
-          ]),
-          if ((classification?.evidence ?? '').isNotEmpty) Text(classification!.evidence, style: caption),
-          if (route.changedFrom.isNotEmpty)
-            Text(l10n.routeChangedFrom(route.changedFrom), style: caption.copyWith(color: scheme.warning)),
-        ]),
+            if ((classification?.evidence ?? '').isNotEmpty) Text(classification!.evidence, style: caption),
+            if (route.changedFrom.isNotEmpty)
+              Text(l10n.routeChangedFrom(route.changedFrom), style: caption.copyWith(color: scheme.warning)),
+          ],
+        ),
       ),
     );
   }
@@ -405,48 +433,60 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
     final caption = AppTextStyle.footnote.of(context).copyWith(color: scheme.onSurfaceVariant);
     final city = snapshot.city.isEmpty ? _city : snapshot.city;
     return [
-      generateSection(items: [
-        DecorationListItem(
-          title: Text.rich(
-            TextSpan(children: [
-              TextSpan(text: _selected.isEmpty ? l10n.routeLatestValid : l10n.routeHistoryRecord),
-              TextSpan(text: ' · ${Format.dateTime(measured)}'),
-              if (stale) TextSpan(text: ' · ${l10n.routeStale}', style: TextStyle(color: scheme.warning)),
-            ]),
-            style: caption,
+      generateSection(
+        items: [
+          DecorationListItem(
+            title: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: _selected.isEmpty ? l10n.routeLatestValid : l10n.routeHistoryRecord),
+                  TextSpan(text: ' · ${Format.dateTime(measured)}'),
+                  if (stale)
+                    TextSpan(
+                      text: ' · ${l10n.routeStale}',
+                      style: TextStyle(color: scheme.warning),
+                    ),
+                ],
+              ),
+              style: caption,
+            ),
           ),
-        ),
-        if (history.isNotEmpty)
-          ListItem<String>.options(
-            title: Text(l10n.routeHistory),
-            options: ['', for (final entry in history) entry.id],
-            value: history.any((e) => e.id == _selected) ? _selected : '',
-            textBuilder: (id) {
-              if (id.isEmpty) return l10n.routeLatestValidResult;
-              final entry = history.firstWhere((e) => e.id == id);
-              return Format.dateTime(entry.finishedAt ?? entry.startedAt);
-            },
-            onChanged: _setSelected,
-          ),
-      ]),
+          if (history.isNotEmpty)
+            ListItem<String>.options(
+              title: Text(l10n.routeHistory),
+              options: ['', for (final entry in history) entry.id],
+              value: history.any((e) => e.id == _selected) ? _selected : '',
+              textBuilder: (id) {
+                if (id.isEmpty) return l10n.routeLatestValidResult;
+                final entry = history.firstWhere((e) => e.id == id);
+                return Format.dateTime(entry.finishedAt ?? entry.startedAt);
+              },
+              onChanged: _setSelected,
+            ),
+        ],
+      ),
       for (final route in snapshot.routes)
         detailSection(
           title: '${_carrierName(route.carrier)} · ${_cityName(city)}',
           trailing: Text(
             route.reached ? l10n.routeReached : l10n.routePartial,
-            style: AppTextStyle.footnote.of(context).copyWith(
-                  color: route.reached ? scheme.success : scheme.onSurfaceVariant,
-                ),
+            style: AppTextStyle.footnote
+                .of(context)
+                .copyWith(color: route.reached ? scheme.success : scheme.onSurfaceVariant),
           ),
           items: [
             _summary(route),
             ListItem(
               leading: const GlyphIcon(AppGlyphs.listAdd),
               title: Text(l10n.routeShowHops),
-              trailing: Row(mainAxisSize: MainAxisSize.min, spacing: 4, children: [
-                Text(l10n.routeResponses(route.responseCount)),
-                GlyphIcon(_expanded.contains(route.carrier) ? AppGlyphs.chevronUp : AppGlyphs.chevronDown),
-              ]),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 4,
+                children: [
+                  Text(l10n.routeResponses(route.responseCount)),
+                  GlyphIcon(_expanded.contains(route.carrier) ? AppGlyphs.chevronUp : AppGlyphs.chevronDown),
+                ],
+              ),
               onTap: () => setState(() {
                 if (!_expanded.remove(route.carrier)) _expanded.add(route.carrier);
               }),
@@ -463,18 +503,21 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
     final scheme = context.colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
-      child: Column(spacing: 8, children: [
-        GlyphIcon(AppGlyphs.nodeGroup, size: 40, color: scheme.onSurfaceVariant.opacity38),
-        Text(
-          _pending ? l10n.routeCollectingFirst : l10n.routeNoRecords,
-          style: AppTextStyle.subheadline.of(context).copyWith(color: scheme.onSurfaceVariant),
-        ),
-        Text(
-          l10n.routeEmptyHint,
-          textAlign: TextAlign.center,
-          style: AppTextStyle.caption1.of(context).copyWith(color: scheme.onSurfaceVariant),
-        ),
-      ]),
+      child: Column(
+        spacing: 8,
+        children: [
+          GlyphIcon(AppGlyphs.nodeGroup, size: 40, color: scheme.onSurfaceVariant.opacity38),
+          Text(
+            _pending ? l10n.routeCollectingFirst : l10n.routeNoRecords,
+            style: AppTextStyle.subheadline.of(context).copyWith(color: scheme.onSurfaceVariant),
+          ),
+          Text(
+            l10n.routeEmptyHint,
+            textAlign: TextAlign.center,
+            style: AppTextStyle.caption1.of(context).copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ],
+      ),
     );
   }
 
@@ -496,58 +539,69 @@ class _ReturnRoutePageState extends ConsumerState<ReturnRoutePage> {
           onPressed: _loading || _starting ? null : () => _load(),
         ),
       ],
-      body: SectionsView(children: [
-        detailSection(
-          title: l10n.routeLinesTitle,
-          caption: widget.node.displayName,
-          footer: l10n.routeLinesFooter,
-          items: [
-            DecorationListItem(
-              title: IgnorePointer(
-                ignoring: _starting,
-                child: SegmentedControl<String>(
-                  segments: [for (final c in _cities) (c, l10n.routeCityCarriers(_cityName(c)))],
-                  value: _city,
-                  onChanged: _setCity,
+      body: SectionsView(
+        children: [
+          detailSection(
+            title: l10n.routeLinesTitle,
+            caption: widget.node.displayName,
+            footer: l10n.routeLinesFooter,
+            items: [
+              DecorationListItem(
+                title: IgnorePointer(
+                  ignoring: _starting,
+                  child: SegmentedControl<String>(
+                    segments: [for (final c in _cities) (c, l10n.routeCityCarriers(_cityName(c)))],
+                    value: _city,
+                    onChanged: _setCity,
+                  ),
                 ),
               ),
+            ],
+          ),
+          if (isAdmin) _probeButton(),
+          if (_error != null) InlineNotice(message: _error!, padding: const EdgeInsets.only(top: 12)),
+          if (_pending)
+            generateSection(
+              items: [
+                DecorationListItem(
+                  leading: const ActivityIndicator(size: 18),
+                  title: Text(
+                    l10n.routePendingHint(_cityName(_city)),
+                    style: AppTextStyle.footnote.of(context).copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            )
+          else if (latest != null && latest.state == 'failed')
+            generateSection(
+              items: [
+                DecorationListItem(
+                  leading: GlyphIcon(AppGlyphs.warning, color: scheme.warning),
+                  title: Text(
+                    _failure(latest.error),
+                    style: AppTextStyle.footnote.of(context).copyWith(color: scheme.warning),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-        if (isAdmin) _probeButton(),
-        if (_error != null) InlineNotice(message: _error!, padding: const EdgeInsets.only(top: 12)),
-        if (_pending)
-          generateSection(items: [
-            DecorationListItem(
-              leading: const ActivityIndicator(size: 18),
-              title: Text(
-                l10n.routePendingHint(_cityName(_city)),
-                style: AppTextStyle.footnote.of(context).copyWith(color: scheme.onSurfaceVariant),
-              ),
-            ),
-          ])
-        else if (latest != null && latest.state == 'failed')
-          generateSection(items: [
-            DecorationListItem(
-              leading: GlyphIcon(AppGlyphs.warning, color: scheme.warning),
-              title: Text(_failure(latest.error), style: AppTextStyle.footnote.of(context).copyWith(color: scheme.warning)),
-            ),
-          ]),
-        if (snapshot != null)
-          ..._snapshotSections(snapshot)
-        else if (_loading && detail == null)
-          generateSection(items: [
-            DecorationListItem(
-              leading: const ActivityIndicator(size: 18),
-              title: Text(
-                l10n.routeLoadingRecords,
-                style: AppTextStyle.footnote.of(context).copyWith(color: scheme.onSurfaceVariant),
-              ),
-            ),
-          ])
-        else if (!_loading && _error == null)
-          _emptyState(),
-      ]),
+          if (snapshot != null)
+            ..._snapshotSections(snapshot)
+          else if (_loading && detail == null)
+            generateSection(
+              items: [
+                DecorationListItem(
+                  leading: const ActivityIndicator(size: 18),
+                  title: Text(
+                    l10n.routeLoadingRecords,
+                    style: AppTextStyle.footnote.of(context).copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            )
+          else if (!_loading && _error == null)
+            _emptyState(),
+        ],
+      ),
     );
   }
 }

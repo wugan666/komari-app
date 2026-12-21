@@ -471,5 +471,20 @@
     "zh": "已保存",
     "zh_Hant": "已儲存",
     "en": "Saved"
+  },
+  "filesSavedTo": {
+    "zh": "已保存到 {path}",
+    "zh_Hant": "已儲存到 {path}",
+    "en": "Saved to {path}",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "filesSaveTo": {
+    "zh": "选择保存位置",
+    "zh_Hant": "選擇儲存位置",
+    "en": "Choose where to save"
   }
 }

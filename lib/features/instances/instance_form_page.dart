@@ -37,6 +37,8 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
   bool _needsOtp = false;
   bool _working = false;
   String? _error;
+  bool _saved = false;
+  late final InstancesNotifier _instances = ref.read(instancesProvider.notifier);
 
   Instance? get _existing => widget.instance;
 
@@ -88,6 +90,8 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
     for (final c in [_url, _name, _username, _password, _apiKey, _otp]) {
       c.dispose();
     }
+    // Backed out of signing in again: the next lapse may ask again later.
+    if (widget.relogin && !_saved) scheduleMicrotask(_instances.dismissRelogin);
     super.dispose();
   }
 
@@ -105,6 +109,9 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
     });
     try {
       final existing = _existing;
+      // Stored secrets go only to the panel they were made for, not to a new
+      // address typed over the old one.
+      final samePanel = existing != null && KomariClient.normalizeBaseUrl(existing.baseUrl) == base;
       var instance = existing ?? Instance(id: Instance.newId(), name: '', baseUrl: base.toString(), authMode: _mode);
       if (!widget.relogin) {
         instance = instance.copyWith(name: _name.text.trim(), baseUrl: base.toString(), authMode: _mode);
@@ -117,8 +124,8 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
         case AuthMode.password:
           final secret = _password.text.isNotEmpty
               ? _password.text
-              : (existing == null ? '' : notifier.passwordOf(existing.id) ?? '');
-          final oldToken = existing == null ? null : notifier.credentialOf(existing.id);
+              : (samePanel ? notifier.passwordOf(existing.id) ?? '' : '');
+          final oldToken = samePanel ? notifier.credentialOf(existing.id) : null;
           if (secret.isEmpty &&
               existing != null &&
               existing.authMode == AuthMode.password &&
@@ -128,7 +135,10 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
             credential = oldToken;
           } else {
             if (instance.username.isEmpty || secret.isEmpty) {
-              throw KomariException(KomariErrorKind.http, l10n.requiredField);
+              throw KomariException(
+                KomariErrorKind.http,
+                existing != null && !samePanel ? l10n.instanceNewUrlSecret : l10n.requiredField,
+              );
             }
             credential = await KomariClient.login(
               baseUri: base,
@@ -141,8 +151,13 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
         case AuthMode.apiKey:
           credential = _apiKey.text.trim().isNotEmpty
               ? _apiKey.text.trim()
-              : (existing == null ? null : notifier.credentialOf(existing.id));
-          if (credential == null || credential.isEmpty) throw KomariException(KomariErrorKind.http, l10n.requiredField);
+              : (samePanel ? notifier.credentialOf(existing.id) : null);
+          if (credential == null || credential.isEmpty) {
+            throw KomariException(
+              KomariErrorKind.http,
+              existing != null && !samePanel ? l10n.instanceNewUrlSecret : l10n.requiredField,
+            );
+          }
         case AuthMode.guest:
           credential = null;
       }
@@ -157,6 +172,7 @@ class _InstanceFormPageState extends ConsumerState<InstanceFormPage> {
         instance = instance.copyWith(name: (siteName ?? '').isNotEmpty ? siteName : instance.displayHost);
       }
       await notifier.save(instance, credential: credential, password: savedPassword);
+      _saved = true;
       if (instance.isAdmin) unawaited(PushService.onAdminSignedIn(instance, client));
       if (mounted && !widget.onboarding) Navigator.of(context).maybePop();
     } on KomariException catch (e) {

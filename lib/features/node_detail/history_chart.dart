@@ -10,24 +10,23 @@ import '../../models/metrics.dart';
 
 /// One line of a [HistoryChart].
 class HistorySeries {
-  const HistorySeries({
-    required this.label,
-    required this.color,
-    required this.points,
-  });
+  const HistorySeries({required this.label, required this.color, required this.points, this.id});
 
   final String label;
   final Color color;
   final List<MetricPoint> points;
+
+  /// Tells lines with the same [label] apart, such as two ping tasks.
+  final String? id;
+
+  String get key => id ?? label;
 }
 
 /// The least round number at or above [value]: 1, 2, 2.5 or 5 by a power of
 /// ten, so the top line of a chart reads plainly.
 double niceCeil(double value) {
   if (!value.isFinite || value <= 0) return 1;
-  final magnitude = math
-      .pow(10, (math.log(value) / math.ln10).floor())
-      .toDouble();
+  final magnitude = math.pow(10, (math.log(value) / math.ln10).floor()).toDouble();
   final fraction = value / magnitude;
   final nice = fraction <= 1
       ? 1.0
@@ -44,13 +43,7 @@ double niceCeil(double value) {
 /// Several series laid on one grid of [length] instants from [start] to
 /// [end], so lines that report at their own pace still share the time axis.
 class _Grid {
-  const _Grid({
-    required this.start,
-    required this.end,
-    required this.raw,
-    required this.values,
-    required this.top,
-  });
+  const _Grid({required this.start, required this.end, required this.raw, required this.values, required this.top});
 
   final DateTime start;
   final DateTime end;
@@ -71,8 +64,7 @@ class _Grid {
       for (final line in series)
         [
           for (final point in line.points)
-            if (point.value case final value? when value.isFinite)
-              (point.time.millisecondsSinceEpoch, value),
+            if (point.value case final value? when value.isFinite) (point.time.millisecondsSinceEpoch, value),
         ],
     ];
     if (lists.isEmpty || lists.every((list) => list.isEmpty)) return null;
@@ -101,10 +93,7 @@ class _Grid {
         sums[index] += value;
         counts[index]++;
       }
-      final bins = [
-        for (var i = 0; i < length; i++)
-          counts[i] == 0 ? null : sums[i] / counts[i],
-      ];
+      final bins = [for (var i = 0; i < length; i++) counts[i] == 0 ? null : sums[i] / counts[i]];
       final line = _bridged(bins);
       for (final value in line) {
         top = math.max(top, value);
@@ -154,16 +143,8 @@ class _Grid {
 /// A line of prism's chart that redraws its whole window with each set of
 /// data, scaled to [scale] so the lines laid over it share an axis.
 class _HistoryLine extends LineChart {
-  _HistoryLine({
-    super.key,
-    required super.values,
-    required super.color,
-    required double scale,
-  }) : super.monotone(
-         revision: 0,
-         capacity: math.max(2, values.length),
-         minScale: scale,
-       );
+  _HistoryLine({super.key, required super.values, required super.color, required double scale})
+    : super.monotone(revision: 0, capacity: math.max(2, values.length), minScale: scale);
 
   @override
   int? appendedSince(_HistoryLine previous) => null;
@@ -172,14 +153,10 @@ class _HistoryLine extends LineChart {
 /// History over time: prism line charts laid over one another on a shared
 /// scale, with the scale's top and middle, the span's ends, a legend for
 /// more than one line, and a readout where a finger or the pointer rests.
+/// A tap on a legend entry hides or shows its line, a long press shows it
+/// alone; one line always stays.
 class HistoryChart extends StatefulWidget {
-  const HistoryChart({
-    super.key,
-    required this.series,
-    required this.format,
-    this.yMax,
-    this.height = 150,
-  });
+  const HistoryChart({super.key, required this.series, required this.format, this.yMax, this.height = 150});
 
   final List<HistorySeries> series;
   final String Function(double value) format;
@@ -195,30 +172,106 @@ class HistoryChart extends StatefulWidget {
 
 class _HistoryChartState extends State<HistoryChart> {
   int? _scrub;
+  final _hidden = <String>{};
+
+  // The grid of the lines shown, kept while neither they nor the data change,
+  // so the readout following a finger doesn't regrid every frame.
+  _Grid? _grid;
+  List<HistorySeries>? _gridSeries;
+  int _gridRevision = -1;
+  int _revision = 0;
 
   void _scrubTo(int? index) {
     if (index != _scrub) setState(() => _scrub = index);
   }
 
+  bool _isShown(HistorySeries line) => !_hidden.contains(line.key);
+
+  void _toggle(HistorySeries line) {
+    final key = line.key;
+    if (!_hidden.contains(key) && widget.series.where(_isShown).length <= 1) return;
+    setState(() {
+      if (!_hidden.remove(key)) _hidden.add(key);
+      _revision++;
+    });
+  }
+
+  /// Shows [line] alone, or every line again when it already is.
+  void _solo(HistorySeries line) {
+    final others = [
+      for (final other in widget.series)
+        if (other.key != line.key) other.key,
+    ];
+    final alone = _isShown(line) && others.every(_hidden.contains);
+    setState(() {
+      _hidden.clear();
+      if (!alone) _hidden.addAll(others);
+      _revision++;
+    });
+  }
+
+  _Grid? _gridOf(List<HistorySeries> shown) {
+    if (!identical(_gridSeries, widget.series) || _gridRevision != _revision) {
+      _grid = _Grid.of(shown);
+      _gridSeries = widget.series;
+      _gridRevision = _revision;
+    }
+    return _grid;
+  }
+
   @override
   Widget build(BuildContext context) {
     final label = DashboardText.label(context);
-    final grid = _Grid.of(widget.series);
+    var lines = [
+      for (final (index, line) in widget.series.indexed)
+        if (_isShown(line)) (index, line),
+    ];
+    // Lines that went away can leave every one still here hidden.
+    if (lines.isEmpty) lines = [...widget.series.indexed];
+    final legend = widget.series.length > 1
+        ? Wrap(
+            spacing: 12,
+            runSpacing: 4,
+            children: [
+              for (final line in widget.series)
+                _LegendEntry(
+                  series: line,
+                  hidden: !lines.any((shown) => shown.$2.key == line.key),
+                  style: label,
+                  onTap: () => _toggle(line),
+                  onLongPress: () => _solo(line),
+                ),
+            ],
+          )
+        : null;
+    final grid = _gridOf([for (final (_, line) in lines) line]);
     if (grid == null) {
-      return SizedBox(
-        height: widget.height * 0.6,
-        child: Center(child: Text(context.l10n.detailNoData, style: label)),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: 6,
+        children: [
+          ?legend,
+          SizedBox(
+            height: widget.height * 0.6,
+            child: Center(child: Text(context.l10n.detailNoData, style: label)),
+          ),
+        ],
       );
     }
     final yMax = widget.yMax;
-    final scale = yMax != null && yMax > 0 && yMax >= grid.top
-        ? yMax
-        : niceCeil(grid.top);
+    final scale = yMax != null && yMax > 0 && yMax >= grid.top ? yMax : niceCeil(grid.top);
     final colors = DashboardColors.of(context);
     final span = grid.end.difference(grid.start);
-    final axis = span.inHours > 36 ? DateFormat('MM-dd') : DateFormat.Hm();
+    final axis = span.inDays > 300
+        ? DateFormat('yyyy-MM-dd')
+        : span.inHours > 36
+        ? DateFormat('MM-dd')
+        : DateFormat.Hm();
     final readout = span.inHours > 36
         ? DateFormat('MM-dd HH:mm')
+        : span.inMinutes <= 60
+        ? DateFormat.Hms()
         : DateFormat.Hm();
     final height = widget.height;
     // A reload can leave fewer points than the readout was resting on.
@@ -231,49 +284,21 @@ class _HistoryChartState extends State<HistoryChart> {
       mainAxisSize: MainAxisSize.min,
       spacing: 6,
       children: [
-        if (widget.series.length > 1)
-          Wrap(
-            spacing: 12,
-            runSpacing: 4,
-            children: [
-              for (final line in widget.series)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 5,
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: ShapeDecoration(
-                        color: line.color,
-                        shape: AppShape.circle,
-                      ),
-                    ),
-                    Text(line.label, style: label),
-                  ],
-                ),
-            ],
-          ),
+        ?legend,
         SizedBox(
           height: height,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
-              int indexAt(double dx) =>
-                  (dx / math.max(1, width) * (grid.length - 1)).round().clamp(
-                    0,
-                    grid.length - 1,
-                  );
+              int indexAt(double dx) => (dx / math.max(1, width) * (grid.length - 1)).round().clamp(0, grid.length - 1);
               final x = scrub == null ? 0.0 : scrub / (grid.length - 1) * width;
               return MouseRegion(
                 onHover: (event) => _scrubTo(indexAt(event.localPosition.dx)),
                 onExit: (_) => _scrubTo(null),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onHorizontalDragStart: (details) =>
-                      _scrubTo(indexAt(details.localPosition.dx)),
-                  onHorizontalDragUpdate: (details) =>
-                      _scrubTo(indexAt(details.localPosition.dx)),
+                  onHorizontalDragStart: (details) => _scrubTo(indexAt(details.localPosition.dx)),
+                  onHorizontalDragUpdate: (details) => _scrubTo(indexAt(details.localPosition.dx)),
                   onHorizontalDragEnd: (_) => _scrubTo(null),
                   onHorizontalDragCancel: () => _scrubTo(null),
                   onTapUp: (details) {
@@ -284,24 +309,18 @@ class _HistoryChartState extends State<HistoryChart> {
                     clipBehavior: Clip.none,
                     children: [
                       Positioned.fill(
-                        child: CustomPaint(
-                          painter: _GridPainter(color: colors.track),
-                        ),
+                        child: CustomPaint(painter: _GridPainter(color: colors.track)),
                       ),
-                      for (var i = 0; i < widget.series.length; i++)
+                      for (final (row, (index, line)) in lines.indexed)
                         Positioned.fill(
                           child: _HistoryLine(
-                            key: ValueKey(i),
-                            values: grid.values[i],
-                            color: widget.series[i].color,
+                            key: ValueKey(index),
+                            values: grid.values[row],
+                            color: line.color,
                             scale: scale,
                           ),
                         ),
-                      PositionedDirectional(
-                        start: 0,
-                        top: 4,
-                        child: Text(widget.format(scale), style: label),
-                      ),
+                      PositionedDirectional(start: 0, top: 4, child: Text(widget.format(scale), style: label)),
                       PositionedDirectional(
                         start: 0,
                         top: height / 2 + 3,
@@ -311,10 +330,7 @@ class _HistoryChartState extends State<HistoryChart> {
                         Positioned.fill(
                           child: IgnorePointer(
                             child: CustomPaint(
-                              painter: _ScrubPainter(
-                                x: x,
-                                color: context.colorScheme.onSurfaceVariant,
-                              ),
+                              painter: _ScrubPainter(x: x, color: context.colorScheme.onSurfaceVariant),
                             ),
                           ),
                         ),
@@ -324,16 +340,12 @@ class _HistoryChartState extends State<HistoryChart> {
                           right: x > width / 2 ? width - x + 8 : null,
                           child: IgnorePointer(
                             child: _Readout(
-                              time: readout.format(
-                                grid.start.add(
-                                  span * (scrub / (grid.length - 1)),
-                                ),
-                              ),
+                              time: readout.format(grid.start.add(span * (scrub / (grid.length - 1)))),
                               rows: [
-                                for (var i = 0; i < widget.series.length; i++)
+                                for (final (row, (_, line)) in lines.indexed)
                                   (
-                                    widget.series[i],
-                                    switch (grid.raw[i][scrub]) {
+                                    line,
+                                    switch (grid.raw[row][scrub]) {
                                       final value? => widget.format(value),
                                       null => '–',
                                     },
@@ -363,12 +375,65 @@ class _HistoryChartState extends State<HistoryChart> {
   }
 }
 
-class _Readout extends StatelessWidget {
-  const _Readout({
-    required this.time,
-    required this.rows,
-    required this.legend,
+/// A legend entry that hides or shows its line, dimmed and struck through
+/// while hidden.
+class _LegendEntry extends StatelessWidget {
+  const _LegendEntry({
+    required this.series,
+    required this.hidden,
+    required this.style,
+    required this.onTap,
+    required this.onLongPress,
   });
+
+  final HistorySeries series;
+  final bool hidden;
+  final TextStyle style;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      toggled: !hidden,
+      label: series.label,
+      excludeSemantics: true,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Opacity(
+              opacity: hidden ? 0.45 : 1,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 5,
+                children: [
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: ShapeDecoration(
+                      color: hidden ? null : series.color,
+                      shape: AppShape.circle.copyWith(side: BorderSide(color: series.color, width: 1.5)),
+                    ),
+                  ),
+                  Text(series.label, style: hidden ? style.copyWith(decoration: TextDecoration.lineThrough) : style),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Readout extends StatelessWidget {
+  const _Readout({required this.time, required this.rows, required this.legend});
 
   final String time;
   final List<(HistorySeries, String)> rows;
@@ -400,10 +465,7 @@ class _Readout extends StatelessWidget {
                 Container(
                   width: 7,
                   height: 7,
-                  decoration: ShapeDecoration(
-                    color: series.color,
-                    shape: AppShape.circle,
-                  ),
+                  decoration: ShapeDecoration(color: series.color, shape: AppShape.circle),
                 ),
                 if (legend) Text(series.label, style: label),
                 Text(text, style: value),
@@ -456,6 +518,5 @@ class _ScrubPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ScrubPainter oldDelegate) =>
-      oldDelegate.x != x || oldDelegate.color != color;
+  bool shouldRepaint(_ScrubPainter oldDelegate) => oldDelegate.x != x || oldDelegate.color != color;
 }

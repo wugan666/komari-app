@@ -160,6 +160,8 @@ enum WidgetSync {
 
   static func sync(_ args: [String: Any]) {
     let defaults = UserDefaults(suiteName: appGroup) ?? .standard
+    let previous = defaults.data(forKey: "instances.v1")
+      .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [[String: Any]] } ?? []
     let instances = (args["instances"] as? [[String: Any]]) ?? []
     let list: [[String: Any]] = instances.compactMap { item in
       guard let id = item["id"] as? String, UUID(uuidString: id) != nil else { return nil }
@@ -181,6 +183,12 @@ enum WidgetSync {
     for item in list {
       guard let id = item["id"] as? String else { continue }
       setKeychain(credentials[id] as? String, account: "\(id).credential")
+    }
+    // A deleted panel's credential leaves the shared keychain too.
+    let current = Set(list.compactMap { $0["id"] as? String })
+    for item in previous {
+      guard let id = item["id"] as? String, !current.contains(id) else { continue }
+      setKeychain(nil, account: "\(id).credential")
     }
     WidgetCenter.shared.reloadAllTimelines()
   }

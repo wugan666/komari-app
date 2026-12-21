@@ -6,9 +6,12 @@ import '../../flclash/dashboard/dashboard.dart';
 import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../models/node.dart';
+import '../../native/widget_summary.dart';
+import '../../state/instances.dart';
 import '../../state/nodes.dart';
 import '../../state/providers.dart';
 import '../../util/format.dart';
+import '../../widgets/stale_banner.dart';
 import '../../widgets/status.dart';
 import '../node_detail/node_detail_page.dart';
 import 'node_list_model.dart';
@@ -43,15 +46,18 @@ class _NodesPageState extends ConsumerState<NodesPage> {
   late NodeIconStyle _icon;
   late bool _hideOffline;
 
-  /// Whether the group came from the overview, and so is not kept.
+  /// Opened from the overview on a filter of its own: the list's saved
+  /// group and "hide offline" would contradict it (no offline nodes on the
+  /// Offline card's list), and a group picked here is not kept.
   late bool _groupGiven;
+  late final String? _instanceId = ref.read(instancesProvider).selectedId;
 
   @override
   void initState() {
     super.initState();
     final prefs = ref.read(prefsProvider);
-    _groupGiven = widget.group != null;
-    _group = widget.group ?? NodeListPrefs.group(prefs);
+    _groupGiven = widget.group != null || widget.region != null || widget.status != null;
+    _group = widget.group ?? (_groupGiven ? null : NodeListPrefs.group(prefs, _instanceId));
     _region = widget.region;
     _status = widget.status;
     _sort = NodeListPrefs.sort(prefs);
@@ -60,7 +66,7 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     _density = NodeListPrefs.density(prefs);
     _size = NodeListPrefs.size(prefs);
     _icon = NodeListPrefs.icon(prefs);
-    _hideOffline = NodeListPrefs.hideOffline(prefs);
+    _hideOffline = !_groupGiven && NodeListPrefs.hideOffline(prefs);
   }
 
   @override
@@ -75,8 +81,7 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     super.dispose();
   }
 
-  String _groupLabel(String group) =>
-      group == NodeFilters.ungrouped ? context.l10n.nodesUngrouped : group;
+  String _groupLabel(String group) => group == NodeFilters.ungrouped ? context.l10n.nodesUngrouped : group;
 
   String _statusLabel(NodeStatusFilter status) {
     final l10n = context.l10n;
@@ -101,11 +106,7 @@ class _NodesPageState extends ConsumerState<NodesPage> {
           onDeleted: () => _update(() => _region = null),
         ),
       if (status != null)
-        ScaffoldKeyword(
-          key: 'status',
-          label: _statusLabel(status),
-          onDeleted: () => _update(() => _status = null),
-        ),
+        ScaffoldKeyword(key: 'status', label: _statusLabel(status), onDeleted: () => _update(() => _status = null)),
     ];
   }
 
@@ -116,7 +117,7 @@ class _NodesPageState extends ConsumerState<NodesPage> {
 
   void _setGroup(String? group) {
     _update(() => _group = group);
-    if (!_groupGiven) NodeListPrefs.setGroup(ref.read(prefsProvider), group);
+    if (!_groupGiven) NodeListPrefs.setGroup(ref.read(prefsProvider), _instanceId, group);
   }
 
   void _setSort(NodeSort sort) {
@@ -172,11 +173,7 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     section: section,
     subItems: [
       for (final option in options)
-        PopupMenuItem(
-          label: textOf(option),
-          checked: option == value,
-          onPressed: () => onSelected(option),
-        ),
+        PopupMenuItem(label: textOf(option), checked: option == value, onPressed: () => onSelected(option)),
     ],
   );
 
@@ -290,9 +287,19 @@ class _NodesPageState extends ConsumerState<NodesPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final state = ref.watch(nodesProvider);
+    listenWidgetSummary(ref);
+    // A kept group the panel no longer has (renamed, emptied) filters as none.
+    var group = _group;
+    if (group != null && state.nodes.isNotEmpty) {
+      final exists = group == NodeFilters.ungrouped
+          ? state.nodes.any((n) => n.group.isEmpty)
+          : state.groups.contains(group);
+      if (!exists) group = null;
+    }
+    final filtered = group != null || _region != null || _status != null || _hideOffline;
     final query = NodeQuery(
       search: _search,
-      group: _group,
+      group: group,
       region: _region,
       status: _status,
       sort: _sort,
@@ -304,15 +311,24 @@ class _NodesPageState extends ConsumerState<NodesPage> {
     if (state.nodes.isEmpty && state.loading) {
       body = const LoadingView();
     } else if (state.nodes.isEmpty && state.error != null) {
-      body = ErrorView(
-        error: state.error!,
-        onRetry: () =>
-            ref.read(nodesProvider.notifier).refresh(forceNodes: true),
-      );
+      body = ErrorView(error: state.error!, onRetry: () => ref.read(nodesProvider.notifier).refresh(forceNodes: true));
     } else if (state.nodes.isEmpty) {
       body = EmptyView(label: l10n.nodesEmpty);
     } else if (nodes.isEmpty) {
-      body = EmptyView(label: l10n.nodesNoMatch);
+      body = EmptyView(
+        label: l10n.nodesNoMatch,
+        action: filtered
+            ? FilledButton(
+                onPressed: () => _update(() {
+                  _group = null;
+                  _region = null;
+                  _status = null;
+                  _hideOffline = false;
+                }),
+                child: Text(l10n.nodesClearFilters),
+              )
+            : null,
+      );
     } else {
       body = _NodeCollection(
         nodes: nodes,
@@ -321,16 +337,14 @@ class _NodesPageState extends ConsumerState<NodesPage> {
         density: _density,
         size: _size,
         icon: _icon,
-        group: _group,
+        group: group,
         groupLabel: _groupLabel,
         onGroup: _setGroup,
       );
     }
     return Scaffold(
       title: l10n.navNodes,
-      searchState: AppBarSearchState(
-        onSearch: (value) => setState(() => _search = value),
-      ),
+      searchState: AppBarSearchState(onSearch: (value) => setState(() => _search = value)),
       keywords: _keywords,
       menuItems: _menu(state),
       body: body,
@@ -370,10 +384,7 @@ class _NodeCollection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final groups = [
-      ...state.groups,
-      if (state.nodes.any((node) => node.group.isEmpty)) NodeFilters.ungrouped,
-    ];
+    final groups = [...state.groups, if (state.nodes.any((node) => node.group.isEmpty)) NodeFilters.ungrouped];
     // A lone "ungrouped" chip filters nothing, so chips need a real group.
     final showGroups = state.groups.isNotEmpty;
     return LayoutBuilder(
@@ -409,9 +420,7 @@ class _NodeCollection extends StatelessWidget {
           columns--;
         }
         final cell = cellOf(columns);
-        final rowGap = layout == NodeLayout.compact
-            ? (gap * 0.6).roundToDouble()
-            : gap;
+        final rowGap = layout == NodeLayout.compact ? (gap * 0.6).roundToDouble() : gap;
         final rows = (nodes.length / columns).ceil();
         final wide = layout == NodeLayout.list && cell >= 600;
         final narrow = layout == NodeLayout.grid && cell < _ringCardWidth;
@@ -423,41 +432,32 @@ class _NodeCollection extends StatelessWidget {
             controller: sheetScrollController(context),
             slivers: [
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  side,
-                  context.contentTopPadding,
-                  side,
-                  16 + context.bottomInset,
-                ),
+                padding: EdgeInsets.fromLTRB(side, context.contentTopPadding, side, 16 + context.bottomInset),
                 sliver: SliverList.separated(
                   itemCount: rows + header,
-                  separatorBuilder: (context, index) =>
-                      SizedBox(height: index < header ? gap : rowGap),
+                  separatorBuilder: (context, index) => SizedBox(height: index < header ? gap : rowGap),
                   itemBuilder: (context, index) {
                     if (index == 0) {
-                      return _Summary(nodes: nodes, state: state);
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const StaleBanner(padding: EdgeInsets.only(bottom: 8)),
+                          _Summary(nodes: nodes, state: state),
+                        ],
+                      );
                     }
                     if (index == 1 && showGroups) {
-                      return _GroupChips(
-                        groups: groups,
-                        selected: group,
-                        label: groupLabel,
-                        onSelected: onGroup,
-                      );
+                      return _GroupChips(groups: groups, selected: group, label: groupLabel, onSelected: onGroup);
                     }
                     final row = index - header;
                     final start = row * columns;
                     final cards = Row(
-                      crossAxisAlignment: columns > 1
-                          ? CrossAxisAlignment.stretch
-                          : CrossAxisAlignment.start,
+                      crossAxisAlignment: columns > 1 ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
                       spacing: gap,
                       children: [
                         for (var i = start; i < start + columns; i++)
                           Expanded(
-                            child: i < nodes.length
-                                ? _card(context, nodes[i], wide, narrow)
-                                : const SizedBox.shrink(),
+                            child: i < nodes.length ? _card(context, nodes[i], wide, narrow) : const SizedBox.shrink(),
                           ),
                       ],
                     );
@@ -479,35 +479,16 @@ class _NodeCollection extends StatelessWidget {
     final status = state.statusOf(node.uuid);
     void open() => pushPage(context, NodeDetailPage(uuid: node.uuid));
     return switch (layout) {
-      NodeLayout.grid => NodeGridCard(
-        node: node,
-        status: status,
-        narrow: narrow,
-        onTap: open,
-      ),
-      NodeLayout.compact => NodeCompactRow(
-        node: node,
-        status: status,
-        onTap: open,
-      ),
-      NodeLayout.list => NodeCard(
-        node: node,
-        status: status,
-        wide: wide,
-        onTap: open,
-      ),
+      NodeLayout.grid => NodeGridCard(node: node, status: status, narrow: narrow, onTap: open),
+      NodeLayout.compact => NodeCompactRow(node: node, status: status, onTap: open),
+      NodeLayout.list => NodeCard(node: node, status: status, wide: wide, onTap: open),
     };
   }
 }
 
 /// "All" and each group, as the Komari page lists them; one tap filters.
 class _GroupChips extends StatelessWidget {
-  const _GroupChips({
-    required this.groups,
-    required this.selected,
-    required this.label,
-    required this.onSelected,
-  });
+  const _GroupChips({required this.groups, required this.selected, required this.label, required this.onSelected});
 
   final List<String> groups;
   final String? selected;
@@ -524,11 +505,7 @@ class _GroupChips extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: [
-          Chip(
-            label: context.l10n.nodesAllGroups,
-            selected: selected == null,
-            onPressed: () => onSelected(null),
-          ),
+          Chip(label: context.l10n.nodesAllGroups, selected: selected == null, onPressed: () => onSelected(null)),
           for (final group in groups)
             Chip(
               label: label(group),
@@ -566,17 +543,9 @@ class _Summary extends StatelessWidget {
                   .copyWith(color: context.colorScheme.onSurfaceVariant),
             ),
           ),
-          DashboardChip(
-            label: [online, l10n.online].join(' '),
-            tone: DashboardChipTone.ok,
-            dot: true,
-          ),
+          DashboardChip(label: [online, l10n.online].join(' '), tone: DashboardChipTone.ok, dot: true),
           if (offline > 0)
-            DashboardChip(
-              label: [offline, l10n.offline].join(' '),
-              tone: DashboardChipTone.error,
-              dot: true,
-            ),
+            DashboardChip(label: [offline, l10n.offline].join(' '), tone: DashboardChipTone.error, dot: true),
         ],
       ),
     );
@@ -610,9 +579,7 @@ class _NodeTitle extends StatelessWidget {
             node.displayName,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: compact
-                ? AppTextStyle.subheadline.of(context, emphasized: true)
-                : AppTextStyle.headline.of(context),
+            style: compact ? AppTextStyle.subheadline.of(context, emphasized: true) : AppTextStyle.headline.of(context),
           ),
         ),
       ],
@@ -634,10 +601,7 @@ class _NodeTitle extends StatelessWidget {
                     Text(
                       online || status == null
                           ? (system.isEmpty ? ' ' : system)
-                          : [
-                              context.l10n.offline,
-                              shortTime(status?.time ?? node.lastSeenAt),
-                            ].join(' · '),
+                          : [context.l10n.offline, shortTime(status?.time ?? node.lastSeenAt)].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: DashboardText.label(context),
@@ -660,13 +624,7 @@ double _spacingOf(NodeCardSize size) => switch (size) {
 /// the usage beside the title when [wide]. Compact keeps the title and the
 /// usage; loose adds load, processes and connections.
 class NodeCard extends StatelessWidget {
-  const NodeCard({
-    super.key,
-    required this.node,
-    required this.status,
-    this.wide = false,
-    this.onTap,
-  });
+  const NodeCard({super.key, required this.node, required this.status, this.wide = false, this.onTap});
 
   final Node node;
   final NodeStatus? status;
@@ -716,10 +674,7 @@ class NodeCard extends StatelessWidget {
             spacing: spacing,
             children: [
               title,
-              Row(
-                spacing: 12,
-                children: [for (final row in usage) Expanded(child: row)],
-              ),
+              Row(spacing: 12, children: [for (final row in usage) Expanded(child: row)]),
             ],
           );
     return DashboardCard(
@@ -747,8 +702,7 @@ class NodeCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: spacing,
                 children: [
-                  if (size == NodeCardSize.loose)
-                    NodeDetailsLine(status: status),
+                  if (size == NodeCardSize.loose) NodeDetailsLine(status: status),
                   Row(
                     spacing: 10,
                     children: [
@@ -777,13 +731,7 @@ class NodeCard extends StatelessWidget {
 /// card is [narrow]). Compact keeps the title and the usage; loose has
 /// larger rings and adds load, processes and connections.
 class NodeGridCard extends StatelessWidget {
-  const NodeGridCard({
-    super.key,
-    required this.node,
-    required this.status,
-    this.narrow = false,
-    this.onTap,
-  });
+  const NodeGridCard({super.key, required this.node, required this.status, this.narrow = false, this.onTap});
 
   final Node node;
   final NodeStatus? status;
@@ -800,20 +748,11 @@ class NodeGridCard extends StatelessWidget {
     final online = status?.online ?? false;
     final tags = NodeTag.of(node);
     final spacing = _spacingOf(size);
-    double of(double Function(NodeStatus status) read) =>
-        online ? read(status!) : 0;
+    double of(double Function(NodeStatus status) read) => online ? read(status!) : 0;
     final usage = [
       (l10n.nodesCpu, of((s) => s.cpuFraction), Format.percent(status?.cpu)),
-      (
-        l10n.nodesMemory,
-        of((s) => s.ramFraction),
-        Format.ratio(status?.ramFraction),
-      ),
-      (
-        l10n.nodesDisk,
-        of((s) => s.diskFraction),
-        Format.ratio(status?.diskFraction),
-      ),
+      (l10n.nodesMemory, of((s) => s.ramFraction), Format.ratio(status?.ramFraction)),
+      (l10n.nodesDisk, of((s) => s.diskFraction), Format.ratio(status?.diskFraction)),
     ];
     final ring = switch (size) {
       NodeCardSize.compact => 42.0,
@@ -851,12 +790,7 @@ class NodeGridCard extends StatelessWidget {
                     spacing: 6,
                     children: [
                       for (final (label, value, text) in usage)
-                        UsageRow(
-                          label: label,
-                          value: value,
-                          detail: online ? text : '–',
-                          stacked: true,
-                        ),
+                        UsageRow(label: label, value: value, detail: online ? text : '–', stacked: true),
                     ],
                   )
                 else
@@ -865,11 +799,7 @@ class NodeGridCard extends StatelessWidget {
                     children: [
                       for (final (label, value, _) in usage)
                         Flexible(
-                          child: UsageRing(
-                            value: value,
-                            label: label,
-                            size: ring,
-                          ),
+                          child: UsageRing(value: value, label: label, size: ring),
                         ),
                     ],
                   ),
@@ -881,8 +811,7 @@ class NodeGridCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: spacing,
                 children: [
-                  if (size == NodeCardSize.loose)
-                    NodeDetailsLine(status: status),
+                  if (size == NodeCardSize.loose) NodeDetailsLine(status: status),
                   NodeFooter(node: node, status: status),
                   NodeTagLine(tags: tags),
                 ],

@@ -30,7 +30,31 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
   void initState() {
     super.initState();
     _hosts = SshKnownHostsStore(ref.read(prefsProvider));
-    unawaited(_keys.load());
+    unawaited(_reload());
+  }
+
+  /// 读取失败的原因由 _keys.loadError 显示在列表里
+  Future<void> _reload() async {
+    try {
+      await _keys.load();
+    } catch (_) {}
+  }
+
+  /// 钥匙串不可用时提示，不做任何修改
+  void _storeError(Object error) {
+    final cause = error is SshKeyStoreException ? error.cause : error;
+    Dialogs.banner(context.l10n.sshKeyStoreUnavailable('$cause'), level: BannerLevel.error);
+  }
+
+  /// 修改前必须先成功读取，否则会覆盖已保存的私钥
+  Future<bool> _ensureLoaded() async {
+    try {
+      await _keys.load();
+      return true;
+    } catch (e) {
+      if (mounted) _storeError(e);
+      return false;
+    }
   }
 
   @override
@@ -57,13 +81,14 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
   }
 
   Future<void> _generate() async {
-    await _keys.load();
-    if (!mounted) return;
+    if (!await _ensureLoaded() || !mounted) return;
     final name = await _askName(_keys.freeName());
     if (name == null || !mounted) return;
     try {
       final key = await _keys.generate(name);
       if (mounted) _showKey(key);
+    } on SshKeyStoreException catch (e) {
+      if (mounted) _storeError(e);
     } catch (e) {
       Dialogs.error(e);
     }
@@ -103,8 +128,7 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
 
   Future<void> _import(String pem, {String? suggested}) async {
     final l10n = context.l10n;
-    await _keys.load();
-    if (!mounted) return;
+    if (!await _ensureLoaded() || !mounted) return;
     String? passphrase;
     try {
       if (SSHKeyPair.isEncryptedPem(pem)) {
@@ -130,6 +154,8 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
     try {
       final key = await _keys.import(name, pem, passphrase: passphrase);
       if (mounted) Dialogs.success(context.l10n.sshKeyImported(key.name));
+    } on SshKeyStoreException catch (e) {
+      if (mounted) _storeError(e);
     } catch (e) {
       if (mounted) Dialogs.banner(context.l10n.sshKeyImportFailed('$e'), level: BannerLevel.error);
     }
@@ -180,7 +206,12 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
       confirmText: l10n.delete,
       destructive: true,
     );
-    if (ok) await _keys.delete(key.name);
+    if (!ok) return;
+    try {
+      await _keys.delete(key.name);
+    } catch (e) {
+      if (mounted) _storeError(e);
+    }
   }
 
   Future<void> _removeHost(SshKnownHost host) async {
@@ -214,19 +245,33 @@ class _SshKeysPageState extends ConsumerState<SshKeysPage> {
       listenable: Listenable.merge([_keys, _hosts]),
       builder: (context, _) {
         final keys = _keys.keys;
+        final loadError = _keys.loadError;
         final hosts = _hosts.entries;
         final muted = AppTextStyle.footnote.of(context).copyWith(color: context.colorScheme.onSurfaceVariant);
         return Scaffold(
           title: l10n.sshKeysTitle,
           iconActions: [
-            IconButtonData(glyph: AppGlyphs.add, tooltip: l10n.sshKeyAdd, onPressed: null, menuItems: _addMenu),
+            IconButtonData(
+              glyph: AppGlyphs.add,
+              tooltip: l10n.sshKeyAdd,
+              onPressed: null,
+              menuItems: loadError == null ? _addMenu : null,
+            ),
           ],
           body: SectionsView(
             children: [
               generateSection(
                 title: l10n.sshKeysSection,
                 items: [
-                  if (keys.isEmpty)
+                  if (loadError != null)
+                    ListItem(
+                      leading: GlyphIcon(AppGlyphs.warning, color: context.colorScheme.error),
+                      title: Text(l10n.sshKeysLoadFailed),
+                      subtitle: Text('$loadError\n${l10n.sshKeysLoadFailedHint}'),
+                      trailing: Text(l10n.retry, style: TextStyle(color: context.colorScheme.primary)),
+                      onTap: () => unawaited(_reload()),
+                    )
+                  else if (keys.isEmpty)
                     ListItem(
                       leading: const GlyphIcon(AppGlyphs.key),
                       title: Text(l10n.sshNoKeys),

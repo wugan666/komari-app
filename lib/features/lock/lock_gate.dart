@@ -65,8 +65,10 @@ class _LockGateState extends ConsumerState<LockGate> with WidgetsBindingObserver
 
   Future<void> _unlock() async {
     if (!mounted || !_locked) return;
-    final ok = await AppLockNotifier.authenticate(context.l10n.securityUnlockReason);
-    if (ok && mounted) setState(() => _locked = false);
+    final outcome = await AppLockNotifier.unlock(context.l10n.securityUnlockReason);
+    if (!mounted || outcome == UnlockOutcome.failed) return;
+    if (outcome == UnlockOutcome.unavailable) await ref.read(appLockProvider.notifier).disableUnavailable();
+    if (mounted) setState(() => _locked = false);
   }
 
   @override

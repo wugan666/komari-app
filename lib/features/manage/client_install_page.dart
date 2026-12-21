@@ -15,7 +15,7 @@ import '../../widgets/value_text.dart';
 import 'manage_widgets.dart';
 
 /// 一键部署指令：移植自 komari-web 的 servers/installCommand.ts、useInstallOptions.ts、InstallOptionFields.tsx。
-/// 平台、功能开关与「勾选后才生效」的输入项与网页一致；主控地址使用当前实例的地址。
+/// 平台、功能开关与「勾选后才生效」的输入项与网页一致；主控地址优先用设置里的脚本域名（script_domain），否则用当前实例的地址。
 /// 含 Rust 版 Agent（--install-variant rust，仅 Linux）。
 class ClientInstallPage extends ConsumerStatefulWidget {
   const ClientInstallPage({super.key, required this.nodeName, required this.token, this.showsToken = false});
@@ -33,7 +33,17 @@ class ClientInstallPage extends ConsumerStatefulWidget {
 enum InstallPlatform { linux, windows, macos, docker }
 
 /// 需要勾选才生效的输入项
-enum InstallField { installVersion, ghproxy, dir, serviceName, includeNics, excludeNics, includeMountpoints, interval, monthRotate }
+enum InstallField {
+  installVersion,
+  ghproxy,
+  dir,
+  serviceName,
+  includeNics,
+  excludeNics,
+  includeMountpoints,
+  interval,
+  monthRotate,
+}
 
 /// 对应网页的 InstallOptions 与各个 enableXxx 开关
 class InstallOptions {
@@ -51,7 +61,12 @@ class InstallOptions {
   String value(InstallField field) => (values[field] ?? '').trim();
 
   static const agentRepository = 'wugan666/komari-agent';
-  static const _installOnlyFlags = {'--install-ghproxy', '--install-dir', '--install-service-name', '--install-version'};
+  static const _installOnlyFlags = {
+    '--install-ghproxy',
+    '--install-dir',
+    '--install-service-name',
+    '--install-version',
+  };
 
   /// buildInstallCommand：identityArgs 为 ['-t', token]
   String command({required String endpoint, required String token}) {
@@ -78,7 +93,9 @@ class InstallOptions {
     if (on(InstallField.installVersion)) args.addAll(['--install-version', value(InstallField.installVersion)]);
     if (on(InstallField.includeNics)) args.addAll(['--include-nics', value(InstallField.includeNics)]);
     if (on(InstallField.excludeNics)) args.addAll(['--exclude-nics', value(InstallField.excludeNics)]);
-    if (on(InstallField.includeMountpoints)) args.addAll(['--include-mountpoint', value(InstallField.includeMountpoints)]);
+    if (on(InstallField.includeMountpoints)) {
+      args.addAll(['--include-mountpoint', value(InstallField.includeMountpoints)]);
+    }
     if (enabled.contains(InstallField.interval)) {
       var interval = '1';
       final parsed = double.tryParse(value(InstallField.interval));
@@ -123,6 +140,14 @@ class InstallOptions {
     }
   }
 
+  /// installCommand.ts：设置了脚本域名时用它（没写协议一律补 https://，指令以 root 执行），否则用 fallback
+  static String endpoint(String? scriptDomain, String fallback) {
+    final domain = stripTrailingSlashes(scriptDomain?.trim() ?? '');
+    if (domain.isEmpty) return fallback;
+    final lower = domain.toLowerCase();
+    return lower.startsWith('http://') || lower.startsWith('https://') ? domain : 'https://$domain';
+  }
+
   // utils/shellQuote.ts 的移植
 
   static String stripTrailingSlashes(String value) {
@@ -163,11 +188,25 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
   /// (wugan666/komari does, at /download/agent; the original Komari doesn't).
   bool _served = true;
 
+  /// admin:getSettings 的 script_domain；读不到（无权限、旧版主控）时为 null
+  String? _scriptDomain;
+
   @override
   void initState() {
     super.initState();
     unawaited(_checkSnapshotBackend());
     unawaited(_checkAgentPackages());
+    unawaited(_loadScriptDomain());
+  }
+
+  Future<void> _loadScriptDomain() async {
+    final client = ref.read(clientProvider);
+    if (client == null) return;
+    try {
+      final settings = asMap(await client.call('admin:getSettings'));
+      final domain = asString(settings['script_domain'])?.trim() ?? '';
+      if (domain.isNotEmpty && mounted) setState(() => _scriptDomain = domain);
+    } catch (_) {}
   }
 
   Future<void> _checkAgentPackages() async {
@@ -221,8 +260,7 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
     setState(() {
       if (on) {
         _options.enabled.add(field);
-        if ((field == InstallField.interval || field == InstallField.monthRotate) &&
-            _options.value(field).isEmpty) {
+        if ((field == InstallField.interval || field == InstallField.monthRotate) && _options.value(field).isEmpty) {
           _setValue(field, '1');
         }
       } else {
@@ -263,11 +301,11 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
   }
 
   TextInputType _fieldKeyboard(InstallField field) => switch (field) {
-        InstallField.ghproxy => TextInputType.url,
-        InstallField.interval => const TextInputType.numberWithOptions(decimal: true),
-        InstallField.monthRotate => TextInputType.number,
-        _ => TextInputType.text,
-      };
+    InstallField.ghproxy => TextInputType.url,
+    InstallField.interval => const TextInputType.numberWithOptions(decimal: true),
+    InstallField.monthRotate => TextInputType.number,
+    _ => TextInputType.text,
+  };
 
   List<Widget> _optionField(InstallField field) {
     final on = _options.enabled.contains(field);
@@ -289,101 +327,123 @@ class _ClientInstallPageState extends ConsumerState<ClientInstallPage> {
   }
 
   Widget _toggle(String title, bool value, ValueChanged<bool> onChanged, {String? subtitle}) => ListItem.toggle(
-        title: Text(title),
-        subtitle: subtitle == null ? null : Text(subtitle),
-        value: value,
-        onChanged: (v) => setState(() => onChanged(v)),
-      );
+    title: Text(title),
+    subtitle: subtitle == null ? null : Text(subtitle),
+    value: value,
+    onChanged: (v) => setState(() => onChanged(v)),
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final client = ref.watch(clientProvider);
-    final command = _options.command(endpoint: client?.baseUri.toString() ?? '', token: widget.token);
+    final endpoint = InstallOptions.endpoint(_scriptDomain, client?.baseUri.toString() ?? '');
+    final command = _options.command(endpoint: endpoint, token: widget.token);
     final mono = AppTextStyle.footnote.of(context).copyWith(fontFamily: 'monospace');
     return Scaffold(
       title: l10n.manageInstallCommand,
-      body: SectionsView(children: [
-        if (widget.showsToken)
-          generateSection(title: l10n.manageTokenTitle, footer: l10n.manageTokenCreatedFooter, items: [
-            ListItem(
-              title: SelectableText(widget.token, style: mono),
-              trailing: MinIconButtonTheme(
-                child: IconButton(
-                  tooltip: l10n.manageCopyToken,
-                  icon: const GlyphIcon(AppGlyphs.copy),
-                  onPressed: () => Dialogs.copy(widget.token),
+      body: SectionsView(
+        children: [
+          if (widget.showsToken)
+            generateSection(
+              title: l10n.manageTokenTitle,
+              footer: l10n.manageTokenCreatedFooter,
+              items: [
+                ListItem(
+                  title: SelectableText(widget.token, style: mono),
+                  trailing: MinIconButtonTheme(
+                    child: IconButton(
+                      tooltip: l10n.manageCopyToken,
+                      icon: const GlyphIcon(AppGlyphs.copy),
+                      onPressed: () => Dialogs.copy(widget.token),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ]),
-        if (!_served)
-          InlineNotice(
-            message: l10n.manageInstallUnsupported,
-            level: BannerLevel.info,
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          ),
-        // The commands download from the panel: nothing to show without it.
-        if (_served) ...[
-        generateSection(items: [
-          if (widget.nodeName.isNotEmpty)
-            ListItem(title: Text(l10n.manageNodeLabel), trailing: ValueText(widget.nodeName)),
-          DecorationListItem(
-            title: SegmentedControl<InstallPlatform>(
-              segments: const [
-                (InstallPlatform.linux, 'Linux'),
-                (InstallPlatform.windows, 'Windows'),
-                (InstallPlatform.macos, 'macOS'),
-                (InstallPlatform.docker, 'Docker'),
               ],
-              value: _options.platform,
-              onChanged: (p) => setState(() => _options.platform = p),
             ),
-          ),
-        ]),
-        generateSection(title: l10n.manageInstallOptions, items: [
-          _toggle(l10n.manageOptDisableWebSsh, _options.disableWebSsh, (v) => _options.disableWebSsh = v),
-          _toggle(l10n.manageOptDisableAutoUpdate, _options.disableAutoUpdate, (v) => _options.disableAutoUpdate = v),
-          _toggle(l10n.manageOptIgnoreUnsafeCert, _options.ignoreUnsafeCert, (v) => _options.ignoreUnsafeCert = v),
-          _toggle(
-            l10n.manageOptMemoryIncludeCache,
-            _options.memoryIncludeCache,
-            (v) => _options.memoryIncludeCache = v,
-            subtitle: l10n.manageOptMemoryIncludeCacheHint,
-          ),
-          _toggle(l10n.manageOptIpFromNic, _options.getIpAddrFromNic, (v) => _options.getIpAddrFromNic = v),
-          _toggle(l10n.manageOptGpu, _options.enableGpu, (v) => _options.enableGpu = v),
-          _toggle(
-            l10n.manageOptRustAgent,
-            _options.rustAgent,
-            (v) => _options.rustAgent = v,
-            subtitle: l10n.manageOptRustAgentHint,
-          ),
-        ]),
-        generateSection(
-          title: l10n.manageAdvancedOptions,
-          footer: _options.enabled.contains(InstallField.monthRotate) ? l10n.manageOptMonthRotateHint : null,
-          items: [for (final field in InstallField.values) ..._optionField(field)],
-        ),
-        generateSection(
-          title: l10n.manageCommandTitle,
-          footer: _options.rustAgent && _options.platform != InstallPlatform.linux ? l10n.manageRustLinuxOnly : null,
-          items: [
-            DecorationListItem(title: SelectableText(command, style: mono)),
-            ListItem(
-              leading: const GlyphIcon(AppGlyphs.copy),
-              title: Text(l10n.manageCopyCommand),
-              onTap: () => Dialogs.copy(command),
+          if (!_served)
+            InlineNotice(
+              message: l10n.manageInstallUnsupported,
+              level: BannerLevel.info,
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             ),
-            ListItem(
-              leading: const GlyphIcon(AppGlyphs.export),
-              title: Text(l10n.manageShareCommand),
-              onTap: () => SharePlus.instance.share(ShareParams(text: command)),
+          // The commands download from the panel: nothing to show without it.
+          if (_served) ...[
+            generateSection(
+              items: [
+                if (widget.nodeName.isNotEmpty)
+                  ListItem(title: Text(l10n.manageNodeLabel), trailing: ValueText(widget.nodeName)),
+                DecorationListItem(
+                  title: SegmentedControl<InstallPlatform>(
+                    segments: const [
+                      (InstallPlatform.linux, 'Linux'),
+                      (InstallPlatform.windows, 'Windows'),
+                      (InstallPlatform.macos, 'macOS'),
+                      (InstallPlatform.docker, 'Docker'),
+                    ],
+                    value: _options.platform,
+                    onChanged: (p) => setState(() => _options.platform = p),
+                  ),
+                ),
+              ],
+            ),
+            generateSection(
+              title: l10n.manageInstallOptions,
+              items: [
+                _toggle(l10n.manageOptDisableWebSsh, _options.disableWebSsh, (v) => _options.disableWebSsh = v),
+                _toggle(
+                  l10n.manageOptDisableAutoUpdate,
+                  _options.disableAutoUpdate,
+                  (v) => _options.disableAutoUpdate = v,
+                ),
+                _toggle(
+                  l10n.manageOptIgnoreUnsafeCert,
+                  _options.ignoreUnsafeCert,
+                  (v) => _options.ignoreUnsafeCert = v,
+                ),
+                _toggle(
+                  l10n.manageOptMemoryIncludeCache,
+                  _options.memoryIncludeCache,
+                  (v) => _options.memoryIncludeCache = v,
+                  subtitle: l10n.manageOptMemoryIncludeCacheHint,
+                ),
+                _toggle(l10n.manageOptIpFromNic, _options.getIpAddrFromNic, (v) => _options.getIpAddrFromNic = v),
+                _toggle(l10n.manageOptGpu, _options.enableGpu, (v) => _options.enableGpu = v),
+                _toggle(
+                  l10n.manageOptRustAgent,
+                  _options.rustAgent,
+                  (v) => _options.rustAgent = v,
+                  subtitle: l10n.manageOptRustAgentHint,
+                ),
+              ],
+            ),
+            generateSection(
+              title: l10n.manageAdvancedOptions,
+              footer: _options.enabled.contains(InstallField.monthRotate) ? l10n.manageOptMonthRotateHint : null,
+              items: [for (final field in InstallField.values) ..._optionField(field)],
+            ),
+            generateSection(
+              title: l10n.manageCommandTitle,
+              footer: _options.rustAgent && _options.platform != InstallPlatform.linux
+                  ? l10n.manageRustLinuxOnly
+                  : null,
+              items: [
+                DecorationListItem(title: SelectableText(command, style: mono)),
+                ListItem(
+                  leading: const GlyphIcon(AppGlyphs.copy),
+                  title: Text(l10n.manageCopyCommand),
+                  onTap: () => Dialogs.copy(command),
+                ),
+                ListItem(
+                  leading: const GlyphIcon(AppGlyphs.export),
+                  title: Text(l10n.manageShareCommand),
+                  onTap: () => SharePlus.instance.share(ShareParams(text: command)),
+                ),
+              ],
             ),
           ],
-        ),
         ],
-      ]),
+      ),
     );
   }
 }

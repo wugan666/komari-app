@@ -1,0 +1,208 @@
+{
+  "fleetOutdated": {
+    "zh": "可升级",
+    "zh_Hant": "可升級",
+    "en": "Outdated"
+  },
+  "fleetConflict": {
+    "zh": "连接冲突",
+    "zh_Hant": "連線衝突",
+    "en": "Connection conflict"
+  },
+  "fleetConflictMessage": {
+    "zh": "最近有 {n} 次连接被另一个 Agent 抢占（最后一次来自 {ip}，{at}）。可能有多台机器或多个进程在用同一个 Token。",
+    "zh_Hant": "最近有 {n} 次連線被另一個 Agent 搶占（最後一次來自 {ip}，{at}）。可能有多台機器或多個行程在用同一個 Token。",
+    "en": "Another agent took over this node's connection {n} times recently (last from {ip} at {at}). Several machines or processes may share one token.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "ip": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetFilter": {
+    "zh": "筛选",
+    "zh_Hant": "篩選",
+    "en": "Filter"
+  },
+  "fleetFilterAll": {
+    "zh": "全部",
+    "zh_Hant": "全部",
+    "en": "All"
+  },
+  "fleetUpgrade": {
+    "zh": "升级 Agent",
+    "zh_Hant": "升級 Agent",
+    "en": "Upgrade agent"
+  },
+  "fleetUpgradeTo": {
+    "zh": "升级 Agent 到 {version}",
+    "zh_Hant": "升級 Agent 到 {version}",
+    "en": "Upgrade agent to {version}",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetTooOld": {
+    "zh": "版本过旧，需手动更新",
+    "zh_Hant": "版本過舊，需手動更新",
+    "en": "Too old: update by hand"
+  },
+  "fleetUpgradeMessage": {
+    "zh": "把 {name} 的 Agent 从 {from} 升级到 {to}？Agent 会下载新版本并自行重启，期间短暂离线。",
+    "zh_Hant": "把 {name} 的 Agent 從 {from} 升級到 {to}？Agent 會下載新版本並自行重啟，期間短暫離線。",
+    "en": "Upgrade the agent on {name} from {from} to {to}? It downloads the new version and restarts itself, going offline briefly.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUpgradeQueued": {
+    "zh": "已向 {name} 下发升级",
+    "zh_Hant": "已向 {name} 下發升級",
+    "en": "Upgrade sent to {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUpgradeQueuedMany": {
+    "zh": "已向 {n} 个节点下发升级",
+    "zh_Hant": "已向 {n} 個節點下發升級",
+    "en": "Upgrade sent to {n} nodes",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "batchTitle": {
+    "zh": "批量操作",
+    "zh_Hant": "批次操作",
+    "en": "Batch actions"
+  },
+  "batchSelected": {
+    "zh": "已选 {n} 个",
+    "zh_Hant": "已選 {n} 個",
+    "en": "{n} selected",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "batchSelectAll": {
+    "zh": "全选",
+    "zh_Hant": "全選",
+    "en": "Select all"
+  },
+  "batchSelectNone": {
+    "zh": "全不选",
+    "zh_Hant": "全不選",
+    "en": "Select none"
+  },
+  "batchActions": {
+    "zh": "操作",
+    "zh_Hant": "操作",
+    "en": "Actions"
+  },
+  "batchHide": {
+    "zh": "隐藏",
+    "zh_Hant": "隱藏",
+    "en": "Hide"
+  },
+  "batchShow": {
+    "zh": "取消隐藏",
+    "zh_Hant": "取消隱藏",
+    "en": "Show"
+  },
+  "batchSetGroup": {
+    "zh": "设置分组",
+    "zh_Hant": "設定分組",
+    "en": "Set group"
+  },
+  "batchGroupHint": {
+    "zh": "留空即移出分组",
+    "zh_Hant": "留空即移出分組",
+    "en": "Leave empty to ungroup"
+  },
+  "batchAlertsOn": {
+    "zh": "开启离线告警",
+    "zh_Hant": "開啟離線告警",
+    "en": "Offline alerts on"
+  },
+  "batchAlertsOff": {
+    "zh": "关闭离线告警",
+    "zh_Hant": "關閉離線告警",
+    "en": "Offline alerts off"
+  },
+  "batchDone": {
+    "zh": "已更新 {n} 个节点",
+    "zh_Hant": "已更新 {n} 個節點",
+    "en": "Updated {n} nodes",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "batchFailed": {
+    "zh": "{total} 个中有 {failed} 个失败：{error}",
+    "zh_Hant": "{total} 個中有 {failed} 個失敗：{error}",
+    "en": "{failed} of {total} failed: {error}",
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "batchNothingToUpgrade": {
+    "zh": "所选节点中没有可在线升级的 Agent",
+    "zh_Hant": "所選節點中沒有可線上升級的 Agent",
+    "en": "None of the selected agents can be upgraded remotely"
+  },
+  "batchUpgradeMessage": {
+    "zh": "向 {n} 个节点下发升级？其余 {skipped} 个已是最新、离线或版本过旧，将跳过。",
+    "zh_Hant": "向 {n} 個節點下發升級？其餘 {skipped} 個已是最新、離線或版本過舊，將略過。",
+    "en": "Send the upgrade to {n} nodes? The other {skipped} are current, offline or too old, and are skipped.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "batchHiddenMark": {
+    "zh": "已隐藏",
+    "zh_Hant": "已隱藏",
+    "en": "Hidden"
+  },
+  "batchFooter": {
+    "zh": "勾选节点后，从右上角选择操作。",
+    "zh_Hant": "勾選節點後，從右上角選擇操作。",
+    "en": "Tick nodes, then pick an action at the top right."
+  }
+}

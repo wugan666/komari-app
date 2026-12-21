@@ -1,0 +1,72 @@
+{
+  "instanceNewUrlSecret": {
+    "zh": "面板地址变了，请重新输入密码或 API Key",
+    "zh_Hant": "面板位址變了，請重新輸入密碼或 API Key",
+    "en": "The panel address changed: enter the password or API key again"
+  },
+  "staleSessionLost": {
+    "zh": "面板已将此登录注销，数据不再更新",
+    "zh_Hant": "面板已將此登入登出，資料不再更新",
+    "en": "The panel signed this login out; data is no longer updating"
+  },
+  "staleRelogin": {
+    "zh": "重新登录",
+    "zh_Hant": "重新登入",
+    "en": "Sign in"
+  },
+  "staleOffline": {
+    "zh": "连不上面板，显示的是 {ago}前的数据",
+    "zh_Hant": "連不上面板，顯示的是 {ago}前的資料",
+    "en": "Can't reach the panel; showing data from {ago} ago",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "agoSeconds": {
+    "zh": "{n} 秒",
+    "zh_Hant": "{n} 秒",
+    "en": "{n}s",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoMinutes": {
+    "zh": "{n} 分钟",
+    "zh_Hant": "{n} 分鐘",
+    "en": "{n} min",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": {
+    "zh": "{n} 小时",
+    "zh_Hant": "{n} 小時",
+    "en": "{n} h",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsNotifyBlocked": {
+    "zh": "系统禁止了本应用的通知，提醒不会显示",
+    "zh_Hant": "系統禁止了本應用程式的通知，提醒不會顯示",
+    "en": "Android blocks notifications from this app; alerts will not show"
+  },
+  "settingsNotifyAllow": {
+    "zh": "去开启",
+    "zh_Hant": "去開啟",
+    "en": "Allow"
+  },
+  "nodesClearFilters": {
+    "zh": "清除筛选",
+    "zh_Hant": "清除篩選",
+    "en": "Clear filters"
+  }
+}

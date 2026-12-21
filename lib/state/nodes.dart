@@ -9,13 +9,31 @@ import '../models/node.dart';
 import 'instances.dart';
 
 class NodesState {
-  const NodesState({this.nodes = const [], this.status = const {}, this.loading = true, this.error, this.updatedAt});
+  const NodesState({
+    this.nodes = const [],
+    this.status = const {},
+    this.loading = true,
+    this.error,
+    this.updatedAt,
+    this.authLost = false,
+  });
 
   final List<Node> nodes;
   final Map<String, NodeStatus> status;
   final bool loading;
   final String? error;
   final DateTime? updatedAt;
+
+  /// The last refresh failed because the panel no longer knows this login.
+  final bool authLost;
+
+  /// Refreshing fails and what shows is from [updatedAt]; a single miss on a
+  /// flaky network doesn't count.
+  bool get isStale {
+    if (error == null || nodes.isEmpty) return false;
+    final at = updatedAt;
+    return authLost || at == null || DateTime.now().difference(at) >= const Duration(seconds: 10);
+  }
 
   // Looked up by every card on every refresh, so built once per state.
   static final _byUuid = Expando<Map<String, Node>>();
@@ -40,12 +58,14 @@ class NodesState {
     String? error,
     bool clearError = false,
     DateTime? updatedAt,
+    bool? authLost,
   }) => NodesState(
     nodes: nodes ?? this.nodes,
     status: status ?? this.status,
     loading: loading ?? this.loading,
     error: clearError ? null : (error ?? this.error),
     updatedAt: updatedAt ?? this.updatedAt,
+    authLost: clearError ? false : (authLost ?? this.authLost),
   );
 }
 
@@ -58,7 +78,12 @@ class NodesNotifier extends Notifier<NodesState> {
   AppLifecycleListener? _lifecycle;
   KomariClient? _client;
   DateTime _nodesFetchedAt = DateTime.fromMillisecondsSinceEpoch(0);
-  bool _inFlight = false;
+  DateTime _sessionCheckedAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// The client whose refresh is under way. The notifier outlives a switch
+  /// of panel, so a request to the old one (a dead host waits out its
+  /// timeouts) must not hold back the new one's.
+  KomariClient? _inFlight;
   bool _foreground = true;
   bool _watched = true;
 
@@ -66,7 +91,9 @@ class NodesNotifier extends Notifier<NodesState> {
   NodesState build() {
     final client = ref.watch(clientProvider);
     _client = client;
+    _inFlight = null;
     _nodesFetchedAt = DateTime.fromMillisecondsSinceEpoch(0);
+    _sessionCheckedAt = DateTime.fromMillisecondsSinceEpoch(0);
     ref.onDispose(_dispose);
     if (client == null) return const NodesState(loading: false);
     _foreground = true;
@@ -116,9 +143,10 @@ class NodesNotifier extends Notifier<NodesState> {
 
   Future<void> refresh({bool forceNodes = false}) async {
     final client = _client;
-    if (client == null || _inFlight) return;
-    _inFlight = true;
+    if (client == null || identical(_inFlight, client)) return;
+    _inFlight = client;
     try {
+      await _checkSession(client);
       var nodes = state.nodes;
       if (forceNodes || nodes.isEmpty || DateTime.now().difference(_nodesFetchedAt).inSeconds > 60) {
         nodes = await client.nodes();
@@ -129,14 +157,26 @@ class NodesNotifier extends Notifier<NodesState> {
       state = state.copyWith(nodes: nodes, status: status, loading: false, clearError: true, updatedAt: DateTime.now());
     } on KomariException catch (e) {
       if (!identical(client, _client)) return;
-      state = state.copyWith(loading: false, error: e.toString());
-      if (e.isUnauthorized) unawaited(ref.read(instancesProvider.notifier).handleUnauthorized());
+      var lost = e.isUnauthorized;
+      // A guest is refused what a login may do (or the whole private site).
+      if (!lost && (e.isPermissionDenied || e.message.contains('Private site'))) lost = await client.sessionLost();
+      if (!identical(client, _client)) return;
+      state = state.copyWith(loading: false, error: e.toString(), authLost: lost);
+      if (lost) unawaited(ref.read(instancesProvider.notifier).handleUnauthorized());
     } catch (e) {
       if (!identical(client, _client)) return;
-      state = state.copyWith(loading: false, error: e.toString());
+      state = state.copyWith(loading: false, error: e.toString(), authLost: false);
     } finally {
-      _inFlight = false;
+      if (identical(_inFlight, client)) _inFlight = null;
     }
+  }
+
+  /// Checks a login panel's session on the first refresh and every five
+  /// minutes after: an ended one gets no 401 here, only the guest view.
+  Future<void> _checkSession(KomariClient client) async {
+    if (!client.isAdmin || DateTime.now().difference(_sessionCheckedAt) < const Duration(minutes: 5)) return;
+    if (await client.sessionLost()) throw const KomariException.unauthorized();
+    _sessionCheckedAt = DateTime.now();
   }
 
   void _dispose() {

@@ -51,6 +51,16 @@ class SshKey {
   }
 }
 
+/// 钥匙串读不出或写不进：读取成功前拒绝一切修改，以免用空列表覆盖已保存的私钥。
+class SshKeyStoreException implements Exception {
+  const SshKeyStoreException(this.cause);
+
+  final Object cause;
+
+  @override
+  String toString() => 'SSH key storage unavailable: $cause';
+}
+
 /// SSH 私钥：整体存在系统钥匙串里（iOS Keychain、Android Keystore 加密），不进备份、不上传。
 class SshKeyStore extends ChangeNotifier {
   SshKeyStore({FlutterSecureStorage? storage}) : _storage = storage ?? InstanceRepository.secureStorage;
@@ -63,27 +73,49 @@ class SshKeyStore extends ChangeNotifier {
   static final namePattern = RegExp(r'^[A-Za-z0-9._-]{1,40}$');
 
   final FlutterSecureStorage _storage;
+
+  /// 成功读取后才有值；为 null 时不允许写入
   List<SshKey>? _keys;
+
+  /// 读不懂的条目原样保留，保存时写回
+  Map<String, dynamic> _unparsed = const {};
+  Object? _loadError;
 
   List<SshKey> get keys => _keys ?? const [];
 
+  /// 最近一次读取失败的原因（读取成功后清空）
+  Object? get loadError => _loadError;
+
+  /// 读取已保存的私钥。读取或解析失败时不缓存，抛出 [SshKeyStoreException]，下次调用会重新读取。
   Future<List<SshKey>> load() async {
     final cached = _keys;
     if (cached != null) return cached;
     final list = <SshKey>[];
+    final unparsed = <String, dynamic>{};
     try {
       final raw = await _storage.read(key: _storageKey);
       if (raw != null) {
         final map = jsonDecode(raw) as Map<String, dynamic>;
         for (final MapEntry(:key, :value) in map.entries) {
-          if (value is! Map) continue;
-          final pem = value['pem'];
-          final pub = value['pub'];
-          if (pem is String && pub is String) list.add(SshKey(name: key, pem: pem, publicKey: pub));
+          final pem = value is Map ? value['pem'] : null;
+          final pub = value is Map ? value['pub'] : null;
+          if (pem is String && pub is String) {
+            list.add(SshKey(name: key, pem: pem, publicKey: pub));
+          } else {
+            unparsed[key] = value;
+          }
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      _loadError = e;
+      notifyListeners();
+      throw SshKeyStoreException(e);
+    }
+    // 并发的 load 可能已经先完成
+    if (_keys case final done?) return done;
     _keys = list;
+    _unparsed = unparsed;
+    _loadError = null;
     notifyListeners();
     return list;
   }
@@ -123,23 +155,29 @@ class SshKeyStore extends ChangeNotifier {
   }
 
   Future<void> delete(String name) async {
-    await load();
-    _keys = [...keys.where((k) => k.name != name)];
-    await _save();
+    final current = await load();
+    await _save([...current.where((k) => k.name != name)]);
   }
 
   Future<SshKey> _add(SshKey key) async {
-    await load();
-    _keys = [...keys.where((k) => k.name != key.name), key];
-    await _save();
+    final current = await load();
+    await _save([...current.where((k) => k.name != key.name), key]);
     return key;
   }
 
-  Future<void> _save() async {
-    final map = {
-      for (final key in keys) key.name: {'pem': key.pem, 'pub': key.publicKey},
+  /// 只在读取成功后写入；写入成功才更新内存里的列表
+  Future<void> _save(List<SshKey> next) async {
+    if (_keys == null) throw SshKeyStoreException(_loadError ?? StateError('keys not loaded'));
+    final map = <String, dynamic>{
+      ..._unparsed,
+      for (final key in next) key.name: {'pem': key.pem, 'pub': key.publicKey},
     };
-    await _storage.write(key: _storageKey, value: jsonEncode(map));
+    try {
+      await _storage.write(key: _storageKey, value: jsonEncode(map));
+    } catch (e) {
+      throw SshKeyStoreException(e);
+    }
+    _keys = next;
     notifyListeners();
   }
 

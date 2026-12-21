@@ -17,6 +17,7 @@ import '../../state/settings.dart';
 import '../../state/update_check.dart';
 import '../../widgets/dialogs.dart';
 import '../instances/instances_page.dart';
+import '../panel/panel_section.dart';
 import '../ssh/ssh_keys_page.dart';
 import '../ssh/ssh_terminal_page.dart';
 import 'update_dialog.dart';
@@ -84,6 +85,7 @@ class SettingsPage extends ConsumerWidget {
               ),
             ],
           ),
+          const PanelAdminSection(),
           generateSection(
             title: l10n.manageTools,
             items: [
@@ -279,7 +281,7 @@ class _AndroidNotifySection extends ConsumerWidget {
             subtitle: Text(instance.displayName),
             value: enabled,
             onChanged: (v) async {
-              if (v) await BackgroundService.requestPermission();
+              if (v) await BackgroundService.ensurePermission();
               await ref.read(instancesProvider.notifier).update(instance.copyWith(notify: v));
               // 电池优化会推迟甚至停掉后台检查：开通知时顺便请求放行
               if (v && !await BackgroundRunning.isUnrestricted()) {
@@ -292,6 +294,7 @@ class _AndroidNotifySection extends ConsumerWidget {
               }
             },
           ),
+        if (enabled) const _NotifyPermissionItem(),
         ListItem.toggle(
           leading: const GlyphIcon(AppGlyphs.wifiOff),
           title: Text(l10n.settingsNotifyOffline),
@@ -324,6 +327,61 @@ class _AndroidNotifySection extends ConsumerWidget {
           onTap: () => unawaited(BackgroundService.runNow()),
         ),
       ],
+    );
+  }
+}
+
+/// Shown only while Android blocks the app's notifications, which drops
+/// every alert silently; rechecked on return from the system settings.
+class _NotifyPermissionItem extends StatefulWidget {
+  const _NotifyPermissionItem();
+
+  @override
+  State<_NotifyPermissionItem> createState() => _NotifyPermissionItemState();
+}
+
+class _NotifyPermissionItemState extends State<_NotifyPermissionItem> with WidgetsBindingObserver {
+  bool? _enabled;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_refresh());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refresh());
+  }
+
+  Future<void> _refresh() async {
+    final value = await BackgroundService.notificationsEnabled();
+    if (mounted && value != _enabled) setState(() => _enabled = value);
+  }
+
+  Future<void> _allow() async {
+    await BackgroundService.requestPermission();
+    await _refresh();
+    // Denied before: Android shows no prompt again, only its settings can.
+    if (_enabled == false) await BackgroundRunning.openNotificationSettings();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_enabled != false) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return ListItem(
+      leading: GlyphIcon(AppGlyphs.warning, color: context.colorScheme.error),
+      title: Text(l10n.settingsNotifyBlocked),
+      trailing: Text(l10n.settingsNotifyAllow, style: TextStyle(color: context.colorScheme.primary)),
+      onTap: () => unawaited(_allow()),
     );
   }
 }

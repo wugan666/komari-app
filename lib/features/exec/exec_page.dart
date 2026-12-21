@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../api/komari_client.dart';
+import '../../app/navigation.dart';
 import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../models/node.dart';
@@ -16,14 +17,20 @@ import '../../util/format.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/status.dart';
 import 'exec_controller.dart';
+import 'exec_tasks_page.dart';
 
 /// 等宽字体：iOS 用 Menlo，Android 回退到系统 monospace
-TextStyle _mono(TextStyle base) => base.copyWith(fontFamily: 'Menlo', fontFamilyFallback: const ['monospace', 'Courier']);
+TextStyle _mono(TextStyle base) =>
+    base.copyWith(fontFamily: 'Menlo', fontFamilyFallback: const ['monospace', 'Courier']);
 
 /// 批量执行命令：多选节点（分组 / 在线筛选、全选）、输入命令、admin:exec 下发（需要时输入两步验证码）、
 /// 轮询每台节点的输出与退出码、历史命令。移植自 ExecView.swift。
 class ExecPage extends ConsumerWidget {
-  const ExecPage({super.key});
+  const ExecPage({super.key, this.nodes = const [], this.command = ''});
+
+  /// Opened from a node: those nodes start selected, with this command.
+  final List<String> nodes;
+  final String command;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,14 +46,16 @@ class ExecPage extends ConsumerWidget {
         ),
       );
     }
-    return _ExecView(key: ObjectKey(client), client: client);
+    return _ExecView(key: ObjectKey(client), client: client, nodes: nodes, command: command);
   }
 }
 
 class _ExecView extends ConsumerStatefulWidget {
-  const _ExecView({super.key, required this.client});
+  const _ExecView({super.key, required this.client, required this.nodes, required this.command});
 
   final KomariClient client;
+  final List<String> nodes;
+  final String command;
 
   @override
   ConsumerState<_ExecView> createState() => _ExecViewState();
@@ -76,6 +85,22 @@ class _ExecViewState extends ConsumerState<_ExecView> {
     final timeout = _prefs.getInt(_timeoutPref);
     if (timeout != null && ExecController.timeoutOptions.contains(timeout)) _c.timeout = timeout;
     _history = _loadHistory();
+    _c.selected.addAll(widget.nodes);
+    _command.text = widget.command;
+  }
+
+  /// The panel's record of commands, which also has those from the web.
+  Future<void> _openServerHistory() async {
+    final reuse = await pushPage<ExecTaskReuse>(context, ExecTasksPage(client: widget.client));
+    if (reuse == null || !mounted) return;
+    final known = ref.read(nodesProvider).nodes.map((n) => n.uuid).toSet();
+    setState(() {
+      _c.selected
+        ..clear()
+        ..addAll(reuse.clients.where(known.contains));
+      _command.text = reuse.command;
+      _command.selection = TextSelection.collapsed(offset: reuse.command.length);
+    });
   }
 
   @override
@@ -121,7 +146,13 @@ class _ExecViewState extends ConsumerState<_ExecView> {
   }
 
   List<PopupMenuItem> _historyMenu() {
-    if (_history.isEmpty) return [PopupMenuItem(label: _l10n.execNoHistory)];
+    final server = PopupMenuItem(
+      glyph: AppGlyphs.logs,
+      label: _l10n.execTasksTitle,
+      section: const PopupMenuSection(),
+      onPressed: () => unawaited(_openServerHistory()),
+    );
+    if (_history.isEmpty) return [PopupMenuItem(label: _l10n.execNoHistory), server];
     return [
       for (final item in _history)
         PopupMenuItem(
@@ -138,6 +169,7 @@ class _ExecViewState extends ConsumerState<_ExecView> {
         section: const PopupMenuSection(),
         onPressed: () => _saveHistory(const []),
       ),
+      server,
     ];
   }
 
@@ -335,18 +367,21 @@ class _ExecViewState extends ConsumerState<_ExecView> {
       ExecResultPhase.timedOut => GlyphIcon(AppGlyphs.clock, color: scheme.warning),
       ExecResultPhase.stopped => GlyphIcon(AppGlyphs.block, color: scheme.onSurfaceVariant),
       ExecResultPhase.finished =>
-        code == 0 ? GlyphIcon(AppGlyphs.checkCircle, color: scheme.success) : GlyphIcon(AppGlyphs.error, color: scheme.error),
+        code == 0
+            ? GlyphIcon(AppGlyphs.checkCircle, color: scheme.success)
+            : GlyphIcon(AppGlyphs.error, color: scheme.error),
     };
     final Widget badge = switch (phase) {
       ExecResultPhase.running => Text(
-          _l10n.execStatusRunning,
-          style: AppTextStyle.caption1.of(context).copyWith(color: scheme.onSurfaceVariant),
-        ),
+        _l10n.execStatusRunning,
+        style: AppTextStyle.caption1.of(context).copyWith(color: scheme.onSurfaceVariant),
+      ),
       ExecResultPhase.timedOut => _Badge(text: _l10n.execStatusTimedOut, color: scheme.warning),
       ExecResultPhase.stopped => _Badge(text: _l10n.execStatusStopped, color: scheme.onSurfaceVariant),
-      ExecResultPhase.finished => code == null
-          ? _Badge(text: _l10n.execStatusFailed, color: scheme.error)
-          : _Badge(text: _l10n.execExitCode(code), color: code == 0 ? scheme.success : scheme.error),
+      ExecResultPhase.finished =>
+        code == null
+            ? _Badge(text: _l10n.execStatusFailed, color: scheme.error)
+            : _Badge(text: _l10n.execExitCode(code), color: code == 0 ? scheme.success : scheme.error),
     };
     final expanded = _c.expanded.contains(uuid);
     return DecorationListItem(
@@ -463,7 +498,9 @@ class _ExecViewState extends ConsumerState<_ExecView> {
         ],
       ),
       if (nodes.loading && nodes.nodes.isEmpty)
-        generateSection(items: [ListItem(leading: const ActivityIndicator(size: 18), title: Text(l10n.loading))])
+        generateSection(
+          items: [ListItem(leading: const ActivityIndicator(size: 18), title: Text(l10n.loading))],
+        )
       else if (nodes.nodes.isEmpty)
         generateSection(items: [ListItem(title: Text(nodes.error ?? l10n.execNoNodes))])
       else if (filtered.isEmpty)
@@ -478,14 +515,15 @@ class _ExecViewState extends ConsumerState<_ExecView> {
     final online = nodes.isOnline(node.uuid);
     final selected = _c.selected.contains(node.uuid);
     final region = node.region;
-    final subtitle = [
-      if (!online) l10n.offline,
-      if (node.group.isNotEmpty) node.group,
-    ].join(' · ');
+    final subtitle = [if (!online) l10n.offline, if (node.group.isNotEmpty) node.group].join(' · ');
     return ListItem.checkbox(
       key: ValueKey(node.uuid),
       leading: _OnlineDot(online: online),
-      title: Text(region.isEmpty ? node.displayName : '$region ${node.displayName}', maxLines: 1, overflow: TextOverflow.ellipsis),
+      title: Text(
+        region.isEmpty ? node.displayName : '$region ${node.displayName}',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: subtitle.isEmpty ? null : Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       value: selected,
       onChanged: !online && !selected ? null : (_) => _c.toggle(node.uuid),
@@ -501,15 +539,12 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: ShapeDecoration(color: color.withValues(alpha: 0.15), shape: AppShape.full),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text(
-            text,
-            style: AppTextStyle.caption1.of(context, emphasized: true).toTabular.copyWith(color: color),
-          ),
-        ),
-      );
+    decoration: ShapeDecoration(color: color.withValues(alpha: 0.15), shape: AppShape.full),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      child: Text(text, style: AppTextStyle.caption1.of(context, emphasized: true).toTabular.copyWith(color: color)),
+    ),
+  );
 }
 
 class _OnlineDot extends StatelessWidget {

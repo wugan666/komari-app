@@ -11,13 +11,16 @@ import '../../l10n/l10n.dart';
 import '../../models/node.dart';
 import '../../state/instances.dart';
 import '../../state/nodes.dart';
+import '../../util/format.dart';
 import '../../util/json.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/status.dart';
 import '../return_route/return_route_page.dart';
 import '../traffic/traffic_page.dart';
 import 'client_edit_page.dart';
+import 'agent_versions.dart';
 import 'client_install_page.dart';
+import 'clients_batch_page.dart';
 import 'manage_widgets.dart';
 
 /// 节点管理（对应网页 /admin/servers）：admin:listClients 列表、拖拽排序（admin:orderClients）、
@@ -35,6 +38,13 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
   bool _loading = true;
   Object? _error;
   String _query = '';
+  AgentFleet _fleet = const AgentFleet();
+
+  /// Narrowing the list, as the overview's filters: a group (or
+  /// [_ungrouped]) and a state.
+  String? _group;
+  _ClientFilter _filter = _ClientFilter.all;
+  static const _ungrouped = '__ungrouped__';
 
   KomariClient? get _client => ref.read(clientProvider);
 
@@ -51,6 +61,11 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
     final client = _client;
     if (client == null) return;
     setState(() => _loading = true);
+    unawaited(
+      AgentFleet.load(client).then((fleet) {
+        if (mounted && identical(client, _client)) setState(() => _fleet = fleet);
+      }),
+    );
     try {
       final result = await client.call('admin:listClients');
       final list = asList(result).map((e) => Node(Map<String, dynamic>.of(asMap(e)))).toList();
@@ -74,14 +89,114 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
 
   void _refreshNodes() => unawaited(ref.read(nodesProvider.notifier).refresh(forceNodes: true));
 
-  List<Node> get _filtered {
+  bool get _narrowed => _group != null || _filter != _ClientFilter.all;
+
+  List<Node> _filtered(Set<String> online) {
     final query = _query.trim().toLowerCase();
-    if (query.isEmpty) return _clients;
+    if (query.isEmpty && !_narrowed) return _clients;
     return _clients.where((node) {
-      return [node.name, node.region, node.group, node.ipv4, node.ipv6, node.uuid, node.tags]
-          .whereType<String>()
-          .any((s) => s.toLowerCase().contains(query));
+      final group = _group;
+      if (group != null && (group == _ungrouped ? node.group.isNotEmpty : node.group != group)) return false;
+      final ok = switch (_filter) {
+        _ClientFilter.all => true,
+        _ClientFilter.online => online.contains(node.uuid),
+        _ClientFilter.offline => !online.contains(node.uuid),
+        _ClientFilter.outdated => _fleet.isOutdated(node.version ?? ''),
+        _ClientFilter.conflict => _fleet.conflicts.containsKey(node.uuid),
+        _ClientFilter.hidden => node.hidden,
+      };
+      if (!ok) return false;
+      if (query.isEmpty) return true;
+      return [
+        node.name,
+        node.region,
+        node.group,
+        node.ipv4,
+        node.ipv6,
+        node.uuid,
+        node.tags,
+      ].whereType<String>().any((s) => s.toLowerCase().contains(query));
     }).toList();
+  }
+
+  List<PopupMenuItem> _filterMenu() {
+    final l10n = context.l10n;
+    final groups = _clients.map((n) => n.group).where((g) => g.isNotEmpty).toSet().toList()..sort();
+    String filterLabel(_ClientFilter f) => switch (f) {
+      _ClientFilter.all => l10n.fleetFilterAll,
+      _ClientFilter.online => l10n.online,
+      _ClientFilter.offline => l10n.offline,
+      _ClientFilter.outdated => l10n.fleetOutdated,
+      _ClientFilter.conflict => l10n.fleetConflict,
+      _ClientFilter.hidden => l10n.batchHiddenMark,
+    };
+    return [
+      for (final f in _ClientFilter.values)
+        PopupMenuItem(label: filterLabel(f), checked: _filter == f, onPressed: () => setState(() => _filter = f)),
+      if (groups.isNotEmpty)
+        PopupMenuItem(
+          glyph: AppGlyphs.nodeGroup,
+          label: l10n.manageFieldGroup,
+          detail: _group == null ? l10n.fleetFilterAll : (_group == _ungrouped ? l10n.nodesUngrouped : _group),
+          section: const PopupMenuSection(),
+          subItems: [
+            PopupMenuItem(
+              label: l10n.fleetFilterAll,
+              checked: _group == null,
+              onPressed: () => setState(() => _group = null),
+            ),
+            for (final g in groups)
+              PopupMenuItem(label: g, checked: _group == g, onPressed: () => setState(() => _group = g)),
+            if (_clients.any((n) => n.group.isEmpty))
+              PopupMenuItem(
+                label: l10n.nodesUngrouped,
+                checked: _group == _ungrouped,
+                onPressed: () => setState(() => _group = _ungrouped),
+              ),
+          ],
+        ),
+    ];
+  }
+
+  Future<void> _batch(Set<String> online) async {
+    await pushPage<void>(context, ClientsBatchPage(clients: _filtered(online), online: online, fleet: _fleet));
+    if (!mounted) return;
+    unawaited(_load());
+    _refreshNodes();
+  }
+
+  Future<void> _upgrade(Node node) async {
+    final l10n = context.l10n;
+    final client = _client;
+    final version = node.version ?? '';
+    if (client == null) return;
+    final ok = await Dialogs.confirm(
+      title: l10n.fleetUpgrade,
+      message: l10n.fleetUpgradeMessage(node.displayName, version, _fleet.labelFor(version)),
+      confirmText: l10n.fleetUpgrade,
+    );
+    if (!ok) return;
+    try {
+      await client.call('admin:switchAgentVersion', {'uuid': node.uuid, 'version': _fleet.hostedFor(version)});
+      if (mounted) Dialogs.success(l10n.fleetUpgradeQueued(node.displayName));
+    } catch (e) {
+      Dialogs.error(e);
+    }
+  }
+
+  void _showConflict(Node node, AgentConflict conflict) {
+    final l10n = context.l10n;
+    final at = conflict.lastAt;
+    unawaited(
+      Dialogs.alert(
+        title: l10n.fleetConflict,
+        message: l10n.fleetConflictMessage(
+          conflict.takeovers,
+          conflict.lastIp.isEmpty ? '-' : conflict.lastIp,
+          at == null ? '-' : Format.dateTime(at),
+        ),
+      ),
+    );
   }
 
   // MARK: 操作
@@ -188,10 +303,25 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
     }
   }
 
-  List<PopupMenuItem> _menu(Node node) {
+  List<PopupMenuItem> _menu(Node node, {bool online = false}) {
     final l10n = context.l10n;
+    final version = node.version ?? '';
+    final conflict = _fleet.conflicts[node.uuid];
     return [
       PopupMenuItem(glyph: AppGlyphs.edit, label: l10n.manageEditInfo, onPressed: () => _edit(node)),
+      if (_fleet.isOutdated(version))
+        PopupMenuItem(
+          glyph: AppGlyphs.cloudDownload,
+          label: l10n.fleetUpgradeTo(_fleet.labelFor(version)),
+          detail: !AgentFleet.supportsRemoteUpgrade(version) ? l10n.fleetTooOld : (online ? null : l10n.offline),
+          onPressed: online && AgentFleet.supportsRemoteUpgrade(version) ? () => _upgrade(node) : null,
+        ),
+      if (conflict != null)
+        PopupMenuItem(
+          glyph: AppGlyphs.warning,
+          label: l10n.fleetConflict,
+          onPressed: () => _showConflict(node, conflict),
+        ),
       PopupMenuItem(glyph: AppGlyphs.key, label: l10n.manageCopyToken, onPressed: () => _copyToken(node)),
       PopupMenuItem(glyph: AppGlyphs.code, label: l10n.manageInstallCommand, onPressed: () => _showInstall(node)),
       PopupMenuItem(
@@ -220,44 +350,53 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
     final online = onlineSet.contains(node.uuid);
     final version = (node.version ?? '').trim();
     final scheme = context.colorScheme;
+    final outdated = _fleet.isOutdated(version);
+    final conflict = _fleet.conflicts.containsKey(node.uuid);
     return SortableItem(
       key: ValueKey(node.uuid),
       index: index,
       child: ContextMenuRegion(
-        menuItems: _menu(node),
+        menuItems: _menu(node, online: online),
         child: ItemPositionProvider(
           position: ItemPosition.get(index, list.length),
           child: DecorationListItem(
             leading: OnlineDot(online: online),
-            title: Row(spacing: 4, children: [
-              Flexible(
-                child: Text(
-                  [if (node.region.isNotEmpty) node.region, node.displayName].join(' '),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+            title: Row(
+              spacing: 4,
+              children: [
+                Flexible(
+                  child: Text(
+                    [if (node.region.isNotEmpty) node.region, node.displayName].join(' '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
-              if (node.hidden) GlyphIcon(AppGlyphs.eyeOff, size: 16, color: scheme.onSurfaceVariant),
-            ]),
-            subtitle: Row(spacing: 6, children: [
-              if (node.group.isNotEmpty) ManageBadge(node.group),
-              Flexible(
-                child: Text(
-                  version.isEmpty ? '–' : version,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyle.caption1.of(context).copyWith(
-                        color: scheme.onSurfaceVariant,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+                if (node.hidden) GlyphIcon(AppGlyphs.eyeOff, size: 16, color: scheme.onSurfaceVariant),
+                if (conflict) GlyphIcon(AppGlyphs.warning, size: 16, color: scheme.error),
+              ],
+            ),
+            subtitle: Row(
+              spacing: 6,
+              children: [
+                if (node.group.isNotEmpty) ManageBadge(node.group),
+                Flexible(
+                  child: Text(
+                    version.isEmpty ? '–' : version,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyle.caption1
+                        .of(context)
+                        .copyWith(color: scheme.onSurfaceVariant, fontFeatures: const [FontFeature.tabularFigures()]),
+                  ),
                 ),
-              ),
-            ]),
+                if (outdated) ManageBadge(l10n.fleetOutdated, color: scheme.warning),
+              ],
+            ),
             trailing: PopupAnchor(
               targetBuilder: (open) => MinIconButtonTheme(
                 child: IconButton(tooltip: l10n.more, icon: const GlyphIcon(AppGlyphs.moreCircle), onPressed: open),
               ),
-              popupBuilder: (_) => PopupMenu(items: _menu(node)),
+              popupBuilder: (_) => PopupMenu(items: _menu(node, online: online)),
             ),
             onPressed: () => _edit(node),
           ),
@@ -271,12 +410,14 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
     final l10n = context.l10n;
     ref.listen(clientProvider, (_, _) => _load());
     // 只在在线集合变化时重建
-    final onlineKey = ref.watch(nodesProvider.select(
-      (s) => (s.status.entries.where((e) => e.value.online).map((e) => e.key).toList()..sort()).join(','),
-    ));
+    final onlineKey = ref.watch(
+      nodesProvider.select(
+        (s) => (s.status.entries.where((e) => e.value.online).map((e) => e.key).toList()..sort()).join(','),
+      ),
+    );
     final onlineSet = onlineKey.split(',').toSet();
-    final list = _filtered;
-    final searching = _query.trim().isNotEmpty;
+    final list = _filtered(onlineSet);
+    final searching = _query.trim().isNotEmpty || _narrowed;
     Widget body;
     if (_clients.isEmpty && _loading) {
       body = const LoadingView();
@@ -304,8 +445,24 @@ class _ClientsPageState extends ConsumerState<ClientsPage> {
       canSort: !searching && _clients.length > 1,
       searchState: AppBarSearchState(onSearch: (q) => setState(() => _query = q)),
       primaryAction: IconButtonData(glyph: AppGlyphs.add, tooltip: l10n.manageAddClient, onPressed: _add),
-      iconActions: [IconButtonData(glyph: AppGlyphs.refresh, tooltip: l10n.refresh, onPressed: _load)],
+      iconActions: [
+        IconButtonData(
+          glyph: AppGlyphs.filter,
+          tooltip: l10n.fleetFilter,
+          isSelected: _narrowed,
+          onPressed: null,
+          menuItems: _filterMenu,
+        ),
+        IconButtonData(
+          glyph: AppGlyphs.checkDouble,
+          tooltip: l10n.batchTitle,
+          onPressed: _clients.isEmpty ? null : () => _batch(onlineSet),
+        ),
+        IconButtonData(glyph: AppGlyphs.refresh, tooltip: l10n.refresh, onPressed: _load),
+      ],
       body: body,
     );
   }
 }
+
+enum _ClientFilter { all, online, offline, outdated, conflict, hidden }

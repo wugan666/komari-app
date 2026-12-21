@@ -108,6 +108,24 @@ abstract class AppLocalizations {
   /// **'添加面板'**
   String get addInstance;
 
+  /// No description provided for @agoHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 小时'**
+  String agoHours(int n);
+
+  /// No description provided for @agoMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 分钟'**
+  String agoMinutes(int n);
+
+  /// No description provided for @agoSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 秒'**
+  String agoSeconds(int n);
+
   /// No description provided for @alertChannel.
   ///
   /// In zh, this message translates to:
@@ -191,6 +209,108 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'返回'**
   String get back;
+
+  /// No description provided for @batchActions.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作'**
+  String get batchActions;
+
+  /// No description provided for @batchAlertsOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭离线告警'**
+  String get batchAlertsOff;
+
+  /// No description provided for @batchAlertsOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启离线告警'**
+  String get batchAlertsOn;
+
+  /// No description provided for @batchDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已更新 {n} 个节点'**
+  String batchDone(int n);
+
+  /// No description provided for @batchFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'{total} 个中有 {failed} 个失败：{error}'**
+  String batchFailed(int failed, int total, String error);
+
+  /// No description provided for @batchFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'勾选节点后，从右上角选择操作。'**
+  String get batchFooter;
+
+  /// No description provided for @batchGroupHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'留空即移出分组'**
+  String get batchGroupHint;
+
+  /// No description provided for @batchHiddenMark.
+  ///
+  /// In zh, this message translates to:
+  /// **'已隐藏'**
+  String get batchHiddenMark;
+
+  /// No description provided for @batchHide.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏'**
+  String get batchHide;
+
+  /// No description provided for @batchNothingToUpgrade.
+  ///
+  /// In zh, this message translates to:
+  /// **'所选节点中没有可在线升级的 Agent'**
+  String get batchNothingToUpgrade;
+
+  /// No description provided for @batchSelectAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全选'**
+  String get batchSelectAll;
+
+  /// No description provided for @batchSelectNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'全不选'**
+  String get batchSelectNone;
+
+  /// No description provided for @batchSelected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选 {n} 个'**
+  String batchSelected(int n);
+
+  /// No description provided for @batchSetGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置分组'**
+  String get batchSetGroup;
+
+  /// No description provided for @batchShow.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消隐藏'**
+  String get batchShow;
+
+  /// No description provided for @batchTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量操作'**
+  String get batchTitle;
+
+  /// No description provided for @batchUpgradeMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'向 {n} 个节点下发升级？其余 {skipped} 个已是最新、离线或版本过旧，将跳过。'**
+  String batchUpgradeMessage(int n, int skipped);
 
   /// No description provided for @batteryAllowed.
   ///
@@ -300,6 +420,18 @@ abstract class AppLocalizations {
   /// **'全部在线'**
   String get dashAllOnline;
 
+  /// No description provided for @dashCardCost.
+  ///
+  /// In zh, this message translates to:
+  /// **'费用'**
+  String get dashCardCost;
+
+  /// No description provided for @dashCardCostDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'按币种汇总每月、每年费用，以及 30 天内到期的节点'**
+  String get dashCardCostDesc;
+
   /// No description provided for @dashCardExpiring.
   ///
   /// In zh, this message translates to:
@@ -335,6 +467,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'在线与离线的节点数'**
   String get dashCardOnlineDesc;
+
+  /// No description provided for @dashCardPing.
+  ///
+  /// In zh, this message translates to:
+  /// **'延迟概览'**
+  String get dashCardPing;
+
+  /// No description provided for @dashCardPingDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'各节点近一小时的平均延迟和丢包，最差的排在前面'**
+  String get dashCardPingDesc;
 
   /// No description provided for @dashCardRegions.
   ///
@@ -402,6 +546,42 @@ abstract class AppLocalizations {
   /// **'所有节点的累计上传与下载'**
   String get dashCardTrafficDesc;
 
+  /// No description provided for @dashCardUptime.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行时间'**
+  String get dashCardUptime;
+
+  /// No description provided for @dashCardUptimeDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'24 小时内重启过的节点和运行最久的节点'**
+  String get dashCardUptimeDesc;
+
+  /// No description provided for @dashCostDue.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个节点 30 天内到期'**
+  String dashCostDue(int count);
+
+  /// No description provided for @dashCostNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有节点设置价格'**
+  String get dashCostNone;
+
+  /// No description provided for @dashCostPerMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'{amount}/月'**
+  String dashCostPerMonth(String amount);
+
+  /// No description provided for @dashCostPerYear.
+  ///
+  /// In zh, this message translates to:
+  /// **'{amount}/年'**
+  String dashCostPerYear(String amount);
+
   /// No description provided for @dashCpu.
   ///
   /// In zh, this message translates to:
@@ -431,6 +611,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'编辑卡片'**
   String get dashEditCards;
+
+  /// No description provided for @dashLongestUptime.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行最久'**
+  String get dashLongestUptime;
 
   /// No description provided for @dashManagePanels.
   ///
@@ -468,6 +654,18 @@ abstract class AppLocalizations {
   /// **'没有在线节点'**
   String get dashNoOnline;
 
+  /// No description provided for @dashNoPing.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有延迟数据'**
+  String get dashNoPing;
+
+  /// No description provided for @dashNoReboots.
+  ///
+  /// In zh, this message translates to:
+  /// **'24 小时内没有节点重启'**
+  String get dashNoReboots;
+
   /// No description provided for @dashNoTrafficAlert.
   ///
   /// In zh, this message translates to:
@@ -491,6 +689,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'峰值 {value}'**
   String dashPeak(String value);
+
+  /// No description provided for @dashPingLoss.
+  ///
+  /// In zh, this message translates to:
+  /// **'丢包 {value}'**
+  String dashPingLoss(String value);
+
+  /// No description provided for @dashRebootedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个节点 24 小时内重启过'**
+  String dashRebootedCount(int count);
 
   /// No description provided for @dashRemoveCard.
   ///
@@ -558,6 +768,12 @@ abstract class AppLocalizations {
   /// **'Agent'**
   String get detailAgent;
 
+  /// No description provided for @detailAggregation.
+  ///
+  /// In zh, this message translates to:
+  /// **'聚合方式'**
+  String get detailAggregation;
+
   /// No description provided for @detailArch.
   ///
   /// In zh, this message translates to:
@@ -606,6 +822,12 @@ abstract class AppLocalizations {
   /// **'GPU 历史'**
   String get detailChartGpu;
 
+  /// No description provided for @detailChartGpuMemory.
+  ///
+  /// In zh, this message translates to:
+  /// **'显存历史'**
+  String get detailChartGpuMemory;
+
   /// No description provided for @detailChartLoad.
   ///
   /// In zh, this message translates to:
@@ -645,7 +867,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailChartTemperature.
   ///
   /// In zh, this message translates to:
-  /// **'GPU 温度历史'**
+  /// **'温度历史'**
   String get detailChartTemperature;
 
   /// No description provided for @detailConnections.
@@ -870,35 +1092,89 @@ abstract class AppLocalizations {
   /// **'流量配额'**
   String get detailQuota;
 
+  /// No description provided for @detailRange10m.
+  ///
+  /// In zh, this message translates to:
+  /// **'10分钟'**
+  String get detailRange10m;
+
   /// No description provided for @detailRange1h.
   ///
   /// In zh, this message translates to:
-  /// **'1 小时'**
+  /// **'1小时'**
   String get detailRange1h;
 
   /// No description provided for @detailRange24h.
   ///
   /// In zh, this message translates to:
-  /// **'24 小时'**
+  /// **'24小时'**
   String get detailRange24h;
 
   /// No description provided for @detailRange30d.
   ///
   /// In zh, this message translates to:
-  /// **'30 天'**
+  /// **'30天'**
   String get detailRange30d;
 
   /// No description provided for @detailRange6h.
   ///
   /// In zh, this message translates to:
-  /// **'6 小时'**
+  /// **'6小时'**
   String get detailRange6h;
 
   /// No description provided for @detailRange7d.
   ///
   /// In zh, this message translates to:
-  /// **'7 天'**
+  /// **'7天'**
   String get detailRange7d;
+
+  /// No description provided for @detailRangeApply.
+  ///
+  /// In zh, this message translates to:
+  /// **'应用'**
+  String get detailRangeApply;
+
+  /// No description provided for @detailRangeCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义时间段'**
+  String get detailRangeCustom;
+
+  /// No description provided for @detailRangeEnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束'**
+  String get detailRangeEnd;
+
+  /// No description provided for @detailRangeInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束时间必须晚于开始时间'**
+  String get detailRangeInvalid;
+
+  /// No description provided for @detailRangeOutside.
+  ///
+  /// In zh, this message translates to:
+  /// **'面板没有保留这段时间的历史'**
+  String get detailRangeOutside;
+
+  /// No description provided for @detailRangeRetention.
+  ///
+  /// In zh, this message translates to:
+  /// **'面板保留最近 {days} 天的历史，更早的部分会被截掉'**
+  String detailRangeRetention(int days);
+
+  /// No description provided for @detailRangeStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始'**
+  String get detailRangeStart;
+
+  /// No description provided for @detailRangeTimeInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请按 HH:mm 输入时间'**
+  String get detailRangeTimeInvalid;
 
   /// No description provided for @detailReturnRoute.
   ///
@@ -947,6 +1223,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'温度'**
   String get detailTemperature;
+
+  /// No description provided for @detailTemperatureSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统'**
+  String get detailTemperatureSystem;
 
   /// No description provided for @detailTerminal.
   ///
@@ -1223,6 +1505,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'任务 ID：{id}'**
   String execTaskId(String id);
+
+  /// No description provided for @execTasksCommand.
+  ///
+  /// In zh, this message translates to:
+  /// **'命令'**
+  String get execTasksCommand;
+
+  /// No description provided for @execTasksEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'面板上还没有执行记录'**
+  String get execTasksEmpty;
+
+  /// No description provided for @execTasksExit.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出码 {code}'**
+  String execTasksExit(int code);
+
+  /// No description provided for @execTasksLimit.
+  ///
+  /// In zh, this message translates to:
+  /// **'只显示最近 {n} 条'**
+  String execTasksLimit(int n);
+
+  /// No description provided for @execTasksNoResult.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有结果（未执行或超时）'**
+  String get execTasksNoResult;
+
+  /// No description provided for @execTasksReuse.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次执行'**
+  String get execTasksReuse;
+
+  /// No description provided for @execTasksSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'{total} 个节点 · 成功 {ok} · 失败 {failed}'**
+  String execTasksSummary(int total, int ok, int failed);
+
+  /// No description provided for @execTasksTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器执行记录'**
+  String get execTasksTitle;
 
   /// No description provided for @execTimedOutNoResult.
   ///
@@ -1662,11 +1992,23 @@ abstract class AppLocalizations {
   /// **'保存失败'**
   String get filesSaveFailed;
 
+  /// No description provided for @filesSaveTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择保存位置'**
+  String get filesSaveTo;
+
   /// No description provided for @filesSaved.
   ///
   /// In zh, this message translates to:
   /// **'已保存'**
   String get filesSaved;
+
+  /// No description provided for @filesSavedTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存到 {path}'**
+  String filesSavedTo(String path);
 
   /// No description provided for @filesSearchContent.
   ///
@@ -1788,6 +2130,72 @@ abstract class AppLocalizations {
   /// **'查看 / 编辑'**
   String get filesViewEdit;
 
+  /// No description provided for @fleetConflict.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接冲突'**
+  String get fleetConflict;
+
+  /// No description provided for @fleetConflictMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近有 {n} 次连接被另一个 Agent 抢占（最后一次来自 {ip}，{at}）。可能有多台机器或多个进程在用同一个 Token。'**
+  String fleetConflictMessage(int n, String ip, String at);
+
+  /// No description provided for @fleetFilter.
+  ///
+  /// In zh, this message translates to:
+  /// **'筛选'**
+  String get fleetFilter;
+
+  /// No description provided for @fleetFilterAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get fleetFilterAll;
+
+  /// No description provided for @fleetOutdated.
+  ///
+  /// In zh, this message translates to:
+  /// **'可升级'**
+  String get fleetOutdated;
+
+  /// No description provided for @fleetTooOld.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本过旧，需手动更新'**
+  String get fleetTooOld;
+
+  /// No description provided for @fleetUpgrade.
+  ///
+  /// In zh, this message translates to:
+  /// **'升级 Agent'**
+  String get fleetUpgrade;
+
+  /// No description provided for @fleetUpgradeMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'把 {name} 的 Agent 从 {from} 升级到 {to}？Agent 会下载新版本并自行重启，期间短暂离线。'**
+  String fleetUpgradeMessage(String name, String from, String to);
+
+  /// No description provided for @fleetUpgradeQueued.
+  ///
+  /// In zh, this message translates to:
+  /// **'已向 {name} 下发升级'**
+  String fleetUpgradeQueued(String name);
+
+  /// No description provided for @fleetUpgradeQueuedMany.
+  ///
+  /// In zh, this message translates to:
+  /// **'已向 {n} 个节点下发升级'**
+  String fleetUpgradeQueuedMany(int n);
+
+  /// No description provided for @fleetUpgradeTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'升级 Agent 到 {version}'**
+  String fleetUpgradeTo(String version);
+
   /// No description provided for @guestFooter.
   ///
   /// In zh, this message translates to:
@@ -1805,6 +2213,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。'**
   String get instanceHttpWarning;
+
+  /// No description provided for @instanceNewUrlSecret.
+  ///
+  /// In zh, this message translates to:
+  /// **'面板地址变了，请重新输入密码或 API Key'**
+  String get instanceNewUrlSecret;
 
   /// No description provided for @instancesTitle.
   ///
@@ -2616,6 +3030,12 @@ abstract class AppLocalizations {
   /// **'全部分组'**
   String get nodesAllGroups;
 
+  /// No description provided for @nodesClearFilters.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除筛选'**
+  String get nodesClearFilters;
+
   /// No description provided for @nodesCount.
   ///
   /// In zh, this message translates to:
@@ -2825,6 +3245,696 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'在线'**
   String get online;
+
+  /// No description provided for @panelAdminFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'这些设置保存在 {name} 的主控上，对所有设备生效。'**
+  String panelAdminFooter(String name);
+
+  /// No description provided for @panelAdminTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'面板管理'**
+  String get panelAdminTitle;
+
+  /// No description provided for @panelAlertSwitch.
+  ///
+  /// In zh, this message translates to:
+  /// **'离线时通知'**
+  String get panelAlertSwitch;
+
+  /// No description provided for @panelAuditLog.
+  ///
+  /// In zh, this message translates to:
+  /// **'审计日志'**
+  String get panelAuditLog;
+
+  /// No description provided for @panelBatchActions.
+  ///
+  /// In zh, this message translates to:
+  /// **'批量操作'**
+  String get panelBatchActions;
+
+  /// No description provided for @panelBatchGraceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 个节点的宽限期'**
+  String panelBatchGraceTitle(int n);
+
+  /// No description provided for @panelChannel.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知渠道'**
+  String get panelChannel;
+
+  /// No description provided for @panelChannelFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知渠道与消息模板请在网页后台设置。'**
+  String get panelChannelFooter;
+
+  /// No description provided for @panelChannelNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'未设置'**
+  String get panelChannelNone;
+
+  /// No description provided for @panelDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 天'**
+  String panelDays(int n);
+
+  /// No description provided for @panelDaysAgo.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 天前'**
+  String panelDaysAgo(int n);
+
+  /// No description provided for @panelDaysInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入不小于 0 的整数'**
+  String get panelDaysInvalid;
+
+  /// No description provided for @panelDisableAlerts.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭离线通知'**
+  String get panelDisableAlerts;
+
+  /// No description provided for @panelEnableAlerts.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启离线通知'**
+  String get panelEnableAlerts;
+
+  /// No description provided for @panelExpireEnabled.
+  ///
+  /// In zh, this message translates to:
+  /// **'到期前提醒'**
+  String get panelExpireEnabled;
+
+  /// No description provided for @panelExpireLeadDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'提前天数'**
+  String get panelExpireLeadDays;
+
+  /// No description provided for @panelExpireTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'到期提醒'**
+  String get panelExpireTitle;
+
+  /// No description provided for @panelGeneral.
+  ///
+  /// In zh, this message translates to:
+  /// **'通用'**
+  String get panelGeneral;
+
+  /// No description provided for @panelGraceFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'节点离线超过宽限期才发送通知，避免短暂断线误报。'**
+  String get panelGraceFooter;
+
+  /// No description provided for @panelGraceInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入大于 0 的整数'**
+  String get panelGraceInvalid;
+
+  /// No description provided for @panelGracePeriod.
+  ///
+  /// In zh, this message translates to:
+  /// **'宽限期'**
+  String get panelGracePeriod;
+
+  /// No description provided for @panelGraceValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'宽限 {value}'**
+  String panelGraceValue(String value);
+
+  /// No description provided for @panelHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 小时'**
+  String panelHours(int n);
+
+  /// No description provided for @panelHoursAgo.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 小时前'**
+  String panelHoursAgo(int n);
+
+  /// No description provided for @panelJustNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'刚刚'**
+  String get panelJustNow;
+
+  /// No description provided for @panelLastAlert.
+  ///
+  /// In zh, this message translates to:
+  /// **'上次通知 {time}'**
+  String panelLastAlert(String time);
+
+  /// No description provided for @panelLoadMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载更多'**
+  String get panelLoadMore;
+
+  /// No description provided for @panelLoadMoreFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载失败：{error}'**
+  String panelLoadMoreFailed(String error);
+
+  /// No description provided for @panelLogDetails.
+  ///
+  /// In zh, this message translates to:
+  /// **'日志详情'**
+  String get panelLogDetails;
+
+  /// No description provided for @panelLogMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'内容'**
+  String get panelLogMessage;
+
+  /// No description provided for @panelLogTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间'**
+  String get panelLogTime;
+
+  /// No description provided for @panelLogType.
+  ///
+  /// In zh, this message translates to:
+  /// **'类型'**
+  String get panelLogType;
+
+  /// No description provided for @panelLogTypeAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部类型'**
+  String get panelLogTypeAll;
+
+  /// No description provided for @panelLogTypeError.
+  ///
+  /// In zh, this message translates to:
+  /// **'错误'**
+  String get panelLogTypeError;
+
+  /// No description provided for @panelLogTypeInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'信息'**
+  String get panelLogTypeInfo;
+
+  /// No description provided for @panelLogTypeLogin.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get panelLogTypeLogin;
+
+  /// No description provided for @panelLogTypeLogout.
+  ///
+  /// In zh, this message translates to:
+  /// **'登出'**
+  String get panelLogTypeLogout;
+
+  /// No description provided for @panelLogTypeRenewal.
+  ///
+  /// In zh, this message translates to:
+  /// **'续费'**
+  String get panelLogTypeRenewal;
+
+  /// No description provided for @panelLogTypeTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'终端'**
+  String get panelLogTypeTerminal;
+
+  /// No description provided for @panelLogTypeWarn.
+  ///
+  /// In zh, this message translates to:
+  /// **'警告'**
+  String get panelLogTypeWarn;
+
+  /// No description provided for @panelLogUser.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户'**
+  String get panelLogUser;
+
+  /// No description provided for @panelLoginNotify.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录通知'**
+  String get panelLoginNotify;
+
+  /// No description provided for @panelLoginNotifyDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'有人登录面板时通知'**
+  String get panelLoginNotifyDesc;
+
+  /// No description provided for @panelLogsCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加载 {shown}/{total} 条'**
+  String panelLogsCount(int shown, int total);
+
+  /// No description provided for @panelLogsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有日志'**
+  String get panelLogsEmpty;
+
+  /// No description provided for @panelLogsNoMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有匹配的日志'**
+  String get panelLogsNoMatch;
+
+  /// No description provided for @panelMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 分钟'**
+  String panelMinutes(int n);
+
+  /// No description provided for @panelMinutesAgo.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 分钟前'**
+  String panelMinutesAgo(int n);
+
+  /// No description provided for @panelMinutesSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'{m} 分 {s} 秒'**
+  String panelMinutesSeconds(int m, int s);
+
+  /// No description provided for @panelNoClients.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有节点'**
+  String get panelNoClients;
+
+  /// No description provided for @panelNotifications.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知设置'**
+  String get panelNotifications;
+
+  /// No description provided for @panelNotifyMaster.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送通知'**
+  String get panelNotifyMaster;
+
+  /// No description provided for @panelNotifyMasterDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭后主控不再发送任何通知'**
+  String get panelNotifyMasterDesc;
+
+  /// No description provided for @panelOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'关'**
+  String get panelOff;
+
+  /// No description provided for @panelOfflineAlerts.
+  ///
+  /// In zh, this message translates to:
+  /// **'离线通知'**
+  String get panelOfflineAlerts;
+
+  /// No description provided for @panelOfflineFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'{on}/{total} 个节点开启了离线通知，通知经面板设置的渠道发送。'**
+  String panelOfflineFooter(int on, int total);
+
+  /// No description provided for @panelOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'开'**
+  String get panelOn;
+
+  /// No description provided for @panelOtherAlerts.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他通知'**
+  String get panelOtherAlerts;
+
+  /// No description provided for @panelPercentInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入 0 到 100 之间的数'**
+  String get panelPercentInvalid;
+
+  /// No description provided for @panelPushDevices.
+  ///
+  /// In zh, this message translates to:
+  /// **'推送设备'**
+  String get panelPushDevices;
+
+  /// No description provided for @panelPushEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有登记推送的设备'**
+  String get panelPushEmpty;
+
+  /// No description provided for @panelPushEnvDev.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发'**
+  String get panelPushEnvDev;
+
+  /// No description provided for @panelPushFailedItem.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name}：{reason}'**
+  String panelPushFailedItem(String name, String reason);
+
+  /// No description provided for @panelPushFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'APNs 凭据请在网页后台设置。iPhone 上的 Komari 登录管理员账号后会自动登记。'**
+  String get panelPushFooter;
+
+  /// No description provided for @panelPushLastSeen.
+  ///
+  /// In zh, this message translates to:
+  /// **'活跃于 {time}'**
+  String panelPushLastSeen(String time);
+
+  /// No description provided for @panelPushRegistered.
+  ///
+  /// In zh, this message translates to:
+  /// **'登记于 {time}'**
+  String panelPushRegistered(String time);
+
+  /// No description provided for @panelPushRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除'**
+  String get panelPushRemove;
+
+  /// No description provided for @panelPushRemoveMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 将不再收到这个面板的推送。在 iPhone 上重新登记即可恢复。'**
+  String panelPushRemoveMessage(String name);
+
+  /// No description provided for @panelPushRemoveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除推送设备'**
+  String get panelPushRemoveTitle;
+
+  /// No description provided for @panelPushRemoved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已移除'**
+  String get panelPushRemoved;
+
+  /// No description provided for @panelPushResult.
+  ///
+  /// In zh, this message translates to:
+  /// **'已送达 {ok}/{total} 台设备'**
+  String panelPushResult(int ok, int total);
+
+  /// No description provided for @panelPushStatus.
+  ///
+  /// In zh, this message translates to:
+  /// **'APNs 推送'**
+  String get panelPushStatus;
+
+  /// No description provided for @panelPushTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送测试推送'**
+  String get panelPushTest;
+
+  /// No description provided for @panelPushTestAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试全部设备'**
+  String get panelPushTestAll;
+
+  /// No description provided for @panelPushThisDevice.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机'**
+  String get panelPushThisDevice;
+
+  /// No description provided for @panelRedactedFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个 API Key 开启了数据脱敏，被隐藏的条目无法操作。'**
+  String get panelRedactedFooter;
+
+  /// No description provided for @panelSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存'**
+  String get panelSaved;
+
+  /// No description provided for @panelScopeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个 API Key 没有 {scope} 权限'**
+  String panelScopeHint(String scope);
+
+  /// No description provided for @panelSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'{n} 秒'**
+  String panelSeconds(int n);
+
+  /// No description provided for @panelSelectedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已选 {n} 项'**
+  String panelSelectedCount(int n);
+
+  /// No description provided for @panelSendTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送测试消息'**
+  String get panelSendTest;
+
+  /// No description provided for @panelSessionCreated.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录时间'**
+  String get panelSessionCreated;
+
+  /// No description provided for @panelSessionCurrent.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前会话'**
+  String get panelSessionCurrent;
+
+  /// No description provided for @panelSessionDetails.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话详情'**
+  String get panelSessionDetails;
+
+  /// No description provided for @panelSessionExpires.
+  ///
+  /// In zh, this message translates to:
+  /// **'过期时间'**
+  String get panelSessionExpires;
+
+  /// No description provided for @panelSessionId.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话 ID'**
+  String get panelSessionId;
+
+  /// No description provided for @panelSessionIp.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录 IP'**
+  String get panelSessionIp;
+
+  /// No description provided for @panelSessionLastActive.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近活跃'**
+  String get panelSessionLastActive;
+
+  /// No description provided for @panelSessionLatestIp.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近 IP'**
+  String get panelSessionLatestIp;
+
+  /// No description provided for @panelSessionLatestUa.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近 User Agent'**
+  String get panelSessionLatestUa;
+
+  /// No description provided for @panelSessionMethod.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录方式'**
+  String get panelSessionMethod;
+
+  /// No description provided for @panelSessionUa.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录 User Agent'**
+  String get panelSessionUa;
+
+  /// No description provided for @panelSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录会话'**
+  String get panelSessions;
+
+  /// No description provided for @panelSessionsApiKeyFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'本应用通过 API Key 连接，没有自己的会话。'**
+  String get panelSessionsApiKeyFooter;
+
+  /// No description provided for @panelSessionsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有登录会话'**
+  String get panelSessionsEmpty;
+
+  /// No description provided for @panelSetGrace.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置宽限期'**
+  String get panelSetGrace;
+
+  /// No description provided for @panelSignOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销'**
+  String get panelSignOut;
+
+  /// No description provided for @panelSignOutAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销全部会话'**
+  String get panelSignOutAll;
+
+  /// No description provided for @panelSignOutAllApiKeyMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'主控会删除所有用户的全部会话，所有人都要重新登录。本应用使用 API Key 连接，不受影响。'**
+  String get panelSignOutAllApiKeyMessage;
+
+  /// No description provided for @panelSignOutAllMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'主控会删除所有用户的全部会话，包括本应用正在使用的这个，所有人都要重新登录。API Key 不受影响。'**
+  String get panelSignOutAllMessage;
+
+  /// No description provided for @panelSignOutCurrentMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'这是本应用正在使用的会话，注销后需要重新登录。'**
+  String get panelSignOutCurrentMessage;
+
+  /// No description provided for @panelSignOutMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'{device} 需要重新登录。'**
+  String panelSignOutMessage(String device);
+
+  /// No description provided for @panelSignOutOthers.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销其他会话'**
+  String get panelSignOutOthers;
+
+  /// No description provided for @panelSignOutOthersMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销本应用以外的 {n} 个会话，本应用保持登录。'**
+  String panelSignOutOthersMessage(int n);
+
+  /// No description provided for @panelSignOutTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销会话'**
+  String get panelSignOutTitle;
+
+  /// No description provided for @panelSignedOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'已注销'**
+  String get panelSignedOut;
+
+  /// No description provided for @panelSignedOutCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已注销 {n} 个会话'**
+  String panelSignedOutCount(int n);
+
+  /// No description provided for @panelTestSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试消息已发送'**
+  String get panelTestSent;
+
+  /// No description provided for @panelTrafficFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'节点用掉流量限额的这个比例时通知；节点需要设置流量限额。'**
+  String get panelTrafficFooter;
+
+  /// No description provided for @panelTrafficThreshold.
+  ///
+  /// In zh, this message translates to:
+  /// **'流量提醒阈值'**
+  String get panelTrafficThreshold;
+
+  /// No description provided for @panelUnitMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'分钟'**
+  String get panelUnitMinutes;
+
+  /// No description provided for @panelUnitSeconds.
+  ///
+  /// In zh, this message translates to:
+  /// **'秒'**
+  String get panelUnitSeconds;
+
+  /// No description provided for @panelUnknownDevice.
+  ///
+  /// In zh, this message translates to:
+  /// **'未知设备'**
+  String get panelUnknownDevice;
+
+  /// No description provided for @panelUnsupportedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'升级主控后即可使用'**
+  String get panelUnsupportedHint;
+
+  /// No description provided for @panelUpdatedCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已更新 {n} 个节点'**
+  String panelUpdatedCount(int n);
 
   /// No description provided for @paste.
   ///
@@ -3348,11 +4458,23 @@ abstract class AppLocalizations {
   /// **'通知'**
   String get settingsNotifications;
 
+  /// No description provided for @settingsNotifyAllow.
+  ///
+  /// In zh, this message translates to:
+  /// **'去开启'**
+  String get settingsNotifyAllow;
+
   /// No description provided for @settingsNotifyAndroidFooter.
   ///
   /// In zh, this message translates to:
   /// **'安卓版不依赖谷歌服务：后台大约每 15 分钟检查一次，系统可能因省电推迟。若收不到通知，请在系统设置里允许本应用后台运行、关闭电池优化。'**
   String get settingsNotifyAndroidFooter;
+
+  /// No description provided for @settingsNotifyBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统禁止了本应用的通知，提醒不会显示'**
+  String get settingsNotifyBlocked;
 
   /// No description provided for @settingsNotifyCheckNow.
   ///
@@ -3840,6 +4962,12 @@ abstract class AppLocalizations {
   /// **'私钥已保存在 App 里，名称 {name}（用 ssh -i {name} 指定）'**
   String sshKeySaved(String name);
 
+  /// No description provided for @sshKeyStoreUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法访问密钥存储，未做任何更改：{error}'**
+  String sshKeyStoreUnavailable(String error);
+
   /// No description provided for @sshKeygenNext.
   ///
   /// In zh, this message translates to:
@@ -3851,6 +4979,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入'**
   String get sshKeygenOnlyEd25519;
+
+  /// No description provided for @sshKeysLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取已保存的密钥'**
+  String get sshKeysLoadFailed;
+
+  /// No description provided for @sshKeysLoadFailedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'为避免覆盖已保存的私钥，读取成功前不能添加或删除密钥。点按重试。'**
+  String get sshKeysLoadFailedHint;
 
   /// No description provided for @sshKeysSection.
   ///
@@ -3996,6 +5136,24 @@ abstract class AppLocalizations {
   /// **'Komari SSH 终端'**
   String get sshWelcomeTitle;
 
+  /// No description provided for @staleOffline.
+  ///
+  /// In zh, this message translates to:
+  /// **'连不上面板，显示的是 {ago}前的数据'**
+  String staleOffline(String ago);
+
+  /// No description provided for @staleRelogin.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新登录'**
+  String get staleRelogin;
+
+  /// No description provided for @staleSessionLost.
+  ///
+  /// In zh, this message translates to:
+  /// **'面板已将此登录注销，数据不再更新'**
+  String get staleSessionLost;
+
   /// No description provided for @stepUpHint.
   ///
   /// In zh, this message translates to:
@@ -4085,6 +5243,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'结束会话'**
   String get terminalEndSession;
+
+  /// No description provided for @terminalExport.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出输出'**
+  String get terminalExport;
+
+  /// No description provided for @terminalExportEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有可导出的内容'**
+  String get terminalExportEmpty;
+
+  /// No description provided for @terminalExportSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存到 {path}'**
+  String terminalExportSaved(String path);
+
+  /// No description provided for @terminalExportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出终端输出'**
+  String get terminalExportTitle;
 
   /// No description provided for @terminalFontDecrease.
   ///
@@ -4277,6 +5459,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'恢复会话'**
   String get terminalResume;
+
+  /// No description provided for @terminalSearch.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索'**
+  String get terminalSearch;
+
+  /// No description provided for @terminalSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'在输出中搜索'**
+  String get terminalSearchHint;
+
+  /// No description provided for @terminalSearchMatchCase.
+  ///
+  /// In zh, this message translates to:
+  /// **'区分大小写'**
+  String get terminalSearchMatchCase;
+
+  /// No description provided for @terminalSearchNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一个'**
+  String get terminalSearchNext;
+
+  /// No description provided for @terminalSearchNoMatch.
+  ///
+  /// In zh, this message translates to:
+  /// **'无结果'**
+  String get terminalSearchNoMatch;
+
+  /// No description provided for @terminalSearchPrevious.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一个'**
+  String get terminalSearchPrevious;
 
   /// No description provided for @terminalSessionEnded.
   ///

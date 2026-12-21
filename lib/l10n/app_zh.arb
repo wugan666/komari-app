@@ -2,6 +2,30 @@
   "@@locale": "zh",
   "add": "添加",
   "addInstance": "添加面板",
+  "agoHours": "{n} 小时",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoMinutes": "{n} 分钟",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoSeconds": "{n} 秒",
+  "@agoSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alertChannel": "节点告警",
   "alertChannelDescription": "离线、到期、流量提醒",
   "alertExpiry": "{node} 将在 {days} 天内到期",
@@ -50,6 +74,60 @@
   "autostartHint": "小米、华为、OPPO、vivo 等系统还要允许 Komari 自启动、后台运行",
   "autostartTitle": "自启动与后台管理",
   "back": "返回",
+  "batchActions": "操作",
+  "batchAlertsOff": "关闭离线告警",
+  "batchAlertsOn": "开启离线告警",
+  "batchDone": "已更新 {n} 个节点",
+  "@batchDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "batchFailed": "{total} 个中有 {failed} 个失败：{error}",
+  "@batchFailed": {
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "batchFooter": "勾选节点后，从右上角选择操作。",
+  "batchGroupHint": "留空即移出分组",
+  "batchHiddenMark": "已隐藏",
+  "batchHide": "隐藏",
+  "batchNothingToUpgrade": "所选节点中没有可在线升级的 Agent",
+  "batchSelectAll": "全选",
+  "batchSelectNone": "全不选",
+  "batchSelected": "已选 {n} 个",
+  "@batchSelected": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "batchSetGroup": "设置分组",
+  "batchShow": "取消隐藏",
+  "batchTitle": "批量操作",
+  "batchUpgradeMessage": "向 {n} 个节点下发升级？其余 {skipped} 个已是最新、离线或版本过旧，将跳过。",
+  "@batchUpgradeMessage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "batteryAllowed": "已允许，不受电池优化限制",
   "batteryPromptAction": "去允许",
   "batteryPromptMessage": "通知靠后台每 15 分钟检查一次。系统的电池优化会推迟甚至停掉检查，导致提醒延迟或收不到。",
@@ -75,12 +153,16 @@
   },
   "dashAddableSection": "添加卡片",
   "dashAllOnline": "全部在线",
+  "dashCardCost": "费用",
+  "dashCardCostDesc": "按币种汇总每月、每年费用，以及 30 天内到期的节点",
   "dashCardExpiring": "即将到期",
   "dashCardExpiringDesc": "30 天内到期的节点",
   "dashCardGroups": "分组统计",
   "dashCardOffline": "离线节点",
   "dashCardOnline": "在线状态",
   "dashCardOnlineDesc": "在线与离线的节点数",
+  "dashCardPing": "延迟概览",
+  "dashCardPingDesc": "各节点近一小时的平均延迟和丢包，最差的排在前面",
   "dashCardRegions": "地区分布",
   "dashCardResources": "平均占用",
   "dashCardResourcesDesc": "在线节点的平均 CPU、内存与磁盘占用",
@@ -92,6 +174,33 @@
   "dashCardTrafficAlert": "流量告警",
   "dashCardTrafficAlertDesc": "流量用量达到 80% 的节点",
   "dashCardTrafficDesc": "所有节点的累计上传与下载",
+  "dashCardUptime": "运行时间",
+  "dashCardUptimeDesc": "24 小时内重启过的节点和运行最久的节点",
+  "dashCostDue": "{count} 个节点 30 天内到期",
+  "@dashCostDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashCostNone": "还没有节点设置价格",
+  "dashCostPerMonth": "{amount}/月",
+  "@dashCostPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCostPerYear": "{amount}/年",
+  "@dashCostPerYear": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "dashCpu": "CPU",
   "dashDays": "{days} 天",
   "@dashDays": {
@@ -104,6 +213,7 @@
   "dashDisk": "磁盘",
   "dashDone": "完成",
   "dashEditCards": "编辑卡片",
+  "dashLongestUptime": "运行最久",
   "dashManagePanels": "管理面板",
   "dashMemory": "内存",
   "dashMore": "还有 {count} 台",
@@ -117,6 +227,8 @@
   "dashNoExpiring": "30 天内没有到期的节点",
   "dashNoNodes": "暂无节点",
   "dashNoOnline": "没有在线节点",
+  "dashNoPing": "还没有延迟数据",
+  "dashNoReboots": "24 小时内没有节点重启",
   "dashNoTrafficAlert": "没有节点用量超过 80%",
   "dashNodesCount": "{count} 台服务器",
   "@dashNodesCount": {
@@ -139,6 +251,22 @@
     "placeholders": {
       "value": {
         "type": "String"
+      }
+    }
+  },
+  "dashPingLoss": "丢包 {value}",
+  "@dashPingLoss": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRebootedCount": "{count} 个节点 24 小时内重启过",
+  "@dashRebootedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -181,6 +309,7 @@
     }
   },
   "detailAgent": "Agent",
+  "detailAggregation": "聚合方式",
   "detailArch": "架构",
   "detailAutoRenewal": "自动续费",
   "detailAvg": "平均",
@@ -189,13 +318,14 @@
   "detailChartCpu": "CPU 历史",
   "detailChartDisk": "磁盘历史",
   "detailChartGpu": "GPU 历史",
+  "detailChartGpuMemory": "显存历史",
   "detailChartLoad": "负载历史",
   "detailChartMemory": "内存历史",
   "detailChartNetwork": "网络历史",
   "detailChartPing": "延迟",
   "detailChartPingDesc": "各探测任务的延迟曲线",
   "detailChartProcesses": "进程数历史",
-  "detailChartTemperature": "GPU 温度历史",
+  "detailChartTemperature": "温度历史",
   "detailConnections": "连接数",
   "detailCores": "{count} 核",
   "@detailCores": {
@@ -247,11 +377,27 @@
   "detailPrivateNote": "私有备注",
   "detailProcesses": "进程",
   "detailQuota": "流量配额",
-  "detailRange1h": "1 小时",
-  "detailRange24h": "24 小时",
-  "detailRange30d": "30 天",
-  "detailRange6h": "6 小时",
-  "detailRange7d": "7 天",
+  "detailRange10m": "10分钟",
+  "detailRange1h": "1小时",
+  "detailRange24h": "24小时",
+  "detailRange30d": "30天",
+  "detailRange6h": "6小时",
+  "detailRange7d": "7天",
+  "detailRangeApply": "应用",
+  "detailRangeCustom": "自定义时间段",
+  "detailRangeEnd": "结束",
+  "detailRangeInvalid": "结束时间必须晚于开始时间",
+  "detailRangeOutside": "面板没有保留这段时间的历史",
+  "detailRangeRetention": "面板保留最近 {days} 天的历史，更早的部分会被截掉",
+  "@detailRangeRetention": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "detailRangeStart": "开始",
+  "detailRangeTimeInvalid": "请按 HH:mm 输入时间",
   "detailReturnRoute": "三网回程",
   "detailSpeedCard": "实时网速",
   "detailSpeedCardDesc": "最近两分钟的上传与下载速率",
@@ -260,6 +406,7 @@
   "detailTags": "标签",
   "detailTarget": "目标",
   "detailTemperature": "温度",
+  "detailTemperatureSystem": "系统",
   "detailTerminal": "终端",
   "detailTotalDown": "总下载",
   "detailTotalUp": "总上传",
@@ -351,6 +498,41 @@
       }
     }
   },
+  "execTasksCommand": "命令",
+  "execTasksEmpty": "面板上还没有执行记录",
+  "execTasksExit": "退出码 {code}",
+  "@execTasksExit": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "execTasksLimit": "只显示最近 {n} 条",
+  "@execTasksLimit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "execTasksNoResult": "没有结果（未执行或超时）",
+  "execTasksReuse": "再次执行",
+  "execTasksSummary": "{total} 个节点 · 成功 {ok} · 失败 {failed}",
+  "@execTasksSummary": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "execTasksTitle": "服务器执行记录",
   "execTimedOutNoResult": "超时未返回结果",
   "execTimeout": "超时时间",
   "execTitle": "批量命令",
@@ -504,7 +686,16 @@
     }
   },
   "filesSaveFailed": "保存失败",
+  "filesSaveTo": "选择保存位置",
   "filesSaved": "已保存",
+  "filesSavedTo": "已保存到 {path}",
+  "@filesSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "filesSearchContent": "文件内容",
   "filesSearchFound": "找到 {count} 项",
   "@filesSearchFound": {
@@ -560,9 +751,68 @@
   "filesUploading": "上传中",
   "filesUser": "用户",
   "filesViewEdit": "查看 / 编辑",
+  "fleetConflict": "连接冲突",
+  "fleetConflictMessage": "最近有 {n} 次连接被另一个 Agent 抢占（最后一次来自 {ip}，{at}）。可能有多台机器或多个进程在用同一个 Token。",
+  "@fleetConflictMessage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "ip": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetFilter": "筛选",
+  "fleetFilterAll": "全部",
+  "fleetOutdated": "可升级",
+  "fleetTooOld": "版本过旧，需手动更新",
+  "fleetUpgrade": "升级 Agent",
+  "fleetUpgradeMessage": "把 {name} 的 Agent 从 {from} 升级到 {to}？Agent 会下载新版本并自行重启，期间短暂离线。",
+  "@fleetUpgradeMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUpgradeQueued": "已向 {name} 下发升级",
+  "@fleetUpgradeQueued": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fleetUpgradeQueuedMany": "已向 {n} 个节点下发升级",
+  "@fleetUpgradeQueuedMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fleetUpgradeTo": "升级 Agent 到 {version}",
+  "@fleetUpgradeTo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "guestFooter": "游客模式只能查看公开节点，不能使用终端、文件管理等管理功能。",
   "hidePassword": "隐藏密码",
   "instanceHttpWarning": "这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。",
+  "instanceNewUrlSecret": "面板地址变了，请重新输入密码或 API Key",
   "instancesTitle": "面板",
   "invalidUrl": "地址无效",
   "loading": "加载中…",
@@ -767,6 +1017,7 @@
   "noData": "暂无数据",
   "noSearchResults": "没有搜索结果",
   "nodesAllGroups": "全部分组",
+  "nodesClearFilters": "清除筛选",
   "nodesCount": "{count} 个节点",
   "@nodesCount": {
     "placeholders": {
@@ -816,6 +1067,318 @@
   "offline": "离线",
   "ok": "确定",
   "online": "在线",
+  "panelAdminFooter": "这些设置保存在 {name} 的主控上，对所有设备生效。",
+  "@panelAdminFooter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelAdminTitle": "面板管理",
+  "panelAlertSwitch": "离线时通知",
+  "panelAuditLog": "审计日志",
+  "panelBatchActions": "批量操作",
+  "panelBatchGraceTitle": "{n} 个节点的宽限期",
+  "@panelBatchGraceTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelChannel": "通知渠道",
+  "panelChannelFooter": "通知渠道与消息模板请在网页后台设置。",
+  "panelChannelNone": "未设置",
+  "panelDays": "{n} 天",
+  "@panelDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelDaysAgo": "{n} 天前",
+  "@panelDaysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelDaysInvalid": "请输入不小于 0 的整数",
+  "panelDisableAlerts": "关闭离线通知",
+  "panelEnableAlerts": "开启离线通知",
+  "panelExpireEnabled": "到期前提醒",
+  "panelExpireLeadDays": "提前天数",
+  "panelExpireTitle": "到期提醒",
+  "panelGeneral": "通用",
+  "panelGraceFooter": "节点离线超过宽限期才发送通知，避免短暂断线误报。",
+  "panelGraceInvalid": "请输入大于 0 的整数",
+  "panelGracePeriod": "宽限期",
+  "panelGraceValue": "宽限 {value}",
+  "@panelGraceValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "panelHours": "{n} 小时",
+  "@panelHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelHoursAgo": "{n} 小时前",
+  "@panelHoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelJustNow": "刚刚",
+  "panelLastAlert": "上次通知 {time}",
+  "@panelLastAlert": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelLoadMore": "加载更多",
+  "panelLoadMoreFailed": "加载失败：{error}",
+  "@panelLoadMoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "panelLogDetails": "日志详情",
+  "panelLogMessage": "内容",
+  "panelLogTime": "时间",
+  "panelLogType": "类型",
+  "panelLogTypeAll": "全部类型",
+  "panelLogTypeError": "错误",
+  "panelLogTypeInfo": "信息",
+  "panelLogTypeLogin": "登录",
+  "panelLogTypeLogout": "登出",
+  "panelLogTypeRenewal": "续费",
+  "panelLogTypeTerminal": "终端",
+  "panelLogTypeWarn": "警告",
+  "panelLogUser": "用户",
+  "panelLoginNotify": "登录通知",
+  "panelLoginNotifyDesc": "有人登录面板时通知",
+  "panelLogsCount": "已加载 {shown}/{total} 条",
+  "@panelLogsCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelLogsEmpty": "没有日志",
+  "panelLogsNoMatch": "没有匹配的日志",
+  "panelMinutes": "{n} 分钟",
+  "@panelMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelMinutesAgo": "{n} 分钟前",
+  "@panelMinutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelMinutesSeconds": "{m} 分 {s} 秒",
+  "@panelMinutesSeconds": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "panelNoClients": "还没有节点",
+  "panelNotifications": "通知设置",
+  "panelNotifyMaster": "发送通知",
+  "panelNotifyMasterDesc": "关闭后主控不再发送任何通知",
+  "panelOff": "关",
+  "panelOfflineAlerts": "离线通知",
+  "panelOfflineFooter": "{on}/{total} 个节点开启了离线通知，通知经面板设置的渠道发送。",
+  "@panelOfflineFooter": {
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelOn": "开",
+  "panelOtherAlerts": "其他通知",
+  "panelPercentInvalid": "请输入 0 到 100 之间的数",
+  "panelPushDevices": "推送设备",
+  "panelPushEmpty": "没有登记推送的设备",
+  "panelPushEnvDev": "开发",
+  "panelPushFailedItem": "{name}：{reason}",
+  "@panelPushFailedItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushFooter": "APNs 凭据请在网页后台设置。iPhone 上的 Komari 登录管理员账号后会自动登记。",
+  "panelPushLastSeen": "活跃于 {time}",
+  "@panelPushLastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushRegistered": "登记于 {time}",
+  "@panelPushRegistered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushRemove": "移除",
+  "panelPushRemoveMessage": "{name} 将不再收到这个面板的推送。在 iPhone 上重新登记即可恢复。",
+  "@panelPushRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushRemoveTitle": "移除推送设备",
+  "panelPushRemoved": "已移除",
+  "panelPushResult": "已送达 {ok}/{total} 台设备",
+  "@panelPushResult": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelPushStatus": "APNs 推送",
+  "panelPushTest": "发送测试推送",
+  "panelPushTestAll": "测试全部设备",
+  "panelPushThisDevice": "本机",
+  "panelRedactedFooter": "这个 API Key 开启了数据脱敏，被隐藏的条目无法操作。",
+  "panelSaved": "已保存",
+  "panelScopeHint": "这个 API Key 没有 {scope} 权限",
+  "@panelScopeHint": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSeconds": "{n} 秒",
+  "@panelSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSelectedCount": "已选 {n} 项",
+  "@panelSelectedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSendTest": "发送测试消息",
+  "panelSessionCreated": "登录时间",
+  "panelSessionCurrent": "当前会话",
+  "panelSessionDetails": "会话详情",
+  "panelSessionExpires": "过期时间",
+  "panelSessionId": "会话 ID",
+  "panelSessionIp": "登录 IP",
+  "panelSessionLastActive": "最近活跃",
+  "panelSessionLatestIp": "最近 IP",
+  "panelSessionLatestUa": "最近 User Agent",
+  "panelSessionMethod": "登录方式",
+  "panelSessionUa": "登录 User Agent",
+  "panelSessions": "登录会话",
+  "panelSessionsApiKeyFooter": "本应用通过 API Key 连接，没有自己的会话。",
+  "panelSessionsEmpty": "没有登录会话",
+  "panelSetGrace": "设置宽限期",
+  "panelSignOut": "注销",
+  "panelSignOutAll": "注销全部会话",
+  "panelSignOutAllApiKeyMessage": "主控会删除所有用户的全部会话，所有人都要重新登录。本应用使用 API Key 连接，不受影响。",
+  "panelSignOutAllMessage": "主控会删除所有用户的全部会话，包括本应用正在使用的这个，所有人都要重新登录。API Key 不受影响。",
+  "panelSignOutCurrentMessage": "这是本应用正在使用的会话，注销后需要重新登录。",
+  "panelSignOutMessage": "{device} 需要重新登录。",
+  "@panelSignOutMessage": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSignOutOthers": "注销其他会话",
+  "panelSignOutOthersMessage": "注销本应用以外的 {n} 个会话，本应用保持登录。",
+  "@panelSignOutOthersMessage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSignOutTitle": "注销会话",
+  "panelSignedOut": "已注销",
+  "panelSignedOutCount": "已注销 {n} 个会话",
+  "@panelSignedOutCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelTestSent": "测试消息已发送",
+  "panelTrafficFooter": "节点用掉流量限额的这个比例时通知；节点需要设置流量限额。",
+  "panelTrafficThreshold": "流量提醒阈值",
+  "panelUnitMinutes": "分钟",
+  "panelUnitSeconds": "秒",
+  "panelUnknownDevice": "未知设备",
+  "panelUnsupportedHint": "升级主控后即可使用",
+  "panelUpdatedCount": "已更新 {n} 个节点",
+  "@panelUpdatedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "paste": "粘贴",
   "permissionDenied": "没有权限",
   "refresh": "刷新",
@@ -959,7 +1522,9 @@
   "settingsLiquidGlass": "液态玻璃效果",
   "settingsManageInstances": "管理面板",
   "settingsNotifications": "通知",
+  "settingsNotifyAllow": "去开启",
   "settingsNotifyAndroidFooter": "安卓版不依赖谷歌服务：后台大约每 15 分钟检查一次，系统可能因省电推迟。若收不到通知，请在系统设置里允许本应用后台运行、关闭电池优化。",
+  "settingsNotifyBlocked": "系统禁止了本应用的通知，提醒不会显示",
   "settingsNotifyCheckNow": "立即检查",
   "settingsNotifyEnabled": "为此面板发送通知",
   "settingsNotifyExpiry": "即将到期（3 天、1 天）",
@@ -1206,6 +1771,14 @@
       }
     }
   },
+  "sshKeyStoreUnavailable": "无法访问密钥存储，未做任何更改：{error}",
+  "@sshKeyStoreUnavailable": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "sshKeygenNext": "执行 ssh-copy-id -i {name} root@服务器IP 把公钥装到服务器",
   "@sshKeygenNext": {
     "placeholders": {
@@ -1215,6 +1788,8 @@
     }
   },
   "sshKeygenOnlyEd25519": "这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入",
+  "sshKeysLoadFailed": "无法读取已保存的密钥",
+  "sshKeysLoadFailedHint": "为避免覆盖已保存的私钥，读取成功前不能添加或删除密钥。点按重试。",
   "sshKeysSection": "密钥",
   "sshKeysSecurityNote": "私钥保存在系统钥匙串里（iOS Keychain / Android Keystore 加密），不会上传到任何地方；登录密码从不保存。已知主机记录每台服务器的公钥指纹，用来发现中间人攻击。",
   "sshKeysTitle": "SSH 密钥",
@@ -1281,6 +1856,16 @@
   "sshTmuxNeedsConnection": "连上服务器后可用",
   "sshWelcomeHint": "输入 ssh root@服务器IP 连接服务器，help 查看全部命令",
   "sshWelcomeTitle": "Komari SSH 终端",
+  "staleOffline": "连不上面板，显示的是 {ago}前的数据",
+  "@staleOffline": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "staleRelogin": "重新登录",
+  "staleSessionLost": "面板已将此登录注销，数据不再更新",
   "stepUpHint": "输入 6 位验证码，验证后 5 分钟内不再询问",
   "stepUpInvalid": "验证码错误，请重新输入",
   "stepUpTitle": "需要两步验证",
@@ -1296,6 +1881,17 @@
   "terminalEndConfirmTitle": "结束终端会话？",
   "terminalEndOldAndNew": "结束旧会话并新建",
   "terminalEndSession": "结束会话",
+  "terminalExport": "导出输出",
+  "terminalExportEmpty": "没有可导出的内容",
+  "terminalExportSaved": "已保存到 {path}",
+  "@terminalExportSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "terminalExportTitle": "导出终端输出",
   "terminalFontDecrease": "减小字号",
   "terminalFontIncrease": "增大字号",
   "terminalFontReset": "恢复默认字号",
@@ -1370,6 +1966,12 @@
   "terminalRecoverableOneOnline": "该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端在线）。",
   "terminalRecoverableTitle": "发现可恢复的会话",
   "terminalResume": "恢复会话",
+  "terminalSearch": "搜索",
+  "terminalSearchHint": "在输出中搜索",
+  "terminalSearchMatchCase": "区分大小写",
+  "terminalSearchNext": "下一个",
+  "terminalSearchNoMatch": "无结果",
+  "terminalSearchPrevious": "上一个",
   "terminalSessionEnded": "会话已结束",
   "terminalSessionExpired": "会话已过期或已在其他设备打开",
   "terminalSnippetCommand": "命令",

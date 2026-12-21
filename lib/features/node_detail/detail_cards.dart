@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,12 +29,7 @@ DashboardCardSpec _chart({
   required String id,
   required String Function(BuildContext context) title,
   required Glyph glyph,
-  required _ChartSpec Function(
-    BuildContext context,
-    NodeMetrics metrics,
-    Node node,
-  )
-  chart,
+  required _ChartSpec Function(BuildContext context, NodeMetrics metrics, Node node) chart,
   DashboardCardSize defaultSize = _medium,
   String Function(BuildContext context)? description,
 }) => DashboardCardSpec(
@@ -43,12 +39,7 @@ DashboardCardSpec _chart({
   glyph: glyph,
   sizes: _wide,
   defaultSize: defaultSize,
-  builder: (context, size) => _ChartCard(
-    title: title(context),
-    glyph: glyph,
-    chart: chart,
-    large: size == _large,
-  ),
+  builder: (context, size) => _ChartCard(title: title(context), glyph: glyph, chart: chart, large: size == _large),
 );
 
 String _percent(double value) => Format.percent(value, digits: 0);
@@ -146,11 +137,7 @@ final nodeDetailCards = <DashboardCardSpec>[
     glyph: AppGlyphs.bolt,
     chart: (context, metrics, node) => _ChartSpec(
       series: [
-        HistorySeries(
-          label: context.l10n.detailLoad,
-          color: _palette[4],
-          points: metrics.points('load.average'),
-        ),
+        HistorySeries(label: context.l10n.detailLoad, color: _palette[4], points: metrics.points('load.average')),
       ],
       format: (value) => Format.number(value),
     ),
@@ -161,11 +148,7 @@ final nodeDetailCards = <DashboardCardSpec>[
     glyph: AppGlyphs.connections,
     chart: (context, metrics, node) => _ChartSpec(
       series: [
-        HistorySeries(
-          label: 'TCP',
-          color: context.colorScheme.primary,
-          points: metrics.points('connections.tcp'),
-        ),
+        HistorySeries(label: 'TCP', color: context.colorScheme.primary, points: metrics.points('connections.tcp')),
         HistorySeries(
           label: 'UDP',
           color: DashboardColors.of(context).series2,
@@ -180,13 +163,7 @@ final nodeDetailCards = <DashboardCardSpec>[
     title: (context) => context.l10n.detailChartDisk,
     glyph: AppGlyphs.resourceBox,
     chart: (context, metrics, node) => _ChartSpec(
-      series: [
-        HistorySeries(
-          label: context.l10n.detailDisk,
-          color: _palette[2],
-          points: metrics.points('disk.used'),
-        ),
-      ],
+      series: [HistorySeries(label: context.l10n.detailDisk, color: _palette[2], points: metrics.points('disk.used'))],
       format: _bytes,
       yMax: node.diskTotal,
     ),
@@ -197,11 +174,7 @@ final nodeDetailCards = <DashboardCardSpec>[
     glyph: AppGlyphs.appsList,
     chart: (context, metrics, node) => _ChartSpec(
       series: [
-        HistorySeries(
-          label: context.l10n.detailProcesses,
-          color: _palette[5],
-          points: metrics.points('process.count'),
-        ),
+        HistorySeries(label: context.l10n.detailProcesses, color: _palette[5], points: metrics.points('process.count')),
       ],
       format: _count,
     ),
@@ -211,16 +184,25 @@ final nodeDetailCards = <DashboardCardSpec>[
     title: (context) => context.l10n.detailChartGpu,
     glyph: AppGlyphs.devices,
     chart: (context, metrics, node) => _ChartSpec(
-      series: [
-        HistorySeries(
-          label: context.l10n.detailGpu,
-          color: _palette[6],
-          points: metrics.points('gpu.usage'),
-        ),
-      ],
+      series: [HistorySeries(label: context.l10n.detailGpu, color: _palette[6], points: metrics.points('gpu.usage'))],
       format: _percent,
       yMax: 100,
     ),
+  ),
+  _chart(
+    id: 'gpuMemoryChart',
+    title: (context) => context.l10n.detailChartGpuMemory,
+    glyph: AppGlyphs.memory,
+    chart: (context, metrics, node) {
+      final totals = [
+        for (final series in metrics.seriesOf('gpu.memory.total')) ?NodeMetrics.valuesOf(series).lastOrNull?.value,
+      ];
+      return _ChartSpec(
+        series: _gpuLines(metrics, 'gpu.memory.used'),
+        format: _bytes,
+        yMax: totals.isEmpty ? null : totals.reduce(math.max),
+      );
+    },
   ),
   _chart(
     id: 'temperatureChart',
@@ -228,11 +210,14 @@ final nodeDetailCards = <DashboardCardSpec>[
     glyph: AppGlyphs.sun,
     chart: (context, metrics, node) => _ChartSpec(
       series: [
-        HistorySeries(
-          label: context.l10n.detailTemperature,
-          color: _palette[3],
-          points: metrics.points('gpu.temperature'),
-        ),
+        // Panels that keep the system's own temperature name it plainly.
+        if (metrics.hasData('temperature'))
+          HistorySeries(
+            label: context.l10n.detailTemperatureSystem,
+            color: _palette[3],
+            points: metrics.points('temperature'),
+          ),
+        ..._gpuLines(metrics, 'gpu.temperature', offset: 4),
       ],
       format: (value) => [value.round(), '°C'].join(' '),
     ),
@@ -248,6 +233,7 @@ final nodeDetailCards = <DashboardCardSpec>[
         for (final (index, series) in metrics.pingSeries.indexed)
           HistorySeries(
             label: metrics.pingName(series.taskId),
+            id: series.taskId,
             color: _palette[index % _palette.length],
             points: [
               for (final point in series.points)
@@ -311,6 +297,29 @@ void migrateNodeDetailLayout(SharedPreferences prefs) {
   } catch (_) {}
 }
 
+/// One line per GPU for [key], named by its device, leaving out devices that
+/// reported nothing but zero.
+List<HistorySeries> _gpuLines(NodeMetrics metrics, String key, {int offset = 0}) {
+  final all = metrics.seriesOf(key);
+  return [
+    for (final (index, series) in all.indexed)
+      if (NodeMetrics.valuesOf(series) case final points when points.any((point) => point.value != 0))
+        HistorySeries(
+          label: _deviceName(series, index, all.length),
+          id: series.tags['device_index'] ?? '$index',
+          color: _palette[(index + offset) % _palette.length],
+          points: points,
+        ),
+  ];
+}
+
+String _deviceName(MetricSeries series, int index, int count) {
+  final number = series.tags['device_index'] ?? '$index';
+  final name = series.tags['device_name']?.trim() ?? '';
+  if (name.isEmpty) return ['GPU', number].join(' ');
+  return count > 1 ? [name, '#$number'].join(' ') : name;
+}
+
 /// Colors for lines that have no meaning of their own, such as ping tasks.
 const _palette = [
   Color(0xFF0A84FF),
@@ -325,11 +334,9 @@ const _palette = [
   Color(0xFFAC8E68),
 ];
 
-Node? _nodeOf(WidgetRef ref, String uuid) =>
-    ref.watch(nodesProvider.select((state) => state.node(uuid)));
+Node? _nodeOf(WidgetRef ref, String uuid) => ref.watch(nodesProvider.select((state) => state.node(uuid)));
 
-NodeStatus? _statusOf(WidgetRef ref, String uuid) =>
-    ref.watch(nodesProvider.select((state) => state.statusOf(uuid)));
+NodeStatus? _statusOf(WidgetRef ref, String uuid) => ref.watch(nodesProvider.select((state) => state.statusOf(uuid)));
 
 /// Rings for the CPU, memory, disk, swap and GPU in use.
 class UsageCard extends ConsumerWidget {
@@ -345,23 +352,13 @@ class UsageCard extends ConsumerWidget {
     final status = _statusOf(ref, uuid);
     if (node == null) return const SizedBox.shrink();
     final online = status?.online ?? false;
-    String usedOf(double? used, double? total, {int digits = 1}) => [
-      Format.bytes(used, digits: digits),
-      Format.bytes(total, digits: 0),
-    ].join(' / ');
+    String usedOf(double? used, double? total, {int digits = 1}) =>
+        [Format.bytes(used, digits: digits), Format.bytes(total, digits: 0)].join(' / ');
     final cores = node.cpuCores;
     final gpu = status?.gpu;
     final items = [
-      (
-        l10n.detailCpu,
-        online ? status!.cpuFraction : 0.0,
-        cores == null ? null : l10n.detailCores(cores),
-      ),
-      (
-        l10n.detailMemory,
-        online ? status!.ramFraction : 0.0,
-        usedOf(status?.ram, status?.ramTotal ?? node.memTotal),
-      ),
+      (l10n.detailCpu, online ? status!.cpuFraction : 0.0, cores == null ? null : l10n.detailCores(cores)),
+      (l10n.detailMemory, online ? status!.ramFraction : 0.0, usedOf(status?.ram, status?.ramTotal ?? node.memTotal)),
       (
         l10n.detailDisk,
         online ? status!.diskFraction : 0.0,
@@ -373,14 +370,8 @@ class UsageCard extends ConsumerWidget {
           online ? status!.swapFraction : 0.0,
           usedOf(status?.swap, status?.swapTotal ?? node.swapTotal),
         ),
-      if (gpu != null &&
-          (node.gpuName ?? '').isNotEmpty &&
-          node.gpuName != 'None')
-        (
-          l10n.detailGpu,
-          online ? (gpu / 100).clamp(0.0, 1.0) : 0.0,
-          Format.percent(gpu, digits: 0),
-        ),
+      if (gpu != null && (node.gpuName ?? '').isNotEmpty && node.gpuName != 'None')
+        (l10n.detailGpu, online ? (gpu / 100).clamp(0.0, 1.0) : 0.0, Format.percent(gpu, digits: 0)),
     ];
     final ring = size == _large ? 92.0 : 76.0;
     return OverviewCard(
@@ -388,10 +379,7 @@ class UsageCard extends ConsumerWidget {
       title: l10n.detailUsageCard,
       trailing: [
         if (status?.load case final load?)
-          Text(
-            [l10n.detailLoad, Format.number(load)].join(' '),
-            style: DashboardText.label(context),
-          ),
+          Text([l10n.detailLoad, Format.number(load)].join(' '), style: DashboardText.label(context)),
       ],
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -399,12 +387,7 @@ class UsageCard extends ConsumerWidget {
         children: [
           for (final (label, value, caption) in items)
             Flexible(
-              child: UsageRing(
-                value: value,
-                label: label,
-                caption: caption,
-                size: ring,
-              ),
+              child: UsageRing(value: value, label: label, caption: caption, size: ring),
             ),
         ],
       ),
@@ -436,11 +419,8 @@ class NodeSpeedCard extends ConsumerWidget {
                 child: SpeedTile(
                   direction: direction,
                   history: history,
-                  compact:
-                      !large && DashboardDensityScope.of(context).isDesktop,
-                  total: direction == SpeedDirection.upload
-                      ? status?.netTotalUp
-                      : status?.netTotalDown,
+                  compact: !large && DashboardDensityScope.of(context).isDesktop,
+                  total: direction == SpeedDirection.upload ? status?.netTotalUp : status?.netTotalDown,
                 ),
               ),
           ],
@@ -465,74 +445,30 @@ class LiveCard extends ConsumerWidget {
     final status = _statusOf(ref, uuid);
     if (node == null) return const SizedBox.shrink();
     final temp = status?.temp;
-    final quota = (node.trafficLimit ?? 0) > 0 && status != null
-        ? trafficFractionOf(node, status)
-        : null;
+    final quota = (node.trafficLimit ?? 0) > 0 && status != null ? trafficFractionOf(node, status) : null;
     final tiles = <(Glyph, String, String, Color?)>[
-      (
-        AppGlyphs.arrowUp,
-        l10n.upload,
-        Format.speed(status?.netOut),
-        SpeedDirection.upload.colorOf(context),
-      ),
-      (
-        AppGlyphs.arrowDown,
-        l10n.download,
-        Format.speed(status?.netIn),
-        SpeedDirection.download.colorOf(context),
-      ),
+      (AppGlyphs.arrowUp, l10n.upload, Format.speed(status?.netOut), SpeedDirection.upload.colorOf(context)),
+      (AppGlyphs.arrowDown, l10n.download, Format.speed(status?.netIn), SpeedDirection.download.colorOf(context)),
       (
         AppGlyphs.bolt,
         l10n.detailLoad,
-        [
-          status?.load,
-          status?.load5,
-          status?.load15,
-        ].map((value) => Format.number(value)).join(' / '),
+        [status?.load, status?.load5, status?.load15].map((value) => Format.number(value)).join(' / '),
         null,
       ),
-      (
-        AppGlyphs.appsList,
-        l10n.detailProcesses,
-        Format.count(status?.process),
-        null,
-      ),
+      (AppGlyphs.appsList, l10n.detailProcesses, Format.count(status?.process), null),
       (
         AppGlyphs.connections,
         l10n.detailConnections,
-        [
-          Format.count(status?.connections),
-          Format.count(status?.connectionsUdp),
-        ].join(' / '),
+        [Format.count(status?.connections), Format.count(status?.connectionsUdp)].join(' / '),
         null,
       ),
       if (temp != null && temp > 0)
-        (
-          AppGlyphs.sun,
-          l10n.detailTemperature,
-          [temp.round(), '°C'].join(' '),
-          temp >= 80 ? colors.error : null,
-        ),
+        (AppGlyphs.sun, l10n.detailTemperature, [temp.round(), '°C'].join(' '), temp >= 80 ? colors.error : null),
       (AppGlyphs.clock, l10n.detailUptime, Format.uptime(status?.uptime), null),
-      (
-        AppGlyphs.upload,
-        l10n.detailTotalUp,
-        Format.bytes(status?.netTotalUp),
-        null,
-      ),
-      (
-        AppGlyphs.cloudDownload,
-        l10n.detailTotalDown,
-        Format.bytes(status?.netTotalDown),
-        null,
-      ),
+      (AppGlyphs.upload, l10n.detailTotalUp, Format.bytes(status?.netTotalUp), null),
+      (AppGlyphs.cloudDownload, l10n.detailTotalDown, Format.bytes(status?.netTotalDown), null),
       if (quota != null)
-        (
-          AppGlyphs.dataUsage,
-          l10n.detailQuota,
-          quotaText(node, status, digits: 1),
-          quota > 0.9 ? colors.error : null,
-        ),
+        (AppGlyphs.dataUsage, l10n.detailQuota, quotaText(node, status, digits: 1), quota > 0.9 ? colors.error : null),
     ];
     return OverviewCard(
       glyph: AppGlyphs.status,
@@ -550,12 +486,7 @@ class LiveCard extends ConsumerWidget {
               for (final (glyph, label, value, color) in tiles)
                 SizedBox(
                   width: tile,
-                  child: _LiveTile(
-                    glyph: glyph,
-                    label: label,
-                    value: value,
-                    color: color,
-                  ),
+                  child: _LiveTile(glyph: glyph, label: label, value: value, color: color),
                 ),
             ],
           );
@@ -566,12 +497,7 @@ class LiveCard extends ConsumerWidget {
 }
 
 class _LiveTile extends StatelessWidget {
-  const _LiveTile({
-    required this.glyph,
-    required this.label,
-    required this.value,
-    this.color,
-  });
+  const _LiveTile({required this.glyph, required this.label, required this.value, this.color});
 
   final Glyph glyph;
   final String label;
@@ -593,12 +519,7 @@ class _LiveTile extends StatelessWidget {
             children: [
               GlyphIcon(glyph, size: 13, color: color ?? style.color),
               Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: style,
-                ),
+                child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
               ),
             ],
           ),
@@ -608,11 +529,7 @@ class _LiveTile extends StatelessWidget {
             child: Text(
               value,
               maxLines: 1,
-              style: DashboardText.figure(
-                context,
-                AppTextStyle.subheadline,
-                color: color,
-              ),
+              style: DashboardText.figure(context, AppTextStyle.subheadline, color: color),
             ),
           ),
         ],
@@ -622,12 +539,7 @@ class _LiveTile extends StatelessWidget {
 }
 
 class _ChartSpec {
-  const _ChartSpec({
-    required this.series,
-    required this.format,
-    this.yMax,
-    this.height = 150,
-  });
+  const _ChartSpec({required this.series, required this.format, this.yMax, this.height = 150});
 
   final List<HistorySeries> series;
   final String Function(double value) format;
@@ -637,21 +549,11 @@ class _ChartSpec {
 
 /// One history chart of the node over the page's range.
 class _ChartCard extends ConsumerWidget {
-  const _ChartCard({
-    required this.title,
-    required this.glyph,
-    required this.chart,
-    required this.large,
-  });
+  const _ChartCard({required this.title, required this.glyph, required this.chart, required this.large});
 
   final String title;
   final Glyph glyph;
-  final _ChartSpec Function(
-    BuildContext context,
-    NodeMetrics metrics,
-    Node node,
-  )
-  chart;
+  final _ChartSpec Function(BuildContext context, NodeMetrics metrics, Node node) chart;
   final bool large;
 
   @override
@@ -665,27 +567,17 @@ class _ChartCard extends ConsumerWidget {
         final metrics = scope.metrics;
         final spec = chart(context, metrics, node);
         final height = large ? spec.height * 1.3 : spec.height;
-        final latest = spec.series.length == 1
-            ? spec.series.first.points.lastOrNull?.value
-            : null;
+        final latest = spec.series.length == 1 ? spec.series.first.points.lastOrNull?.value : null;
         return OverviewCard(
           glyph: glyph,
           title: title,
-          trailing: [
-            if (latest != null)
-              Text(spec.format(latest), style: DashboardText.label(context)),
-          ],
+          trailing: [if (latest != null) Text(spec.format(latest), style: DashboardText.label(context))],
           child: !metrics.loaded
               ? SizedBox(
                   height: height,
                   child: const Center(child: ActivityIndicator()),
                 )
-              : HistoryChart(
-                  series: spec.series,
-                  format: spec.format,
-                  yMax: spec.yMax,
-                  height: height,
-                ),
+              : HistoryChart(series: spec.series, format: spec.format, yMax: spec.yMax, height: height),
         );
       },
     );
@@ -720,18 +612,15 @@ class PingStatsCard extends ConsumerWidget {
           body = LayoutBuilder(
             builder: (context, constraints) {
               final wide = constraints.maxWidth >= 560;
-              Widget number(String text, TextStyle style, {Color? color}) =>
-                  SizedBox(
-                    width: 60,
-                    child: Text(
-                      text,
-                      maxLines: 1,
-                      textAlign: TextAlign.end,
-                      style: color == null
-                          ? style
-                          : style.copyWith(color: color),
-                    ),
-                  );
+              Widget number(String text, TextStyle style, {Color? color}) => SizedBox(
+                width: 60,
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  textAlign: TextAlign.end,
+                  style: color == null ? style : style.copyWith(color: color),
+                ),
+              );
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -784,11 +673,7 @@ class PingStatsCard extends ConsumerWidget {
             },
           );
         }
-        return OverviewCard(
-          glyph: AppGlyphs.target,
-          title: l10n.detailPingStats,
-          child: body,
-        );
+        return OverviewCard(glyph: AppGlyphs.target, title: l10n.detailPingStats, child: body);
       },
     );
   }
@@ -817,8 +702,7 @@ String? _priceText(BuildContext context, Node node) {
   return [node.currency ?? '', Format.number(price)].join();
 }
 
-String? _nonEmpty(String? text) =>
-    text == null || text.trim().isEmpty ? null : text.trim();
+String? _nonEmpty(String? text) => text == null || text.trim().isEmpty ? null : text.trim();
 
 /// What the node is and what it costs, a long press copying a value.
 class SystemInfoCard extends ConsumerWidget {
@@ -840,42 +724,25 @@ class SystemInfoCard extends ConsumerWidget {
     final cycle = _cycleText(context, node.billingCycle);
     final tags = NodeTag.of(node).map((tag) => tag.label).join(', ');
     final rows = <(String, String?)>[
-      (
-        l10n.detailCpu,
-        cpu == null || cores == null ? cpu : [cpu, cores].join(' × '),
-      ),
+      (l10n.detailCpu, cpu == null || cores == null ? cpu : [cpu, cores].join(' × ')),
       (l10n.detailArch, _nonEmpty(node.arch)),
       (l10n.detailVirtualization, _nonEmpty(node.virtualization)),
       (l10n.detailOs, _nonEmpty(node.os)),
       (l10n.detailKernel, _nonEmpty(node.kernelVersion)),
       if (gpu != null && gpu != 'None') (l10n.detailGpu, gpu),
       (l10n.detailMemory, Format.bytes(node.memTotal)),
-      if ((node.swapTotal ?? 0) > 0)
-        (l10n.detailSwap, Format.bytes(node.swapTotal)),
+      if ((node.swapTotal ?? 0) > 0) (l10n.detailSwap, Format.bytes(node.swapTotal)),
       (l10n.detailDisk, Format.bytes(node.diskTotal)),
-      (
-        l10n.detailAgent,
-        version == null || !node.isRustAgent
-            ? version
-            : [version, '(Rust)'].join(' '),
-      ),
+      (l10n.detailAgent, version == null || !node.isRustAgent ? version : [version, '(Rust)'].join(' ')),
       if (admin) ('IPv4', _nonEmpty(node.ipv4)),
       if (admin) ('IPv6', _nonEmpty(node.ipv6)),
       (l10n.detailPrice, _priceText(context, node)),
       (
         l10n.detailBillingCycle,
-        cycle == null || node.autoRenewal != true
-            ? cycle
-            : [cycle, l10n.detailAutoRenewal].join(' · '),
+        cycle == null || node.autoRenewal != true ? cycle : [cycle, l10n.detailAutoRenewal].join(' · '),
       ),
       if (days != null)
-        (
-          l10n.detailExpires,
-          [
-            Format.date(node.expiredAt),
-            days < 0 ? l10n.expired : l10n.daysLeft(days),
-          ].join(' · '),
-        ),
+        (l10n.detailExpires, [Format.date(node.expiredAt), days < 0 ? l10n.expired : l10n.daysLeft(days)].join(' · ')),
       (l10n.detailGroup, _nonEmpty(node.group)),
       (l10n.detailTags, _nonEmpty(tags)),
       (l10n.detailNote, _nonEmpty(node.publicRemark)),
@@ -902,8 +769,7 @@ class SystemInfoCard extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final (label, value)
-                          in shown.skip(c * perColumn).take(perColumn))
+                      for (final (label, value) in shown.skip(c * perColumn).take(perColumn))
                         _InfoRow(label: label, value: value),
                     ],
                   ),
@@ -936,12 +802,7 @@ class _InfoRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 96,
-              child: Text(
-                label,
-                style: style.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
-              ),
+              child: Text(label, style: style.copyWith(color: context.colorScheme.onSurfaceVariant)),
             ),
             Expanded(child: Text(value, style: style)),
           ],
@@ -951,14 +812,29 @@ class _InfoRow extends StatelessWidget {
   }
 }
 
-/// Which metric range each segment of the control stands for.
+/// Which metric range each segment of the control stands for; a custom
+/// range has a button of its own.
 List<(MetricRange, String)> metricRangeSegments(BuildContext context) {
   final l10n = context.l10n;
   return [
+    (MetricRange.minute10, l10n.detailRange10m),
     (MetricRange.hour1, l10n.detailRange1h),
     (MetricRange.hour6, l10n.detailRange6h),
     (MetricRange.day1, l10n.detailRange24h),
     (MetricRange.day7, l10n.detailRange7d),
     (MetricRange.day30, l10n.detailRange30d),
   ];
+}
+
+/// What the aggregation selector calls [aggregation].
+String metricAggregationLabel(BuildContext context, MetricAggregation aggregation) {
+  final l10n = context.l10n;
+  return switch (aggregation) {
+    MetricAggregation.avg => l10n.detailAvg,
+    MetricAggregation.min => l10n.detailMin,
+    MetricAggregation.max => l10n.detailMax,
+    MetricAggregation.p50 => 'P50',
+    MetricAggregation.p95 => 'P95',
+    MetricAggregation.p99 => 'P99',
+  };
 }

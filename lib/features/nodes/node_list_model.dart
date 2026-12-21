@@ -43,9 +43,7 @@ class NodeQuery {
   bool _matches(Node node, NodesState state) {
     final group = this.group;
     if (group != null && group.isNotEmpty) {
-      if (group == NodeFilters.ungrouped
-          ? node.group.isNotEmpty
-          : node.group != group) {
+      if (group == NodeFilters.ungrouped ? node.group.isNotEmpty : node.group != group) {
         return false;
       }
     }
@@ -107,38 +105,24 @@ class NodeQuery {
       case NodeSort.weight:
         break;
       case NodeSort.name:
-        sortBy(
-          (a, b) => a.displayName.toLowerCase().compareTo(
-            b.displayName.toLowerCase(),
-          ),
-        );
+        sortBy((a, b) => a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()));
       case NodeSort.cpu:
         sortBy((a, b) => of(b, (s) => s.cpu).compareTo(of(a, (s) => s.cpu)));
       case NodeSort.memory:
-        sortBy(
-          (a, b) => of(
-            b,
-            (s) => s.ramFraction,
-          ).compareTo(of(a, (s) => s.ramFraction)),
-        );
+        sortBy((a, b) => of(b, (s) => s.ramFraction).compareTo(of(a, (s) => s.ramFraction)));
       case NodeSort.network:
         double speed(NodeStatus s) => (s.netIn ?? 0) + (s.netOut ?? 0);
         sortBy((a, b) => of(b, speed).compareTo(of(a, speed)));
       case NodeSort.traffic:
-        double traffic(NodeStatus s) =>
-            (s.netTotalUp ?? 0) + (s.netTotalDown ?? 0);
+        double traffic(NodeStatus s) => (s.netTotalUp ?? 0) + (s.netTotalDown ?? 0);
         sortBy((a, b) => of(b, traffic).compareTo(of(a, traffic)));
       case NodeSort.expiry:
         final far = DateTime(9999);
-        DateTime at(Node node) =>
-            node.daysLeft == null ? far : node.expiredAt ?? far;
+        DateTime at(Node node) => node.daysLeft == null ? far : node.expiredAt ?? far;
         sortBy((a, b) => at(a).compareTo(at(b)));
     }
     if (!onlineFirst) return list;
-    return [
-      ...list.where((node) => state.isOnline(node.uuid)),
-      ...list.where((node) => !state.isOnline(node.uuid)),
-    ];
+    return [...list.where((node) => state.isOnline(node.uuid)), ...list.where((node) => !state.isOnline(node.uuid))];
   }
 }
 
@@ -153,68 +137,46 @@ abstract final class NodeListPrefs {
   static const _icon = 'nodes.icon';
   static const _hideOffline = 'nodes.hideOffline';
 
-  static T _enum<T extends Enum>(
-    SharedPreferences prefs,
-    String key,
-    List<T> values,
-    T fallback,
-  ) => values.firstWhere(
-    (value) => value.name == prefs.getString(key),
-    orElse: () => fallback,
-  );
+  static T _enum<T extends Enum>(SharedPreferences prefs, String key, List<T> values, T fallback) =>
+      values.firstWhere((value) => value.name == prefs.getString(key), orElse: () => fallback);
 
   static NodeDensity density(SharedPreferences prefs) =>
       _enum(prefs, _density, NodeDensity.values, NodeDensity.standard);
 
-  static NodeCardSize size(SharedPreferences prefs) =>
-      _enum(prefs, _size, NodeCardSize.values, NodeCardSize.standard);
+  static NodeCardSize size(SharedPreferences prefs) => _enum(prefs, _size, NodeCardSize.values, NodeCardSize.standard);
 
-  static NodeIconStyle icon(SharedPreferences prefs) =>
-      _enum(prefs, _icon, NodeIconStyle.values, NodeIconStyle.flag);
+  static NodeIconStyle icon(SharedPreferences prefs) => _enum(prefs, _icon, NodeIconStyle.values, NodeIconStyle.flag);
 
-  static bool hideOffline(SharedPreferences prefs) =>
-      prefs.getBool(_hideOffline) ?? false;
+  static bool hideOffline(SharedPreferences prefs) => prefs.getBool(_hideOffline) ?? false;
 
-  static void setDensity(SharedPreferences prefs, NodeDensity value) =>
-      prefs.setString(_density, value.name);
+  static void setDensity(SharedPreferences prefs, NodeDensity value) => prefs.setString(_density, value.name);
 
-  static void setSize(SharedPreferences prefs, NodeCardSize value) =>
-      prefs.setString(_size, value.name);
+  static void setSize(SharedPreferences prefs, NodeCardSize value) => prefs.setString(_size, value.name);
 
-  static void setIcon(SharedPreferences prefs, NodeIconStyle value) =>
-      prefs.setString(_icon, value.name);
+  static void setIcon(SharedPreferences prefs, NodeIconStyle value) => prefs.setString(_icon, value.name);
 
-  static void setHideOffline(SharedPreferences prefs, bool value) =>
-      prefs.setBool(_hideOffline, value);
+  static void setHideOffline(SharedPreferences prefs, bool value) => prefs.setBool(_hideOffline, value);
 
-  static NodeSort sort(SharedPreferences prefs) => NodeSort.values.firstWhere(
-    (sort) => sort.name == prefs.getString(_sort),
-    orElse: () => NodeSort.weight,
-  );
+  static NodeSort sort(SharedPreferences prefs) =>
+      NodeSort.values.firstWhere((sort) => sort.name == prefs.getString(_sort), orElse: () => NodeSort.weight);
 
-  static String? group(SharedPreferences prefs) {
-    final group = prefs.getString(_group);
+  /// Kept a panel each: another panel's groups are not this one's.
+  static String? group(SharedPreferences prefs, String? instanceId) {
+    final group = prefs.getString('$_group.$instanceId');
     return group == null || group.isEmpty ? null : group;
   }
 
-  static bool onlineFirst(SharedPreferences prefs) =>
-      prefs.getBool(_onlineFirst) ?? true;
+  static bool onlineFirst(SharedPreferences prefs) => prefs.getBool(_onlineFirst) ?? true;
 
   static NodeLayout layout(SharedPreferences prefs) =>
-      NodeLayout.values.firstWhere(
-        (layout) => layout.name == prefs.getString(_layout),
-        orElse: () => NodeLayout.list,
-      );
+      NodeLayout.values.firstWhere((layout) => layout.name == prefs.getString(_layout), orElse: () => NodeLayout.list);
 
-  static void setSort(SharedPreferences prefs, NodeSort sort) =>
-      prefs.setString(_sort, sort.name);
+  static void setSort(SharedPreferences prefs, NodeSort sort) => prefs.setString(_sort, sort.name);
 
-  static void setGroup(SharedPreferences prefs, String? group) =>
-      prefs.setString(_group, group ?? '');
+  static void setGroup(SharedPreferences prefs, String? instanceId, String? group) =>
+      prefs.setString('$_group.$instanceId', group ?? '');
 
-  static void setOnlineFirst(SharedPreferences prefs, bool value) =>
-      prefs.setBool(_onlineFirst, value);
+  static void setOnlineFirst(SharedPreferences prefs, bool value) => prefs.setBool(_onlineFirst, value);
 
-  static void setLayout(SharedPreferences prefs, NodeLayout layout) =>
-      prefs.setString(_layout, layout.name);
+  static void setLayout(SharedPreferences prefs, NodeLayout layout) => prefs.setString(_layout, layout.name);
 }

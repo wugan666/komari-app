@@ -13,6 +13,7 @@ import '../../state/providers.dart';
 import '../../state/settings.dart';
 import '../../widgets/dialogs.dart';
 import '../terminal/terminal_key_bar.dart';
+import '../terminal/terminal_search.dart';
 import '../terminal/terminal_theme.dart';
 import '../terminal/terminal_tools.dart';
 import 'ssh_keys_page.dart';
@@ -35,6 +36,8 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
   final _controller = TerminalController();
   final _focusNode = FocusNode();
   final _viewKey = GlobalKey<TerminalViewState>();
+  final _scroll = ScrollController();
+  late final TerminalSearch _search;
   double _fontSize = TerminalFontSize.defaultValue;
   bool _started = false;
 
@@ -50,6 +53,12 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
       ..onExit = _exit
       ..onFocusKeyboard = _focusKeyboard
       ..addListener(_syncKeepAlive);
+    _search = TerminalSearch(
+      terminal: _session.terminal,
+      controller: _controller,
+      scroll: _scroll,
+      lineHeight: () => _viewKey.currentState?.renderTerminal.lineHeight,
+    );
   }
 
   @override
@@ -73,7 +82,10 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
     _session.removeListener(_syncKeepAlive);
     _session.knownHosts.dispose();
     _session.dispose();
+    // The search's highlight leaves the controller first.
+    _search.dispose();
     _controller.dispose();
+    _scroll.dispose();
     _focusNode.dispose();
     super.dispose();
   }
@@ -122,6 +134,10 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
   // MARK: - 用户操作
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (isTerminalSearchShortcut(event)) {
+      _search.open();
+      return KeyEventResult.handled;
+    }
     if (event is! KeyDownEvent || event.logicalKey != LogicalKeyboardKey.keyV) return KeyEventResult.ignored;
     final keyboard = HardwareKeyboard.instance;
     if (!keyboard.isMetaPressed && !(keyboard.isControlPressed && keyboard.isShiftPressed)) {
@@ -271,6 +287,13 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
                 menuItems: [
                   PopupMenuItem(label: l10n.paste, glyph: AppGlyphs.paste, onPressed: _paste),
                   PopupMenuItem(label: l10n.selectAll, glyph: AppGlyphs.selectAll, onPressed: _selectAll),
+                  PopupMenuItem(label: l10n.terminalSearch, glyph: AppGlyphs.search, onPressed: _search.open),
+                  PopupMenuItem(
+                    label: l10n.terminalExport,
+                    glyph: AppGlyphs.export,
+                    onPressed: () =>
+                        exportTerminalText(context, _session.terminal, name: _session.target?.display ?? 'local'),
+                  ),
                   PopupMenuItem(label: l10n.sshKeysTitle, glyph: AppGlyphs.key, onPressed: _openKeys),
                   PopupMenuItem(
                     label: l10n.sshDisconnect,
@@ -289,10 +312,20 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
     );
   }
 
+  void _closeSearch() {
+    _search.close();
+    _focusNode.requestFocus();
+  }
+
   Widget _buildBody() {
     final l10n = context.l10n;
     return Column(
       children: [
+        ListenableBuilder(
+          listenable: _search,
+          builder: (context, _) =>
+              _search.isOpen ? TerminalSearchBar(search: _search, onClose: _closeSearch) : const SizedBox.shrink(),
+        ),
         Expanded(
           child: SafeArea(
             top: false,
@@ -312,6 +345,7 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
                       child: TerminalView(
                         _session.terminal,
                         key: _viewKey,
+                        scrollController: _scroll,
                         resizeDebounce: const Duration(milliseconds: 150),
                         controller: _controller,
                         focusNode: _focusNode,

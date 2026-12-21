@@ -31,16 +31,38 @@ abstract final class PushService {
           await _registerAll();
         case 'tap':
           final uuid = asString(asMap(call.arguments)['client_uuid']);
-          if (uuid != null && uuid.isNotEmpty) unawaited(DeepLinks.openNode(uuid));
+          if (uuid != null && uuid.isNotEmpty) unawaited(_open(uuid));
       }
       return null;
     });
     try {
       _readInfo(await _channel.invokeMethod('state'));
       final pending = asString(asMap(await _channel.invokeMethod('takeLaunchTap'))['client_uuid']);
-      if (pending != null && pending.isNotEmpty) unawaited(DeepLinks.openNode(pending));
+      if (pending != null && pending.isNotEmpty) unawaited(_open(pending));
     } catch (_) {}
     if (repo.instances.any((i) => i.isAdmin)) unawaited(_requestAuthorization());
+  }
+
+  /// An alert carries only the node's uuid: with several admin panels, find
+  /// whose it is (the selected one first) before opening it.
+  static Future<void> _open(String uuid) async {
+    String? owner;
+    final repo = _repo;
+    final admins = [...?repo?.instances.where((i) => i.isAdmin)];
+    if (repo != null && admins.length > 1) {
+      admins.sort((a, b) => (a.id == repo.selectedId ? 0 : 1).compareTo(b.id == repo.selectedId ? 0 : 1));
+      for (final instance in admins) {
+        try {
+          final client = KomariClient(instance: instance, credential: repo.credential(instance.id));
+          final nodes = await client.nodes().timeout(const Duration(seconds: 6));
+          if (nodes.any((n) => n.uuid == uuid)) {
+            owner = instance.id;
+            break;
+          }
+        } catch (_) {}
+      }
+    }
+    await DeepLinks.openNode(uuid, instanceId: owner);
   }
 
   static void _readInfo(Object? args) {

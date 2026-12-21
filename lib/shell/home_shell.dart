@@ -12,9 +12,7 @@ import '../features/settings/settings_page.dart';
 import '../features/settings/update_dialog.dart';
 import '../flclash/ui/ui.dart';
 import '../l10n/l10n.dart';
-import '../native/native_bridge.dart';
 import '../state/instances.dart';
-import '../state/nodes.dart';
 import '../state/update_check.dart';
 
 /// 主界面：手机底部悬浮导航（NavigationDock），平板 / 横屏左侧边栏。
@@ -42,12 +40,6 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    ref.listen(nodesProvider, (_, next) {
-      final instance = ref.read(instancesProvider).selected;
-      if (instance != null && next.nodes.isNotEmpty) {
-        NativeBridge.updateSummary(instance, next.nodes, next.status, throttle: true);
-      }
-    });
     final isAdmin = ref.watch(instancesProvider.select((s) => s.selected?.isAdmin ?? false));
     final items = <(Glyph, String, Widget)>[
       (AppGlyphs.dashboard, l10n.navOverview, const DashboardPage()),

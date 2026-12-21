@@ -17,6 +17,7 @@ import '../../state/settings.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/status.dart';
 import 'terminal_key_bar.dart';
+import 'terminal_search.dart';
 import 'terminal_session.dart';
 import 'terminal_snippets.dart';
 import 'terminal_theme.dart';
@@ -39,6 +40,8 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
   final _controller = TerminalController();
   final _focusNode = FocusNode();
   final _viewKey = GlobalKey<TerminalViewState>();
+  final _scroll = ScrollController();
+  TerminalSearch? _search;
   double _fontSize = TerminalFontSize.defaultValue;
   bool _activated = false;
 
@@ -63,6 +66,12 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
         ..onUnauthorized = _handleUnauthorized
         ..tmuxPrefixByte = TmuxPrefix.load(prefs)
         ..addListener(_syncKeepAlive);
+      _search = TerminalSearch(
+        terminal: _session!.terminal,
+        controller: _controller,
+        scroll: _scroll,
+        lineHeight: () => _viewKey.currentState?.renderTerminal.lineHeight,
+      );
     }
   }
 
@@ -155,7 +164,10 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
     // 关闭页面时正常结束会话；“断开并保留会话”离开的保留在主控，下次进入可以恢复
     _session?.close(terminate: !_detached);
     _snippets.dispose();
+    // The search's highlight leaves the controller first.
+    _search?.dispose();
     _controller.dispose();
+    _scroll.dispose();
     _focusNode.dispose();
     super.dispose();
   }
@@ -170,22 +182,24 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
   Future<TerminalRecoverChoice?> _askRecoverable(String message) async {
     if (!mounted) return null;
     return Dialogs.show<TerminalRecoverChoice>(
-      child: Builder(builder: (context) {
-        final l10n = context.l10n;
-        void choose(TerminalRecoverChoice choice) => Navigator.of(context).pop(choice);
-        return AlertDialog(
-          title: l10n.terminalRecoverableTitle,
-          actions: [
-            TextButton(onPressed: () => choose(TerminalRecoverChoice.startNew), child: Text(l10n.terminalNewSession)),
-            TextButton(
-              onPressed: () => choose(TerminalRecoverChoice.terminateAndStartNew),
-              child: Text(l10n.terminalEndOldAndNew, style: TextStyle(color: context.colorScheme.error)),
-            ),
-            TextButton(onPressed: () => choose(TerminalRecoverChoice.resume), child: Text(l10n.terminalResume)),
-          ],
-          child: Text(message),
-        );
-      }),
+      child: Builder(
+        builder: (context) {
+          final l10n = context.l10n;
+          void choose(TerminalRecoverChoice choice) => Navigator.of(context).pop(choice);
+          return AlertDialog(
+            title: l10n.terminalRecoverableTitle,
+            actions: [
+              TextButton(onPressed: () => choose(TerminalRecoverChoice.startNew), child: Text(l10n.terminalNewSession)),
+              TextButton(
+                onPressed: () => choose(TerminalRecoverChoice.terminateAndStartNew),
+                child: Text(l10n.terminalEndOldAndNew, style: TextStyle(color: context.colorScheme.error)),
+              ),
+              TextButton(onPressed: () => choose(TerminalRecoverChoice.resume), child: Text(l10n.terminalResume)),
+            ],
+            child: Text(message),
+          );
+        },
+      ),
     );
   }
 
@@ -204,6 +218,10 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
   // MARK: - 用户操作
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (isTerminalSearchShortcut(event) && _search != null) {
+      _search!.open();
+      return KeyEventResult.handled;
+    }
     if (event is! KeyDownEvent || event.logicalKey != LogicalKeyboardKey.keyV) return KeyEventResult.ignored;
     final keyboard = HardwareKeyboard.instance;
     if (!keyboard.isMetaPressed && !(keyboard.isControlPressed && keyboard.isShiftPressed)) {
@@ -351,13 +369,29 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
             header: _StatusStrip(session: session),
             iconActions: [
               IconButtonData(glyph: AppGlyphs.refresh, tooltip: l10n.terminalReconnect, onPressed: session.reconnect),
-              IconButtonData(glyph: AppGlyphs.code, tooltip: l10n.terminalSnippets, onPressed: null, menuItems: _snippetMenu),
-              IconButtonData(glyph: AppGlyphs.textSize, tooltip: l10n.terminalFontSize, onPressed: null, menuItems: _fontMenu),
+              IconButtonData(
+                glyph: AppGlyphs.code,
+                tooltip: l10n.terminalSnippets,
+                onPressed: null,
+                menuItems: _snippetMenu,
+              ),
+              IconButtonData(
+                glyph: AppGlyphs.textSize,
+                tooltip: l10n.terminalFontSize,
+                onPressed: null,
+                menuItems: _fontMenu,
+              ),
               IconButtonData(glyph: AppGlyphs.layers, tooltip: l10n.tmuxMenu, onPressed: null, menuItems: _tmuxMenu),
             ],
             menuItems: [
               PopupMenuItem(label: l10n.paste, glyph: AppGlyphs.paste, onPressed: _paste),
               PopupMenuItem(label: l10n.selectAll, glyph: AppGlyphs.selectAll, onPressed: _selectAll),
+              PopupMenuItem(label: l10n.terminalSearch, glyph: AppGlyphs.search, onPressed: _search?.open),
+              PopupMenuItem(
+                label: l10n.terminalExport,
+                glyph: AppGlyphs.export,
+                onPressed: () => exportTerminalText(context, session.terminal, name: widget.node.displayName),
+              ),
               PopupMenuItem(
                 label: l10n.terminalDetach,
                 glyph: AppGlyphs.link,
@@ -378,76 +412,93 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
     );
   }
 
+  void _closeSearch() {
+    _search?.close();
+    _focusNode.requestFocus();
+  }
+
   Widget _buildBody(TerminalSession session) {
     final l10n = context.l10n;
-    return Column(children: [
-      Expanded(
-        child: SafeArea(
-          top: false,
-          bottom: false,
-          child: Stack(children: [
-            Positioned.fill(
-              // TerminalView 会把 MediaQuery 的 padding 当作内边距，这里已经由页面处理过
-              child: MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                removeBottom: true,
-                removeLeft: true,
-                removeRight: true,
-                child: TerminalPinchZoom(
-                  fontSize: _fontSize,
-                  onChanged: _setFontSize,
-                  child: TerminalView(
-                  session.terminal,
-                  key: _viewKey,
-                  // 软键盘滑出时每帧都会改变高度：等尺寸稳定再调整，
-                  // 免得 Codex、Claude Code 这类全屏程序跟着重绘十几次
-                  resizeDebounce: const Duration(milliseconds: 150),
-                  controller: _controller,
-                  focusNode: _focusNode,
-                  theme: TerminalColors.xtermTheme,
-                  textStyle: TerminalStyle(fontSize: _fontSize),
-                  textScaler: TextScaler.noScaling,
-                  padding: const EdgeInsets.fromLTRB(4, 2, 2, 0),
-                  keyboardAppearance: Brightness.dark,
-                  deleteDetection: true,
-                  shortcuts: terminalShortcuts,
-                  onKeyEvent: _handleKeyEvent,
-                ),
-                ),
-              ),
-            ),
-            Positioned(
-              top: 8,
-              right: 8,
-              child: ListenableBuilder(
-                listenable: _controller,
-                builder: (context, _) => _controller.selection == null
-                    ? const SizedBox.shrink()
-                    : TerminalSelectionBar(
-                        copyLabel: l10n.copy,
-                        pasteLabel: l10n.paste,
-                        onCopy: _copySelection,
-                        onPaste: _paste,
-                        onClear: _controller.clearSelection,
-                        closeLabel: l10n.close,
+    final search = _search;
+    return Column(
+      children: [
+        if (search != null)
+          ListenableBuilder(
+            listenable: search,
+            builder: (context, _) =>
+                search.isOpen ? TerminalSearchBar(search: search, onClose: _closeSearch) : const SizedBox.shrink(),
+          ),
+        Expanded(
+          child: SafeArea(
+            top: false,
+            bottom: false,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  // TerminalView 会把 MediaQuery 的 padding 当作内边距，这里已经由页面处理过
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    removeBottom: true,
+                    removeLeft: true,
+                    removeRight: true,
+                    child: TerminalPinchZoom(
+                      fontSize: _fontSize,
+                      onChanged: _setFontSize,
+                      child: TerminalView(
+                        session.terminal,
+                        key: _viewKey,
+                        scrollController: _scroll,
+                        // 软键盘滑出时每帧都会改变高度：等尺寸稳定再调整，
+                        // 免得 Codex、Claude Code 这类全屏程序跟着重绘十几次
+                        resizeDebounce: const Duration(milliseconds: 150),
+                        controller: _controller,
+                        focusNode: _focusNode,
+                        theme: TerminalColors.xtermTheme,
+                        textStyle: TerminalStyle(fontSize: _fontSize),
+                        textScaler: TextScaler.noScaling,
+                        padding: const EdgeInsets.fromLTRB(4, 2, 2, 0),
+                        keyboardAppearance: Brightness.dark,
+                        deleteDetection: true,
+                        shortcuts: terminalShortcuts,
+                        onKeyEvent: _handleKeyEvent,
                       ),
-              ),
-            ),
-            Positioned.fill(
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: ListenableBuilder(
-                  listenable: session,
-                  builder: (context, _) => _PhaseOverlay(session: session),
+                    ),
+                  ),
                 ),
-              ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: ListenableBuilder(
+                    listenable: _controller,
+                    builder: (context, _) => _controller.selection == null
+                        ? const SizedBox.shrink()
+                        : TerminalSelectionBar(
+                            copyLabel: l10n.copy,
+                            pasteLabel: l10n.paste,
+                            onCopy: _copySelection,
+                            onPaste: _paste,
+                            onClear: _controller.clearSelection,
+                            closeLabel: l10n.close,
+                          ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: ListenableBuilder(
+                      listenable: session,
+                      builder: (context, _) => _PhaseOverlay(session: session),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ]),
+          ),
         ),
-      ),
-      TerminalKeyBar(session: session, onToggleKeyboard: _toggleKeyboard),
-    ]);
+        TerminalKeyBar(session: session, onToggleKeyboard: _toggleKeyboard),
+      ],
+    );
   }
 }
 
@@ -462,7 +513,8 @@ class _StatusStrip extends StatelessWidget {
     final l10n = context.l10n;
     final phase = session.phase;
     final (label, color) = switch (phase.kind) {
-      TerminalPhaseKind.idle || TerminalPhaseKind.connecting => (l10n.terminalStatusConnecting, const Color(0xFFFF9F0A)),
+      TerminalPhaseKind.idle ||
+      TerminalPhaseKind.connecting => (l10n.terminalStatusConnecting, const Color(0xFFFF9F0A)),
       TerminalPhaseKind.waitingAgent => (l10n.terminalStatusWaiting, const Color(0xFFFF9F0A)),
       TerminalPhaseKind.connected => (l10n.terminalStatusConnected, const Color(0xFF30D158)),
       TerminalPhaseKind.reconnecting => (l10n.terminalStatusReconnecting, const Color(0xFFFF9F0A)),
@@ -480,17 +532,20 @@ class _StatusStrip extends StatelessWidget {
       child: SafeArea(
         top: false,
         bottom: false,
-        child: Row(children: [
-          Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-          const SizedBox(width: 8),
-          Text(label, style: style.copyWith(color: TerminalColors.foreground)),
-          const SizedBox(width: 8),
-          if (detail != null) Expanded(child: _HeadEllipsisText(detail, style: style)) else const Spacer(),
-          if (latency != null) ...[
+        child: Row(
+          children: [
+            Container(
+              width: 7,
+              height: 7,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
             const SizedBox(width: 8),
-            Text('$latency ms', style: style),
+            Text(label, style: style.copyWith(color: TerminalColors.foreground)),
+            const SizedBox(width: 8),
+            if (detail != null) Expanded(child: _HeadEllipsisText(detail, style: style)) else const Spacer(),
+            if (latency != null) ...[const SizedBox(width: 8), Text('$latency ms', style: style)],
           ],
-        ]),
+        ),
       ),
     );
   }
@@ -505,34 +560,43 @@ class _HeadEllipsisText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      final painter = TextPainter(
-        text: TextSpan(text: text, style: style),
-        maxLines: 1,
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-      )..layout();
-      var shown = text;
-      if (painter.width > constraints.maxWidth) {
-        final runes = text.runes.toList();
-        var low = 0;
-        var high = runes.length;
-        while (low < high) {
-          final mid = (low + high + 1) >> 1;
-          painter
-            ..text = TextSpan(text: '…${String.fromCharCodes(runes, runes.length - mid)}', style: style)
-            ..layout();
-          if (painter.width <= constraints.maxWidth) {
-            low = mid;
-          } else {
-            high = mid - 1;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          maxLines: 1,
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout();
+        var shown = text;
+        if (painter.width > constraints.maxWidth) {
+          final runes = text.runes.toList();
+          var low = 0;
+          var high = runes.length;
+          while (low < high) {
+            final mid = (low + high + 1) >> 1;
+            painter
+              ..text = TextSpan(text: '…${String.fromCharCodes(runes, runes.length - mid)}', style: style)
+              ..layout();
+            if (painter.width <= constraints.maxWidth) {
+              low = mid;
+            } else {
+              high = mid - 1;
+            }
           }
+          shown = '…${String.fromCharCodes(runes, runes.length - low)}';
         }
-        shown = '…${String.fromCharCodes(runes, runes.length - low)}';
-      }
-      painter.dispose();
-      return Text(shown, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.clip, textAlign: TextAlign.end);
-    });
+        painter.dispose();
+        return Text(
+          shown,
+          style: style,
+          maxLines: 1,
+          softWrap: false,
+          overflow: TextOverflow.clip,
+          textAlign: TextAlign.end,
+        );
+      },
+    );
   }
 }
 
@@ -552,26 +616,26 @@ class _PhaseOverlay extends StatelessWidget {
       TerminalPhaseKind.reconnecting => _ProgressCapsule(text: l10n.terminalReconnectingHint(phase.attempt)),
       TerminalPhaseKind.connected => const SizedBox.shrink(),
       TerminalPhaseKind.disconnected => _NoticeCard(
-          message: phase.message,
-          warning: true,
-          action: l10n.terminalReconnect,
-          glyph: AppGlyphs.refresh,
-          onPressed: session.reconnect,
-        ),
+        message: phase.message,
+        warning: true,
+        action: l10n.terminalReconnect,
+        glyph: AppGlyphs.refresh,
+        onPressed: session.reconnect,
+      ),
       TerminalPhaseKind.ended => _NoticeCard(
-          message: phase.message,
-          warning: false,
-          action: l10n.terminalNewSession,
-          glyph: AppGlyphs.add,
-          onPressed: session.reconnect,
-        ),
+        message: phase.message,
+        warning: false,
+        action: l10n.terminalNewSession,
+        glyph: AppGlyphs.add,
+        onPressed: session.reconnect,
+      ),
       TerminalPhaseKind.failed => _NoticeCard(
-          message: phase.message,
-          warning: true,
-          action: l10n.retry,
-          glyph: AppGlyphs.refresh,
-          onPressed: session.reconnect,
-        ),
+        message: phase.message,
+        warning: true,
+        action: l10n.retry,
+        glyph: AppGlyphs.refresh,
+        onPressed: session.reconnect,
+      ),
     };
   }
 }
@@ -594,16 +658,19 @@ class _ProgressCapsule extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const ActivityIndicator(size: 14, color: TerminalColors.foreground),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  text,
-                  style: AppTextStyle.footnote.of(context).copyWith(color: TerminalColors.foreground),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const ActivityIndicator(size: 14, color: TerminalColors.foreground),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    text,
+                    style: AppTextStyle.footnote.of(context).copyWith(color: TerminalColors.foreground),
+                  ),
                 ),
-              ),
-            ]),
+              ],
+            ),
           ),
         ),
       ),
@@ -645,22 +712,21 @@ class _NoticeCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 1),
-                    child: GlyphIcon(warning ? AppGlyphs.warning : AppGlyphs.checkCircle, size: 16, color: color),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(message, style: AppTextStyle.footnote.of(context).copyWith(color: color)),
-                  ),
-                ]),
-                const SizedBox(height: 12),
-                FilledButton.icon(
-                  onPressed: onPressed,
-                  icon: GlyphIcon(glyph),
-                  label: Text(action),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: GlyphIcon(warning ? AppGlyphs.warning : AppGlyphs.checkCircle, size: 16, color: color),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(message, style: AppTextStyle.footnote.of(context).copyWith(color: color)),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 12),
+                FilledButton.icon(onPressed: onPressed, icon: GlyphIcon(glyph), label: Text(action)),
               ],
             ),
           ),

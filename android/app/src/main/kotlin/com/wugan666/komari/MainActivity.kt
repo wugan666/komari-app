@@ -49,6 +49,10 @@ class MainActivity : FlutterFragmentActivity() {
                         tryStart(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)),
                 )
                 "openAutostartSettings" -> result.success(autostartIntents().any { tryStart(it) } || tryStart(appDetails()))
+                "openNotificationSettings" -> result.success(
+                    tryStart(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) ||
+                        tryStart(appDetails()),
+                )
                 else -> result.notImplemented()
             }
         }

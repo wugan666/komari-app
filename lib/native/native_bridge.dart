@@ -33,6 +33,7 @@ abstract final class NativeBridge {
   }
 
   static DateTime _lastSummary = DateTime.fromMillisecondsSinceEpoch(0);
+  static String? _lastInstance;
 
   /// 前台每分钟最多写一次；后台轮询每次都写
   static Future<void> updateSummary(
@@ -43,8 +44,10 @@ abstract final class NativeBridge {
   }) async {
     if (!_isAndroid) return;
     final now = DateTime.now();
-    if (throttle && now.difference(_lastSummary).inSeconds < 60) return;
+    // Another panel's summary goes out at once, not a minute later.
+    if (throttle && instance.id == _lastInstance && now.difference(_lastSummary).inSeconds < 60) return;
     _lastSummary = now;
+    _lastInstance = instance.id;
     double up = 0, down = 0;
     var online = 0;
     for (final n in nodes) {
@@ -77,8 +80,19 @@ abstract final class NativeBridge {
           },
       ],
     };
+    await _write(jsonEncode(summary));
+  }
+
+  /// No panel left: the widget goes back to its empty state.
+  static Future<void> clearSummary() async {
+    if (!_isAndroid) return;
+    _lastInstance = null;
+    await _write(null);
+  }
+
+  static Future<void> _write(String? summary) async {
     try {
-      await HomeWidget.saveWidgetData<String>('summary', jsonEncode(summary));
+      await HomeWidget.saveWidgetData<String>('summary', summary);
       await HomeWidget.updateWidget(qualifiedAndroidName: androidWidget);
     } catch (e) {
       debugPrint('widget update: $e');

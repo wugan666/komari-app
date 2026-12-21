@@ -20,6 +20,10 @@ class AppLockSettings {
 
 enum AppLockResult { done, unavailable, cancelled }
 
+/// How an unlock went. Unavailable: the device has no way left to check
+/// anyone (its passcode was removed).
+enum UnlockOutcome { passed, failed, unavailable }
+
 final appLockProvider = NotifierProvider<AppLockNotifier, AppLockSettings>(AppLockNotifier.new);
 
 class AppLockNotifier extends Notifier<AppLockSettings> {
@@ -74,16 +78,29 @@ class AppLockNotifier extends Notifier<AppLockSettings> {
     }
   }
 
-  static Future<bool> authenticate(String reason) async {
-    if (_authenticating) return false;
+  static Future<bool> authenticate(String reason) async => await unlock(reason) == UnlockOutcome.passed;
+
+  static Future<UnlockOutcome> unlock(String reason) async {
+    if (_authenticating) return UnlockOutcome.failed;
     _authenticating = true;
     try {
-      return await _auth.authenticate(localizedReason: reason);
+      if (!await isAvailable()) return UnlockOutcome.unavailable;
+      return await _auth.authenticate(localizedReason: reason) ? UnlockOutcome.passed : UnlockOutcome.failed;
     } catch (_) {
-      return false;
+      // Lockouts and cancels leave the device able to check; a removed
+      // passcode doesn't.
+      return await isAvailable() ? UnlockOutcome.failed : UnlockOutcome.unavailable;
     } finally {
       _authenticating = false;
     }
+  }
+
+  /// The device can no longer check anyone: a lock nobody can open would
+  /// shut its owner out for good, so it goes off.
+  Future<void> disableUnavailable() async {
+    await ref.read(prefsProvider).setBool(_enabledKey, false);
+    state = AppLockSettings(after: state.after);
+    _applyPrivacy(false);
   }
 
   /// Android 13+: recents show no snapshot of the app while the lock is on

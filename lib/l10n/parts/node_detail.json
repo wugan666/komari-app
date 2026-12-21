@@ -25,29 +25,29 @@
     "en": "Return routes"
   },
   "detailRange1h": {
-    "zh": "1 小时",
-    "zh_Hant": "1 小時",
-    "en": "1 hour"
+    "zh": "1小时",
+    "zh_Hant": "1小時",
+    "en": "1h"
   },
   "detailRange6h": {
-    "zh": "6 小时",
-    "zh_Hant": "6 小時",
-    "en": "6 hours"
+    "zh": "6小时",
+    "zh_Hant": "6小時",
+    "en": "6h"
   },
   "detailRange24h": {
-    "zh": "24 小时",
-    "zh_Hant": "24 小時",
-    "en": "24 hours"
+    "zh": "24小时",
+    "zh_Hant": "24小時",
+    "en": "24h"
   },
   "detailRange7d": {
-    "zh": "7 天",
-    "zh_Hant": "7 天",
-    "en": "7 days"
+    "zh": "7天",
+    "zh_Hant": "7天",
+    "en": "7d"
   },
   "detailRange30d": {
-    "zh": "30 天",
-    "zh_Hant": "30 天",
-    "en": "30 days"
+    "zh": "30天",
+    "zh_Hant": "30天",
+    "en": "30d"
   },
   "detailCpu": {
     "zh": "CPU",
@@ -355,9 +355,9 @@
     "en": "GPU history"
   },
   "detailChartTemperature": {
-    "zh": "GPU 温度历史",
-    "zh_Hant": "GPU 溫度歷史",
-    "en": "GPU temperature history"
+    "zh": "温度历史",
+    "zh_Hant": "溫度歷史",
+    "en": "Temperature history"
   },
   "detailChartPing": {
     "zh": "延迟",
@@ -378,5 +378,70 @@
     "zh": "最大",
     "zh_Hant": "最大",
     "en": "Max"
+  },
+  "detailRange10m": {
+    "zh": "10分钟",
+    "zh_Hant": "10分鐘",
+    "en": "10m"
+  },
+  "detailRangeCustom": {
+    "zh": "自定义时间段",
+    "zh_Hant": "自訂時間範圍",
+    "en": "Custom range"
+  },
+  "detailRangeStart": {
+    "zh": "开始",
+    "zh_Hant": "開始",
+    "en": "Start"
+  },
+  "detailRangeEnd": {
+    "zh": "结束",
+    "zh_Hant": "結束",
+    "en": "End"
+  },
+  "detailRangeInvalid": {
+    "zh": "结束时间必须晚于开始时间",
+    "zh_Hant": "結束時間必須晚於開始時間",
+    "en": "The end must be after the start"
+  },
+  "detailRangeTimeInvalid": {
+    "zh": "请按 HH:mm 输入时间",
+    "zh_Hant": "請以 HH:mm 輸入時間",
+    "en": "Enter times as HH:mm"
+  },
+  "detailRangeOutside": {
+    "zh": "面板没有保留这段时间的历史",
+    "zh_Hant": "面板沒有保留這段時間的歷史",
+    "en": "The panel keeps no history for this range"
+  },
+  "detailRangeRetention": {
+    "zh": "面板保留最近 {days} 天的历史，更早的部分会被截掉",
+    "zh_Hant": "面板保留最近 {days} 天的歷史，更早的部分會被截掉",
+    "en": "The panel keeps the last {days} days; anything earlier is cut off",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "detailRangeApply": {
+    "zh": "应用",
+    "zh_Hant": "套用",
+    "en": "Apply"
+  },
+  "detailAggregation": {
+    "zh": "聚合方式",
+    "zh_Hant": "聚合方式",
+    "en": "Aggregation"
+  },
+  "detailChartGpuMemory": {
+    "zh": "显存历史",
+    "zh_Hant": "顯示記憶體歷史",
+    "en": "GPU memory history"
+  },
+  "detailTemperatureSystem": {
+    "zh": "系统",
+    "zh_Hant": "系統",
+    "en": "System"
   }
 }

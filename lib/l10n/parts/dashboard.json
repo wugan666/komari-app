@@ -248,5 +248,105 @@
     "zh": "没有在线节点",
     "zh_Hant": "沒有線上節點",
     "en": "No node is online"
+  },
+  "dashCardCost": {
+    "zh": "费用",
+    "zh_Hant": "費用",
+    "en": "Cost"
+  },
+  "dashCardCostDesc": {
+    "zh": "按币种汇总每月、每年费用，以及 30 天内到期的节点",
+    "zh_Hant": "按幣別彙總每月、每年費用，以及 30 天內到期的節點",
+    "en": "Monthly and yearly totals per currency, and nodes due within 30 days"
+  },
+  "dashCostPerMonth": {
+    "zh": "{amount}/月",
+    "zh_Hant": "{amount}/月",
+    "en": "{amount}/mo",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCostPerYear": {
+    "zh": "{amount}/年",
+    "zh_Hant": "{amount}/年",
+    "en": "{amount}/yr",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCostDue": {
+    "zh": "{count} 个节点 30 天内到期",
+    "zh_Hant": "{count} 個節點 30 天內到期",
+    "en": "{count, plural, =1{1 node due within 30 days} other{{count} nodes due within 30 days}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashCostNone": {
+    "zh": "还没有节点设置价格",
+    "zh_Hant": "還沒有節點設定價格",
+    "en": "No node has a price set"
+  },
+  "dashCardUptime": {
+    "zh": "运行时间",
+    "zh_Hant": "運行時間",
+    "en": "Uptime"
+  },
+  "dashCardUptimeDesc": {
+    "zh": "24 小时内重启过的节点和运行最久的节点",
+    "zh_Hant": "24 小時內重啟過的節點和運行最久的節點",
+    "en": "Nodes restarted within 24 hours, and the longest running one"
+  },
+  "dashNoReboots": {
+    "zh": "24 小时内没有节点重启",
+    "zh_Hant": "24 小時內沒有節點重啟",
+    "en": "No node restarted in the last 24 hours"
+  },
+  "dashRebootedCount": {
+    "zh": "{count} 个节点 24 小时内重启过",
+    "zh_Hant": "{count} 個節點 24 小時內重啟過",
+    "en": "{count, plural, =1{1 node restarted within 24 hours} other{{count} nodes restarted within 24 hours}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashLongestUptime": {
+    "zh": "运行最久",
+    "zh_Hant": "運行最久",
+    "en": "Longest uptime"
+  },
+  "dashCardPing": {
+    "zh": "延迟概览",
+    "zh_Hant": "延遲概覽",
+    "en": "Ping overview"
+  },
+  "dashCardPingDesc": {
+    "zh": "各节点近一小时的平均延迟和丢包，最差的排在前面",
+    "zh_Hant": "各節點近一小時的平均延遲和丟包，最差的排在前面",
+    "en": "Average latency and loss of each node over the last hour, worst first"
+  },
+  "dashNoPing": {
+    "zh": "还没有延迟数据",
+    "zh_Hant": "還沒有延遲資料",
+    "en": "No ping data yet"
+  },
+  "dashPingLoss": {
+    "zh": "丢包 {value}",
+    "zh_Hant": "丟包 {value}",
+    "en": "{value} loss",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

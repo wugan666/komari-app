@@ -26,6 +26,14 @@ abstract final class BackgroundRunning {
     } catch (_) {}
   }
 
+  /// 打开本应用的系统通知设置（权限被拒过后，系统不再弹申请框）
+  static Future<void> openNotificationSettings() async {
+    if (!supported) return;
+    try {
+      await _channel.invokeMethod<bool>('openNotificationSettings');
+    } catch (_) {}
+  }
+
   /// 打开厂商的自启动 / 后台管理页，找不到时打开本应用的系统设置
   static Future<void> openAutostartSettings() async {
     if (!supported) return;

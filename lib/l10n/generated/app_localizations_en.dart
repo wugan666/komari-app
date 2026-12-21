@@ -15,6 +15,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addInstance => 'Add panel';
 
   @override
+  String agoHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String agoMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String agoSeconds(int n) {
+    return '${n}s';
+  }
+
+  @override
   String get alertChannel => 'Node alerts';
 
   @override
@@ -64,6 +79,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get batchActions => 'Actions';
+
+  @override
+  String get batchAlertsOff => 'Offline alerts off';
+
+  @override
+  String get batchAlertsOn => 'Offline alerts on';
+
+  @override
+  String batchDone(int n) {
+    return 'Updated $n nodes';
+  }
+
+  @override
+  String batchFailed(int failed, int total, String error) {
+    return '$failed of $total failed: $error';
+  }
+
+  @override
+  String get batchFooter => 'Tick nodes, then pick an action at the top right.';
+
+  @override
+  String get batchGroupHint => 'Leave empty to ungroup';
+
+  @override
+  String get batchHiddenMark => 'Hidden';
+
+  @override
+  String get batchHide => 'Hide';
+
+  @override
+  String get batchNothingToUpgrade =>
+      'None of the selected agents can be upgraded remotely';
+
+  @override
+  String get batchSelectAll => 'Select all';
+
+  @override
+  String get batchSelectNone => 'Select none';
+
+  @override
+  String batchSelected(int n) {
+    return '$n selected';
+  }
+
+  @override
+  String get batchSetGroup => 'Set group';
+
+  @override
+  String get batchShow => 'Show';
+
+  @override
+  String get batchTitle => 'Batch actions';
+
+  @override
+  String batchUpgradeMessage(int n, int skipped) {
+    return 'Send the upgrade to $n nodes? The other $skipped are current, offline or too old, and are skipped.';
+  }
 
   @override
   String get batteryAllowed => 'Allowed, not limited by battery optimization';
@@ -124,6 +199,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashAllOnline => 'All online';
 
   @override
+  String get dashCardCost => 'Cost';
+
+  @override
+  String get dashCardCostDesc =>
+      'Monthly and yearly totals per currency, and nodes due within 30 days';
+
+  @override
   String get dashCardExpiring => 'Expiring soon';
 
   @override
@@ -140,6 +222,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashCardOnlineDesc => 'Nodes online and offline';
+
+  @override
+  String get dashCardPing => 'Ping overview';
+
+  @override
+  String get dashCardPingDesc =>
+      'Average latency and loss of each node over the last hour, worst first';
 
   @override
   String get dashCardRegions => 'Regions';
@@ -176,6 +265,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashCardTrafficDesc => 'Uploaded and downloaded by all nodes';
 
   @override
+  String get dashCardUptime => 'Uptime';
+
+  @override
+  String get dashCardUptimeDesc =>
+      'Nodes restarted within 24 hours, and the longest running one';
+
+  @override
+  String dashCostDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nodes due within 30 days',
+      one: '1 node due within 30 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashCostNone => 'No node has a price set';
+
+  @override
+  String dashCostPerMonth(String amount) {
+    return '$amount/mo';
+  }
+
+  @override
+  String dashCostPerYear(String amount) {
+    return '$amount/yr';
+  }
+
+  @override
   String get dashCpu => 'CPU';
 
   @override
@@ -191,6 +311,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashEditCards => 'Edit cards';
+
+  @override
+  String get dashLongestUptime => 'Longest uptime';
 
   @override
   String get dashManagePanels => 'Manage panels';
@@ -213,6 +336,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashNoOnline => 'No node is online';
 
   @override
+  String get dashNoPing => 'No ping data yet';
+
+  @override
+  String get dashNoReboots => 'No node restarted in the last 24 hours';
+
+  @override
   String get dashNoTrafficAlert => 'No node is above 80% of its quota';
 
   @override
@@ -228,6 +357,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dashPeak(String value) {
     return 'Peak $value';
+  }
+
+  @override
+  String dashPingLoss(String value) {
+    return '$value loss';
+  }
+
+  @override
+  String dashRebootedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nodes restarted within 24 hours',
+      one: '1 node restarted within 24 hours',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -272,6 +417,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailAgent => 'Agent';
 
   @override
+  String get detailAggregation => 'Aggregation';
+
+  @override
   String get detailArch => 'Architecture';
 
   @override
@@ -296,6 +444,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailChartGpu => 'GPU history';
 
   @override
+  String get detailChartGpuMemory => 'GPU memory history';
+
+  @override
   String get detailChartLoad => 'Load history';
 
   @override
@@ -314,7 +465,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailChartProcesses => 'Processes history';
 
   @override
-  String get detailChartTemperature => 'GPU temperature history';
+  String get detailChartTemperature => 'Temperature history';
 
   @override
   String get detailConnections => 'Connections';
@@ -433,19 +584,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailQuota => 'Traffic quota';
 
   @override
-  String get detailRange1h => '1 hour';
+  String get detailRange10m => '10m';
 
   @override
-  String get detailRange24h => '24 hours';
+  String get detailRange1h => '1h';
 
   @override
-  String get detailRange30d => '30 days';
+  String get detailRange24h => '24h';
 
   @override
-  String get detailRange6h => '6 hours';
+  String get detailRange30d => '30d';
 
   @override
-  String get detailRange7d => '7 days';
+  String get detailRange6h => '6h';
+
+  @override
+  String get detailRange7d => '7d';
+
+  @override
+  String get detailRangeApply => 'Apply';
+
+  @override
+  String get detailRangeCustom => 'Custom range';
+
+  @override
+  String get detailRangeEnd => 'End';
+
+  @override
+  String get detailRangeInvalid => 'The end must be after the start';
+
+  @override
+  String get detailRangeOutside => 'The panel keeps no history for this range';
+
+  @override
+  String detailRangeRetention(int days) {
+    return 'The panel keeps the last $days days; anything earlier is cut off';
+  }
+
+  @override
+  String get detailRangeStart => 'Start';
+
+  @override
+  String get detailRangeTimeInvalid => 'Enter times as HH:mm';
 
   @override
   String get detailReturnRoute => 'Return routes';
@@ -471,6 +651,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailTemperature => 'Temperature';
+
+  @override
+  String get detailTemperatureSystem => 'System';
 
   @override
   String get detailTerminal => 'Terminal';
@@ -623,6 +806,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String execTaskId(String id) {
     return 'Task ID: $id';
   }
+
+  @override
+  String get execTasksCommand => 'Command';
+
+  @override
+  String get execTasksEmpty => 'The panel has no commands on record';
+
+  @override
+  String execTasksExit(int code) {
+    return 'Exit $code';
+  }
+
+  @override
+  String execTasksLimit(int n) {
+    return 'Showing the latest $n';
+  }
+
+  @override
+  String get execTasksNoResult => 'No result (not run or timed out)';
+
+  @override
+  String get execTasksReuse => 'Run again';
+
+  @override
+  String execTasksSummary(int total, int ok, int failed) {
+    return '$total nodes · $ok ok · $failed failed';
+  }
+
+  @override
+  String get execTasksTitle => 'Panel command history';
 
   @override
   String get execTimedOutNoResult => 'Timed out without a result';
@@ -878,7 +1091,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filesSaveFailed => 'Couldn\'t save';
 
   @override
+  String get filesSaveTo => 'Choose where to save';
+
+  @override
   String get filesSaved => 'Saved';
+
+  @override
+  String filesSavedTo(String path) {
+    return 'Saved to $path';
+  }
 
   @override
   String get filesSearchContent => 'File contents';
@@ -951,6 +1172,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filesViewEdit => 'View / Edit';
 
   @override
+  String get fleetConflict => 'Connection conflict';
+
+  @override
+  String fleetConflictMessage(int n, String ip, String at) {
+    return 'Another agent took over this node\'s connection $n times recently (last from $ip at $at). Several machines or processes may share one token.';
+  }
+
+  @override
+  String get fleetFilter => 'Filter';
+
+  @override
+  String get fleetFilterAll => 'All';
+
+  @override
+  String get fleetOutdated => 'Outdated';
+
+  @override
+  String get fleetTooOld => 'Too old: update by hand';
+
+  @override
+  String get fleetUpgrade => 'Upgrade agent';
+
+  @override
+  String fleetUpgradeMessage(String name, String from, String to) {
+    return 'Upgrade the agent on $name from $from to $to? It downloads the new version and restarts itself, going offline briefly.';
+  }
+
+  @override
+  String fleetUpgradeQueued(String name) {
+    return 'Upgrade sent to $name';
+  }
+
+  @override
+  String fleetUpgradeQueuedMany(int n) {
+    return 'Upgrade sent to $n nodes';
+  }
+
+  @override
+  String fleetUpgradeTo(String version) {
+    return 'Upgrade agent to $version';
+  }
+
+  @override
   String get guestFooter =>
       'Guest mode only shows public nodes; admin features such as terminal and files are unavailable.';
 
@@ -960,6 +1224,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instanceHttpWarning =>
       'This panel uses HTTP: passwords and session tokens travel in plain text and anyone on the network can read them. Use HTTPS if you can.';
+
+  @override
+  String get instanceNewUrlSecret =>
+      'The panel address changed: enter the password or API key again';
 
   @override
   String get instancesTitle => 'Panels';
@@ -1402,6 +1670,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nodesAllGroups => 'All groups';
 
   @override
+  String get nodesClearFilters => 'Clear filters';
+
+  @override
   String nodesCount(int count) {
     return '$count nodes';
   }
@@ -1509,6 +1780,420 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get online => 'Online';
+
+  @override
+  String panelAdminFooter(String name) {
+    return 'These settings live on $name and apply to every device.';
+  }
+
+  @override
+  String get panelAdminTitle => 'Panel administration';
+
+  @override
+  String get panelAlertSwitch => 'Alert when offline';
+
+  @override
+  String get panelAuditLog => 'Audit log';
+
+  @override
+  String get panelBatchActions => 'Batch actions';
+
+  @override
+  String panelBatchGraceTitle(int n) {
+    return 'Grace period for $n nodes';
+  }
+
+  @override
+  String get panelChannel => 'Channel';
+
+  @override
+  String get panelChannelFooter =>
+      'Set up the channel and message template in the web panel.';
+
+  @override
+  String get panelChannelNone => 'Not set';
+
+  @override
+  String panelDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String panelDaysAgo(int n) {
+    return '$n d ago';
+  }
+
+  @override
+  String get panelDaysInvalid => 'Enter a whole number, 0 or more';
+
+  @override
+  String get panelDisableAlerts => 'Turn alerts off';
+
+  @override
+  String get panelEnableAlerts => 'Turn alerts on';
+
+  @override
+  String get panelExpireEnabled => 'Remind before expiry';
+
+  @override
+  String get panelExpireLeadDays => 'Days ahead';
+
+  @override
+  String get panelExpireTitle => 'Expiry reminders';
+
+  @override
+  String get panelGeneral => 'General';
+
+  @override
+  String get panelGraceFooter =>
+      'A node must stay offline for the grace period before the alert goes out, so brief drops stay quiet.';
+
+  @override
+  String get panelGraceInvalid => 'Enter a whole number above 0';
+
+  @override
+  String get panelGracePeriod => 'Grace period';
+
+  @override
+  String panelGraceValue(String value) {
+    return 'Grace $value';
+  }
+
+  @override
+  String panelHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String panelHoursAgo(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String get panelJustNow => 'just now';
+
+  @override
+  String panelLastAlert(String time) {
+    return 'Last alert $time';
+  }
+
+  @override
+  String get panelLoadMore => 'Load more';
+
+  @override
+  String panelLoadMoreFailed(String error) {
+    return 'Couldn\'t load more: $error';
+  }
+
+  @override
+  String get panelLogDetails => 'Log entry';
+
+  @override
+  String get panelLogMessage => 'Message';
+
+  @override
+  String get panelLogTime => 'Time';
+
+  @override
+  String get panelLogType => 'Type';
+
+  @override
+  String get panelLogTypeAll => 'All types';
+
+  @override
+  String get panelLogTypeError => 'Error';
+
+  @override
+  String get panelLogTypeInfo => 'Info';
+
+  @override
+  String get panelLogTypeLogin => 'Sign-in';
+
+  @override
+  String get panelLogTypeLogout => 'Sign-out';
+
+  @override
+  String get panelLogTypeRenewal => 'Renewal';
+
+  @override
+  String get panelLogTypeTerminal => 'Terminal';
+
+  @override
+  String get panelLogTypeWarn => 'Warning';
+
+  @override
+  String get panelLogUser => 'User';
+
+  @override
+  String get panelLoginNotify => 'Sign-in alerts';
+
+  @override
+  String get panelLoginNotifyDesc =>
+      'Notify when someone signs in to the panel';
+
+  @override
+  String panelLogsCount(int shown, int total) {
+    return '$shown of $total entries';
+  }
+
+  @override
+  String get panelLogsEmpty => 'No log entries';
+
+  @override
+  String get panelLogsNoMatch => 'No matching entries';
+
+  @override
+  String panelMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String panelMinutesAgo(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String panelMinutesSeconds(int m, int s) {
+    return '$m min $s s';
+  }
+
+  @override
+  String get panelNoClients => 'No nodes yet';
+
+  @override
+  String get panelNotifications => 'Notification settings';
+
+  @override
+  String get panelNotifyMaster => 'Send notifications';
+
+  @override
+  String get panelNotifyMasterDesc =>
+      'When off, the panel sends no notifications at all';
+
+  @override
+  String get panelOff => 'Off';
+
+  @override
+  String get panelOfflineAlerts => 'Offline alerts';
+
+  @override
+  String panelOfflineFooter(int on, int total) {
+    return 'Alerts are on for $on of $total nodes and go out through the panel\'s notification channel.';
+  }
+
+  @override
+  String get panelOn => 'On';
+
+  @override
+  String get panelOtherAlerts => 'Other alerts';
+
+  @override
+  String get panelPercentInvalid => 'Enter a number from 0 to 100';
+
+  @override
+  String get panelPushDevices => 'Push devices';
+
+  @override
+  String get panelPushEmpty => 'No devices registered for push';
+
+  @override
+  String get panelPushEnvDev => 'Development';
+
+  @override
+  String panelPushFailedItem(String name, String reason) {
+    return '$name: $reason';
+  }
+
+  @override
+  String get panelPushFooter =>
+      'APNs credentials are set in the web panel. Komari on an iPhone registers itself once signed in as an admin.';
+
+  @override
+  String panelPushLastSeen(String time) {
+    return 'Active $time';
+  }
+
+  @override
+  String panelPushRegistered(String time) {
+    return 'Registered $time';
+  }
+
+  @override
+  String get panelPushRemove => 'Remove';
+
+  @override
+  String panelPushRemoveMessage(String name) {
+    return '$name will stop getting push from this panel. Register it again on the iPhone to undo.';
+  }
+
+  @override
+  String get panelPushRemoveTitle => 'Remove push device';
+
+  @override
+  String get panelPushRemoved => 'Removed';
+
+  @override
+  String panelPushResult(int ok, int total) {
+    return 'Delivered to $ok of $total';
+  }
+
+  @override
+  String get panelPushStatus => 'APNs push';
+
+  @override
+  String get panelPushTest => 'Send a test push';
+
+  @override
+  String get panelPushTestAll => 'Test all devices';
+
+  @override
+  String get panelPushThisDevice => 'This device';
+
+  @override
+  String get panelRedactedFooter =>
+      'This API key masks data, so masked entries can\'t be changed.';
+
+  @override
+  String get panelSaved => 'Saved';
+
+  @override
+  String panelScopeHint(String scope) {
+    return 'This API key lacks the $scope scope';
+  }
+
+  @override
+  String panelSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String panelSelectedCount(int n) {
+    return '$n selected';
+  }
+
+  @override
+  String get panelSendTest => 'Send a test message';
+
+  @override
+  String get panelSessionCreated => 'Signed in';
+
+  @override
+  String get panelSessionCurrent => 'This session';
+
+  @override
+  String get panelSessionDetails => 'Session';
+
+  @override
+  String get panelSessionExpires => 'Expires';
+
+  @override
+  String get panelSessionId => 'Session ID';
+
+  @override
+  String get panelSessionIp => 'Sign-in IP';
+
+  @override
+  String get panelSessionLastActive => 'Last active';
+
+  @override
+  String get panelSessionLatestIp => 'Latest IP';
+
+  @override
+  String get panelSessionLatestUa => 'Latest user agent';
+
+  @override
+  String get panelSessionMethod => 'Sign-in method';
+
+  @override
+  String get panelSessionUa => 'Sign-in user agent';
+
+  @override
+  String get panelSessions => 'Sessions';
+
+  @override
+  String get panelSessionsApiKeyFooter =>
+      'This app connects with an API key and has no session of its own.';
+
+  @override
+  String get panelSessionsEmpty => 'No sessions';
+
+  @override
+  String get panelSetGrace => 'Set grace period';
+
+  @override
+  String get panelSignOut => 'Sign out';
+
+  @override
+  String get panelSignOutAll => 'Sign out all sessions';
+
+  @override
+  String get panelSignOutAllApiKeyMessage =>
+      'The panel deletes every session of every user, so everyone has to sign in again. This app connects with an API key and stays connected.';
+
+  @override
+  String get panelSignOutAllMessage =>
+      'The panel deletes every session of every user, including the one this app uses, so everyone has to sign in again. API keys keep working.';
+
+  @override
+  String get panelSignOutCurrentMessage =>
+      'This is the session this app uses. You\'ll have to sign in again.';
+
+  @override
+  String panelSignOutMessage(String device) {
+    return '$device will have to sign in again.';
+  }
+
+  @override
+  String get panelSignOutOthers => 'Sign out other sessions';
+
+  @override
+  String panelSignOutOthersMessage(int n) {
+    return 'Sign out $n other sessions. This app stays signed in.';
+  }
+
+  @override
+  String get panelSignOutTitle => 'Sign out session';
+
+  @override
+  String get panelSignedOut => 'Signed out';
+
+  @override
+  String panelSignedOutCount(int n) {
+    return 'Signed out $n sessions';
+  }
+
+  @override
+  String get panelTestSent => 'Test message sent';
+
+  @override
+  String get panelTrafficFooter =>
+      'Notify when a node has used this share of its traffic limit. Nodes need a limit set.';
+
+  @override
+  String get panelTrafficThreshold => 'Traffic alert threshold';
+
+  @override
+  String get panelUnitMinutes => 'Minutes';
+
+  @override
+  String get panelUnitSeconds => 'Seconds';
+
+  @override
+  String get panelUnknownDevice => 'Unknown device';
+
+  @override
+  String get panelUnsupportedHint => 'Update the panel to use this';
+
+  @override
+  String panelUpdatedCount(int n) {
+    return 'Updated $n nodes';
+  }
 
   @override
   String get paste => 'Paste';
@@ -1813,8 +2498,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNotifications => 'Notifications';
 
   @override
+  String get settingsNotifyAllow => 'Allow';
+
+  @override
   String get settingsNotifyAndroidFooter =>
       'No Google services needed: the app checks in the background about every 15 minutes, which the system may delay to save power. If notifications do not arrive, allow background activity and disable battery optimization for this app.';
+
+  @override
+  String get settingsNotifyBlocked =>
+      'Android blocks notifications from this app; alerts will not show';
 
   @override
   String get settingsNotifyCheckNow => 'Check now';
@@ -2113,6 +2805,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sshKeyStoreUnavailable(String error) {
+    return 'Key storage is unavailable; nothing was changed: $error';
+  }
+
+  @override
   String sshKeygenNext(String name) {
     return 'Run ssh-copy-id -i $name root@SERVER_IP to install it on a server';
   }
@@ -2120,6 +2817,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sshKeygenOnlyEd25519 =>
       'Only ed25519 keys can be generated here; import RSA and other keys on the SSH keys page';
+
+  @override
+  String get sshKeysLoadFailed => 'Couldn\'t read saved keys';
+
+  @override
+  String get sshKeysLoadFailedHint =>
+      'To avoid overwriting saved keys, keys can\'t be added or deleted until they are read. Tap to retry.';
 
   @override
   String get sshKeysSection => 'Keys';
@@ -2210,6 +2914,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sshWelcomeTitle => 'Komari SSH terminal';
 
   @override
+  String staleOffline(String ago) {
+    return 'Can\'t reach the panel; showing data from $ago ago';
+  }
+
+  @override
+  String get staleRelogin => 'Sign in';
+
+  @override
+  String get staleSessionLost =>
+      'The panel signed this login out; data is no longer updating';
+
+  @override
   String get stepUpHint =>
       '6-digit code; you won\'t be asked again for 5 minutes';
 
@@ -2257,6 +2973,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminalEndSession => 'End session';
+
+  @override
+  String get terminalExport => 'Export output';
+
+  @override
+  String get terminalExportEmpty => 'Nothing to export';
+
+  @override
+  String terminalExportSaved(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get terminalExportTitle => 'Export terminal output';
 
   @override
   String get terminalFontDecrease => 'Decrease font size';
@@ -2369,6 +3099,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminalResume => 'Resume session';
+
+  @override
+  String get terminalSearch => 'Search';
+
+  @override
+  String get terminalSearchHint => 'Search output';
+
+  @override
+  String get terminalSearchMatchCase => 'Match case';
+
+  @override
+  String get terminalSearchNext => 'Next match';
+
+  @override
+  String get terminalSearchNoMatch => 'No matches';
+
+  @override
+  String get terminalSearchPrevious => 'Previous match';
 
   @override
   String get terminalSessionEnded => 'Session ended';

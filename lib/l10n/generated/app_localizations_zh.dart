@@ -15,6 +15,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get addInstance => '添加面板';
 
   @override
+  String agoHours(int n) {
+    return '$n 小时';
+  }
+
+  @override
+  String agoMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String agoSeconds(int n) {
+    return '$n 秒';
+  }
+
+  @override
   String get alertChannel => '节点告警';
 
   @override
@@ -63,6 +78,65 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get back => '返回';
+
+  @override
+  String get batchActions => '操作';
+
+  @override
+  String get batchAlertsOff => '关闭离线告警';
+
+  @override
+  String get batchAlertsOn => '开启离线告警';
+
+  @override
+  String batchDone(int n) {
+    return '已更新 $n 个节点';
+  }
+
+  @override
+  String batchFailed(int failed, int total, String error) {
+    return '$total 个中有 $failed 个失败：$error';
+  }
+
+  @override
+  String get batchFooter => '勾选节点后，从右上角选择操作。';
+
+  @override
+  String get batchGroupHint => '留空即移出分组';
+
+  @override
+  String get batchHiddenMark => '已隐藏';
+
+  @override
+  String get batchHide => '隐藏';
+
+  @override
+  String get batchNothingToUpgrade => '所选节点中没有可在线升级的 Agent';
+
+  @override
+  String get batchSelectAll => '全选';
+
+  @override
+  String get batchSelectNone => '全不选';
+
+  @override
+  String batchSelected(int n) {
+    return '已选 $n 个';
+  }
+
+  @override
+  String get batchSetGroup => '设置分组';
+
+  @override
+  String get batchShow => '取消隐藏';
+
+  @override
+  String get batchTitle => '批量操作';
+
+  @override
+  String batchUpgradeMessage(int n, int skipped) {
+    return '向 $n 个节点下发升级？其余 $skipped 个已是最新、离线或版本过旧，将跳过。';
+  }
 
   @override
   String get batteryAllowed => '已允许，不受电池优化限制';
@@ -122,6 +196,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dashAllOnline => '全部在线';
 
   @override
+  String get dashCardCost => '费用';
+
+  @override
+  String get dashCardCostDesc => '按币种汇总每月、每年费用，以及 30 天内到期的节点';
+
+  @override
   String get dashCardExpiring => '即将到期';
 
   @override
@@ -138,6 +218,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dashCardOnlineDesc => '在线与离线的节点数';
+
+  @override
+  String get dashCardPing => '延迟概览';
+
+  @override
+  String get dashCardPingDesc => '各节点近一小时的平均延迟和丢包，最差的排在前面';
 
   @override
   String get dashCardRegions => '地区分布';
@@ -173,6 +259,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dashCardTrafficDesc => '所有节点的累计上传与下载';
 
   @override
+  String get dashCardUptime => '运行时间';
+
+  @override
+  String get dashCardUptimeDesc => '24 小时内重启过的节点和运行最久的节点';
+
+  @override
+  String dashCostDue(int count) {
+    return '$count 个节点 30 天内到期';
+  }
+
+  @override
+  String get dashCostNone => '还没有节点设置价格';
+
+  @override
+  String dashCostPerMonth(String amount) {
+    return '$amount/月';
+  }
+
+  @override
+  String dashCostPerYear(String amount) {
+    return '$amount/年';
+  }
+
+  @override
   String get dashCpu => 'CPU';
 
   @override
@@ -188,6 +298,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dashEditCards => '编辑卡片';
+
+  @override
+  String get dashLongestUptime => '运行最久';
 
   @override
   String get dashManagePanels => '管理面板';
@@ -210,6 +323,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dashNoOnline => '没有在线节点';
 
   @override
+  String get dashNoPing => '还没有延迟数据';
+
+  @override
+  String get dashNoReboots => '24 小时内没有节点重启';
+
+  @override
   String get dashNoTrafficAlert => '没有节点用量超过 80%';
 
   @override
@@ -225,6 +344,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String dashPeak(String value) {
     return '峰值 $value';
+  }
+
+  @override
+  String dashPingLoss(String value) {
+    return '丢包 $value';
+  }
+
+  @override
+  String dashRebootedCount(int count) {
+    return '$count 个节点 24 小时内重启过';
   }
 
   @override
@@ -269,6 +398,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailAgent => 'Agent';
 
   @override
+  String get detailAggregation => '聚合方式';
+
+  @override
   String get detailArch => '架构';
 
   @override
@@ -293,6 +425,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailChartGpu => 'GPU 历史';
 
   @override
+  String get detailChartGpuMemory => '显存历史';
+
+  @override
   String get detailChartLoad => '负载历史';
 
   @override
@@ -311,7 +446,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailChartProcesses => '进程数历史';
 
   @override
-  String get detailChartTemperature => 'GPU 温度历史';
+  String get detailChartTemperature => '温度历史';
 
   @override
   String get detailConnections => '连接数';
@@ -429,19 +564,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailQuota => '流量配额';
 
   @override
-  String get detailRange1h => '1 小时';
+  String get detailRange10m => '10分钟';
 
   @override
-  String get detailRange24h => '24 小时';
+  String get detailRange1h => '1小时';
 
   @override
-  String get detailRange30d => '30 天';
+  String get detailRange24h => '24小时';
 
   @override
-  String get detailRange6h => '6 小时';
+  String get detailRange30d => '30天';
 
   @override
-  String get detailRange7d => '7 天';
+  String get detailRange6h => '6小时';
+
+  @override
+  String get detailRange7d => '7天';
+
+  @override
+  String get detailRangeApply => '应用';
+
+  @override
+  String get detailRangeCustom => '自定义时间段';
+
+  @override
+  String get detailRangeEnd => '结束';
+
+  @override
+  String get detailRangeInvalid => '结束时间必须晚于开始时间';
+
+  @override
+  String get detailRangeOutside => '面板没有保留这段时间的历史';
+
+  @override
+  String detailRangeRetention(int days) {
+    return '面板保留最近 $days 天的历史，更早的部分会被截掉';
+  }
+
+  @override
+  String get detailRangeStart => '开始';
+
+  @override
+  String get detailRangeTimeInvalid => '请按 HH:mm 输入时间';
 
   @override
   String get detailReturnRoute => '三网回程';
@@ -466,6 +630,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get detailTemperature => '温度';
+
+  @override
+  String get detailTemperatureSystem => '系统';
 
   @override
   String get detailTerminal => '终端';
@@ -617,6 +784,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String execTaskId(String id) {
     return '任务 ID：$id';
   }
+
+  @override
+  String get execTasksCommand => '命令';
+
+  @override
+  String get execTasksEmpty => '面板上还没有执行记录';
+
+  @override
+  String execTasksExit(int code) {
+    return '退出码 $code';
+  }
+
+  @override
+  String execTasksLimit(int n) {
+    return '只显示最近 $n 条';
+  }
+
+  @override
+  String get execTasksNoResult => '没有结果（未执行或超时）';
+
+  @override
+  String get execTasksReuse => '再次执行';
+
+  @override
+  String execTasksSummary(int total, int ok, int failed) {
+    return '$total 个节点 · 成功 $ok · 失败 $failed';
+  }
+
+  @override
+  String get execTasksTitle => '服务器执行记录';
 
   @override
   String get execTimedOutNoResult => '超时未返回结果';
@@ -860,7 +1057,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filesSaveFailed => '保存失败';
 
   @override
+  String get filesSaveTo => '选择保存位置';
+
+  @override
   String get filesSaved => '已保存';
+
+  @override
+  String filesSavedTo(String path) {
+    return '已保存到 $path';
+  }
 
   @override
   String get filesSearchContent => '文件内容';
@@ -933,6 +1138,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get filesViewEdit => '查看 / 编辑';
 
   @override
+  String get fleetConflict => '连接冲突';
+
+  @override
+  String fleetConflictMessage(int n, String ip, String at) {
+    return '最近有 $n 次连接被另一个 Agent 抢占（最后一次来自 $ip，$at）。可能有多台机器或多个进程在用同一个 Token。';
+  }
+
+  @override
+  String get fleetFilter => '筛选';
+
+  @override
+  String get fleetFilterAll => '全部';
+
+  @override
+  String get fleetOutdated => '可升级';
+
+  @override
+  String get fleetTooOld => '版本过旧，需手动更新';
+
+  @override
+  String get fleetUpgrade => '升级 Agent';
+
+  @override
+  String fleetUpgradeMessage(String name, String from, String to) {
+    return '把 $name 的 Agent 从 $from 升级到 $to？Agent 会下载新版本并自行重启，期间短暂离线。';
+  }
+
+  @override
+  String fleetUpgradeQueued(String name) {
+    return '已向 $name 下发升级';
+  }
+
+  @override
+  String fleetUpgradeQueuedMany(int n) {
+    return '已向 $n 个节点下发升级';
+  }
+
+  @override
+  String fleetUpgradeTo(String version) {
+    return '升级 Agent 到 $version';
+  }
+
+  @override
   String get guestFooter => '游客模式只能查看公开节点，不能使用终端、文件管理等管理功能。';
 
   @override
@@ -941,6 +1189,9 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get instanceHttpWarning =>
       '这个面板使用 HTTP：密码和会话令牌以明文传输，同一网络中的人可以截获。建议改用 HTTPS。';
+
+  @override
+  String get instanceNewUrlSecret => '面板地址变了，请重新输入密码或 API Key';
 
   @override
   String get instancesTitle => '面板';
@@ -1373,6 +1624,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nodesAllGroups => '全部分组';
 
   @override
+  String get nodesClearFilters => '清除筛选';
+
+  @override
   String nodesCount(int count) {
     return '$count 个节点';
   }
@@ -1480,6 +1734,406 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get online => '在线';
+
+  @override
+  String panelAdminFooter(String name) {
+    return '这些设置保存在 $name 的主控上，对所有设备生效。';
+  }
+
+  @override
+  String get panelAdminTitle => '面板管理';
+
+  @override
+  String get panelAlertSwitch => '离线时通知';
+
+  @override
+  String get panelAuditLog => '审计日志';
+
+  @override
+  String get panelBatchActions => '批量操作';
+
+  @override
+  String panelBatchGraceTitle(int n) {
+    return '$n 个节点的宽限期';
+  }
+
+  @override
+  String get panelChannel => '通知渠道';
+
+  @override
+  String get panelChannelFooter => '通知渠道与消息模板请在网页后台设置。';
+
+  @override
+  String get panelChannelNone => '未设置';
+
+  @override
+  String panelDays(int n) {
+    return '$n 天';
+  }
+
+  @override
+  String panelDaysAgo(int n) {
+    return '$n 天前';
+  }
+
+  @override
+  String get panelDaysInvalid => '请输入不小于 0 的整数';
+
+  @override
+  String get panelDisableAlerts => '关闭离线通知';
+
+  @override
+  String get panelEnableAlerts => '开启离线通知';
+
+  @override
+  String get panelExpireEnabled => '到期前提醒';
+
+  @override
+  String get panelExpireLeadDays => '提前天数';
+
+  @override
+  String get panelExpireTitle => '到期提醒';
+
+  @override
+  String get panelGeneral => '通用';
+
+  @override
+  String get panelGraceFooter => '节点离线超过宽限期才发送通知，避免短暂断线误报。';
+
+  @override
+  String get panelGraceInvalid => '请输入大于 0 的整数';
+
+  @override
+  String get panelGracePeriod => '宽限期';
+
+  @override
+  String panelGraceValue(String value) {
+    return '宽限 $value';
+  }
+
+  @override
+  String panelHours(int n) {
+    return '$n 小时';
+  }
+
+  @override
+  String panelHoursAgo(int n) {
+    return '$n 小时前';
+  }
+
+  @override
+  String get panelJustNow => '刚刚';
+
+  @override
+  String panelLastAlert(String time) {
+    return '上次通知 $time';
+  }
+
+  @override
+  String get panelLoadMore => '加载更多';
+
+  @override
+  String panelLoadMoreFailed(String error) {
+    return '加载失败：$error';
+  }
+
+  @override
+  String get panelLogDetails => '日志详情';
+
+  @override
+  String get panelLogMessage => '内容';
+
+  @override
+  String get panelLogTime => '时间';
+
+  @override
+  String get panelLogType => '类型';
+
+  @override
+  String get panelLogTypeAll => '全部类型';
+
+  @override
+  String get panelLogTypeError => '错误';
+
+  @override
+  String get panelLogTypeInfo => '信息';
+
+  @override
+  String get panelLogTypeLogin => '登录';
+
+  @override
+  String get panelLogTypeLogout => '登出';
+
+  @override
+  String get panelLogTypeRenewal => '续费';
+
+  @override
+  String get panelLogTypeTerminal => '终端';
+
+  @override
+  String get panelLogTypeWarn => '警告';
+
+  @override
+  String get panelLogUser => '用户';
+
+  @override
+  String get panelLoginNotify => '登录通知';
+
+  @override
+  String get panelLoginNotifyDesc => '有人登录面板时通知';
+
+  @override
+  String panelLogsCount(int shown, int total) {
+    return '已加载 $shown/$total 条';
+  }
+
+  @override
+  String get panelLogsEmpty => '没有日志';
+
+  @override
+  String get panelLogsNoMatch => '没有匹配的日志';
+
+  @override
+  String panelMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String panelMinutesAgo(int n) {
+    return '$n 分钟前';
+  }
+
+  @override
+  String panelMinutesSeconds(int m, int s) {
+    return '$m 分 $s 秒';
+  }
+
+  @override
+  String get panelNoClients => '还没有节点';
+
+  @override
+  String get panelNotifications => '通知设置';
+
+  @override
+  String get panelNotifyMaster => '发送通知';
+
+  @override
+  String get panelNotifyMasterDesc => '关闭后主控不再发送任何通知';
+
+  @override
+  String get panelOff => '关';
+
+  @override
+  String get panelOfflineAlerts => '离线通知';
+
+  @override
+  String panelOfflineFooter(int on, int total) {
+    return '$on/$total 个节点开启了离线通知，通知经面板设置的渠道发送。';
+  }
+
+  @override
+  String get panelOn => '开';
+
+  @override
+  String get panelOtherAlerts => '其他通知';
+
+  @override
+  String get panelPercentInvalid => '请输入 0 到 100 之间的数';
+
+  @override
+  String get panelPushDevices => '推送设备';
+
+  @override
+  String get panelPushEmpty => '没有登记推送的设备';
+
+  @override
+  String get panelPushEnvDev => '开发';
+
+  @override
+  String panelPushFailedItem(String name, String reason) {
+    return '$name：$reason';
+  }
+
+  @override
+  String get panelPushFooter =>
+      'APNs 凭据请在网页后台设置。iPhone 上的 Komari 登录管理员账号后会自动登记。';
+
+  @override
+  String panelPushLastSeen(String time) {
+    return '活跃于 $time';
+  }
+
+  @override
+  String panelPushRegistered(String time) {
+    return '登记于 $time';
+  }
+
+  @override
+  String get panelPushRemove => '移除';
+
+  @override
+  String panelPushRemoveMessage(String name) {
+    return '$name 将不再收到这个面板的推送。在 iPhone 上重新登记即可恢复。';
+  }
+
+  @override
+  String get panelPushRemoveTitle => '移除推送设备';
+
+  @override
+  String get panelPushRemoved => '已移除';
+
+  @override
+  String panelPushResult(int ok, int total) {
+    return '已送达 $ok/$total 台设备';
+  }
+
+  @override
+  String get panelPushStatus => 'APNs 推送';
+
+  @override
+  String get panelPushTest => '发送测试推送';
+
+  @override
+  String get panelPushTestAll => '测试全部设备';
+
+  @override
+  String get panelPushThisDevice => '本机';
+
+  @override
+  String get panelRedactedFooter => '这个 API Key 开启了数据脱敏，被隐藏的条目无法操作。';
+
+  @override
+  String get panelSaved => '已保存';
+
+  @override
+  String panelScopeHint(String scope) {
+    return '这个 API Key 没有 $scope 权限';
+  }
+
+  @override
+  String panelSeconds(int n) {
+    return '$n 秒';
+  }
+
+  @override
+  String panelSelectedCount(int n) {
+    return '已选 $n 项';
+  }
+
+  @override
+  String get panelSendTest => '发送测试消息';
+
+  @override
+  String get panelSessionCreated => '登录时间';
+
+  @override
+  String get panelSessionCurrent => '当前会话';
+
+  @override
+  String get panelSessionDetails => '会话详情';
+
+  @override
+  String get panelSessionExpires => '过期时间';
+
+  @override
+  String get panelSessionId => '会话 ID';
+
+  @override
+  String get panelSessionIp => '登录 IP';
+
+  @override
+  String get panelSessionLastActive => '最近活跃';
+
+  @override
+  String get panelSessionLatestIp => '最近 IP';
+
+  @override
+  String get panelSessionLatestUa => '最近 User Agent';
+
+  @override
+  String get panelSessionMethod => '登录方式';
+
+  @override
+  String get panelSessionUa => '登录 User Agent';
+
+  @override
+  String get panelSessions => '登录会话';
+
+  @override
+  String get panelSessionsApiKeyFooter => '本应用通过 API Key 连接，没有自己的会话。';
+
+  @override
+  String get panelSessionsEmpty => '没有登录会话';
+
+  @override
+  String get panelSetGrace => '设置宽限期';
+
+  @override
+  String get panelSignOut => '注销';
+
+  @override
+  String get panelSignOutAll => '注销全部会话';
+
+  @override
+  String get panelSignOutAllApiKeyMessage =>
+      '主控会删除所有用户的全部会话，所有人都要重新登录。本应用使用 API Key 连接，不受影响。';
+
+  @override
+  String get panelSignOutAllMessage =>
+      '主控会删除所有用户的全部会话，包括本应用正在使用的这个，所有人都要重新登录。API Key 不受影响。';
+
+  @override
+  String get panelSignOutCurrentMessage => '这是本应用正在使用的会话，注销后需要重新登录。';
+
+  @override
+  String panelSignOutMessage(String device) {
+    return '$device 需要重新登录。';
+  }
+
+  @override
+  String get panelSignOutOthers => '注销其他会话';
+
+  @override
+  String panelSignOutOthersMessage(int n) {
+    return '注销本应用以外的 $n 个会话，本应用保持登录。';
+  }
+
+  @override
+  String get panelSignOutTitle => '注销会话';
+
+  @override
+  String get panelSignedOut => '已注销';
+
+  @override
+  String panelSignedOutCount(int n) {
+    return '已注销 $n 个会话';
+  }
+
+  @override
+  String get panelTestSent => '测试消息已发送';
+
+  @override
+  String get panelTrafficFooter => '节点用掉流量限额的这个比例时通知；节点需要设置流量限额。';
+
+  @override
+  String get panelTrafficThreshold => '流量提醒阈值';
+
+  @override
+  String get panelUnitMinutes => '分钟';
+
+  @override
+  String get panelUnitSeconds => '秒';
+
+  @override
+  String get panelUnknownDevice => '未知设备';
+
+  @override
+  String get panelUnsupportedHint => '升级主控后即可使用';
+
+  @override
+  String panelUpdatedCount(int n) {
+    return '已更新 $n 个节点';
+  }
 
   @override
   String get paste => '粘贴';
@@ -1760,8 +2414,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsNotifications => '通知';
 
   @override
+  String get settingsNotifyAllow => '去开启';
+
+  @override
   String get settingsNotifyAndroidFooter =>
       '安卓版不依赖谷歌服务：后台大约每 15 分钟检查一次，系统可能因省电推迟。若收不到通知，请在系统设置里允许本应用后台运行、关闭电池优化。';
+
+  @override
+  String get settingsNotifyBlocked => '系统禁止了本应用的通知，提醒不会显示';
 
   @override
   String get settingsNotifyCheckNow => '立即检查';
@@ -2050,12 +2710,23 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String sshKeyStoreUnavailable(String error) {
+    return '无法访问密钥存储，未做任何更改：$error';
+  }
+
+  @override
   String sshKeygenNext(String name) {
     return '执行 ssh-copy-id -i $name root@服务器IP 把公钥装到服务器';
   }
 
   @override
   String get sshKeygenOnlyEd25519 => '这里只能生成 ed25519 密钥；RSA 等密钥请在“SSH 密钥”页导入';
+
+  @override
+  String get sshKeysLoadFailed => '无法读取已保存的密钥';
+
+  @override
+  String get sshKeysLoadFailedHint => '为避免覆盖已保存的私钥，读取成功前不能添加或删除密钥。点按重试。';
 
   @override
   String get sshKeysSection => '密钥';
@@ -2143,6 +2814,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sshWelcomeTitle => 'Komari SSH 终端';
 
   @override
+  String staleOffline(String ago) {
+    return '连不上面板，显示的是 $ago前的数据';
+  }
+
+  @override
+  String get staleRelogin => '重新登录';
+
+  @override
+  String get staleSessionLost => '面板已将此登录注销，数据不再更新';
+
+  @override
   String get stepUpHint => '输入 6 位验证码，验证后 5 分钟内不再询问';
 
   @override
@@ -2187,6 +2869,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get terminalEndSession => '结束会话';
+
+  @override
+  String get terminalExport => '导出输出';
+
+  @override
+  String get terminalExportEmpty => '没有可导出的内容';
+
+  @override
+  String terminalExportSaved(String path) {
+    return '已保存到 $path';
+  }
+
+  @override
+  String get terminalExportTitle => '导出终端输出';
 
   @override
   String get terminalFontDecrease => '减小字号';
@@ -2297,6 +2993,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get terminalResume => '恢复会话';
+
+  @override
+  String get terminalSearch => '搜索';
+
+  @override
+  String get terminalSearchHint => '在输出中搜索';
+
+  @override
+  String get terminalSearchMatchCase => '区分大小写';
+
+  @override
+  String get terminalSearchNext => '下一个';
+
+  @override
+  String get terminalSearchNoMatch => '无结果';
+
+  @override
+  String get terminalSearchPrevious => '上一个';
 
   @override
   String get terminalSessionEnded => '会话已结束';
@@ -2827,6 +3541,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get addInstance => '新增面板';
 
   @override
+  String agoHours(int n) {
+    return '$n 小時';
+  }
+
+  @override
+  String agoMinutes(int n) {
+    return '$n 分鐘';
+  }
+
+  @override
+  String agoSeconds(int n) {
+    return '$n 秒';
+  }
+
+  @override
   String get alertChannel => '節點告警';
 
   @override
@@ -2875,6 +3604,65 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get back => '返回';
+
+  @override
+  String get batchActions => '操作';
+
+  @override
+  String get batchAlertsOff => '關閉離線告警';
+
+  @override
+  String get batchAlertsOn => '開啟離線告警';
+
+  @override
+  String batchDone(int n) {
+    return '已更新 $n 個節點';
+  }
+
+  @override
+  String batchFailed(int failed, int total, String error) {
+    return '$total 個中有 $failed 個失敗：$error';
+  }
+
+  @override
+  String get batchFooter => '勾選節點後，從右上角選擇操作。';
+
+  @override
+  String get batchGroupHint => '留空即移出分組';
+
+  @override
+  String get batchHiddenMark => '已隱藏';
+
+  @override
+  String get batchHide => '隱藏';
+
+  @override
+  String get batchNothingToUpgrade => '所選節點中沒有可線上升級的 Agent';
+
+  @override
+  String get batchSelectAll => '全選';
+
+  @override
+  String get batchSelectNone => '全不選';
+
+  @override
+  String batchSelected(int n) {
+    return '已選 $n 個';
+  }
+
+  @override
+  String get batchSetGroup => '設定分組';
+
+  @override
+  String get batchShow => '取消隱藏';
+
+  @override
+  String get batchTitle => '批次操作';
+
+  @override
+  String batchUpgradeMessage(int n, int skipped) {
+    return '向 $n 個節點下發升級？其餘 $skipped 個已是最新、離線或版本過舊，將略過。';
+  }
 
   @override
   String get batteryAllowed => '已允許，不受電池最佳化限制';
@@ -2934,6 +3722,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get dashAllOnline => '全部線上';
 
   @override
+  String get dashCardCost => '費用';
+
+  @override
+  String get dashCardCostDesc => '按幣別彙總每月、每年費用，以及 30 天內到期的節點';
+
+  @override
   String get dashCardExpiring => '即將到期';
 
   @override
@@ -2950,6 +3744,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dashCardOnlineDesc => '線上與離線的節點數';
+
+  @override
+  String get dashCardPing => '延遲概覽';
+
+  @override
+  String get dashCardPingDesc => '各節點近一小時的平均延遲和丟包，最差的排在前面';
 
   @override
   String get dashCardRegions => '地區分佈';
@@ -2985,6 +3785,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get dashCardTrafficDesc => '所有節點的累計上傳與下載';
 
   @override
+  String get dashCardUptime => '運行時間';
+
+  @override
+  String get dashCardUptimeDesc => '24 小時內重啟過的節點和運行最久的節點';
+
+  @override
+  String dashCostDue(int count) {
+    return '$count 個節點 30 天內到期';
+  }
+
+  @override
+  String get dashCostNone => '還沒有節點設定價格';
+
+  @override
+  String dashCostPerMonth(String amount) {
+    return '$amount/月';
+  }
+
+  @override
+  String dashCostPerYear(String amount) {
+    return '$amount/年';
+  }
+
+  @override
   String get dashCpu => 'CPU';
 
   @override
@@ -3000,6 +3824,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dashEditCards => '編輯卡片';
+
+  @override
+  String get dashLongestUptime => '運行最久';
 
   @override
   String get dashManagePanels => '管理面板';
@@ -3022,6 +3849,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get dashNoOnline => '沒有線上節點';
 
   @override
+  String get dashNoPing => '還沒有延遲資料';
+
+  @override
+  String get dashNoReboots => '24 小時內沒有節點重啟';
+
+  @override
   String get dashNoTrafficAlert => '沒有節點用量超過 80%';
 
   @override
@@ -3037,6 +3870,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String dashPeak(String value) {
     return '峰值 $value';
+  }
+
+  @override
+  String dashPingLoss(String value) {
+    return '丟包 $value';
+  }
+
+  @override
+  String dashRebootedCount(int count) {
+    return '$count 個節點 24 小時內重啟過';
   }
 
   @override
@@ -3081,6 +3924,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get detailAgent => 'Agent';
 
   @override
+  String get detailAggregation => '聚合方式';
+
+  @override
   String get detailArch => '架構';
 
   @override
@@ -3105,6 +3951,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get detailChartGpu => 'GPU 歷史';
 
   @override
+  String get detailChartGpuMemory => '顯示記憶體歷史';
+
+  @override
   String get detailChartLoad => '負載歷史';
 
   @override
@@ -3123,7 +3972,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get detailChartProcesses => '處理程序數歷史';
 
   @override
-  String get detailChartTemperature => 'GPU 溫度歷史';
+  String get detailChartTemperature => '溫度歷史';
 
   @override
   String get detailConnections => '連線數';
@@ -3241,19 +4090,48 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get detailQuota => '流量配額';
 
   @override
-  String get detailRange1h => '1 小時';
+  String get detailRange10m => '10分鐘';
 
   @override
-  String get detailRange24h => '24 小時';
+  String get detailRange1h => '1小時';
 
   @override
-  String get detailRange30d => '30 天';
+  String get detailRange24h => '24小時';
 
   @override
-  String get detailRange6h => '6 小時';
+  String get detailRange30d => '30天';
 
   @override
-  String get detailRange7d => '7 天';
+  String get detailRange6h => '6小時';
+
+  @override
+  String get detailRange7d => '7天';
+
+  @override
+  String get detailRangeApply => '套用';
+
+  @override
+  String get detailRangeCustom => '自訂時間範圍';
+
+  @override
+  String get detailRangeEnd => '結束';
+
+  @override
+  String get detailRangeInvalid => '結束時間必須晚於開始時間';
+
+  @override
+  String get detailRangeOutside => '面板沒有保留這段時間的歷史';
+
+  @override
+  String detailRangeRetention(int days) {
+    return '面板保留最近 $days 天的歷史，更早的部分會被截掉';
+  }
+
+  @override
+  String get detailRangeStart => '開始';
+
+  @override
+  String get detailRangeTimeInvalid => '請以 HH:mm 輸入時間';
 
   @override
   String get detailReturnRoute => '三網回程';
@@ -3278,6 +4156,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get detailTemperature => '溫度';
+
+  @override
+  String get detailTemperatureSystem => '系統';
 
   @override
   String get detailTerminal => '終端機';
@@ -3429,6 +4310,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String execTaskId(String id) {
     return '任務 ID：$id';
   }
+
+  @override
+  String get execTasksCommand => '命令';
+
+  @override
+  String get execTasksEmpty => '面板上還沒有執行記錄';
+
+  @override
+  String execTasksExit(int code) {
+    return '結束碼 $code';
+  }
+
+  @override
+  String execTasksLimit(int n) {
+    return '只顯示最近 $n 筆';
+  }
+
+  @override
+  String get execTasksNoResult => '沒有結果（未執行或逾時）';
+
+  @override
+  String get execTasksReuse => '再次執行';
+
+  @override
+  String execTasksSummary(int total, int ok, int failed) {
+    return '$total 個節點 · 成功 $ok · 失敗 $failed';
+  }
+
+  @override
+  String get execTasksTitle => '伺服器執行記錄';
 
   @override
   String get execTimedOutNoResult => '逾時未傳回結果';
@@ -3672,7 +4583,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get filesSaveFailed => '儲存失敗';
 
   @override
+  String get filesSaveTo => '選擇儲存位置';
+
+  @override
   String get filesSaved => '已儲存';
+
+  @override
+  String filesSavedTo(String path) {
+    return '已儲存到 $path';
+  }
 
   @override
   String get filesSearchContent => '檔案內容';
@@ -3745,6 +4664,49 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get filesViewEdit => '檢視 / 編輯';
 
   @override
+  String get fleetConflict => '連線衝突';
+
+  @override
+  String fleetConflictMessage(int n, String ip, String at) {
+    return '最近有 $n 次連線被另一個 Agent 搶占（最後一次來自 $ip，$at）。可能有多台機器或多個行程在用同一個 Token。';
+  }
+
+  @override
+  String get fleetFilter => '篩選';
+
+  @override
+  String get fleetFilterAll => '全部';
+
+  @override
+  String get fleetOutdated => '可升級';
+
+  @override
+  String get fleetTooOld => '版本過舊，需手動更新';
+
+  @override
+  String get fleetUpgrade => '升級 Agent';
+
+  @override
+  String fleetUpgradeMessage(String name, String from, String to) {
+    return '把 $name 的 Agent 從 $from 升級到 $to？Agent 會下載新版本並自行重啟，期間短暫離線。';
+  }
+
+  @override
+  String fleetUpgradeQueued(String name) {
+    return '已向 $name 下發升級';
+  }
+
+  @override
+  String fleetUpgradeQueuedMany(int n) {
+    return '已向 $n 個節點下發升級';
+  }
+
+  @override
+  String fleetUpgradeTo(String version) {
+    return '升級 Agent 到 $version';
+  }
+
+  @override
   String get guestFooter => '訪客模式只能查看公開節點，無法使用終端機、檔案管理等管理功能。';
 
   @override
@@ -3753,6 +4715,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get instanceHttpWarning =>
       '這個面板使用 HTTP：密碼和工作階段權杖以明文傳輸，同一網路中的人可以攔截。建議改用 HTTPS。';
+
+  @override
+  String get instanceNewUrlSecret => '面板位址變了，請重新輸入密碼或 API Key';
 
   @override
   String get instancesTitle => '面板';
@@ -4185,6 +5150,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nodesAllGroups => '全部群組';
 
   @override
+  String get nodesClearFilters => '清除篩選';
+
+  @override
   String nodesCount(int count) {
     return '$count 個節點';
   }
@@ -4292,6 +5260,406 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get online => '在線';
+
+  @override
+  String panelAdminFooter(String name) {
+    return '這些設定儲存在 $name 的主控上，對所有裝置生效。';
+  }
+
+  @override
+  String get panelAdminTitle => '面板管理';
+
+  @override
+  String get panelAlertSwitch => '離線時通知';
+
+  @override
+  String get panelAuditLog => '稽核日誌';
+
+  @override
+  String get panelBatchActions => '批次操作';
+
+  @override
+  String panelBatchGraceTitle(int n) {
+    return '$n 個節點的寬限期';
+  }
+
+  @override
+  String get panelChannel => '通知管道';
+
+  @override
+  String get panelChannelFooter => '通知管道與訊息範本請在網頁後台設定。';
+
+  @override
+  String get panelChannelNone => '未設定';
+
+  @override
+  String panelDays(int n) {
+    return '$n 天';
+  }
+
+  @override
+  String panelDaysAgo(int n) {
+    return '$n 天前';
+  }
+
+  @override
+  String get panelDaysInvalid => '請輸入不小於 0 的整數';
+
+  @override
+  String get panelDisableAlerts => '關閉離線通知';
+
+  @override
+  String get panelEnableAlerts => '開啟離線通知';
+
+  @override
+  String get panelExpireEnabled => '到期前提醒';
+
+  @override
+  String get panelExpireLeadDays => '提前天數';
+
+  @override
+  String get panelExpireTitle => '到期提醒';
+
+  @override
+  String get panelGeneral => '一般';
+
+  @override
+  String get panelGraceFooter => '節點離線超過寬限期才傳送通知，避免短暫斷線誤報。';
+
+  @override
+  String get panelGraceInvalid => '請輸入大於 0 的整數';
+
+  @override
+  String get panelGracePeriod => '寬限期';
+
+  @override
+  String panelGraceValue(String value) {
+    return '寬限 $value';
+  }
+
+  @override
+  String panelHours(int n) {
+    return '$n 小時';
+  }
+
+  @override
+  String panelHoursAgo(int n) {
+    return '$n 小時前';
+  }
+
+  @override
+  String get panelJustNow => '剛剛';
+
+  @override
+  String panelLastAlert(String time) {
+    return '上次通知 $time';
+  }
+
+  @override
+  String get panelLoadMore => '載入更多';
+
+  @override
+  String panelLoadMoreFailed(String error) {
+    return '載入失敗：$error';
+  }
+
+  @override
+  String get panelLogDetails => '日誌詳情';
+
+  @override
+  String get panelLogMessage => '內容';
+
+  @override
+  String get panelLogTime => '時間';
+
+  @override
+  String get panelLogType => '類型';
+
+  @override
+  String get panelLogTypeAll => '全部類型';
+
+  @override
+  String get panelLogTypeError => '錯誤';
+
+  @override
+  String get panelLogTypeInfo => '資訊';
+
+  @override
+  String get panelLogTypeLogin => '登入';
+
+  @override
+  String get panelLogTypeLogout => '登出';
+
+  @override
+  String get panelLogTypeRenewal => '續費';
+
+  @override
+  String get panelLogTypeTerminal => '終端機';
+
+  @override
+  String get panelLogTypeWarn => '警告';
+
+  @override
+  String get panelLogUser => '使用者';
+
+  @override
+  String get panelLoginNotify => '登入通知';
+
+  @override
+  String get panelLoginNotifyDesc => '有人登入面板時通知';
+
+  @override
+  String panelLogsCount(int shown, int total) {
+    return '已載入 $shown/$total 筆';
+  }
+
+  @override
+  String get panelLogsEmpty => '沒有日誌';
+
+  @override
+  String get panelLogsNoMatch => '沒有符合的日誌';
+
+  @override
+  String panelMinutes(int n) {
+    return '$n 分鐘';
+  }
+
+  @override
+  String panelMinutesAgo(int n) {
+    return '$n 分鐘前';
+  }
+
+  @override
+  String panelMinutesSeconds(int m, int s) {
+    return '$m 分 $s 秒';
+  }
+
+  @override
+  String get panelNoClients => '還沒有節點';
+
+  @override
+  String get panelNotifications => '通知設定';
+
+  @override
+  String get panelNotifyMaster => '傳送通知';
+
+  @override
+  String get panelNotifyMasterDesc => '關閉後主控不再傳送任何通知';
+
+  @override
+  String get panelOff => '關';
+
+  @override
+  String get panelOfflineAlerts => '離線通知';
+
+  @override
+  String panelOfflineFooter(int on, int total) {
+    return '$on/$total 個節點開啟了離線通知，通知經面板設定的管道傳送。';
+  }
+
+  @override
+  String get panelOn => '開';
+
+  @override
+  String get panelOtherAlerts => '其他通知';
+
+  @override
+  String get panelPercentInvalid => '請輸入 0 到 100 之間的數';
+
+  @override
+  String get panelPushDevices => '推播裝置';
+
+  @override
+  String get panelPushEmpty => '沒有登記推播的裝置';
+
+  @override
+  String get panelPushEnvDev => '開發';
+
+  @override
+  String panelPushFailedItem(String name, String reason) {
+    return '$name：$reason';
+  }
+
+  @override
+  String get panelPushFooter =>
+      'APNs 憑證請在網頁後台設定。iPhone 上的 Komari 登入管理員帳號後會自動登記。';
+
+  @override
+  String panelPushLastSeen(String time) {
+    return '活躍於 $time';
+  }
+
+  @override
+  String panelPushRegistered(String time) {
+    return '登記於 $time';
+  }
+
+  @override
+  String get panelPushRemove => '移除';
+
+  @override
+  String panelPushRemoveMessage(String name) {
+    return '$name 將不再收到這個面板的推播。在 iPhone 上重新登記即可恢復。';
+  }
+
+  @override
+  String get panelPushRemoveTitle => '移除推播裝置';
+
+  @override
+  String get panelPushRemoved => '已移除';
+
+  @override
+  String panelPushResult(int ok, int total) {
+    return '已送達 $ok/$total 台裝置';
+  }
+
+  @override
+  String get panelPushStatus => 'APNs 推播';
+
+  @override
+  String get panelPushTest => '傳送測試推播';
+
+  @override
+  String get panelPushTestAll => '測試全部裝置';
+
+  @override
+  String get panelPushThisDevice => '本機';
+
+  @override
+  String get panelRedactedFooter => '這個 API Key 開啟了資料遮罩，被隱藏的項目無法操作。';
+
+  @override
+  String get panelSaved => '已儲存';
+
+  @override
+  String panelScopeHint(String scope) {
+    return '這個 API Key 沒有 $scope 權限';
+  }
+
+  @override
+  String panelSeconds(int n) {
+    return '$n 秒';
+  }
+
+  @override
+  String panelSelectedCount(int n) {
+    return '已選 $n 項';
+  }
+
+  @override
+  String get panelSendTest => '傳送測試訊息';
+
+  @override
+  String get panelSessionCreated => '登入時間';
+
+  @override
+  String get panelSessionCurrent => '目前工作階段';
+
+  @override
+  String get panelSessionDetails => '工作階段詳情';
+
+  @override
+  String get panelSessionExpires => '到期時間';
+
+  @override
+  String get panelSessionId => '工作階段 ID';
+
+  @override
+  String get panelSessionIp => '登入 IP';
+
+  @override
+  String get panelSessionLastActive => '最近活躍';
+
+  @override
+  String get panelSessionLatestIp => '最近 IP';
+
+  @override
+  String get panelSessionLatestUa => '最近 User Agent';
+
+  @override
+  String get panelSessionMethod => '登入方式';
+
+  @override
+  String get panelSessionUa => '登入 User Agent';
+
+  @override
+  String get panelSessions => '登入工作階段';
+
+  @override
+  String get panelSessionsApiKeyFooter => '本應用程式透過 API Key 連線，沒有自己的工作階段。';
+
+  @override
+  String get panelSessionsEmpty => '沒有登入工作階段';
+
+  @override
+  String get panelSetGrace => '設定寬限期';
+
+  @override
+  String get panelSignOut => '登出';
+
+  @override
+  String get panelSignOutAll => '登出全部工作階段';
+
+  @override
+  String get panelSignOutAllApiKeyMessage =>
+      '主控會刪除所有使用者的全部工作階段，所有人都要重新登入。本應用程式使用 API Key 連線，不受影響。';
+
+  @override
+  String get panelSignOutAllMessage =>
+      '主控會刪除所有使用者的全部工作階段，包括本應用程式正在使用的這個，所有人都要重新登入。API Key 不受影響。';
+
+  @override
+  String get panelSignOutCurrentMessage => '這是本應用程式正在使用的工作階段，登出後需要重新登入。';
+
+  @override
+  String panelSignOutMessage(String device) {
+    return '$device 需要重新登入。';
+  }
+
+  @override
+  String get panelSignOutOthers => '登出其他工作階段';
+
+  @override
+  String panelSignOutOthersMessage(int n) {
+    return '登出本應用程式以外的 $n 個工作階段，本應用程式保持登入。';
+  }
+
+  @override
+  String get panelSignOutTitle => '登出工作階段';
+
+  @override
+  String get panelSignedOut => '已登出';
+
+  @override
+  String panelSignedOutCount(int n) {
+    return '已登出 $n 個工作階段';
+  }
+
+  @override
+  String get panelTestSent => '測試訊息已傳送';
+
+  @override
+  String get panelTrafficFooter => '節點用掉流量限額的這個比例時通知；節點需要設定流量限額。';
+
+  @override
+  String get panelTrafficThreshold => '流量提醒門檻';
+
+  @override
+  String get panelUnitMinutes => '分鐘';
+
+  @override
+  String get panelUnitSeconds => '秒';
+
+  @override
+  String get panelUnknownDevice => '未知裝置';
+
+  @override
+  String get panelUnsupportedHint => '升級主控後即可使用';
+
+  @override
+  String panelUpdatedCount(int n) {
+    return '已更新 $n 個節點';
+  }
 
   @override
   String get paste => '貼上';
@@ -4572,8 +5940,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsNotifications => '通知';
 
   @override
+  String get settingsNotifyAllow => '去開啟';
+
+  @override
   String get settingsNotifyAndroidFooter =>
       '安卓版不依賴 Google 服務：背景大約每 15 分鐘檢查一次，系統可能因省電延後。若收不到通知，請在系統設定中允許本應用程式背景執行、關閉電池最佳化。';
+
+  @override
+  String get settingsNotifyBlocked => '系統禁止了本應用程式的通知，提醒不會顯示';
 
   @override
   String get settingsNotifyCheckNow => '立即檢查';
@@ -4862,12 +6236,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String sshKeyStoreUnavailable(String error) {
+    return '無法存取金鑰儲存區，未做任何變更：$error';
+  }
+
+  @override
   String sshKeygenNext(String name) {
     return '執行 ssh-copy-id -i $name root@伺服器IP 把公開金鑰裝到伺服器';
   }
 
   @override
   String get sshKeygenOnlyEd25519 => '這裡只能產生 ed25519 金鑰；RSA 等金鑰請在「SSH 金鑰」頁匯入';
+
+  @override
+  String get sshKeysLoadFailed => '無法讀取已儲存的金鑰';
+
+  @override
+  String get sshKeysLoadFailedHint => '為避免覆蓋已儲存的私鑰，讀取成功前不能新增或刪除金鑰。點按重試。';
 
   @override
   String get sshKeysSection => '金鑰';
@@ -4955,6 +6340,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sshWelcomeTitle => 'Komari SSH 終端機';
 
   @override
+  String staleOffline(String ago) {
+    return '連不上面板，顯示的是 $ago前的資料';
+  }
+
+  @override
+  String get staleRelogin => '重新登入';
+
+  @override
+  String get staleSessionLost => '面板已將此登入登出，資料不再更新';
+
+  @override
   String get stepUpHint => '輸入 6 位數驗證碼，驗證後 5 分鐘內不再詢問';
 
   @override
@@ -4999,6 +6395,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get terminalEndSession => '結束工作階段';
+
+  @override
+  String get terminalExport => '匯出輸出';
+
+  @override
+  String get terminalExportEmpty => '沒有可匯出的內容';
+
+  @override
+  String terminalExportSaved(String path) {
+    return '已儲存到 $path';
+  }
+
+  @override
+  String get terminalExportTitle => '匯出終端機輸出';
 
   @override
   String get terminalFontDecrease => '縮小字體';
@@ -5109,6 +6519,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get terminalResume => '恢復工作階段';
+
+  @override
+  String get terminalSearch => '搜尋';
+
+  @override
+  String get terminalSearchHint => '在輸出中搜尋';
+
+  @override
+  String get terminalSearchMatchCase => '區分大小寫';
+
+  @override
+  String get terminalSearchNext => '下一個';
+
+  @override
+  String get terminalSearchNoMatch => '無結果';
+
+  @override
+  String get terminalSearchPrevious => '上一個';
 
   @override
   String get terminalSessionEnded => '工作階段已結束';

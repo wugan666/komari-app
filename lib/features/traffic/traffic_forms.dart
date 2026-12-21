@@ -27,7 +27,10 @@ class _TrafficConfigPageState extends ConsumerState<TrafficConfigPage> {
   late final _resetDay = TextEditingController(text: '${widget.ledger.resetDay}');
   late final _intervalDays = TextEditingController(text: '${widget.ledger.intervalDays}');
   late final _timezone = TextEditingController(text: widget.ledger.configuredTimezone ?? '');
-  late final _limit = TextEditingController(text: TrafficText.formatBytes(widget.ledger.trafficLimit));
+
+  /// 预填的是取整后的显示值：没改动时不发送 traffic_limit，主控保留原来的精确值
+  late final _limitPrefill = TrafficText.formatBytes(widget.ledger.trafficLimit);
+  late final _limit = TextEditingController(text: _limitPrefill);
   late String _anchorDate = widget.ledger.anchorDateText ?? TrafficText.today(_timezone.text).toString();
   late String _limitType = widget.ledger.quotaType;
   bool _preserveUsage = false;
@@ -115,8 +118,9 @@ class _TrafficConfigPageState extends ConsumerState<TrafficConfigPage> {
     final l10n = context.l10n;
     final client = ref.read(clientProvider);
     if (client == null) return;
-    final limit = TrafficText.parseBytes(_limit.text);
-    if (limit == null || limit < 0) {
+    final limitChanged = _limit.text.trim() != _limitPrefill;
+    final limit = limitChanged ? TrafficText.parseBytes(_limit.text) : null;
+    if (limitChanged && (limit == null || limit < 0)) {
       setState(() => _error = l10n.trafficInvalidBytes);
       return;
     }
@@ -145,7 +149,7 @@ class _TrafficConfigPageState extends ConsumerState<TrafficConfigPage> {
       'reset_day': resetValue ?? 1,
       'interval_days': intervalValue ?? 30,
       'timezone': zone,
-      'traffic_limit': limit,
+      'traffic_limit': ?limit,
       'traffic_limit_type': _limitType,
     };
     if (_mode == 'fixed_days') payload['anchor_date'] = _anchorDate;
@@ -217,64 +221,81 @@ class _TrafficConfigPageState extends ConsumerState<TrafficConfigPage> {
               if (_mode != 'agent')
                 FormRow(
                   title: l10n.trafficTimezone,
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Flexible(
-                      child: FormRowTextField(
-                        controller: _timezone,
-                        hintText: l10n.trafficTimezoneHint,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                      ),
-                    ),
-                    PopupAnchor(
-                      targetBuilder: (open) => MinIconButtonTheme(
-                        child: IconButton(
-                          tooltip: l10n.trafficTimezone,
-                          icon: const GlyphIcon(AppGlyphs.language),
-                          onPressed: open,
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: FormRowTextField(
+                          controller: _timezone,
+                          hintText: l10n.trafficTimezoneHint,
+                          autocorrect: false,
+                          enableSuggestions: false,
                         ),
                       ),
-                      popupBuilder: (_) => PopupMenu(maxVisibleItems: 8, items: [
-                        PopupMenuItem(
-                          label: l10n.trafficFollowGlobal,
-                          checked: _timezone.text.trim().isEmpty,
-                          onPressed: () => setState(() => _timezone.text = ''),
-                        ),
-                        for (final zone in TrafficText.timezoneSuggestions)
-                          PopupMenuItem(
-                            label: zone,
-                            checked: _timezone.text.trim() == zone,
-                            onPressed: () => setState(() => _timezone.text = zone),
+                      PopupAnchor(
+                        targetBuilder: (open) => MinIconButtonTheme(
+                          child: IconButton(
+                            tooltip: l10n.trafficTimezone,
+                            icon: const GlyphIcon(AppGlyphs.language),
+                            onPressed: open,
                           ),
-                      ]),
-                    ),
-                  ]),
+                        ),
+                        popupBuilder: (_) => PopupMenu(
+                          maxVisibleItems: 8,
+                          items: [
+                            PopupMenuItem(
+                              label: l10n.trafficFollowGlobal,
+                              checked: _timezone.text.trim().isEmpty,
+                              onPressed: () => setState(() => _timezone.text = ''),
+                            ),
+                            for (final zone in TrafficText.timezoneSuggestions)
+                              PopupMenuItem(
+                                label: zone,
+                                checked: _timezone.text.trim() == zone,
+                                onPressed: () => setState(() => _timezone.text = zone),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
             ],
           ),
-          generateSection(title: l10n.trafficQuota, footer: l10n.trafficLimitFooter, items: [
-            FormRow(
-              title: l10n.trafficLimit,
-              trailing: FormRowTextField(controller: _limit, hintText: '0 B', autocorrect: false, enableSuggestions: false),
-            ),
-            ListItem<String>.options(
-              title: Text(l10n.trafficLimitType),
-              options: TrafficText.limitTypes,
-              value: _limitType,
-              textBuilder: (t) => TrafficText.limitTypeTitle(l10n, t),
-              onChanged: (t) => setState(() => _limitType = t),
-            ),
-          ]),
+          generateSection(
+            title: l10n.trafficQuota,
+            footer: l10n.trafficLimitFooter,
+            items: [
+              FormRow(
+                title: l10n.trafficLimit,
+                trailing: FormRowTextField(
+                  controller: _limit,
+                  hintText: '0 B',
+                  autocorrect: false,
+                  enableSuggestions: false,
+                ),
+              ),
+              ListItem<String>.options(
+                title: Text(l10n.trafficLimitType),
+                options: TrafficText.limitTypes,
+                value: _limitType,
+                textBuilder: (t) => TrafficText.limitTypeTitle(l10n, t),
+                onChanged: (t) => setState(() => _limitType = t),
+              ),
+            ],
+          ),
           if (_switchingFromAgent && (hasUsage || _showAutofillHint))
             generateSection(
               footer: _showAutofillHint ? l10n.trafficAutofillHint(widget.agentMonthRotateDay!) : null,
               items: [
                 if (hasUsage)
                   ListItem.toggle(
-                    title: Text(l10n.trafficPreserveUsage(
-                      TrafficText.formatBytes(_effectiveUp),
-                      TrafficText.formatBytes(_effectiveDown),
-                    )),
+                    title: Text(
+                      l10n.trafficPreserveUsage(
+                        TrafficText.formatBytes(_effectiveUp),
+                        TrafficText.formatBytes(_effectiveDown),
+                      ),
+                    ),
                     value: _preserveUsage,
                     onChanged: (v) => setState(() {
                       _preserveUsage = v;
@@ -286,9 +307,10 @@ class _TrafficConfigPageState extends ConsumerState<TrafficConfigPage> {
               ],
             ),
           if (billingCycle > 0)
-            generateSection(footer: l10n.trafficFillBillingFooter(billingCycle), items: [
-              ActionRow(label: l10n.trafficFillBilling, onPressed: _fillBilling),
-            ]),
+            generateSection(
+              footer: l10n.trafficFillBillingFooter(billingCycle),
+              items: [ActionRow(label: l10n.trafficFillBilling, onPressed: _fillBilling)],
+            ),
         ],
       ),
     );
@@ -320,10 +342,14 @@ class TrafficCalibrationPage extends ConsumerStatefulWidget {
 
 class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage> {
   _CalibrationMode _mode = _CalibrationMode.targets;
-  late final _targetUp = TextEditingController(text: TrafficText.formatBytes(widget.ledger.effectiveUp));
-  late final _targetDown = TextEditingController(text: TrafficText.formatBytes(widget.ledger.effectiveDown));
-  late final _targetTotal =
-      TextEditingController(text: TrafficText.formatBytes(widget.ledger.effectiveUp + widget.ledger.effectiveDown));
+
+  // 预填的是取整后的显示值；没改动的字段按「不修改」处理，否则会把该方向挪动取整误差
+  late final _upPrefill = TrafficText.formatBytes(widget.ledger.effectiveUp);
+  late final _downPrefill = TrafficText.formatBytes(widget.ledger.effectiveDown);
+  late final _totalPrefill = TrafficText.formatBytes(widget.ledger.effectiveUp + widget.ledger.effectiveDown);
+  late final _targetUp = TextEditingController(text: _upPrefill);
+  late final _targetDown = TextEditingController(text: _downPrefill);
+  late final _targetTotal = TextEditingController(text: _totalPrefill);
   final _deltaUp = TextEditingController();
   final _deltaDown = TextEditingController();
   final _note = TextEditingController();
@@ -364,7 +390,20 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
     };
   }
 
-  /// 预览与主控 Calibrate 语义一致（与网页的预览计算相同）；null 表示当前输入无效
+  /// 目标值输入：与预填文字相同视为未填
+  static CalibrationValue _target(TextEditingController controller, String prefill) => controller.text.trim() == prefill
+      ? const CalibrationAbsent()
+      : TrafficText.parseCalibration(controller.text, signed: false);
+
+  /// 当前模式下上传、下载两栏的输入（目标值或增减量）
+  (CalibrationValue, CalibrationValue) get _upDown => _mode == _CalibrationMode.deltas
+      ? (
+          TrafficText.parseCalibration(_deltaUp.text, signed: true),
+          TrafficText.parseCalibration(_deltaDown.text, signed: true),
+        )
+      : (_target(_targetUp, _upPrefill), _target(_targetDown, _downPrefill));
+
+  /// 预览与主控 Calibrate 语义一致（与网页的预览计算相同）；null 表示当前输入无效或没有改动
   _Preview? get _preview {
     if (!_ledger.isServerManaged) return null;
     final effectiveUp = _ledger.effectiveUp.toDouble();
@@ -376,7 +415,7 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
     var offsetDown = _ledger.offsetDown.toDouble();
     switch (_mode) {
       case _CalibrationMode.total:
-        final total = TrafficText.parseCalibration(_targetTotal.text, signed: false);
+        final total = _target(_targetTotal, _totalPrefill);
         if (_ledger.quotaType != 'sum' || total is! CalibrationNumber) return null;
         final value = total.value.toDouble();
         final splitUp = effectiveTotal > 0 ? (value * effectiveUp / effectiveTotal).floorToDouble() : value;
@@ -386,8 +425,7 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
       case _CalibrationMode.targets:
       case _CalibrationMode.deltas:
         final isDelta = _mode == _CalibrationMode.deltas;
-        final up = TrafficText.parseCalibration(isDelta ? _deltaUp.text : _targetUp.text, signed: isDelta);
-        final down = TrafficText.parseCalibration(isDelta ? _deltaDown.text : _targetDown.text, signed: isDelta);
+        final (up, down) = _upDown;
         if (up is CalibrationInvalid || down is CalibrationInvalid) return null;
         if (up is CalibrationAbsent && down is CalibrationAbsent) return null;
         if (up is CalibrationNumber) offsetUp = isDelta ? offsetUp + up.value : up.value - accumulatedUp;
@@ -410,7 +448,7 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
     if (note.isNotEmpty) payload['note'] = note;
     switch (_mode) {
       case _CalibrationMode.total:
-        final total = TrafficText.parseCalibration(_targetTotal.text, signed: false);
+        final total = _target(_targetTotal, _totalPrefill);
         if (total is! CalibrationNumber) {
           setState(() => _error = l10n.trafficInvalidTotal);
           return;
@@ -419,8 +457,7 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
       case _CalibrationMode.targets:
       case _CalibrationMode.deltas:
         final isDelta = _mode == _CalibrationMode.deltas;
-        final up = TrafficText.parseCalibration(isDelta ? _deltaUp.text : _targetUp.text, signed: isDelta);
-        final down = TrafficText.parseCalibration(isDelta ? _deltaDown.text : _targetDown.text, signed: isDelta);
+        final (up, down) = _upDown;
         if (up is CalibrationInvalid) {
           setState(() => _error = l10n.trafficInvalidUp);
           return;
@@ -451,9 +488,9 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
   }
 
   Widget _field(String title, TextEditingController controller, String hint) => FormRow(
-        title: title,
-        trailing: FormRowTextField(controller: controller, hintText: hint, autocorrect: false, enableSuggestions: false),
-      );
+    title: title,
+    trailing: FormRowTextField(controller: controller, hintText: hint, autocorrect: false, enableSuggestions: false),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -490,29 +527,31 @@ class _TrafficCalibrationPageState extends ConsumerState<TrafficCalibrationPage>
               ...switch (_mode) {
                 _CalibrationMode.total => [_field(l10n.trafficActualTotal, _targetTotal, '0 B')],
                 _CalibrationMode.targets => [
-                    _field(l10n.trafficActualUp, _targetUp, '0 B'),
-                    _field(l10n.trafficActualDown, _targetDown, '0 B'),
-                  ],
+                  _field(l10n.trafficActualUp, _targetUp, '0 B'),
+                  _field(l10n.trafficActualDown, _targetDown, '0 B'),
+                ],
                 _CalibrationMode.deltas => [
-                    _field(l10n.trafficDeltaUp, _deltaUp, '+/- 10 GB'),
-                    _field(l10n.trafficDeltaDown, _deltaDown, '+/- 10 GB'),
-                  ],
+                  _field(l10n.trafficDeltaUp, _deltaUp, '+/- 10 GB'),
+                  _field(l10n.trafficDeltaDown, _deltaDown, '+/- 10 GB'),
+                ],
               },
             ],
           ),
-          generateSection(items: [
-            ListItem.toggle(
-              title: Text(l10n.trafficSuppressAlert),
-              value: _suppressAlert,
-              onChanged: (v) => setState(() => _suppressAlert = v),
-            ),
-            DecorationListItem(
-              title: TextField(
-                controller: _note,
-                decoration: InputDecoration.collapsed(border: const NoInputBorder(), hintText: l10n.trafficNoteHint),
+          generateSection(
+            items: [
+              ListItem.toggle(
+                title: Text(l10n.trafficSuppressAlert),
+                value: _suppressAlert,
+                onChanged: (v) => setState(() => _suppressAlert = v),
               ),
-            ),
-          ]),
+              DecorationListItem(
+                title: TextField(
+                  controller: _note,
+                  decoration: InputDecoration.collapsed(border: const NoInputBorder(), hintText: l10n.trafficNoteHint),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

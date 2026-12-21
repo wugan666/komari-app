@@ -7,7 +7,6 @@ import 'package:dio/dio.dart';
 import 'package:web_socket_channel/io.dart';
 
 import '../models/instance.dart';
-import '../models/metrics.dart';
 import '../models/node.dart';
 import '../util/json.dart';
 import 'komari_exception.dart';
@@ -279,6 +278,19 @@ class KomariClient {
 
   // MARK: 常用方法
 
+  /// The panel takes this client for a guest: the session ended or the key
+  /// was revoked. /api/rpc2 answers such a caller with 200 and the guest view
+  /// (hidden nodes gone, IPs masked), never a 401. Unknown (an error, an
+  /// older panel) reads as not lost.
+  Future<bool> sessionLost() async {
+    if (!isAdmin) return false;
+    try {
+      return asMap(await call('common:getMe'))['logged_in'] == false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<List<Node>> nodes() async {
     final map = asMap(await call('common:getNodes'));
     final list = map.values.map((v) => Node(asMap(v))).toList();
@@ -292,34 +304,6 @@ class KomariClient {
   Future<Map<String, NodeStatus>> latestStatus() async {
     final map = asMap(await call('common:getNodesLatestStatus'));
     return map.map((key, value) => MapEntry(key, NodeStatus(asMap(value))));
-  }
-
-  /// 查询历史指标（如 cpu.usage、memory.used、net.in.rate、load.average、ping.latency_ms）
-  Future<List<MetricSeries>> queryMetrics({
-    required String uuid,
-    required List<String> keys,
-    required int hours,
-    int maxPoints = 300,
-    String aggregation = 'avg',
-  }) async {
-    final result = asMap(
-      await call('public:queryMetrics', {
-        'metric_keys': keys,
-        'entity_id': uuid,
-        'hours': hours,
-        'max_points': maxPoints,
-        'aggregation': aggregation,
-        'fill_empty': true,
-      }),
-    );
-    return asList(result['series']).map((s) => MetricSeries.fromJson(asMap(s))).toList();
-  }
-
-  Future<List<PingMetricStat>> pingStats({required String uuid, required int hours, int maxPoints = 300}) async {
-    final result = asMap(
-      await call('public:getPingMetricStats', {'entity_id': uuid, 'hours': hours, 'max_points': maxPoints}),
-    );
-    return asList(result['stats']).map((s) => PingMetricStat(asMap(s))).toList();
   }
 
   // MARK: 登录

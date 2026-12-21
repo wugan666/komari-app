@@ -5,7 +5,9 @@ import '../../flclash/ui/ui.dart';
 import '../../l10n/l10n.dart';
 import '../../models/node.dart';
 import '../../state/instances.dart';
+import '../../state/nodes.dart';
 import '../../util/dates.dart';
+import '../panel/panel_section.dart';
 import 'manage_widgets.dart';
 import '../../widgets/value_text.dart';
 
@@ -100,8 +102,16 @@ class _ClientEditPageState extends ConsumerState<ClientEditPage> {
     DateTime date;
     if (original != null) {
       if (YMD.of(original) == picked) return (false, null);
-      date = DateTime.utc(picked.year, picked.month, picked.day, original.hour, original.minute, original.second,
-          original.millisecond, original.microsecond);
+      date = DateTime.utc(
+        picked.year,
+        picked.month,
+        picked.day,
+        original.hour,
+        original.minute,
+        original.second,
+        original.millisecond,
+        original.microsecond,
+      );
     } else {
       date = DateTime.utc(picked.year, picked.month, picked.day);
     }
@@ -168,18 +178,20 @@ class _ClientEditPageState extends ConsumerState<ClientEditPage> {
   }
 
   Widget _multiline(TextEditingController controller, String hint) => DecorationListItem(
-        title: TextField(
-          controller: controller,
-          minLines: 2,
-          maxLines: 6,
-          keyboardType: TextInputType.multiline,
-          decoration: InputDecoration.collapsed(border: const NoInputBorder(), hintText: hint),
-        ),
-      );
+    title: TextField(
+      controller: controller,
+      minLines: 2,
+      maxLines: 6,
+      keyboardType: TextInputType.multiline,
+      decoration: InputDecoration.collapsed(border: const NoInputBorder(), hintText: hint),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final groups = ref.watch(nodesProvider.select((s) => s.groups));
+    final client = ref.watch(clientProvider);
     return Scaffold(
       title: l10n.manageEditInfo,
       confirmationAction: IconButtonData(
@@ -191,105 +203,159 @@ class _ClientEditPageState extends ConsumerState<ClientEditPage> {
       body: SectionsView(
         banner: _error == null ? null : InlineNotice(message: _error!),
         children: [
-          generateSection(title: l10n.manageBasicInfo, items: [
-            FormRow(
-              title: l10n.manageFieldName,
-              trailing: FormRowTextField(controller: _name, hintText: l10n.manageFieldNameHint),
-            ),
-            FormRow(
-              title: l10n.manageFieldGroup,
-              trailing: FormRowTextField(controller: _group, hintText: l10n.manageFieldGroup),
-            ),
-            FormRow(
-              title: l10n.manageFieldTags,
-              trailing: FormRowTextField(controller: _tags, hintText: l10n.manageFieldTags, autocorrect: false),
-            ),
-          ]),
-          generateSection(footer: l10n.manageTagsFooter, items: [
-            ListItem.toggle(
-              title: Text(l10n.manageHiddenNode),
-              value: _hidden,
-              onChanged: (v) => setState(() => _hidden = v),
-            ),
-          ]),
-          generateSection(title: l10n.managePrivateRemark, items: [
-            _multiline(_remark, l10n.managePrivateRemarkHint),
-          ]),
-          generateSection(title: l10n.managePublicRemark, items: [
-            _multiline(_publicRemark, l10n.managePublicRemarkHint),
-          ]),
-          generateSection(title: l10n.manageBilling, footer: l10n.manageBillingFooter, items: [
-            FormRow(
-              title: l10n.managePrice,
-              trailing: FormRowTextField(
-                controller: _price,
-                hintText: '0',
-                keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-              ),
-            ),
-            FormRow(
-              title: l10n.manageCurrency,
-              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                Flexible(child: FormRowTextField(controller: _currency, hintText: '\$')),
-                PopupAnchor(
-                  targetBuilder: (open) => MinIconButtonTheme(
-                    child: IconButton(
-                      tooltip: l10n.manageCurrency,
-                      icon: const GlyphIcon(AppGlyphs.picker),
-                      onPressed: open,
-                    ),
-                  ),
-                  popupBuilder: (_) => PopupMenu(items: [
-                    for (final symbol in _currencies)
-                      PopupMenuItem(
-                        label: symbol,
-                        checked: _currency.text.trim() == symbol,
-                        onPressed: () => setState(() => _currency.text = symbol),
-                      ),
-                  ]),
-                ),
-              ]),
-            ),
-            ListItem<int>.options(
-              title: Text(l10n.manageBillingCycle),
-              options: const [..._cyclePresets, _customCycle],
-              value: _cycle,
-              textBuilder: _cycleTitle,
-              onChanged: (v) => setState(() => _cycle = v),
-            ),
-            if (_cycle == _customCycle)
+          generateSection(
+            title: l10n.manageBasicInfo,
+            items: [
               FormRow(
-                title: l10n.manageCycleDays,
-                trailing: FormRowTextField(
-                  controller: _customDays,
-                  hintText: '30',
-                  keyboardType: const TextInputType.numberWithOptions(signed: true),
+                title: l10n.manageFieldName,
+                trailing: FormRowTextField(controller: _name, hintText: l10n.manageFieldNameHint),
+              ),
+              FormRow(
+                title: l10n.manageFieldGroup,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: FormRowTextField(controller: _group, hintText: l10n.manageFieldGroup),
+                    ),
+                    // The panel's groups: a typo would start a new one.
+                    if (groups.isNotEmpty)
+                      PopupAnchor(
+                        targetBuilder: (open) => MinIconButtonTheme(
+                          child: IconButton(
+                            tooltip: l10n.manageFieldGroup,
+                            icon: const GlyphIcon(AppGlyphs.picker),
+                            onPressed: open,
+                          ),
+                        ),
+                        popupBuilder: (_) => PopupMenu(
+                          items: [
+                            for (final group in groups)
+                              PopupMenuItem(
+                                label: group,
+                                checked: _group.text.trim() == group,
+                                onPressed: () => setState(() => _group.text = group),
+                              ),
+                            PopupMenuItem(
+                              label: l10n.nodesUngrouped,
+                              section: const PopupMenuSection(),
+                              checked: _group.text.trim().isEmpty,
+                              onPressed: () => setState(() => _group.text = ''),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
               ),
-          ]),
-          generateSection(footer: l10n.manageAutoRenewalFooter, items: [
-            ListItem.toggle(
-              title: Text(l10n.manageSetExpiry),
-              value: _hasExpiry,
-              onChanged: (v) => setState(() => _hasExpiry = v),
-            ),
-            if (_hasExpiry)
-              ListItem(
-                title: Text(l10n.manageExpiry),
-                trailing: ValueText(_expiry.toString()),
-                onTap: _pickExpiry,
+              FormRow(
+                title: l10n.manageFieldTags,
+                trailing: FormRowTextField(controller: _tags, hintText: l10n.manageFieldTags, autocorrect: false),
               ),
-            if (_hasExpiry)
-              ActionRow(
-                label: l10n.manageSetLongTerm,
-                onPressed: () => setState(() => _expiry = YMD.today().addYears(200)),
+            ],
+          ),
+          generateSection(
+            footer: l10n.manageTagsFooter,
+            items: [
+              ListItem.toggle(
+                title: Text(l10n.manageHiddenNode),
+                value: _hidden,
+                onChanged: (v) => setState(() => _hidden = v),
               ),
-            ListItem.toggle(
-              title: Text(l10n.manageAutoRenewal),
-              value: _autoRenewal,
-              onChanged: (v) => setState(() => _autoRenewal = v),
+            ],
+          ),
+          if (client != null)
+            generateSection(
+              title: l10n.panelOfflineAlerts,
+              items: [OfflineAlertTile(client: client, uuid: widget.node.uuid, name: widget.node.displayName)],
             ),
-          ]),
+          generateSection(title: l10n.managePrivateRemark, items: [_multiline(_remark, l10n.managePrivateRemarkHint)]),
+          generateSection(
+            title: l10n.managePublicRemark,
+            items: [_multiline(_publicRemark, l10n.managePublicRemarkHint)],
+          ),
+          generateSection(
+            title: l10n.manageBilling,
+            footer: l10n.manageBillingFooter,
+            items: [
+              FormRow(
+                title: l10n.managePrice,
+                trailing: FormRowTextField(
+                  controller: _price,
+                  hintText: '0',
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                ),
+              ),
+              FormRow(
+                title: l10n.manageCurrency,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: FormRowTextField(controller: _currency, hintText: '\$'),
+                    ),
+                    PopupAnchor(
+                      targetBuilder: (open) => MinIconButtonTheme(
+                        child: IconButton(
+                          tooltip: l10n.manageCurrency,
+                          icon: const GlyphIcon(AppGlyphs.picker),
+                          onPressed: open,
+                        ),
+                      ),
+                      popupBuilder: (_) => PopupMenu(
+                        items: [
+                          for (final symbol in _currencies)
+                            PopupMenuItem(
+                              label: symbol,
+                              checked: _currency.text.trim() == symbol,
+                              onPressed: () => setState(() => _currency.text = symbol),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              ListItem<int>.options(
+                title: Text(l10n.manageBillingCycle),
+                options: const [..._cyclePresets, _customCycle],
+                value: _cycle,
+                textBuilder: _cycleTitle,
+                onChanged: (v) => setState(() => _cycle = v),
+              ),
+              if (_cycle == _customCycle)
+                FormRow(
+                  title: l10n.manageCycleDays,
+                  trailing: FormRowTextField(
+                    controller: _customDays,
+                    hintText: '30',
+                    keyboardType: const TextInputType.numberWithOptions(signed: true),
+                  ),
+                ),
+            ],
+          ),
+          generateSection(
+            footer: l10n.manageAutoRenewalFooter,
+            items: [
+              ListItem.toggle(
+                title: Text(l10n.manageSetExpiry),
+                value: _hasExpiry,
+                onChanged: (v) => setState(() => _hasExpiry = v),
+              ),
+              if (_hasExpiry)
+                ListItem(title: Text(l10n.manageExpiry), trailing: ValueText(_expiry.toString()), onTap: _pickExpiry),
+              if (_hasExpiry)
+                ActionRow(
+                  label: l10n.manageSetLongTerm,
+                  onPressed: () => setState(() => _expiry = YMD.today().addYears(200)),
+                ),
+              ListItem.toggle(
+                title: Text(l10n.manageAutoRenewal),
+                value: _autoRenewal,
+                onChanged: (v) => setState(() => _autoRenewal = v),
+              ),
+            ],
+          ),
         ],
       ),
     );

@@ -1,7 +1,50 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:komari/features/ssh/line_editor.dart';
 import 'package:komari/features/ssh/ssh_command.dart';
+import 'package:komari/features/ssh/ssh_store.dart';
 import 'package:xterm/xterm.dart';
+
+/// 内存里的钥匙串；failReads 模拟钥匙串被锁或读失败
+class _FakeStorage extends FlutterSecureStorage {
+  _FakeStorage(this.data);
+
+  final Map<String, String> data;
+  bool failReads = false;
+  int writes = 0;
+
+  @override
+  Future<String?> read({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    if (failReads) throw PlatformException(code: 'locked', message: 'keychain locked');
+    return data[key];
+  }
+
+  @override
+  Future<void> write({
+    required String key,
+    required String? value,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    writes++;
+    data[key] = value!;
+  }
+}
 
 String _row(Terminal t, int y) {
   final line = t.buffer.lines[y];
@@ -40,7 +83,10 @@ void main() {
       expect(p('-p 2222 root@h'), const SshTarget(host: 'h', port: 2222));
       expect(p('root@h -p 2222'), const SshTarget(host: 'h', port: 2222));
       expect(p('-p2222 -l admin h'), const SshTarget(host: 'h', user: 'admin', port: 2222));
-      expect(p('-i mykey -o Port=2200 -o User=x h'), const SshTarget(host: 'h', user: 'x', port: 2200, identity: 'mykey'));
+      expect(
+        p('-i mykey -o Port=2200 -o User=x h'),
+        const SshTarget(host: 'h', user: 'x', port: 2200, identity: 'mykey'),
+      );
       expect(p('-4 -C -v -o StrictHostKeyChecking=no root@h'), const SshTarget(host: 'h'));
     });
 
@@ -68,6 +114,50 @@ void main() {
     expect(parseHostAndPort('h:2200'), ('h', 2200));
     expect(parseHostAndPort('[h]:2200'), ('h', 2200));
     expect(parseHostAndPort('2001:db8::1'), ('2001:db8::1', 22));
+  });
+
+  group('SshKeyStore', () {
+    const saved = '{"old":{"pem":"PEM","pub":"ssh-ed25519 AAAA old"},"odd":{"x":1}}';
+
+    test('a failed read never overwrites the saved keys', () async {
+      final storage = _FakeStorage({'ssh.keys': saved})..failReads = true;
+      final store = SshKeyStore(storage: storage);
+      await expectLater(store.load(), throwsA(isA<SshKeyStoreException>()));
+      expect(store.loadError, isA<PlatformException>());
+      expect(store.keys, isEmpty);
+      await expectLater(store.generate('new'), throwsA(isA<SshKeyStoreException>()));
+      await expectLater(store.delete('old'), throwsA(isA<SshKeyStoreException>()));
+      expect(storage.writes, 0);
+      expect(storage.data['ssh.keys'], saved);
+
+      // 读取恢复后不再用缓存的空列表：原有的私钥（包括读不懂的条目）都保留
+      storage.failReads = false;
+      expect((await store.load()).map((k) => k.name), ['old']);
+      expect(store.loadError, isNull);
+      await store.generate('new');
+      final map = jsonDecode(storage.data['ssh.keys']!) as Map<String, dynamic>;
+      expect(map.keys, containsAll(['old', 'odd', 'new']));
+      expect(map['old'], {'pem': 'PEM', 'pub': 'ssh-ed25519 AAAA old'});
+    });
+
+    test('corrupt storage is reported, not replaced', () async {
+      final storage = _FakeStorage({'ssh.keys': 'not json'});
+      final store = SshKeyStore(storage: storage);
+      await expectLater(store.load(), throwsA(isA<SshKeyStoreException>()));
+      await expectLater(store.generate('new'), throwsA(isA<SshKeyStoreException>()));
+      expect(storage.writes, 0);
+      expect(storage.data['ssh.keys'], 'not json');
+    });
+
+    test('empty storage loads and saves', () async {
+      final storage = _FakeStorage({});
+      final store = SshKeyStore(storage: storage);
+      expect(await store.load(), isEmpty);
+      await store.generate('k1');
+      await store.delete('k1');
+      expect(jsonDecode(storage.data['ssh.keys']!), isEmpty);
+      expect(storage.writes, 2);
+    });
   });
 
   group('LineEditor', () {

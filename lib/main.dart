@@ -24,7 +24,7 @@ Future<void> main() async {
   );
   runApp(UncontrolledProviderScope(container: container, child: const KomariApp()));
   DeepLinks.attach(container);
-  unawaited(BackgroundService.init());
+  unawaited(BackgroundService.init(repo));
   unawaited(PushService.init(repo));
   unawaited(NativeBridge.syncInstances(repo));
 }

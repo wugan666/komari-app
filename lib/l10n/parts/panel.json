@@ -1,0 +1,722 @@
+{
+  "panelAdminTitle": {
+    "zh": "面板管理",
+    "zh_Hant": "面板管理",
+    "en": "Panel administration"
+  },
+  "panelAdminFooter": {
+    "zh": "这些设置保存在 {name} 的主控上，对所有设备生效。",
+    "zh_Hant": "這些設定儲存在 {name} 的主控上，對所有裝置生效。",
+    "en": "These settings live on {name} and apply to every device.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelOfflineAlerts": {
+    "zh": "离线通知",
+    "zh_Hant": "離線通知",
+    "en": "Offline alerts"
+  },
+  "panelNotifications": {
+    "zh": "通知设置",
+    "zh_Hant": "通知設定",
+    "en": "Notification settings"
+  },
+  "panelPushDevices": {
+    "zh": "推送设备",
+    "zh_Hant": "推播裝置",
+    "en": "Push devices"
+  },
+  "panelSessions": {
+    "zh": "登录会话",
+    "zh_Hant": "登入工作階段",
+    "en": "Sessions"
+  },
+  "panelAuditLog": {
+    "zh": "审计日志",
+    "zh_Hant": "稽核日誌",
+    "en": "Audit log"
+  },
+  "panelUnsupportedHint": {
+    "zh": "升级主控后即可使用",
+    "zh_Hant": "升級主控後即可使用",
+    "en": "Update the panel to use this"
+  },
+  "panelScopeHint": {
+    "zh": "这个 API Key 没有 {scope} 权限",
+    "zh_Hant": "這個 API Key 沒有 {scope} 權限",
+    "en": "This API key lacks the {scope} scope",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "panelOn": {
+    "zh": "开",
+    "zh_Hant": "開",
+    "en": "On"
+  },
+  "panelOff": {
+    "zh": "关",
+    "zh_Hant": "關",
+    "en": "Off"
+  },
+  "panelSaved": {
+    "zh": "已保存",
+    "zh_Hant": "已儲存",
+    "en": "Saved"
+  },
+  "panelJustNow": {
+    "zh": "刚刚",
+    "zh_Hant": "剛剛",
+    "en": "just now"
+  },
+  "panelMinutesAgo": {
+    "zh": "{n} 分钟前",
+    "zh_Hant": "{n} 分鐘前",
+    "en": "{n} min ago",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelHoursAgo": {
+    "zh": "{n} 小时前",
+    "zh_Hant": "{n} 小時前",
+    "en": "{n} h ago",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelDaysAgo": {
+    "zh": "{n} 天前",
+    "zh_Hant": "{n} 天前",
+    "en": "{n} d ago",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSeconds": {
+    "zh": "{n} 秒",
+    "zh_Hant": "{n} 秒",
+    "en": "{n} s",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelMinutes": {
+    "zh": "{n} 分钟",
+    "zh_Hant": "{n} 分鐘",
+    "en": "{n} min",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelHours": {
+    "zh": "{n} 小时",
+    "zh_Hant": "{n} 小時",
+    "en": "{n} h",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelMinutesSeconds": {
+    "zh": "{m} 分 {s} 秒",
+    "zh_Hant": "{m} 分 {s} 秒",
+    "en": "{m} min {s} s",
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSelectedCount": {
+    "zh": "已选 {n} 项",
+    "zh_Hant": "已選 {n} 項",
+    "en": "{n} selected",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelNoClients": {
+    "zh": "还没有节点",
+    "zh_Hant": "還沒有節點",
+    "en": "No nodes yet"
+  },
+  "panelAlertSwitch": {
+    "zh": "离线时通知",
+    "zh_Hant": "離線時通知",
+    "en": "Alert when offline"
+  },
+  "panelGracePeriod": {
+    "zh": "宽限期",
+    "zh_Hant": "寬限期",
+    "en": "Grace period"
+  },
+  "panelGraceValue": {
+    "zh": "宽限 {value}",
+    "zh_Hant": "寬限 {value}",
+    "en": "Grace {value}",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "panelGraceFooter": {
+    "zh": "节点离线超过宽限期才发送通知，避免短暂断线误报。",
+    "zh_Hant": "節點離線超過寬限期才傳送通知，避免短暫斷線誤報。",
+    "en": "A node must stay offline for the grace period before the alert goes out, so brief drops stay quiet."
+  },
+  "panelUnitSeconds": {
+    "zh": "秒",
+    "zh_Hant": "秒",
+    "en": "Seconds"
+  },
+  "panelUnitMinutes": {
+    "zh": "分钟",
+    "zh_Hant": "分鐘",
+    "en": "Minutes"
+  },
+  "panelGraceInvalid": {
+    "zh": "请输入大于 0 的整数",
+    "zh_Hant": "請輸入大於 0 的整數",
+    "en": "Enter a whole number above 0"
+  },
+  "panelBatchGraceTitle": {
+    "zh": "{n} 个节点的宽限期",
+    "zh_Hant": "{n} 個節點的寬限期",
+    "en": "Grace period for {n} nodes",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelEnableAlerts": {
+    "zh": "开启离线通知",
+    "zh_Hant": "開啟離線通知",
+    "en": "Turn alerts on"
+  },
+  "panelDisableAlerts": {
+    "zh": "关闭离线通知",
+    "zh_Hant": "關閉離線通知",
+    "en": "Turn alerts off"
+  },
+  "panelSetGrace": {
+    "zh": "设置宽限期",
+    "zh_Hant": "設定寬限期",
+    "en": "Set grace period"
+  },
+  "panelBatchActions": {
+    "zh": "批量操作",
+    "zh_Hant": "批次操作",
+    "en": "Batch actions"
+  },
+  "panelUpdatedCount": {
+    "zh": "已更新 {n} 个节点",
+    "zh_Hant": "已更新 {n} 個節點",
+    "en": "Updated {n} nodes",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelLastAlert": {
+    "zh": "上次通知 {time}",
+    "zh_Hant": "上次通知 {time}",
+    "en": "Last alert {time}",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelOfflineFooter": {
+    "zh": "{on}/{total} 个节点开启了离线通知，通知经面板设置的渠道发送。",
+    "zh_Hant": "{on}/{total} 個節點開啟了離線通知，通知經面板設定的管道傳送。",
+    "en": "Alerts are on for {on} of {total} nodes and go out through the panel's notification channel.",
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelGeneral": {
+    "zh": "通用",
+    "zh_Hant": "一般",
+    "en": "General"
+  },
+  "panelNotifyMaster": {
+    "zh": "发送通知",
+    "zh_Hant": "傳送通知",
+    "en": "Send notifications"
+  },
+  "panelNotifyMasterDesc": {
+    "zh": "关闭后主控不再发送任何通知",
+    "zh_Hant": "關閉後主控不再傳送任何通知",
+    "en": "When off, the panel sends no notifications at all"
+  },
+  "panelChannel": {
+    "zh": "通知渠道",
+    "zh_Hant": "通知管道",
+    "en": "Channel"
+  },
+  "panelChannelNone": {
+    "zh": "未设置",
+    "zh_Hant": "未設定",
+    "en": "Not set"
+  },
+  "panelChannelFooter": {
+    "zh": "通知渠道与消息模板请在网页后台设置。",
+    "zh_Hant": "通知管道與訊息範本請在網頁後台設定。",
+    "en": "Set up the channel and message template in the web panel."
+  },
+  "panelSendTest": {
+    "zh": "发送测试消息",
+    "zh_Hant": "傳送測試訊息",
+    "en": "Send a test message"
+  },
+  "panelTestSent": {
+    "zh": "测试消息已发送",
+    "zh_Hant": "測試訊息已傳送",
+    "en": "Test message sent"
+  },
+  "panelExpireTitle": {
+    "zh": "到期提醒",
+    "zh_Hant": "到期提醒",
+    "en": "Expiry reminders"
+  },
+  "panelExpireEnabled": {
+    "zh": "到期前提醒",
+    "zh_Hant": "到期前提醒",
+    "en": "Remind before expiry"
+  },
+  "panelExpireLeadDays": {
+    "zh": "提前天数",
+    "zh_Hant": "提前天數",
+    "en": "Days ahead"
+  },
+  "panelDays": {
+    "zh": "{n} 天",
+    "zh_Hant": "{n} 天",
+    "en": "{n, plural, =1{1 day} other{{n} days}}",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelDaysInvalid": {
+    "zh": "请输入不小于 0 的整数",
+    "zh_Hant": "請輸入不小於 0 的整數",
+    "en": "Enter a whole number, 0 or more"
+  },
+  "panelOtherAlerts": {
+    "zh": "其他通知",
+    "zh_Hant": "其他通知",
+    "en": "Other alerts"
+  },
+  "panelLoginNotify": {
+    "zh": "登录通知",
+    "zh_Hant": "登入通知",
+    "en": "Sign-in alerts"
+  },
+  "panelLoginNotifyDesc": {
+    "zh": "有人登录面板时通知",
+    "zh_Hant": "有人登入面板時通知",
+    "en": "Notify when someone signs in to the panel"
+  },
+  "panelTrafficThreshold": {
+    "zh": "流量提醒阈值",
+    "zh_Hant": "流量提醒門檻",
+    "en": "Traffic alert threshold"
+  },
+  "panelTrafficFooter": {
+    "zh": "节点用掉流量限额的这个比例时通知；节点需要设置流量限额。",
+    "zh_Hant": "節點用掉流量限額的這個比例時通知；節點需要設定流量限額。",
+    "en": "Notify when a node has used this share of its traffic limit. Nodes need a limit set."
+  },
+  "panelPercentInvalid": {
+    "zh": "请输入 0 到 100 之间的数",
+    "zh_Hant": "請輸入 0 到 100 之間的數",
+    "en": "Enter a number from 0 to 100"
+  },
+  "panelPushStatus": {
+    "zh": "APNs 推送",
+    "zh_Hant": "APNs 推播",
+    "en": "APNs push"
+  },
+  "panelPushFooter": {
+    "zh": "APNs 凭据请在网页后台设置。iPhone 上的 Komari 登录管理员账号后会自动登记。",
+    "zh_Hant": "APNs 憑證請在網頁後台設定。iPhone 上的 Komari 登入管理員帳號後會自動登記。",
+    "en": "APNs credentials are set in the web panel. Komari on an iPhone registers itself once signed in as an admin."
+  },
+  "panelPushEmpty": {
+    "zh": "没有登记推送的设备",
+    "zh_Hant": "沒有登記推播的裝置",
+    "en": "No devices registered for push"
+  },
+  "panelPushThisDevice": {
+    "zh": "本机",
+    "zh_Hant": "本機",
+    "en": "This device"
+  },
+  "panelPushEnvDev": {
+    "zh": "开发",
+    "zh_Hant": "開發",
+    "en": "Development"
+  },
+  "panelPushLastSeen": {
+    "zh": "活跃于 {time}",
+    "zh_Hant": "活躍於 {time}",
+    "en": "Active {time}",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushRegistered": {
+    "zh": "登记于 {time}",
+    "zh_Hant": "登記於 {time}",
+    "en": "Registered {time}",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushTest": {
+    "zh": "发送测试推送",
+    "zh_Hant": "傳送測試推播",
+    "en": "Send a test push"
+  },
+  "panelPushTestAll": {
+    "zh": "测试全部设备",
+    "zh_Hant": "測試全部裝置",
+    "en": "Test all devices"
+  },
+  "panelPushRemove": {
+    "zh": "移除",
+    "zh_Hant": "移除",
+    "en": "Remove"
+  },
+  "panelPushRemoveTitle": {
+    "zh": "移除推送设备",
+    "zh_Hant": "移除推播裝置",
+    "en": "Remove push device"
+  },
+  "panelPushRemoveMessage": {
+    "zh": "{name} 将不再收到这个面板的推送。在 iPhone 上重新登记即可恢复。",
+    "zh_Hant": "{name} 將不再收到這個面板的推播。在 iPhone 上重新登記即可恢復。",
+    "en": "{name} will stop getting push from this panel. Register it again on the iPhone to undo.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "panelPushRemoved": {
+    "zh": "已移除",
+    "zh_Hant": "已移除",
+    "en": "Removed"
+  },
+  "panelPushResult": {
+    "zh": "已送达 {ok}/{total} 台设备",
+    "zh_Hant": "已送達 {ok}/{total} 台裝置",
+    "en": "Delivered to {ok} of {total}",
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelPushFailedItem": {
+    "zh": "{name}：{reason}",
+    "zh_Hant": "{name}：{reason}",
+    "en": "{name}: {reason}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSessionCurrent": {
+    "zh": "当前会话",
+    "zh_Hant": "目前工作階段",
+    "en": "This session"
+  },
+  "panelUnknownDevice": {
+    "zh": "未知设备",
+    "zh_Hant": "未知裝置",
+    "en": "Unknown device"
+  },
+  "panelSessionDetails": {
+    "zh": "会话详情",
+    "zh_Hant": "工作階段詳情",
+    "en": "Session"
+  },
+  "panelSessionId": {
+    "zh": "会话 ID",
+    "zh_Hant": "工作階段 ID",
+    "en": "Session ID"
+  },
+  "panelSessionMethod": {
+    "zh": "登录方式",
+    "zh_Hant": "登入方式",
+    "en": "Sign-in method"
+  },
+  "panelSessionIp": {
+    "zh": "登录 IP",
+    "zh_Hant": "登入 IP",
+    "en": "Sign-in IP"
+  },
+  "panelSessionLatestIp": {
+    "zh": "最近 IP",
+    "zh_Hant": "最近 IP",
+    "en": "Latest IP"
+  },
+  "panelSessionUa": {
+    "zh": "登录 User Agent",
+    "zh_Hant": "登入 User Agent",
+    "en": "Sign-in user agent"
+  },
+  "panelSessionLatestUa": {
+    "zh": "最近 User Agent",
+    "zh_Hant": "最近 User Agent",
+    "en": "Latest user agent"
+  },
+  "panelSessionCreated": {
+    "zh": "登录时间",
+    "zh_Hant": "登入時間",
+    "en": "Signed in"
+  },
+  "panelSessionLastActive": {
+    "zh": "最近活跃",
+    "zh_Hant": "最近活躍",
+    "en": "Last active"
+  },
+  "panelSessionExpires": {
+    "zh": "过期时间",
+    "zh_Hant": "到期時間",
+    "en": "Expires"
+  },
+  "panelSignOut": {
+    "zh": "注销",
+    "zh_Hant": "登出",
+    "en": "Sign out"
+  },
+  "panelSignOutTitle": {
+    "zh": "注销会话",
+    "zh_Hant": "登出工作階段",
+    "en": "Sign out session"
+  },
+  "panelSignOutMessage": {
+    "zh": "{device} 需要重新登录。",
+    "zh_Hant": "{device} 需要重新登入。",
+    "en": "{device} will have to sign in again.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSignOutCurrentMessage": {
+    "zh": "这是本应用正在使用的会话，注销后需要重新登录。",
+    "zh_Hant": "這是本應用程式正在使用的工作階段，登出後需要重新登入。",
+    "en": "This is the session this app uses. You'll have to sign in again."
+  },
+  "panelSignOutOthers": {
+    "zh": "注销其他会话",
+    "zh_Hant": "登出其他工作階段",
+    "en": "Sign out other sessions"
+  },
+  "panelSignOutOthersMessage": {
+    "zh": "注销本应用以外的 {n} 个会话，本应用保持登录。",
+    "zh_Hant": "登出本應用程式以外的 {n} 個工作階段，本應用程式保持登入。",
+    "en": "Sign out {n} other sessions. This app stays signed in.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSignOutAll": {
+    "zh": "注销全部会话",
+    "zh_Hant": "登出全部工作階段",
+    "en": "Sign out all sessions"
+  },
+  "panelSignOutAllMessage": {
+    "zh": "主控会删除所有用户的全部会话，包括本应用正在使用的这个，所有人都要重新登录。API Key 不受影响。",
+    "zh_Hant": "主控會刪除所有使用者的全部工作階段，包括本應用程式正在使用的這個，所有人都要重新登入。API Key 不受影響。",
+    "en": "The panel deletes every session of every user, including the one this app uses, so everyone has to sign in again. API keys keep working."
+  },
+  "panelSignedOut": {
+    "zh": "已注销",
+    "zh_Hant": "已登出",
+    "en": "Signed out"
+  },
+  "panelSignedOutCount": {
+    "zh": "已注销 {n} 个会话",
+    "zh_Hant": "已登出 {n} 個工作階段",
+    "en": "Signed out {n} sessions",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panelSessionsEmpty": {
+    "zh": "没有登录会话",
+    "zh_Hant": "沒有登入工作階段",
+    "en": "No sessions"
+  },
+  "panelSessionsApiKeyFooter": {
+    "zh": "本应用通过 API Key 连接，没有自己的会话。",
+    "zh_Hant": "本應用程式透過 API Key 連線，沒有自己的工作階段。",
+    "en": "This app connects with an API key and has no session of its own."
+  },
+  "panelRedactedFooter": {
+    "zh": "这个 API Key 开启了数据脱敏，被隐藏的条目无法操作。",
+    "zh_Hant": "這個 API Key 開啟了資料遮罩，被隱藏的項目無法操作。",
+    "en": "This API key masks data, so masked entries can't be changed."
+  },
+  "panelLogsEmpty": {
+    "zh": "没有日志",
+    "zh_Hant": "沒有日誌",
+    "en": "No log entries"
+  },
+  "panelLogsNoMatch": {
+    "zh": "没有匹配的日志",
+    "zh_Hant": "沒有符合的日誌",
+    "en": "No matching entries"
+  },
+  "panelLogType": {
+    "zh": "类型",
+    "zh_Hant": "類型",
+    "en": "Type"
+  },
+  "panelLogTypeAll": {
+    "zh": "全部类型",
+    "zh_Hant": "全部類型",
+    "en": "All types"
+  },
+  "panelLogTypeInfo": {
+    "zh": "信息",
+    "zh_Hant": "資訊",
+    "en": "Info"
+  },
+  "panelLogTypeWarn": {
+    "zh": "警告",
+    "zh_Hant": "警告",
+    "en": "Warning"
+  },
+  "panelLogTypeError": {
+    "zh": "错误",
+    "zh_Hant": "錯誤",
+    "en": "Error"
+  },
+  "panelLogTypeLogin": {
+    "zh": "登录",
+    "zh_Hant": "登入",
+    "en": "Sign-in"
+  },
+  "panelLogTypeLogout": {
+    "zh": "登出",
+    "zh_Hant": "登出",
+    "en": "Sign-out"
+  },
+  "panelLogTypeTerminal": {
+    "zh": "终端",
+    "zh_Hant": "終端機",
+    "en": "Terminal"
+  },
+  "panelLogTypeRenewal": {
+    "zh": "续费",
+    "zh_Hant": "續費",
+    "en": "Renewal"
+  },
+  "panelLogTime": {
+    "zh": "时间",
+    "zh_Hant": "時間",
+    "en": "Time"
+  },
+  "panelLogUser": {
+    "zh": "用户",
+    "zh_Hant": "使用者",
+    "en": "User"
+  },
+  "panelLogDetails": {
+    "zh": "日志详情",
+    "zh_Hant": "日誌詳情",
+    "en": "Log entry"
+  },
+  "panelLogsCount": {
+    "zh": "已加载 {shown}/{total} 条",
+    "zh_Hant": "已載入 {shown}/{total} 筆",
+    "en": "{shown} of {total} entries",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelLoadMore": {
+    "zh": "加载更多",
+    "zh_Hant": "載入更多",
+    "en": "Load more"
+  },
+  "panelLoadMoreFailed": {
+    "zh": "加载失败：{error}",
+    "zh_Hant": "載入失敗：{error}",
+    "en": "Couldn't load more: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "panelLogMessage": {
+    "zh": "内容",
+    "zh_Hant": "內容",
+    "en": "Message"
+  },
+  "panelSignOutAllApiKeyMessage": {
+    "zh": "主控会删除所有用户的全部会话，所有人都要重新登录。本应用使用 API Key 连接，不受影响。",
+    "zh_Hant": "主控會刪除所有使用者的全部工作階段，所有人都要重新登入。本應用程式使用 API Key 連線，不受影響。",
+    "en": "The panel deletes every session of every user, so everyone has to sign in again. This app connects with an API key and stays connected."
+  }
+}

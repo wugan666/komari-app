@@ -58,9 +58,15 @@ abstract final class BackgroundService {
   }
 
   /// App 启动时调用
-  static Future<void> init() async {
+  static Future<void> init(InstanceRepository repo) async {
     if (!supported) return;
     await _initNotifications();
+    // Alerts are on for a new panel by default, but Android 13+ drops them
+    // until the app may post: ask once at launch, not on every one.
+    if (repo.instances.any((i) => i.notify) && !(repo.prefs.getBool(_askedKey) ?? false)) {
+      await repo.prefs.setBool(_askedKey, true);
+      await ensurePermission();
+    }
     final launch = await _notifications.getNotificationAppLaunchDetails();
     if (launch?.didNotificationLaunchApp ?? false) {
       DeepLinks.handlePayload(launch?.notificationResponse?.payload);
@@ -73,6 +79,27 @@ abstract final class BackgroundService {
       constraints: Constraints(networkType: NetworkType.connected),
       existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
     );
+  }
+
+  static const _askedKey = 'notify.permissionAsked';
+
+  /// Whether Android lets the app post notifications; null where unknown.
+  static Future<bool?> notificationsEnabled() async {
+    if (!supported) return null;
+    try {
+      await _initNotifications();
+      return await _notifications
+          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+          ?.areNotificationsEnabled();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Asks for the permission unless it is already granted.
+  static Future<void> ensurePermission() async {
+    if (!supported || (await notificationsEnabled() ?? true)) return;
+    await requestPermission();
   }
 
   static Future<void> requestPermission() async {
@@ -151,8 +178,12 @@ abstract final class BackgroundService {
     }
   }
 
-  static Future<(List<Node>, Map<String, NodeStatus>)> _fetch(KomariClient client) async =>
-      (await client.nodes(), await client.latestStatus());
+  static Future<(List<Node>, Map<String, NodeStatus>)> _fetch(KomariClient client) async {
+    // An ended session gets the guest view, not a 401: alerts from that would
+    // be about the wrong nodes.
+    if (await client.sessionLost()) throw const KomariException.unauthorized();
+    return (await client.nodes(), await client.latestStatus());
+  }
 
   static Future<KomariClient?> _relogin(InstanceRepository repo, Instance instance) async {
     final password = repo.password(instance.id);

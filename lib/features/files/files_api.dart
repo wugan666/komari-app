@@ -21,8 +21,7 @@ import '../../util/json.dart';
 class FilesEntry {
   FilesEntry(this.json);
 
-  FilesEntry.synthetic({required String path, String? name})
-      : json = {'path': path, 'name': ?name};
+  FilesEntry.synthetic({required String path, String? name}) : json = {'path': path, 'name': ?name};
 
   final Map<String, dynamic> json;
 
@@ -235,22 +234,23 @@ class FilesApi {
 
   /// 主控为搜索单独放宽到 90 秒
   Future<(List<FilesSearchMatch>, bool)> search(String path, String query, {required bool content}) async {
-    final result = asMap(await _call(
-      'admin:fileSearch',
-      {'path': path, 'query': query, 'content': content},
-      const Duration(seconds: 100),
-    ));
+    final result = asMap(
+      await _call('admin:fileSearch', {'path': path, 'query': query, 'content': content}, const Duration(seconds: 100)),
+    );
     final matches = asList(result['matches']).map((e) => FilesSearchMatch(asMap(e))).toList();
     return (matches, asBool(result['limited']) ?? false);
   }
 
   /// 读取小文本文件：超过 1 MB、含 NUL 字节或不是 UTF-8 时拒绝。
   Future<String> readText(String path) async {
-    final result = asMap(await _call(
-      'admin:fileRead',
-      {'path': path, 'offset': 0, 'limit': maxEditableBytes, 'encoding': 'base64'},
-      const Duration(seconds: 90),
-    ));
+    final result = asMap(
+      await _call('admin:fileRead', {
+        'path': path,
+        'offset': 0,
+        'limit': maxEditableBytes,
+        'encoding': 'base64',
+      }, const Duration(seconds: 90)),
+    );
     final total = asInt(result['total_size']);
     if (total != null && total > maxEditableBytes) throw const FilesException(FilesErrorKind.tooLarge);
     if (asBool(result['eof']) == false) throw const FilesException(FilesErrorKind.tooLarge);
@@ -269,11 +269,8 @@ class FilesApi {
   }
 
   /// 写入文本（主控上限 4 MiB）；空字符串会创建空文件。
-  Future<void> write(String path, String content) => _call(
-        'admin:fileWrite',
-        {'path': path, 'content': content, 'encoding': 'utf8'},
-        const Duration(seconds: 120),
-      );
+  Future<void> write(String path, String content) =>
+      _call('admin:fileWrite', {'path': path, 'content': content, 'encoding': 'utf8'}, const Duration(seconds: 120));
 
   // MARK: HTTP 传输
 
@@ -291,10 +288,37 @@ class FilesApi {
     return folder;
   }
 
+  static final _unsafeChars = RegExp(r'[<>:"/\\|?*\x00-\x1f\x7f]');
+  static final _trailingDots = RegExp(r'[. ]+$');
+  static final _reservedNames = RegExp(
+    r'^(con|prn|aux|nul|conin\$|conout\$|com[1-9]|lpt[1-9])(\..*)?$',
+    caseSensitive: false,
+  );
+
+  /// 本地文件名（按 Windows 的规则，其他平台同样可用）：替换 `<>:"/\|?*` 和控制字符，
+  /// 去掉结尾的点和空格，CON、NUL、COM1 等设备名前加 _，不会返回空名
   static String safeFileName(String name) {
-    final cleaned = name.replaceAll('/', '_').replaceAll(':', '_').replaceAll('\\', '_').trim();
-    if (cleaned.isEmpty || cleaned == '.' || cleaned == '..') return 'download';
-    return cleaned;
+    final cleaned = name.replaceAll(_unsafeChars, '_').trim().replaceFirst(_trailingDots, '');
+    if (cleaned.isEmpty) return 'download';
+    return _reservedNames.hasMatch(cleaned) ? '_$cleaned' : cleaned;
+  }
+
+  /// 把下载好的临时文件复制到 folder，同名文件不覆盖（改名为「名称 (1).扩展名」），返回保存后的文件
+  static Future<List<File>> saveCopies(List<File> files, Directory folder) async {
+    await folder.create(recursive: true);
+    final saved = <File>[];
+    for (final file in files) {
+      final name = safeFileName(file.uri.pathSegments.last);
+      final dot = name.lastIndexOf('.');
+      final stem = dot > 0 ? name.substring(0, dot) : name;
+      final ext = dot > 0 ? name.substring(dot) : '';
+      var target = File('${folder.path}${Platform.pathSeparator}$name');
+      for (var i = 1; await target.exists(); i++) {
+        target = File('${folder.path}${Platform.pathSeparator}$stem ($i)$ext');
+      }
+      saved.add(await file.copy(target.path));
+    }
+    return saved;
   }
 
   /// GET /api/admin/client/:uuid/file/download?path=… 下载到 folder，文件名保持原名。
@@ -335,7 +359,7 @@ class FilesApi {
   }
 
   /// 上传本地文件到 remotePath：小文件 PUT ?path=（原始请求体），大文件走 init / chunk / merge 分片上传。
-  /// 遇到 413（反向代理限制请求体）时把分片减半重试，与 Web 面板的自适应策略一致。
+  /// 反向代理拒绝请求体（413，或直接断开连接）时改用更小的分片重试，与 Web 面板的自适应策略一致。
   Future<void> upload(
     FilesUploadSource source,
     String remotePath, {
@@ -343,14 +367,46 @@ class FilesApi {
     required CancelToken cancelToken,
   }) async {
     final size = source.size;
+    var chunkSize = _defaultChunkSize;
     if (size <= directUploadLimit) {
-      final Uint8List data;
       try {
-        data = await source.readAll();
-      } catch (_) {
-        throw const FilesException(FilesErrorKind.readFailed);
+        await _directUpload(source, remotePath, onProgress, cancelToken);
+        return;
+      } on _BodyRejected catch (e) {
+        final next = _smallerChunk(e.size);
+        if (next == null) throw e.error;
+        chunkSize = next;
+        onProgress(0, size);
       }
-      onProgress(0, data.length);
+    }
+    while (true) {
+      try {
+        await _chunkedUpload(source, remotePath, chunkSize, onProgress, cancelToken);
+        return;
+      } on _BodyRejected catch (e) {
+        final next = _smallerChunk(math.min(e.size, chunkSize));
+        if (next == null) throw e.error;
+        chunkSize = next;
+        onProgress(0, size);
+      }
+    }
+  }
+
+  /// 单次 PUT 整个文件。413 或连接被断开时抛出 [_BodyRejected]，由调用方改走分片上传。
+  Future<void> _directUpload(
+    FilesUploadSource source,
+    String remotePath,
+    FilesProgress onProgress,
+    CancelToken cancelToken,
+  ) async {
+    final Uint8List data;
+    try {
+      data = await source.readAll();
+    } catch (_) {
+      throw const FilesException(FilesErrorKind.readFailed);
+    }
+    onProgress(0, data.length);
+    try {
       await client.send<String>(
         'PUT',
         _uploadPath,
@@ -362,23 +418,19 @@ class FilesApi {
         cancelToken: cancelToken,
         onSendProgress: (sent, _) => onProgress(math.min(sent, data.length), data.length),
       );
-      onProgress(data.length, data.length);
-      return;
+    } on KomariException catch (e) {
+      if (_isTooLarge(e) || e.kind == KomariErrorKind.network) throw _BodyRejected(data.length, e);
+      rethrow;
     }
-    var chunkSize = _defaultChunkSize;
-    while (true) {
-      try {
-        await _chunkedUpload(source, remotePath, chunkSize, onProgress, cancelToken);
-        return;
-      } on KomariException catch (e) {
-        if (e.kind == KomariErrorKind.http && e.code == 413 && chunkSize > _minChunkSize) {
-          chunkSize = math.max(_minChunkSize, chunkSize ~/ 2);
-          onProgress(0, size);
-          continue;
-        }
-        rethrow;
-      }
-    }
+    onProgress(data.length, data.length);
+  }
+
+  static bool _isTooLarge(KomariException e) => e.kind == KomariErrorKind.http && e.code == 413;
+
+  /// 比被拒绝的请求体小的分片：取一半并按 1 MiB 向下对齐，不小于 1 MiB；已经不大于 1 MiB 时返回 null
+  static int? _smallerChunk(int rejected) {
+    if (rejected <= _minChunkSize) return null;
+    return math.max(_minChunkSize, rejected ~/ 2 ~/ _minChunkSize * _minChunkSize);
   }
 
   Future<void> _chunkedUpload(
@@ -389,11 +441,11 @@ class FilesApi {
     CancelToken cancelToken,
   ) async {
     final size = source.size;
-    final session = await _uploadControl(
-      'init',
-      {'path': remotePath, 'size': size, 'chunk_size': requested},
-      cancelToken,
-    );
+    final session = await _uploadControl('init', {
+      'path': remotePath,
+      'size': size,
+      'chunk_size': requested,
+    }, cancelToken);
     if (asBool(session['complete']) == true) {
       onProgress(size, size);
       return;
@@ -420,7 +472,13 @@ class FilesApi {
           throw const FilesException(FilesErrorKind.readFailed);
         }
         if (data.length != length) throw const FilesException(FilesErrorKind.readFailed);
-        await _sendChunk(uploadId, index, data, cancelToken, (sent) => onProgress(offset + math.min(sent, length), size));
+        await _sendChunk(
+          uploadId,
+          index,
+          data,
+          cancelToken,
+          (sent) => onProgress(offset + math.min(sent, length), size),
+        );
         onProgress(offset + length, size);
       }
       await _uploadControl('merge', {'upload_id': uploadId}, cancelToken);
@@ -433,6 +491,7 @@ class FilesApi {
   }
 
   /// 分片请求体为原始字节（POST；PUT 在主控里表示整文件直传）。可重试的错误最多重试 2 次。
+  /// 413，或重试用尽后仍是连接 / 网关错误（有的代理遇到过大的请求体直接断开），抛出 [_BodyRejected] 以缩小分片。
   Future<void> _sendChunk(
     String uploadId,
     int index,
@@ -456,6 +515,8 @@ class FilesApi {
         );
         return;
       } on KomariException catch (e) {
+        if (_isTooLarge(e)) throw _BodyRejected(data.length, e);
+        if (attempt >= 2 && _isTransportError(e)) throw _BodyRejected(data.length, e);
         if (attempt >= 2 || !_isRetryable(e)) rethrow;
         attempt++;
         await Future<void>.delayed(Duration(milliseconds: 500 * (1 << attempt)));
@@ -479,8 +540,17 @@ class FilesApi {
     }
   }
 
+  /// 与 Web 面板 isChunkTransportError 一致：网络错误或 408 / 502 / 504
+  static bool _isTransportError(KomariException error) =>
+      error.kind == KomariErrorKind.network ||
+      (error.kind == KomariErrorKind.http && const [408, 502, 504].contains(error.code));
+
   /// 分片上传的控制请求（init / merge），响应为 { status, message, data }
-  Future<Map<String, dynamic>> _uploadControl(String operation, Map<String, dynamic> body, CancelToken? cancelToken) async {
+  Future<Map<String, dynamic>> _uploadControl(
+    String operation,
+    Map<String, dynamic> body,
+    CancelToken? cancelToken,
+  ) async {
     final response = await client.send<String>(
       'POST',
       _uploadPath,
@@ -516,6 +586,14 @@ class FilesApi {
       );
     } catch (_) {}
   }
+}
+
+/// 请求体被拒绝（413 或连接被断开）：size 为被拒绝的请求体大小，error 为原始错误
+class _BodyRejected implements Exception {
+  const _BodyRejected(this.size, this.error);
+
+  final int size;
+  final KomariException error;
 }
 
 /// 从字节流里按需取出定长的分片

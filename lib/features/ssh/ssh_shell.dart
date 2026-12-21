@@ -436,6 +436,9 @@ class SshShellSession extends ChangeNotifier with TerminalInput {
     } on SshUsageException catch (e) {
       _println(e.message);
       _newPrompt();
+    } on SshKeyStoreException catch (e) {
+      _println('komari: ${l10n.sshKeyStoreUnavailable('${e.cause}')}');
+      _newPrompt();
     }
   }
 
@@ -623,7 +626,13 @@ class SshShellSession extends ChangeNotifier with TerminalInput {
   }
 
   Future<List<SSHKeyPair>> _identities(SshTarget target, int gen) async {
-    final all = await keys.load();
+    // 钥匙串读不出时只提示，仍可用密码登录
+    var all = const <SshKey>[];
+    try {
+      all = await keys.load();
+    } on SshKeyStoreException catch (e) {
+      _println(_dim(l10n.sshKeyStoreUnavailable('${e.cause}')));
+    }
     final chosen = <SshKey>[];
     final name = target.identity;
     if (name != null) {

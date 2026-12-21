@@ -231,5 +231,66 @@
     "zh": "主控没有返回任务 ID",
     "zh_Hant": "主控沒有傳回任務 ID",
     "en": "The panel didn't return a task ID"
+  },
+  "execTasksTitle": {
+    "zh": "服务器执行记录",
+    "zh_Hant": "伺服器執行記錄",
+    "en": "Panel command history"
+  },
+  "execTasksEmpty": {
+    "zh": "面板上还没有执行记录",
+    "zh_Hant": "面板上還沒有執行記錄",
+    "en": "The panel has no commands on record"
+  },
+  "execTasksLimit": {
+    "zh": "只显示最近 {n} 条",
+    "zh_Hant": "只顯示最近 {n} 筆",
+    "en": "Showing the latest {n}",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "execTasksSummary": {
+    "zh": "{total} 个节点 · 成功 {ok} · 失败 {failed}",
+    "zh_Hant": "{total} 個節點 · 成功 {ok} · 失敗 {failed}",
+    "en": "{total} nodes · {ok} ok · {failed} failed",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "execTasksReuse": {
+    "zh": "再次执行",
+    "zh_Hant": "再次執行",
+    "en": "Run again"
+  },
+  "execTasksCommand": {
+    "zh": "命令",
+    "zh_Hant": "命令",
+    "en": "Command"
+  },
+  "execTasksNoResult": {
+    "zh": "没有结果（未执行或超时）",
+    "zh_Hant": "沒有結果（未執行或逾時）",
+    "en": "No result (not run or timed out)"
+  },
+  "execTasksExit": {
+    "zh": "退出码 {code}",
+    "zh_Hant": "結束碼 {code}",
+    "en": "Exit {code}",
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
   }
 }

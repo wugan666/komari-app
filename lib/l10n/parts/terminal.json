@@ -533,5 +533,60 @@
         "type": "String"
       }
     }
+  },
+  "terminalSearch": {
+    "zh": "搜索",
+    "zh_Hant": "搜尋",
+    "en": "Search"
+  },
+  "terminalSearchHint": {
+    "zh": "在输出中搜索",
+    "zh_Hant": "在輸出中搜尋",
+    "en": "Search output"
+  },
+  "terminalSearchNoMatch": {
+    "zh": "无结果",
+    "zh_Hant": "無結果",
+    "en": "No matches"
+  },
+  "terminalSearchPrevious": {
+    "zh": "上一个",
+    "zh_Hant": "上一個",
+    "en": "Previous match"
+  },
+  "terminalSearchNext": {
+    "zh": "下一个",
+    "zh_Hant": "下一個",
+    "en": "Next match"
+  },
+  "terminalSearchMatchCase": {
+    "zh": "区分大小写",
+    "zh_Hant": "區分大小寫",
+    "en": "Match case"
+  },
+  "terminalExport": {
+    "zh": "导出输出",
+    "zh_Hant": "匯出輸出",
+    "en": "Export output"
+  },
+  "terminalExportTitle": {
+    "zh": "导出终端输出",
+    "zh_Hant": "匯出終端機輸出",
+    "en": "Export terminal output"
+  },
+  "terminalExportEmpty": {
+    "zh": "没有可导出的内容",
+    "zh_Hant": "沒有可匯出的內容",
+    "en": "Nothing to export"
+  },
+  "terminalExportSaved": {
+    "zh": "已保存到 {path}",
+    "zh_Hant": "已儲存到 {path}",
+    "en": "Saved to {path}",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
   }
 }

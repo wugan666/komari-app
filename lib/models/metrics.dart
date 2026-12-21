@@ -59,14 +59,60 @@ class PingMetricStat {
   double? get p99 => asDouble(json['p99']);
 }
 
-/// 历史图表的时间范围
+/// 历史图表的时间范围；[custom] 的起止由用户选（见 [MetricWindow]）
 enum MetricRange {
-  hour1(1),
-  hour6(6),
-  day1(24),
-  day7(168),
-  day30(720);
+  minute10(Duration(minutes: 10)),
+  hour1(Duration(hours: 1)),
+  hour6(Duration(hours: 6)),
+  day1(Duration(days: 1)),
+  day7(Duration(days: 7)),
+  day30(Duration(days: 30)),
+  custom(null);
 
-  const MetricRange(this.hours);
-  final int hours;
+  const MetricRange(this.span);
+
+  /// How far back from now the range reaches; null for [custom].
+  final Duration? span;
+
+  /// The lookback of public:queryMetrics / getPingMetricStats, in hours
+  /// (whole where it can be, as older panels sent).
+  num? get hours {
+    final minutes = span?.inMinutes;
+    if (minutes == null) return null;
+    return minutes % 60 == 0 ? minutes ~/ 60 : minutes / 60;
+  }
 }
+
+/// A fixed stretch of history, from [start] to [end].
+class MetricWindow {
+  const MetricWindow(this.start, this.end);
+
+  final DateTime start;
+  final DateTime end;
+
+  Duration get span => end.difference(start);
+
+  /// The RFC 3339 start and end the metric RPCs take.
+  Map<String, Object> get params => {'start': start.toUtc().toIso8601String(), 'end': end.toUtc().toIso8601String()};
+
+  /// [start] to [end] cut to what the panel keeps: no later than [now], no
+  /// earlier than [retention] before it. Null when the end is not after the
+  /// start, or nothing of the window is left.
+  static MetricWindow? capped(DateTime start, DateTime end, {required DateTime now, Duration? retention}) {
+    if (!end.isAfter(start)) return null;
+    final last = end.isAfter(now) ? now : end;
+    final oldest = retention == null ? null : now.subtract(retention);
+    final first = oldest != null && start.isBefore(oldest) ? oldest : start;
+    return last.isAfter(first) ? MetricWindow(first, last) : null;
+  }
+
+  @override
+  bool operator ==(Object other) => other is MetricWindow && other.start == start && other.end == end;
+
+  @override
+  int get hashCode => Object.hash(start, end);
+}
+
+/// How public:queryMetrics folds the samples of a bucket into one point; the
+/// panel's default is [avg].
+enum MetricAggregation { avg, min, max, p50, p95, p99 }
