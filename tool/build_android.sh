@@ -13,5 +13,5 @@ for abi in arm64-v8a armeabi-v7a x86_64; do
   cp "$out/app-$abi-release.apk" "build/dist/Komari-$version-android-$abi.apk"
 done
 cp "$out/app-release.apk" "build/dist/Komari-$version-android-universal.apk"
-(cd build/dist && sha256sum *.apk > SHA256SUMS.txt)
+(cd build/dist && sha256sum Komari-* > SHA256SUMS.txt)
 ls -la build/dist

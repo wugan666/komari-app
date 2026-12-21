@@ -321,8 +321,10 @@ class _NodeCollection extends StatelessWidget {
                   }
                   final row = index - header;
                   final start = row * columns;
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  final cards = Row(
+                    crossAxisAlignment: columns > 1
+                        ? CrossAxisAlignment.stretch
+                        : CrossAxisAlignment.start,
                     spacing: gap,
                     children: [
                       for (var i = start; i < start + columns; i++)
@@ -333,6 +335,10 @@ class _NodeCollection extends StatelessWidget {
                         ),
                     ],
                   );
+                  // Cards side by side take the tallest one's height, as a
+                  // footer that wraps to a second line would leave them
+                  // ragged.
+                  return columns > 1 ? IntrinsicHeight(child: cards) : cards;
                 },
               ),
             ),
@@ -627,8 +633,11 @@ class NodeCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Opacity(
         opacity: online || status == null ? 1 : 0.72,
+        // Stretched to a taller neighbour's height, the footer keeps to
+        // the bottom.
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           mainAxisSize: MainAxisSize.min,
           spacing: 12,
           children: [
@@ -640,13 +649,19 @@ class NodeCard extends StatelessWidget {
                   for (final row in usage) Expanded(flex: 2, child: row),
                 ],
               )
-            else ...[
-              title,
-              Row(
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
                 spacing: 12,
-                children: [for (final row in usage) Expanded(child: row)],
+                children: [
+                  title,
+                  Row(
+                    spacing: 12,
+                    children: [for (final row in usage) Expanded(child: row)],
+                  ),
+                ],
               ),
-            ],
             Row(
               spacing: 10,
               children: [
@@ -696,40 +711,57 @@ class NodeGridCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       child: Opacity(
         opacity: online || status == null ? 1 : 0.72,
+        // Stretched to a taller neighbour's height, the footer keeps to
+        // the bottom.
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           mainAxisSize: MainAxisSize.min,
           spacing: 12,
           children: [
-            _NodeTitle(node: node, status: status),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
               children: [
-                Flexible(
-                  child: UsageRing(
-                    value: of((s) => s.cpuFraction),
-                    label: l10n.nodesCpu,
-                    size: 52,
-                  ),
-                ),
-                Flexible(
-                  child: UsageRing(
-                    value: of((s) => s.ramFraction),
-                    label: l10n.nodesMemory,
-                    size: 52,
-                  ),
-                ),
-                Flexible(
-                  child: UsageRing(
-                    value: of((s) => s.diskFraction),
-                    label: l10n.nodesDisk,
-                    size: 52,
-                  ),
+                _NodeTitle(node: node, status: status),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Flexible(
+                      child: UsageRing(
+                        value: of((s) => s.cpuFraction),
+                        label: l10n.nodesCpu,
+                        size: 52,
+                      ),
+                    ),
+                    Flexible(
+                      child: UsageRing(
+                        value: of((s) => s.ramFraction),
+                        label: l10n.nodesMemory,
+                        size: 52,
+                      ),
+                    ),
+                    Flexible(
+                      child: UsageRing(
+                        value: of((s) => s.diskFraction),
+                        label: l10n.nodesDisk,
+                        size: 52,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            _Footer(node: node, status: status),
-            _TagLine(tags: tags),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
+              children: [
+                _Footer(node: node, status: status),
+                _TagLine(tags: tags),
+              ],
+            ),
           ],
         ),
       ),

@@ -375,8 +375,8 @@ class UsageRow extends StatelessWidget {
   }
 }
 
-/// One node in a single line: flag, name, online dot, CPU and memory bars
-/// and the current speeds, so a phone shows a dozen at once.
+/// One node in two lines: its flag, name and uptime, then CPU, memory and
+/// disk with the current speeds, so a phone shows about nine at once.
 class NodeCompactRow extends StatelessWidget {
   const NodeCompactRow({
     super.key,
@@ -398,83 +398,86 @@ class NodeCompactRow extends StatelessWidget {
     final figures = label.copyWith(
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    Widget meter(String name, double value, String text) => SizedBox(
-      width: 48,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        spacing: 3,
-        children: [
-          Text(
-            online ? text : name,
-            maxLines: 1,
-            overflow: TextOverflow.clip,
-            style: figures,
-          ),
-          DashboardUsageBar(value: online ? value : 0, height: 4),
-        ],
+    final uptime = online ? status!.uptime : null;
+    Widget meter(String name, double? value, String text) => Expanded(
+      child: UsageRow(
+        label: name,
+        value: online ? value ?? 0 : 0,
+        detail: online ? text : '–',
+        stacked: true,
       ),
+    );
+    Widget speed(String arrow, double? value) => Text(
+      '$arrow ${Format.speed(online ? value : null)}',
+      maxLines: 1,
+      overflow: TextOverflow.fade,
+      softWrap: false,
+      style: figures,
     );
     return DashboardCard(
       onTap: onTap,
       semanticLabel: node.displayName,
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
       child: Opacity(
         opacity: online || status == null ? 1 : 0.72,
-        child: Row(
-          spacing: 10,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
           children: [
-            RegionFlag(node.region, size: 20),
-            Expanded(
-              child: Row(
-                spacing: 6,
-                children: [
-                  OnlineDot(online: online),
-                  Flexible(
-                    child: Text(
-                      node.displayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.subheadline.of(
-                        context,
-                        emphasized: true,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            meter(
-              l10n.nodesCpu,
-              status?.cpuFraction ?? 0,
-              'CPU ${Format.ratio(status?.cpuFraction)}',
-            ),
-            meter(
-              l10n.nodesMemory,
-              status?.ramFraction ?? 0,
-              'RAM ${Format.ratio(status?.ramFraction)}',
-            ),
-            SizedBox(
-              width: 82,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    online ? '↑ ${Format.speed(status!.netOut)}' : '–',
+            Row(
+              spacing: 8,
+              children: [
+                RegionFlag(node.region, size: 18),
+                OnlineDot(online: online),
+                Expanded(
+                  child: Text(
+                    node.displayName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: figures,
-                  ),
-                  if (online)
-                    Text(
-                      '↓ ${Format.speed(status!.netIn)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: figures,
+                    style: AppTextStyle.subheadline.of(
+                      context,
+                      emphasized: true,
                     ),
-                ],
-              ),
+                  ),
+                ),
+                if (uptime != null)
+                  Text(Format.uptime(uptime), style: figures)
+                else if (status != null)
+                  Text(l10n.offline, style: label),
+              ],
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              spacing: 12,
+              children: [
+                meter(
+                  l10n.nodesCpu,
+                  status?.cpuFraction,
+                  Format.percent(status?.cpu),
+                ),
+                meter(
+                  l10n.nodesMemory,
+                  status?.ramFraction,
+                  Format.ratio(status?.ramFraction),
+                ),
+                meter(
+                  l10n.nodesDisk,
+                  status?.diskFraction,
+                  Format.ratio(status?.diskFraction),
+                ),
+                SizedBox(
+                  width: 80,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      speed('↑', status?.netOut),
+                      speed('↓', status?.netIn),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ],
         ),

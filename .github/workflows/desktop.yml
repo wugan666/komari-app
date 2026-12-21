@@ -1,0 +1,99 @@
+name: Desktop
+
+# 只在发版（推送 v* tag）和手动触发时运行；Linux 包在本机构建后上传到同一个 Release。
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Attach the builds to this existing release (e.g. v2.1.0)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: macos-15
+            platform: macos
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        if: matrix.platform == 'macos'
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Version
+        id: ver
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF#refs/tags/v}"
+            tag="$GITHUB_REF_NAME"
+          elif [[ -n "$RELEASE_TAG" ]]; then
+            version="${RELEASE_TAG#v}"
+            tag="$RELEASE_TAG"
+          else
+            version=$(sed -nE 's/^version: *([0-9.]+).*/\1/p' pubspec.yaml)
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag:-}" >> "$GITHUB_OUTPUT"
+
+      - name: Dependencies
+        run: |
+          flutter config --no-analytics
+          flutter pub get
+
+      - name: Build Windows
+        if: matrix.platform == 'windows'
+        run: |
+          flutter build windows --release
+          out="Komari-${{ steps.ver.outputs.version }}-windows-x64.zip"
+          (cd build/windows/x64/runner/Release && 7z a -tzip "$GITHUB_WORKSPACE/$out" .)
+
+      - name: Build macOS
+        if: matrix.platform == 'macos'
+        run: |
+          flutter build macos --release
+          out="Komari-${{ steps.ver.outputs.version }}-macos.dmg"
+          hdiutil create -volname Komari -srcfolder build/macos/Build/Products/Release/Komari.app -ov -format UDZO "$out"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: komari-${{ matrix.platform }}
+          path: Komari-*
+          if-no-files-found: error
+
+      - name: GitHub Release
+        if: steps.ver.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: gh release upload "$TAG" Komari-* --clobber

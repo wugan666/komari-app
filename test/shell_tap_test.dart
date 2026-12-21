@@ -21,7 +21,14 @@ class _FakeNodes extends NodesNotifier {
   NodesState build() => NodesState(
     loading: false,
     nodes: [
-      Node({'uuid': 'a', 'name': 'Tokyo One', 'region': 'JP', 'group': 'lab'}),
+      Node({
+        'uuid': 'a',
+        'name': 'Tokyo One',
+        'region': 'JP',
+        'group': 'lab',
+        'tags': 'cn2;iplc',
+        'expired_at': DateTime.now().add(const Duration(days: 20)).toUtc().toIso8601String(),
+      }),
       Node({'uuid': 'b', 'name': 'Hong Kong Two', 'region': 'HK', 'group': 'prod'}),
       Node({'uuid': 'c', 'name': 'Seoul Three', 'region': 'KR'}),
     ],
@@ -43,16 +50,20 @@ class _FakeInstances extends InstancesNotifier {
   );
 }
 
-Future<void> _pumpNodes(WidgetTester tester, {Widget home = const NodesPage()}) async {
-  SharedPreferences.setMockInitialValues({});
-  final prefs = await SharedPreferences.getInstance();
+Future<void> _pumpNodes(
+  WidgetTester tester, {
+  Widget home = const NodesPage(),
+  Map<String, Object> prefs = const {},
+}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final shared = await SharedPreferences.getInstance();
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        prefsProvider.overrideWithValue(prefs),
+        prefsProvider.overrideWithValue(shared),
         nodesProvider.overrideWith(_FakeNodes.new),
         instancesProvider.overrideWith(_FakeInstances.new),
         clientProvider.overrideWithValue(null),
@@ -140,5 +151,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('pushed'), findsOneWidget);
     expect(liftedOut(), isFalse);
+  });
+
+  testWidgets('grid cards side by side share one height', (tester) async {
+    // The first node's footer wraps (expiry, tags); its neighbour's doesn't.
+    await _pumpNodes(tester, prefs: {'nodes.layout': 'grid'});
+    final cards = find.byType(NodeGridCard);
+    expect(cards, findsNWidgets(3));
+    expect(tester.getSize(cards.at(1)).height, tester.getSize(cards.at(0)).height);
+    expect(tester.getTopLeft(cards.at(1)).dy, tester.getTopLeft(cards.at(0)).dy);
   });
 }

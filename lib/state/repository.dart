@@ -22,6 +22,9 @@ class InstanceRepository {
 
   static const secureStorage = FlutterSecureStorage(
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
+    // The data protection keychain needs a signed app with a team; the
+    // desktop builds are unsigned.
+    mOptions: MacOsOptions(usesDataProtectionKeychain: false),
   );
 
   static Future<InstanceRepository> load({SharedPreferences? prefs}) async {

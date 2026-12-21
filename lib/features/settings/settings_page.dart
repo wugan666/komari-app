@@ -145,7 +145,8 @@ class SettingsPage extends ConsumerWidget {
               ),
             ],
           ),
-          if (_isIos) const _IosPushSection() else const _AndroidNotifySection(),
+          // Desktop has neither push nor background checks.
+          if (_isIos) const _IosPushSection() else if (BackgroundService.supported) const _AndroidNotifySection(),
           generateSection(
             title: l10n.settingsAbout,
             footer: l10n.settingsCreditsFooter,

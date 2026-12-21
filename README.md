@@ -1,6 +1,6 @@
 # Komari 客户端
 
-[Komari](https://github.com/komari-monitor/komari) 服务器监控的手机 / 平板客户端，使用 Flutter 编写，一套代码同时支持 **Android** 和 **iOS / iPadOS**。
+[Komari](https://github.com/komari-monitor/komari) 服务器监控客户端，使用 Flutter 编写，一套代码支持 **Android**、**iOS / iPadOS** 和桌面 **Windows / macOS / Linux**。
 
 - 界面基于 [prism_ui](https://github.com/chen08209/prism_ui)，并直接复用了 [FlClash](https://github.com/concord-net/FlClash) 的页面骨架、列表、表单和可编辑仪表盘等组件（均为 GPL-3.0）。
 - 功能参考 Android 客户端 [Yanami](https://github.com/icylian/Yanami)（MIT）。
@@ -10,7 +10,7 @@
 
 - 多个面板，三种登录方式：账号密码（支持两步验证，可记住密码，会话过期后自动重新登录）、API Key、游客
 - 概览：FlClash 风格的可编辑卡片仪表盘——在线数、实时总网速、流量合计、离线 / 即将到期 / 流量告警、地区与分组统计
-- 节点列表：在线状态、CPU / 内存 / 磁盘、实时网速、流量、到期天数；搜索、分组筛选、多种排序；平板多列网格
+- 节点列表：在线状态、CPU / 内存 / 磁盘、实时网速、流量、到期天数；搜索、分组标签、多种排序；卡片 / 网格 / 紧凑三种显示方式，宽屏多列
 - 节点详情：仪表、实时数据、历史图表（1 小时到 30 天）、按目标分开的延迟图和统计、系统信息；卡片顺序可编辑
 - 终端：基于 xterm，带 Esc / Tab / Ctrl / Alt / 方向键工具栏、字号调节、命令片段，断线后自动恢复原会话
 - 文件管理：浏览、搜索、预览和编辑文本、上传（大文件分块）、下载分享、新建、重命名、移动、复制、删除、权限 / 属主
@@ -20,6 +20,7 @@
   - Android：不依赖谷歌服务，后台大约每 15 分钟检查一次：节点离线 / 恢复、到期前 3 天和 1 天、流量 90% / 100%
   - iOS：由面板通过 APNs 推送；点击通知打开对应节点
 - 桌面小组件：Android（在线数、总网速、节点 CPU / 内存）、iOS WidgetKit（可选择面板）
+- 电脑版：与平板相同的侧边栏宽屏布局；暂不支持通知和小组件
 - 外观：浅色 / 深色 / 跟随系统、主题色、配色风格、液态玻璃效果；简体中文、繁体中文、英文
 
 ## 安装
@@ -33,9 +34,14 @@
 | `Komari-<版本>-android-x86_64.apk` | 模拟器 / x86 设备 |
 | `Komari-<版本>-android-universal.apk` | 不确定时用这个（体积较大） |
 | `Komari-<版本>-ios-unsigned.ipa` | 未签名，可用 AltStore、SideStore、TrollStore 等自签安装 |
+| `Komari-<版本>-windows-x64.zip` | Windows 10 / 11，解压后运行 `komari.exe` |
+| `Komari-<版本>-macos.dmg` | macOS 12+（Intel 和 Apple 芯片通用），拖入“应用程序” |
+| `Komari-<版本>-linux-x64.tar.gz` | 解压后运行 `komari/komari`，需要 GTK 3 和 libsecret（密码保存在系统钥匙环） |
 
 - iOS 签名版通过 **TestFlight** 分发。未签名 IPA 收不到推送，小组件读取凭据也可能受限。
 - 安卓收不到通知时，请在系统设置里允许 Komari 后台运行并关闭电池优化。
+- macOS 版未签名：第一次打开请在“应用程序”里右键 Komari →“打开”，或运行 `xattr -cr /Applications/Komari.app`。
+- Windows 版未签名，SmartScreen 提示时点“更多信息 → 仍要运行”。
 
 ## 从源码构建
 
@@ -52,6 +58,8 @@ flutter analyze && flutter test
 ## 发布流程（维护者）
 
 - **Android**：在本机运行 `tool/build_android.sh`，输出到 `build/dist/`，再用 `gh release upload` 上传到 Release。发布签名读取 `KOMARI_KEY_PROPERTIES` 指向的 `key.properties`（默认 `~/.config/komari-app/key.properties`，内容为 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`）；找不到时用 debug 签名。**签名密钥丢失后无法再发布可覆盖安装的更新，请妥善备份。**
+- **Linux**：在 `tool/build_android.sh` 之后运行 `tool/build_linux.sh`，把 tar.gz 放进 `build/dist/` 并重算 `SHA256SUMS.txt`。
+- **Windows / macOS**：CI（`.github/workflows/desktop.yml`）在推送 `v*` 标签或手动触发时构建，并附加到 Release。
 - **iOS**：CI（`.github/workflows/ios.yml`）只在推送 `v*` 标签或手动触发时运行，构建未签名 IPA 并附加到 Release；配置了下面的 Secrets 时还会归档、签名并上传 TestFlight。构建号使用 CI 运行编号。
 
 iOS 首次配置（只需一次）：
