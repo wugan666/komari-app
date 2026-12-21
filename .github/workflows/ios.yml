@@ -10,6 +10,10 @@ on:
         description: Upload to TestFlight
         type: boolean
         default: true
+      release_tag:
+        description: Attach the IPA to this existing release (e.g. v2.0.0)
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -41,13 +45,20 @@ jobs:
 
       - name: Version
         id: ver
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             version="${GITHUB_REF#refs/tags/v}"
+            tag="$GITHUB_REF_NAME"
+          elif [[ -n "$RELEASE_TAG" ]]; then
+            version="${RELEASE_TAG#v}"
+            tag="$RELEASE_TAG"
           else
             version=$(sed -nE 's/^version: *([0-9.]+).*/\1/p' pubspec.yaml)
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag:-}" >> "$GITHUB_OUTPUT"
           echo "build=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
 
       - name: Dependencies
@@ -104,11 +115,12 @@ jobs:
           rm -f "$key"
 
       - name: GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.ver.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
         run: |
-          gh release upload "$GITHUB_REF_NAME" Komari-*-ios-unsigned.ipa --clobber \
-            || gh release create "$GITHUB_REF_NAME" Komari-*-ios-unsigned.ipa \
+          gh release upload "$TAG" Komari-*-ios-unsigned.ipa --clobber \
+            || gh release create "$TAG" Komari-*-ios-unsigned.ipa \
                  --title "Komari ${{ steps.ver.outputs.version }}" \
                  --notes "iOS 未签名 IPA（AltStore / SideStore / TrollStore 等自签安装），签名版通过 TestFlight 分发。安卓 APK 见本页附件。"

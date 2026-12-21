@@ -25,12 +25,13 @@ final class KomariNative {
   }
 
   private var state: [String: Any] {
-    [
-      "token": deviceToken ?? NSNull(),
+    var state: [String: Any] = [
       "environment": environment,
       "bundle_id": Bundle.main.bundleIdentifier ?? "",
       "name": UIDevice.current.name,
     ]
+    if let deviceToken { state["token"] = deviceToken }
+    return state
   }
 
   func attach(messenger: FlutterBinaryMessenger) {
@@ -48,9 +49,10 @@ final class KomariNative {
           DispatchQueue.main.async { result(granted) }
         }
       case "takeLaunchTap":
-        let uuid = self.pendingTap
+        var tap: [String: Any] = [:]
+        if let uuid = self.pendingTap { tap["client_uuid"] = uuid }
         self.pendingTap = nil
-        result(["client_uuid": uuid ?? NSNull()])
+        result(tap)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -153,7 +155,8 @@ enum WidgetSync {
   }
 
   private static func setKeychain(_ value: String?, account: String) {
-    let groups: [String?] = keychainGroup.map { [$0, nil] } ?? [nil]
+    var groups: [String?] = [nil]
+    if let group = keychainGroup { groups = [group, nil] }
     for group in groups {
       SecItemDelete(query(account, group: group) as CFDictionary)
     }
