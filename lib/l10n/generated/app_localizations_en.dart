@@ -1960,7 +1960,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terminalKeyLeft => 'Left arrow';
 
   @override
+  String get terminalKeyNewline => 'Newline';
+
+  @override
   String get terminalKeyRight => 'Right arrow';
+
+  @override
+  String get terminalKeyTmuxPrefix => 'tmux prefix';
 
   @override
   String get terminalKeyUp => 'Up arrow';
@@ -2119,6 +2125,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminalWaitingAgentHint => 'Waiting for the agent to connect…';
+
+  @override
+  String get tmuxClosePane => 'Close pane';
+
+  @override
+  String get tmuxCloseWindow => 'Close window';
+
+  @override
+  String get tmuxDetach => 'Detach (keeps running)';
+
+  @override
+  String get tmuxMenu => 'tmux';
+
+  @override
+  String get tmuxMouse => 'Turn on touch';
+
+  @override
+  String get tmuxMouseHint => 'Tap panes and windows, swipe to scroll';
+
+  @override
+  String get tmuxNewWindow => 'New window';
+
+  @override
+  String get tmuxNextPane => 'Next pane';
+
+  @override
+  String get tmuxNextWindow => 'Next window';
+
+  @override
+  String tmuxNotAtShell(String process) {
+    return '$process is in the foreground: go back to the shell to start tmux';
+  }
+
+  @override
+  String get tmuxPane => 'Pane';
+
+  @override
+  String get tmuxPrefix => 'Prefix key';
+
+  @override
+  String get tmuxPrevWindow => 'Previous window';
+
+  @override
+  String get tmuxRenameSession => 'Rename session';
+
+  @override
+  String get tmuxRenameWindow => 'Rename window';
+
+  @override
+  String get tmuxScroll => 'Scroll back (q to quit)';
+
+  @override
+  String get tmuxSession => 'Session';
+
+  @override
+  String get tmuxSessionName => 'Session name';
+
+  @override
+  String get tmuxSessionNameHint =>
+      'Attaches if it exists; Codex, Claude Code and the like keep running on the server when you disconnect';
+
+  @override
+  String get tmuxSessionNameInvalid => 'Letters, digits, - and _ only';
+
+  @override
+  String get tmuxSplitDown => 'Split top / bottom';
+
+  @override
+  String get tmuxSplitRight => 'Split left / right';
+
+  @override
+  String get tmuxStart => 'New or attach session…';
+
+  @override
+  String get tmuxStartTitle => 'tmux session';
+
+  @override
+  String get tmuxSwitchSession => 'Sessions and windows';
+
+  @override
+  String get tmuxWindow => 'Window';
+
+  @override
+  String get tmuxZoomPane => 'Zoom / unzoom pane';
 
   @override
   String get trafficActualDown => 'Actual download';

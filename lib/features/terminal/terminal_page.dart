@@ -71,8 +71,137 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
         ..onRecoverableFound = _askRecoverable
         ..onFocusKeyboard = _autoFocus
         ..onUnauthorized = _handleUnauthorized
+        ..tmuxPrefixByte = prefs.getString(_tmuxPrefixKey) == 'a' ? 0x01 : 0x02
         ..addListener(_syncKeepAlive);
     }
+  }
+
+  static const _tmuxPrefixKey = 'terminal.tmuxPrefix';
+
+  // MARK: - tmux
+  //
+  // 全部通过前缀键和 tmux 命令行（前缀 + :）完成，不依赖主控，原版 Komari 也能用。
+
+  Future<void> _startTmux() async {
+    final session = _session;
+    if (session == null) return;
+    final l10n = context.l10n;
+    // 前台是 Codex 之类的程序时，这行命令会被当成输入发出去
+    if (!session.atShell) {
+      Dialogs.banner(l10n.tmuxNotAtShell(session.foregroundProcess ?? ''), level: BannerLevel.warning);
+      return;
+    }
+    final name = await Dialogs.input(
+      title: l10n.tmuxStartTitle,
+      value: 'main',
+      label: l10n.tmuxSessionName,
+      hint: l10n.tmuxSessionNameHint,
+      validator: (value) =>
+          RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(value?.trim() ?? '') ? null : l10n.tmuxSessionNameInvalid,
+    );
+    if (name == null || !mounted) return;
+    session.runSnippet('tmux new-session -A -s ${name.trim()}');
+  }
+
+  /// tmux 自己弹出输入行时（重命名、确认关闭）把软键盘叫出来
+  void _tmuxKeys(String keys, {bool typing = false}) {
+    _session?.sendTmuxKeys(keys);
+    if (typing) _viewKey.currentState?.requestKeyboard();
+  }
+
+  void _setTmuxPrefix(int byte) {
+    final session = _session;
+    if (session == null || session.tmuxPrefixByte == byte) return;
+    setState(() => session.tmuxPrefixByte = byte);
+    unawaited(ref.read(prefsProvider).setString(_tmuxPrefixKey, byte == 0x01 ? 'a' : 'b'));
+  }
+
+  List<PopupMenuItem> _tmuxMenu() {
+    final l10n = context.l10n;
+    final prefix = _session?.tmuxPrefixByte ?? 0x02;
+    return [
+      PopupMenuItem(label: l10n.tmuxStart, glyph: AppGlyphs.add, onPressed: () => unawaited(_startTmux())),
+      PopupMenuItem(
+        label: l10n.tmuxSession,
+        glyph: AppGlyphs.layers,
+        subItems: [
+          PopupMenuItem(label: l10n.tmuxSwitchSession, onPressed: () => _tmuxKeys('s')),
+          PopupMenuItem(label: l10n.tmuxRenameSession, onPressed: () => _tmuxKeys(r'$', typing: true)),
+          PopupMenuItem(label: l10n.tmuxDetach, onPressed: () => _tmuxKeys('d')),
+        ],
+      ),
+      PopupMenuItem(
+        label: l10n.tmuxWindow,
+        glyph: AppGlyphs.appsList,
+        subItems: [
+          PopupMenuItem(label: l10n.tmuxNewWindow, onPressed: () => _tmuxKeys('c')),
+          PopupMenuItem(label: l10n.tmuxPrevWindow, onPressed: () => _tmuxKeys('p')),
+          PopupMenuItem(label: l10n.tmuxNextWindow, onPressed: () => _tmuxKeys('n')),
+          PopupMenuItem(label: l10n.tmuxRenameWindow, onPressed: () => _tmuxKeys(',', typing: true)),
+          PopupMenuItem(label: l10n.tmuxCloseWindow, danger: true, onPressed: () => _tmuxKeys('&', typing: true)),
+        ],
+      ),
+      PopupMenuItem(
+        label: l10n.tmuxPane,
+        glyph: AppGlyphs.split,
+        subItems: [
+          PopupMenuItem(label: l10n.tmuxSplitRight, onPressed: () => _tmuxKeys('%')),
+          PopupMenuItem(label: l10n.tmuxSplitDown, onPressed: () => _tmuxKeys('"')),
+          PopupMenuItem(label: l10n.tmuxNextPane, onPressed: () => _tmuxKeys('o')),
+          PopupMenuItem(label: l10n.tmuxZoomPane, onPressed: () => _tmuxKeys('z')),
+          PopupMenuItem(label: l10n.tmuxClosePane, danger: true, onPressed: () => _tmuxKeys('x', typing: true)),
+        ],
+      ),
+      PopupMenuItem(label: l10n.tmuxScroll, glyph: AppGlyphs.arrowUp, onPressed: () => _tmuxKeys('[')),
+      PopupMenuItem(
+        label: l10n.tmuxMouse,
+        glyph: AppGlyphs.status,
+        detail: l10n.tmuxMouseHint,
+        onPressed: () => _session?.runTmuxCommand('set -g mouse on'),
+      ),
+      PopupMenuItem(
+        label: l10n.tmuxPrefix,
+        glyph: AppGlyphs.keyboard,
+        detail: prefix == 0x01 ? 'Ctrl+A' : 'Ctrl+B',
+        subItems: [
+          PopupMenuItem(label: 'Ctrl+B', checked: prefix == 0x02, onPressed: () => _setTmuxPrefix(0x02)),
+          PopupMenuItem(label: 'Ctrl+A', checked: prefix == 0x01, onPressed: () => _setTmuxPrefix(0x01)),
+        ],
+      ),
+    ];
+  }
+
+  // MARK: - 双指缩放字号
+
+  final _pointers = <int, Offset>{};
+  double? _pinchDistance;
+  double _pinchFontSize = TerminalFontSize.defaultValue;
+
+  double get _pointerSpread {
+    final points = _pointers.values.toList();
+    return (points[0] - points[1]).distance;
+  }
+
+  void _onPointerDown(PointerDownEvent event) {
+    _pointers[event.pointer] = event.position;
+    if (_pointers.length == 2) {
+      _pinchDistance = _pointerSpread;
+      _pinchFontSize = _fontSize;
+    }
+  }
+
+  void _onPointerMove(PointerMoveEvent event) {
+    if (!_pointers.containsKey(event.pointer)) return;
+    _pointers[event.pointer] = event.position;
+    final start = _pinchDistance;
+    if (_pointers.length != 2 || start == null || start < 20) return;
+    // 每半号一档，免得手指抖动时反复重排
+    _setFontSize((_pinchFontSize * _pointerSpread / start * 2).round() / 2);
+  }
+
+  void _onPointerEnd(PointerEvent event) {
+    _pointers.remove(event.pointer);
+    if (_pointers.length < 2) _pinchDistance = null;
   }
 
   /// A live session keeps the app alive in the background (see
@@ -360,6 +489,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
               IconButtonData(glyph: AppGlyphs.refresh, tooltip: l10n.terminalReconnect, onPressed: session.reconnect),
               IconButtonData(glyph: AppGlyphs.code, tooltip: l10n.terminalSnippets, onPressed: null, menuItems: _snippetMenu),
               IconButtonData(glyph: AppGlyphs.textSize, tooltip: l10n.terminalFontSize, onPressed: null, menuItems: _fontMenu),
+              IconButtonData(glyph: AppGlyphs.layers, tooltip: l10n.tmuxMenu, onPressed: null, menuItems: _tmuxMenu),
             ],
             menuItems: [
               PopupMenuItem(label: l10n.paste, glyph: AppGlyphs.paste, onPressed: _paste),
@@ -400,9 +530,17 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
                 removeBottom: true,
                 removeLeft: true,
                 removeRight: true,
-                child: TerminalView(
+                child: Listener(
+                  onPointerDown: _onPointerDown,
+                  onPointerMove: _onPointerMove,
+                  onPointerUp: _onPointerEnd,
+                  onPointerCancel: _onPointerEnd,
+                  child: TerminalView(
                   session.terminal,
                   key: _viewKey,
+                  // 软键盘滑出时每帧都会改变高度：等尺寸稳定再调整，
+                  // 免得 Codex、Claude Code 这类全屏程序跟着重绘十几次
+                  resizeDebounce: const Duration(milliseconds: 150),
                   controller: _controller,
                   focusNode: _focusNode,
                   theme: TerminalColors.xtermTheme,
@@ -413,6 +551,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
                   deleteDetection: true,
                   shortcuts: _shortcuts,
                   onKeyEvent: _handleKeyEvent,
+                ),
                 ),
               ),
             ),

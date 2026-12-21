@@ -3624,11 +3624,23 @@ abstract class AppLocalizations {
   /// **'左方向键'**
   String get terminalKeyLeft;
 
+  /// No description provided for @terminalKeyNewline.
+  ///
+  /// In zh, this message translates to:
+  /// **'换行'**
+  String get terminalKeyNewline;
+
   /// No description provided for @terminalKeyRight.
   ///
   /// In zh, this message translates to:
   /// **'右方向键'**
   String get terminalKeyRight;
+
+  /// No description provided for @terminalKeyTmuxPrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'tmux 前缀键'**
+  String get terminalKeyTmuxPrefix;
 
   /// No description provided for @terminalKeyUp.
   ///
@@ -3905,6 +3917,168 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'等待被控端连接…'**
   String get terminalWaitingAgentHint;
+
+  /// No description provided for @tmuxClosePane.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭窗格'**
+  String get tmuxClosePane;
+
+  /// No description provided for @tmuxCloseWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭窗口'**
+  String get tmuxCloseWindow;
+
+  /// No description provided for @tmuxDetach.
+  ///
+  /// In zh, this message translates to:
+  /// **'分离（在后台继续运行）'**
+  String get tmuxDetach;
+
+  /// No description provided for @tmuxMenu.
+  ///
+  /// In zh, this message translates to:
+  /// **'tmux'**
+  String get tmuxMenu;
+
+  /// No description provided for @tmuxMouse.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启触摸操作'**
+  String get tmuxMouse;
+
+  /// No description provided for @tmuxMouseHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点按切换窗格和窗口，滑动滚动内容'**
+  String get tmuxMouseHint;
+
+  /// No description provided for @tmuxNewWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建窗口'**
+  String get tmuxNewWindow;
+
+  /// No description provided for @tmuxNextPane.
+  ///
+  /// In zh, this message translates to:
+  /// **'切换窗格'**
+  String get tmuxNextPane;
+
+  /// No description provided for @tmuxNextWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一个窗口'**
+  String get tmuxNextWindow;
+
+  /// No description provided for @tmuxNotAtShell.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前前台是 {process}，请先回到 Shell 再启动 tmux'**
+  String tmuxNotAtShell(String process);
+
+  /// No description provided for @tmuxPane.
+  ///
+  /// In zh, this message translates to:
+  /// **'窗格'**
+  String get tmuxPane;
+
+  /// No description provided for @tmuxPrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'前缀键'**
+  String get tmuxPrefix;
+
+  /// No description provided for @tmuxPrevWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一个窗口'**
+  String get tmuxPrevWindow;
+
+  /// No description provided for @tmuxRenameSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'重命名会话'**
+  String get tmuxRenameSession;
+
+  /// No description provided for @tmuxRenameWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'重命名窗口'**
+  String get tmuxRenameWindow;
+
+  /// No description provided for @tmuxScroll.
+  ///
+  /// In zh, this message translates to:
+  /// **'滚动查看（q 退出）'**
+  String get tmuxScroll;
+
+  /// No description provided for @tmuxSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话'**
+  String get tmuxSession;
+
+  /// No description provided for @tmuxSessionName.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话名称'**
+  String get tmuxSessionName;
+
+  /// No description provided for @tmuxSessionNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'已有同名会话时直接接入；断开后 Codex、Claude Code 等仍在服务器上运行'**
+  String get tmuxSessionNameHint;
+
+  /// No description provided for @tmuxSessionNameInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'只能用字母、数字、- 和 _'**
+  String get tmuxSessionNameInvalid;
+
+  /// No description provided for @tmuxSplitDown.
+  ///
+  /// In zh, this message translates to:
+  /// **'上下分屏'**
+  String get tmuxSplitDown;
+
+  /// No description provided for @tmuxSplitRight.
+  ///
+  /// In zh, this message translates to:
+  /// **'左右分屏'**
+  String get tmuxSplitRight;
+
+  /// No description provided for @tmuxStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建或接入会话…'**
+  String get tmuxStart;
+
+  /// No description provided for @tmuxStartTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'tmux 会话'**
+  String get tmuxStartTitle;
+
+  /// No description provided for @tmuxSwitchSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话与窗口列表'**
+  String get tmuxSwitchSession;
+
+  /// No description provided for @tmuxWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'窗口'**
+  String get tmuxWindow;
+
+  /// No description provided for @tmuxZoomPane.
+  ///
+  /// In zh, this message translates to:
+  /// **'放大 / 还原窗格'**
+  String get tmuxZoomPane;
 
   /// No description provided for @trafficActualDown.
   ///

@@ -12,7 +12,9 @@
 - 概览：FlClash 风格的可编辑卡片仪表盘——在线数、实时总网速、流量合计、离线 / 即将到期 / 流量告警、地区与分组统计
 - 节点列表：在线状态、CPU / 内存 / 磁盘、实时网速、流量、到期天数；搜索、分组标签；与 FlClash 代理页相同的显示选项——风格（卡片 / 网格 / 列表）、排序、布局（宽松 / 标准 / 紧凑）、尺寸（宽松 / 标准 / 紧凑）、图标样式（国旗 / 地区代码 / 隐藏），以及在线优先、隐藏离线节点
 - 节点详情：仪表、实时数据、历史图表（1 小时到 30 天）、按目标分开的延迟图和统计、系统信息；卡片顺序可编辑
-- 终端：基于 xterm，带 Esc / Tab / Ctrl / Alt / 方向键工具栏、字号调节、命令片段，断线后自动恢复原会话；粘贴多行前确认
+- 终端：基于 xterm，带 Esc / Tab / ⇧Tab / Ctrl / Alt / 方向键 / 换行工具栏、字号调节（含双指缩放）、命令片段，断线后自动恢复原会话；粘贴多行前确认
+  - 适配 Codex、Claude Code 这类全屏程序：修正了 xterm.dart 的多处转义序列问题，支持同步输出（2026）、模式查询与颜色查询；软键盘弹出 / 收起时尺寸稳定后才调整一次，不再反复重绘
+  - tmux 菜单：新建或接入会话、会话与窗口列表、新建 / 切换 / 重命名 / 关闭窗口、分屏、切换 / 放大窗格、滚动查看、一键开启触摸操作，前缀键可选 Ctrl+B / Ctrl+A；全部用按键完成，原版 Komari 也能用
   - 切到其他 App 时保持连接：安卓用前台服务（通知栏显示“终端在后台保持连接”）；iOS 有约 30 秒后台时间，更久时回来自动接回原会话（主控保留 30 分钟，期间命令照常运行）
 - 文件管理：浏览、搜索、预览和编辑文本、上传（大文件分块）、下载分享、新建、重命名、移动、复制、删除、权限 / 属主
 - 批量命令：多选节点同时执行，按节点查看输出和退出码，历史记录
@@ -107,6 +109,7 @@ iOS 首次配置（只需一次）：
 | `lib/state` | Riverpod 状态：面板与凭据、节点轮询、设置 |
 | `lib/features/*` | 各功能页面 |
 | `lib/flclash` | 从 FlClash 复用 / 改编的组件（见 `lib/flclash/NOTICE.md`） |
+| `third_party/xterm` | 打过补丁的 xterm.dart 4.0.0（MIT，改动见 `third_party/xterm/KOMARI.md`） |
 | `lib/native` | 后台轮询与通知、推送、小组件、深链接 |
 | `android/app/src/main/kotlin` | 安卓桌面小组件 |
 | `ios/Runner`、`ios/KomariWidget` | APNs / 小组件同步通道；WidgetKit 小组件（Swift） |
@@ -116,7 +119,7 @@ iOS 首次配置（只需一次）：
 - [Komari](https://github.com/komari-monitor/komari)
 - [FlClash](https://github.com/concord-net/FlClash) 与 [prism_ui](https://github.com/chen08209/prism_ui)：界面组件（GPL-3.0）
 - [Yanami](https://github.com/icylian/Yanami)：功能与交互参考；应用图标也来自 Yanami（MIT）
-- [xterm.dart](https://github.com/TerminalStudio/xterm.dart)：终端模拟
+- [xterm.dart](https://github.com/TerminalStudio/xterm.dart)：终端模拟（MIT，仓库内为修改版）
 
 ## 许可证
 

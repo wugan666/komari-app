@@ -22,6 +22,9 @@ class TerminalKeyBar extends StatelessWidget {
     TerminalBarKey.up,
     TerminalBarKey.down,
     TerminalBarKey.right,
+    TerminalBarKey.backTab,
+    TerminalBarKey.newline,
+    TerminalBarKey.tmuxPrefix,
     TerminalBarKey.home,
     TerminalBarKey.end,
     TerminalBarKey.pageUp,
@@ -60,7 +63,7 @@ class TerminalKeyBar extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final key = keys[index];
                       return _KeyButton(
-                        label: _label(key),
+                        label: _label(key, l10n, session),
                         semanticLabel: _semanticLabel(l10n, key),
                         isOn: _isLatched(key),
                         onPressed: () => session.press(key),
@@ -95,17 +98,22 @@ class TerminalKeyBar extends StatelessWidget {
         child: const GlyphIcon(AppGlyphs.arrowUp, size: 16),
       );
 
-  static Widget _label(TerminalBarKey key) => switch (key.kind) {
+  static Widget _label(TerminalBarKey key, AppLocalizations l10n, TerminalSession session) => switch (key.kind) {
         TerminalBarKeyKind.up => _arrow(0),
         TerminalBarKeyKind.right => _arrow(1),
         TerminalBarKeyKind.down => _arrow(2),
         TerminalBarKeyKind.left => _arrow(3),
+        TerminalBarKeyKind.newline => Text(l10n.terminalKeyNewline),
+        TerminalBarKeyKind.tmuxPrefix => Text(session.tmuxPrefixByte == 0x01 ? 'tmux ^A' : 'tmux ^B'),
         _ => Text(_title(key)),
       };
 
   static String _title(TerminalBarKey key) => switch (key.kind) {
         TerminalBarKeyKind.esc => 'Esc',
         TerminalBarKeyKind.tab => 'Tab',
+        TerminalBarKeyKind.backTab => '⇧Tab',
+        TerminalBarKeyKind.newline => '↵',
+        TerminalBarKeyKind.tmuxPrefix => 'tmux',
         TerminalBarKeyKind.ctrl => 'Ctrl',
         TerminalBarKeyKind.alt => 'Alt',
         TerminalBarKeyKind.home => 'Home',
@@ -126,6 +134,9 @@ class TerminalKeyBar extends StatelessWidget {
         TerminalBarKeyKind.right => l10n.terminalKeyRight,
         TerminalBarKeyKind.ctrl => l10n.terminalKeyCtrl,
         TerminalBarKeyKind.alt => l10n.terminalKeyAlt,
+        TerminalBarKeyKind.backTab => 'Shift+Tab',
+        TerminalBarKeyKind.newline => l10n.terminalKeyNewline,
+        TerminalBarKeyKind.tmuxPrefix => l10n.terminalKeyTmuxPrefix,
         _ => _title(key),
       };
 }

@@ -383,5 +383,155 @@
         "type": "int"
       }
     }
+  },
+  "terminalKeyNewline": {
+    "zh": "换行",
+    "zh_Hant": "換行",
+    "en": "Newline"
+  },
+  "terminalKeyTmuxPrefix": {
+    "zh": "tmux 前缀键",
+    "zh_Hant": "tmux 前綴鍵",
+    "en": "tmux prefix"
+  },
+  "tmuxMenu": {
+    "zh": "tmux",
+    "zh_Hant": "tmux",
+    "en": "tmux"
+  },
+  "tmuxStart": {
+    "zh": "新建或接入会话…",
+    "zh_Hant": "新建或接入工作階段…",
+    "en": "New or attach session…"
+  },
+  "tmuxStartTitle": {
+    "zh": "tmux 会话",
+    "zh_Hant": "tmux 工作階段",
+    "en": "tmux session"
+  },
+  "tmuxSessionName": {
+    "zh": "会话名称",
+    "zh_Hant": "工作階段名稱",
+    "en": "Session name"
+  },
+  "tmuxSessionNameHint": {
+    "zh": "已有同名会话时直接接入；断开后 Codex、Claude Code 等仍在服务器上运行",
+    "zh_Hant": "已有同名工作階段時直接接入；斷線後 Codex、Claude Code 等仍在伺服器上執行",
+    "en": "Attaches if it exists; Codex, Claude Code and the like keep running on the server when you disconnect"
+  },
+  "tmuxSessionNameInvalid": {
+    "zh": "只能用字母、数字、- 和 _",
+    "zh_Hant": "只能用字母、數字、- 和 _",
+    "en": "Letters, digits, - and _ only"
+  },
+  "tmuxSession": {
+    "zh": "会话",
+    "zh_Hant": "工作階段",
+    "en": "Session"
+  },
+  "tmuxSwitchSession": {
+    "zh": "会话与窗口列表",
+    "zh_Hant": "工作階段與視窗列表",
+    "en": "Sessions and windows"
+  },
+  "tmuxRenameSession": {
+    "zh": "重命名会话",
+    "zh_Hant": "重新命名工作階段",
+    "en": "Rename session"
+  },
+  "tmuxDetach": {
+    "zh": "分离（在后台继续运行）",
+    "zh_Hant": "分離（在背景繼續執行）",
+    "en": "Detach (keeps running)"
+  },
+  "tmuxWindow": {
+    "zh": "窗口",
+    "zh_Hant": "視窗",
+    "en": "Window"
+  },
+  "tmuxNewWindow": {
+    "zh": "新建窗口",
+    "zh_Hant": "新增視窗",
+    "en": "New window"
+  },
+  "tmuxPrevWindow": {
+    "zh": "上一个窗口",
+    "zh_Hant": "上一個視窗",
+    "en": "Previous window"
+  },
+  "tmuxNextWindow": {
+    "zh": "下一个窗口",
+    "zh_Hant": "下一個視窗",
+    "en": "Next window"
+  },
+  "tmuxRenameWindow": {
+    "zh": "重命名窗口",
+    "zh_Hant": "重新命名視窗",
+    "en": "Rename window"
+  },
+  "tmuxCloseWindow": {
+    "zh": "关闭窗口",
+    "zh_Hant": "關閉視窗",
+    "en": "Close window"
+  },
+  "tmuxPane": {
+    "zh": "窗格",
+    "zh_Hant": "窗格",
+    "en": "Pane"
+  },
+  "tmuxSplitRight": {
+    "zh": "左右分屏",
+    "zh_Hant": "左右分割",
+    "en": "Split left / right"
+  },
+  "tmuxSplitDown": {
+    "zh": "上下分屏",
+    "zh_Hant": "上下分割",
+    "en": "Split top / bottom"
+  },
+  "tmuxNextPane": {
+    "zh": "切换窗格",
+    "zh_Hant": "切換窗格",
+    "en": "Next pane"
+  },
+  "tmuxZoomPane": {
+    "zh": "放大 / 还原窗格",
+    "zh_Hant": "放大 / 還原窗格",
+    "en": "Zoom / unzoom pane"
+  },
+  "tmuxClosePane": {
+    "zh": "关闭窗格",
+    "zh_Hant": "關閉窗格",
+    "en": "Close pane"
+  },
+  "tmuxScroll": {
+    "zh": "滚动查看（q 退出）",
+    "zh_Hant": "捲動檢視（q 離開）",
+    "en": "Scroll back (q to quit)"
+  },
+  "tmuxMouse": {
+    "zh": "开启触摸操作",
+    "zh_Hant": "開啟觸控操作",
+    "en": "Turn on touch"
+  },
+  "tmuxMouseHint": {
+    "zh": "点按切换窗格和窗口，滑动滚动内容",
+    "zh_Hant": "點按切換窗格和視窗，滑動捲動內容",
+    "en": "Tap panes and windows, swipe to scroll"
+  },
+  "tmuxPrefix": {
+    "zh": "前缀键",
+    "zh_Hant": "前綴鍵",
+    "en": "Prefix key"
+  },
+  "tmuxNotAtShell": {
+    "zh": "当前前台是 {process}，请先回到 Shell 再启动 tmux",
+    "zh_Hant": "目前前景是 {process}，請先回到 Shell 再啟動 tmux",
+    "en": "{process} is in the foreground: go back to the shell to start tmux",
+    "placeholders": {
+      "process": {
+        "type": "String"
+      }
+    }
   }
 }

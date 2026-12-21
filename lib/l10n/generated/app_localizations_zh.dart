@@ -1904,7 +1904,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terminalKeyLeft => '左方向键';
 
   @override
+  String get terminalKeyNewline => '换行';
+
+  @override
   String get terminalKeyRight => '右方向键';
+
+  @override
+  String get terminalKeyTmuxPrefix => 'tmux 前缀键';
 
   @override
   String get terminalKeyUp => '上方向键';
@@ -2057,6 +2063,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get terminalWaitingAgentHint => '等待被控端连接…';
+
+  @override
+  String get tmuxClosePane => '关闭窗格';
+
+  @override
+  String get tmuxCloseWindow => '关闭窗口';
+
+  @override
+  String get tmuxDetach => '分离（在后台继续运行）';
+
+  @override
+  String get tmuxMenu => 'tmux';
+
+  @override
+  String get tmuxMouse => '开启触摸操作';
+
+  @override
+  String get tmuxMouseHint => '点按切换窗格和窗口，滑动滚动内容';
+
+  @override
+  String get tmuxNewWindow => '新建窗口';
+
+  @override
+  String get tmuxNextPane => '切换窗格';
+
+  @override
+  String get tmuxNextWindow => '下一个窗口';
+
+  @override
+  String tmuxNotAtShell(String process) {
+    return '当前前台是 $process，请先回到 Shell 再启动 tmux';
+  }
+
+  @override
+  String get tmuxPane => '窗格';
+
+  @override
+  String get tmuxPrefix => '前缀键';
+
+  @override
+  String get tmuxPrevWindow => '上一个窗口';
+
+  @override
+  String get tmuxRenameSession => '重命名会话';
+
+  @override
+  String get tmuxRenameWindow => '重命名窗口';
+
+  @override
+  String get tmuxScroll => '滚动查看（q 退出）';
+
+  @override
+  String get tmuxSession => '会话';
+
+  @override
+  String get tmuxSessionName => '会话名称';
+
+  @override
+  String get tmuxSessionNameHint =>
+      '已有同名会话时直接接入；断开后 Codex、Claude Code 等仍在服务器上运行';
+
+  @override
+  String get tmuxSessionNameInvalid => '只能用字母、数字、- 和 _';
+
+  @override
+  String get tmuxSplitDown => '上下分屏';
+
+  @override
+  String get tmuxSplitRight => '左右分屏';
+
+  @override
+  String get tmuxStart => '新建或接入会话…';
+
+  @override
+  String get tmuxStartTitle => 'tmux 会话';
+
+  @override
+  String get tmuxSwitchSession => '会话与窗口列表';
+
+  @override
+  String get tmuxWindow => '窗口';
+
+  @override
+  String get tmuxZoomPane => '放大 / 还原窗格';
 
   @override
   String get trafficActualDown => '实际下载';
@@ -4267,7 +4357,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get terminalKeyLeft => '左方向鍵';
 
   @override
+  String get terminalKeyNewline => '換行';
+
+  @override
   String get terminalKeyRight => '右方向鍵';
+
+  @override
+  String get terminalKeyTmuxPrefix => 'tmux 前綴鍵';
 
   @override
   String get terminalKeyUp => '上方向鍵';
@@ -4420,6 +4516,90 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get terminalWaitingAgentHint => '等待被控端連線…';
+
+  @override
+  String get tmuxClosePane => '關閉窗格';
+
+  @override
+  String get tmuxCloseWindow => '關閉視窗';
+
+  @override
+  String get tmuxDetach => '分離（在背景繼續執行）';
+
+  @override
+  String get tmuxMenu => 'tmux';
+
+  @override
+  String get tmuxMouse => '開啟觸控操作';
+
+  @override
+  String get tmuxMouseHint => '點按切換窗格和視窗，滑動捲動內容';
+
+  @override
+  String get tmuxNewWindow => '新增視窗';
+
+  @override
+  String get tmuxNextPane => '切換窗格';
+
+  @override
+  String get tmuxNextWindow => '下一個視窗';
+
+  @override
+  String tmuxNotAtShell(String process) {
+    return '目前前景是 $process，請先回到 Shell 再啟動 tmux';
+  }
+
+  @override
+  String get tmuxPane => '窗格';
+
+  @override
+  String get tmuxPrefix => '前綴鍵';
+
+  @override
+  String get tmuxPrevWindow => '上一個視窗';
+
+  @override
+  String get tmuxRenameSession => '重新命名工作階段';
+
+  @override
+  String get tmuxRenameWindow => '重新命名視窗';
+
+  @override
+  String get tmuxScroll => '捲動檢視（q 離開）';
+
+  @override
+  String get tmuxSession => '工作階段';
+
+  @override
+  String get tmuxSessionName => '工作階段名稱';
+
+  @override
+  String get tmuxSessionNameHint =>
+      '已有同名工作階段時直接接入；斷線後 Codex、Claude Code 等仍在伺服器上執行';
+
+  @override
+  String get tmuxSessionNameInvalid => '只能用字母、數字、- 和 _';
+
+  @override
+  String get tmuxSplitDown => '上下分割';
+
+  @override
+  String get tmuxSplitRight => '左右分割';
+
+  @override
+  String get tmuxStart => '新建或接入工作階段…';
+
+  @override
+  String get tmuxStartTitle => 'tmux 工作階段';
+
+  @override
+  String get tmuxSwitchSession => '工作階段與視窗列表';
+
+  @override
+  String get tmuxWindow => '視窗';
+
+  @override
+  String get tmuxZoomPane => '放大 / 還原窗格';
 
   @override
   String get trafficActualDown => '實際下載';

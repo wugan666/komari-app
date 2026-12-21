@@ -13,6 +13,7 @@ import '../../l10n/l10n.dart';
 import '../../models/instance.dart';
 import '../../models/node.dart';
 import '../../util/json.dart';
+import 'terminal_theme.dart';
 
 // 终端 WebSocket 协议与网页端一致（移植自 Komari/Features/Terminal/TerminalSession.swift；
 // 网页端 komari-web/src/pages/terminal/TerminalSession.tsx，服务端 komari/web/api/terminal/control.go）：
@@ -97,7 +98,7 @@ class TerminalRecoverableSession {
 enum TerminalRecoverChoice { resume, terminateAndStartNew, startNew }
 
 /// 辅助键栏上的按键
-enum TerminalBarKeyKind { esc, tab, ctrl, alt, left, up, down, right, home, end, pageUp, pageDown, text }
+enum TerminalBarKeyKind { esc, tab, backTab, ctrl, alt, left, up, down, right, home, end, pageUp, pageDown, newline, tmuxPrefix, text }
 
 @immutable
 class TerminalBarKey {
@@ -107,6 +108,9 @@ class TerminalBarKey {
 
   static const esc = TerminalBarKey._(TerminalBarKeyKind.esc);
   static const tab = TerminalBarKey._(TerminalBarKeyKind.tab);
+  static const backTab = TerminalBarKey._(TerminalBarKeyKind.backTab);
+  static const newline = TerminalBarKey._(TerminalBarKeyKind.newline);
+  static const tmuxPrefix = TerminalBarKey._(TerminalBarKeyKind.tmuxPrefix);
   static const ctrl = TerminalBarKey._(TerminalBarKeyKind.ctrl);
   static const alt = TerminalBarKey._(TerminalBarKeyKind.alt);
   static const left = TerminalBarKey._(TerminalBarKeyKind.left);
@@ -456,6 +460,29 @@ class TerminalSession extends ChangeNotifier {
     _setPhase(TerminalPhase.failed(l10n.terminalTwoFactorNeeded));
   }
 
+  /// 主控上报的前台进程名（仅部分主控提供，原版为 null）
+  String? get foregroundProcess => _foregroundProcess;
+
+  /// 前台是 Shell，或主控没有上报（无从判断）
+  bool get atShell {
+    final process = _foregroundProcess;
+    if (process == null) return true;
+    final name = process.split('/').last.replaceFirst(RegExp(r'^-'), '');
+    return const {'bash', 'zsh', 'sh', 'fish', 'dash', 'ash', 'ksh', 'tcsh', 'csh', 'busybox'}.contains(name);
+  }
+
+  /// tmux 前缀键（Ctrl+B 0x02 或 Ctrl+A 0x01），由页面按设置更新
+  int tmuxPrefixByte = 0x02;
+
+  /// 发 tmux 前缀键再发 [keys]，如 'c' 新建窗口
+  void sendTmuxKeys(String keys) {
+    _clearLatches();
+    _sendInput([tmuxPrefixByte, ...utf8.encode(keys)]);
+  }
+
+  /// 在 tmux 命令行（前缀 + :）里执行一条命令，如 `set -g mouse on`
+  void runTmuxCommand(String command) => sendTmuxKeys(':$command\r');
+
   /// 运行命令片段：换行统一成回车，末尾自动补回车。
   void runSnippet(String command) {
     final trimmed = command.replaceAll(RegExp(r'^[\r\n]+|[\r\n]+$'), '');
@@ -493,6 +520,16 @@ class TerminalSession extends ChangeNotifier {
         userTyped('\x1b');
       case TerminalBarKeyKind.tab:
         userTyped('\t');
+      case TerminalBarKeyKind.backTab:
+        // Shift+Tab：Claude Code 切换模式、表单里往回跳
+        _clearLatches();
+        _sendInput(utf8.encode('\x1b[Z'));
+      case TerminalBarKeyKind.newline:
+        // 换行（Ctrl+J）：Claude Code、Codex 的输入框里换行而不发送
+        _clearLatches();
+        _sendInput(const [0x0a]);
+      case TerminalBarKeyKind.tmuxPrefix:
+        sendTmuxKeys('');
       case TerminalBarKeyKind.text:
         userTyped(key.text);
       case TerminalBarKeyKind.up:
@@ -603,6 +640,25 @@ class TerminalSession extends ChangeNotifier {
 
   void _onPrivateOsc(String code, List<String> args) {
     switch (code) {
+      // 颜色查询：Codex 等按终端前景 / 背景色挑配色，不回应就当成未知终端
+      case '10' || '11' || '12':
+        if (args.isEmpty || args.first != '?') return;
+        final theme = TerminalColors.xtermTheme;
+        final color = switch (code) {
+          '10' => theme.foreground,
+          '11' => theme.background,
+          _ => theme.cursor,
+        };
+        _sendInput(utf8.encode('\x1b]$code;${_xcolor(color)}\x1b\\'));
+      case '4':
+        // OSC 4 ; index ; ? [; index ; ? ...]
+        final replies = StringBuffer();
+        for (var i = 0; i + 1 < args.length; i += 2) {
+          final index = int.tryParse(args[i]);
+          if (index == null || index < 0 || index > 255 || args[i + 1] != '?') continue;
+          replies.write('\x1b]4;$index;${_xcolor(_paletteColor(index))}\x1b\\');
+        }
+        if (replies.isNotEmpty) _sendInput(utf8.encode(replies.toString()));
       case '7':
         updateDirectory(args.join(';'));
       case '52':
@@ -615,6 +671,31 @@ class TerminalSession extends ChangeNotifier {
           if (text.isNotEmpty) unawaited(Clipboard.setData(ClipboardData(text: text)));
         } catch (_) {}
     }
+  }
+
+  /// xterm 的颜色格式 rgb:rrrr/gggg/bbbb
+  static String _xcolor(Color color) {
+    String channel(double value) => ((value * 255).round() * 257).toRadixString(16).padLeft(4, '0');
+    return 'rgb:${channel(color.r)}/${channel(color.g)}/${channel(color.b)}';
+  }
+
+  /// 256 色调色板：前 16 色取主题，其余是 6×6×6 色立方和灰阶
+  static Color _paletteColor(int index) {
+    final t = TerminalColors.xtermTheme;
+    if (index < 16) {
+      return [
+        t.black, t.red, t.green, t.yellow, t.blue, t.magenta, t.cyan, t.white,
+        t.brightBlack, t.brightRed, t.brightGreen, t.brightYellow,
+        t.brightBlue, t.brightMagenta, t.brightCyan, t.brightWhite,
+      ][index];
+    }
+    if (index < 232) {
+      final i = index - 16;
+      int level(int v) => v == 0 ? 0 : 55 + v * 40;
+      return Color.fromARGB(255, level(i ~/ 36), level(i ~/ 6 % 6), level(i % 6));
+    }
+    final gray = 8 + (index - 232) * 10;
+    return Color.fromARGB(255, gray, gray, gray);
   }
 
   void _sendResize({required bool force}) {
