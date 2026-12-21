@@ -1,0 +1,668 @@
+{
+  "manageClients": {
+    "zh": "节点管理",
+    "zh_Hant": "節點管理",
+    "en": "Node management"
+  },
+  "manageClientsTitle": {
+    "zh": "节点管理",
+    "zh_Hant": "節點管理",
+    "en": "Node management"
+  },
+  "manageExec": {
+    "zh": "批量命令",
+    "zh_Hant": "批次命令",
+    "en": "Batch commands"
+  },
+  "managePingTasks": {
+    "zh": "延迟监测",
+    "zh_Hant": "延遲監測",
+    "en": "Latency monitoring"
+  },
+  "manageTools": {
+    "zh": "工具",
+    "zh_Hant": "工具",
+    "en": "Tools"
+  },
+  "manageTerminal": {
+    "zh": "终端",
+    "zh_Hant": "終端機",
+    "en": "Terminal"
+  },
+  "manageFiles": {
+    "zh": "文件",
+    "zh_Hant": "檔案",
+    "en": "Files"
+  },
+  "manageTraffic": {
+    "zh": "流量",
+    "zh_Hant": "流量",
+    "en": "Traffic"
+  },
+  "manageReturnRoute": {
+    "zh": "三网回程",
+    "zh_Hant": "三網回程",
+    "en": "Return routes"
+  },
+  "manageGuestTitle": {
+    "zh": "需要管理员权限",
+    "zh_Hant": "需要管理員權限",
+    "en": "Administrator access required"
+  },
+  "manageGuestHint": {
+    "zh": "当前为游客模式，登录管理员账号或使用 API Key 后可管理节点。三网回程的已有结果仍可查看。",
+    "zh_Hant": "目前為訪客模式，登入管理員帳號或使用 API Key 後可管理節點。三網回程的既有結果仍可查看。",
+    "en": "You're in guest mode. Sign in as an administrator or use an API key to manage nodes. Existing return route results can still be viewed."
+  },
+  "manageInstanceInfo": {
+    "zh": "面板信息",
+    "zh_Hant": "面板資訊",
+    "en": "Panel info"
+  },
+  "manageInstanceName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "manageInstanceAddress": {
+    "zh": "地址",
+    "zh_Hant": "位址",
+    "en": "Address"
+  },
+  "manageInstanceAuth": {
+    "zh": "登录方式",
+    "zh_Hant": "登入方式",
+    "en": "Sign-in method"
+  },
+  "manageInstanceNodes": {
+    "zh": "节点",
+    "zh_Hant": "節點",
+    "en": "Nodes"
+  },
+  "manageInstanceVersion": {
+    "zh": "主控版本",
+    "zh_Hant": "主控版本",
+    "en": "Server version"
+  },
+  "manageOnlineCount": {
+    "zh": "{online} / {total} 在线",
+    "zh_Hant": "{online} / {total} 在線",
+    "en": "{online} / {total} online",
+    "placeholders": {
+      "online": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "manageAuthPassword": {
+    "zh": "账号密码",
+    "zh_Hant": "帳號密碼",
+    "en": "Username and password"
+  },
+  "manageAuthApiKey": {
+    "zh": "API Key",
+    "zh_Hant": "API Key",
+    "en": "API key"
+  },
+  "manageAuthGuest": {
+    "zh": "游客",
+    "zh_Hant": "訪客",
+    "en": "Guest"
+  },
+  "manageWeekdays": {
+    "zh": "日 一 二 三 四 五 六",
+    "zh_Hant": "日 一 二 三 四 五 六",
+    "en": "Su Mo Tu We Th Fr Sa"
+  },
+  "managePrevYear": {
+    "zh": "上一年",
+    "zh_Hant": "上一年",
+    "en": "Previous year"
+  },
+  "managePrevMonth": {
+    "zh": "上个月",
+    "zh_Hant": "上個月",
+    "en": "Previous month"
+  },
+  "manageNextMonth": {
+    "zh": "下个月",
+    "zh_Hant": "下個月",
+    "en": "Next month"
+  },
+  "manageNextYear": {
+    "zh": "下一年",
+    "zh_Hant": "下一年",
+    "en": "Next year"
+  },
+  "manageAddClient": {
+    "zh": "添加节点",
+    "zh_Hant": "新增節點",
+    "en": "Add node"
+  },
+  "manageAddClientName": {
+    "zh": "名称 (可选)",
+    "zh_Hant": "名稱 (選填)",
+    "en": "Name (optional)"
+  },
+  "manageTokenCopied": {
+    "zh": "已复制 Token",
+    "zh_Hant": "已複製 Token",
+    "en": "Token copied"
+  },
+  "manageDeleteClient": {
+    "zh": "删除节点",
+    "zh_Hant": "刪除節點",
+    "en": "Delete node"
+  },
+  "manageDeleteClientMessage": {
+    "zh": "确定删除「{name}」？节点的监控数据与流量记录会一并删除，这个操作将无法恢复！",
+    "zh_Hant": "確定刪除「{name}」？節點的監控資料與流量記錄會一併刪除，這個操作將無法恢復！",
+    "en": "Delete “{name}”? The node's monitoring data and traffic records will also be deleted. This can't be undone!",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageConfirmDelete": {
+    "zh": "确认删除",
+    "zh_Hant": "確認刪除",
+    "en": "Confirm delete"
+  },
+  "manageDeleted": {
+    "zh": "已删除 {name}",
+    "zh_Hant": "已刪除 {name}",
+    "en": "Deleted {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageOrderFailed": {
+    "zh": "排序保存失败：{error}",
+    "zh_Hant": "排序儲存失敗：{error}",
+    "en": "Couldn't save order: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "manageTrafficManage": {
+    "zh": "流量管理",
+    "zh_Hant": "流量管理",
+    "en": "Traffic management"
+  },
+  "manageNoClients": {
+    "zh": "还没有任何服务器",
+    "zh_Hant": "還沒有任何伺服器",
+    "en": "No servers yet"
+  },
+  "manageNoClientsHint": {
+    "zh": "点击右上角的“添加节点”开始。",
+    "zh_Hant": "點選右上角的「新增節點」開始。",
+    "en": "Tap “Add node” in the top-right corner to get started."
+  },
+  "manageClientsFooter": {
+    "zh": "共 {count} 个节点。点右上角的排序按钮后拖动可调整排序。",
+    "zh_Hant": "共 {count} 個節點。點右上角的排序按鈕後拖移可調整排序。",
+    "en": "{count} nodes. Tap the sort button at the top right, then drag to reorder.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageEditInfo": {
+    "zh": "编辑信息",
+    "zh_Hant": "編輯資訊",
+    "en": "Edit info"
+  },
+  "manageCopyToken": {
+    "zh": "复制 Token",
+    "zh_Hant": "複製 Token",
+    "en": "Copy token"
+  },
+  "manageInstallCommand": {
+    "zh": "一键部署指令",
+    "zh_Hant": "一鍵部署指令",
+    "en": "Install command"
+  },
+  "manageBasicInfo": {
+    "zh": "基本信息",
+    "zh_Hant": "基本資訊",
+    "en": "Basic info"
+  },
+  "manageFieldName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "manageFieldNameHint": {
+    "zh": "请输入名称",
+    "zh_Hant": "請輸入名稱",
+    "en": "Enter a name"
+  },
+  "manageFieldGroup": {
+    "zh": "分组",
+    "zh_Hant": "群組",
+    "en": "Group"
+  },
+  "manageFieldTags": {
+    "zh": "标签",
+    "zh_Hant": "標籤",
+    "en": "Tags"
+  },
+  "manageTagsFooter": {
+    "zh": "多个标签用“;”分隔，可在标签末尾加 <color> 指定颜色，如 1Gbps<green>。隐藏节点在未登录时不显示。",
+    "zh_Hant": "多個標籤用「;」分隔，可在標籤末尾加 <color> 指定顏色，如 1Gbps<green>。隱藏節點在未登入時不顯示。",
+    "en": "Separate tags with “;”. Add <color> to the end of a tag to set its color, e.g. 1Gbps<green>. Hidden nodes aren't shown to signed-out visitors."
+  },
+  "manageHiddenNode": {
+    "zh": "隐藏节点",
+    "zh_Hant": "隱藏節點",
+    "en": "Hidden node"
+  },
+  "managePrivateRemark": {
+    "zh": "私有备注",
+    "zh_Hant": "私有備註",
+    "en": "Private note"
+  },
+  "managePrivateRemarkHint": {
+    "zh": "请输入私有备注",
+    "zh_Hant": "請輸入私有備註",
+    "en": "Enter a private note"
+  },
+  "managePublicRemark": {
+    "zh": "公开备注",
+    "zh_Hant": "公開備註",
+    "en": "Public note"
+  },
+  "managePublicRemarkHint": {
+    "zh": "请输入公开备注",
+    "zh_Hant": "請輸入公開備註",
+    "en": "Enter a public note"
+  },
+  "manageBilling": {
+    "zh": "账单",
+    "zh_Hant": "帳單",
+    "en": "Billing"
+  },
+  "manageBillingFooter": {
+    "zh": "价格填 0 不显示，-1 表示免费。计费周期接近预设值时按日历周期续费，其他天数严格按天续费，-1 表示一次性付费。",
+    "zh_Hant": "價格填 0 不顯示，-1 表示免費。計費週期接近預設值時按日曆週期續費，其他天數嚴格按天續費，-1 表示一次性付費。",
+    "en": "A price of 0 is hidden; -1 means free. Billing cycles close to a preset renew by calendar period, other values renew strictly by day, and -1 means a one-time payment."
+  },
+  "managePrice": {
+    "zh": "价格",
+    "zh_Hant": "價格",
+    "en": "Price"
+  },
+  "manageCurrency": {
+    "zh": "货币",
+    "zh_Hant": "幣別",
+    "en": "Currency"
+  },
+  "manageBillingCycle": {
+    "zh": "计费周期",
+    "zh_Hant": "計費週期",
+    "en": "Billing cycle"
+  },
+  "manageCycleDays": {
+    "zh": "天数",
+    "zh_Hant": "天數",
+    "en": "Days"
+  },
+  "manageCycleMonthly": {
+    "zh": "月付（30 天）",
+    "zh_Hant": "月繳（30 天）",
+    "en": "Monthly (30 days)"
+  },
+  "manageCycleQuarterly": {
+    "zh": "季付（92 天）",
+    "zh_Hant": "季繳（92 天）",
+    "en": "Quarterly (92 days)"
+  },
+  "manageCycleHalfYear": {
+    "zh": "半年付（184 天）",
+    "zh_Hant": "半年繳（184 天）",
+    "en": "Semiannually (184 days)"
+  },
+  "manageCycleYearly": {
+    "zh": "年付（365 天）",
+    "zh_Hant": "年繳（365 天）",
+    "en": "Annually (365 days)"
+  },
+  "manageCycleTwoYears": {
+    "zh": "两年付（730 天）",
+    "zh_Hant": "兩年繳（730 天）",
+    "en": "Biennially (730 days)"
+  },
+  "manageCycleThreeYears": {
+    "zh": "三年付（1095 天）",
+    "zh_Hant": "三年繳（1095 天）",
+    "en": "Triennially (1095 days)"
+  },
+  "manageCycleFiveYears": {
+    "zh": "五年付（1825 天）",
+    "zh_Hant": "五年繳（1825 天）",
+    "en": "Every 5 years (1825 days)"
+  },
+  "manageCycleOnce": {
+    "zh": "一次性",
+    "zh_Hant": "一次性",
+    "en": "One-time"
+  },
+  "manageCycleCustom": {
+    "zh": "自定义天数",
+    "zh_Hant": "自訂天數",
+    "en": "Custom days"
+  },
+  "manageSetExpiry": {
+    "zh": "设置到期时间",
+    "zh_Hant": "設定到期時間",
+    "en": "Set expiration date"
+  },
+  "manageExpiry": {
+    "zh": "到期时间",
+    "zh_Hant": "到期時間",
+    "en": "Expiration date"
+  },
+  "manageSetLongTerm": {
+    "zh": "设置为长期",
+    "zh_Hant": "設定為長期",
+    "en": "Set to long-term"
+  },
+  "manageAutoRenewal": {
+    "zh": "自动续费",
+    "zh_Hant": "自動續費",
+    "en": "Auto-renew"
+  },
+  "manageAutoRenewalFooter": {
+    "zh": "开启自动续费后，如果服务器过期且当前在线，Komari 将自动把到期时间顺延一个计费周期。",
+    "zh_Hant": "開啟自動續費後，如果伺服器過期且目前線上，Komari 將自動把到期時間順延一個計費週期。",
+    "en": "With auto-renew on, if the server expires while online, Komari automatically extends its expiration date by one billing cycle."
+  },
+  "manageInvalidPrice": {
+    "zh": "价格无效",
+    "zh_Hant": "價格無效",
+    "en": "Invalid price"
+  },
+  "manageInvalidCycle": {
+    "zh": "计费周期无效",
+    "zh_Hant": "計費週期無效",
+    "en": "Invalid billing cycle"
+  },
+  "manageTokenTitle": {
+    "zh": "Token 令牌",
+    "zh_Hant": "Token 權杖",
+    "en": "Token"
+  },
+  "manageTokenCreatedFooter": {
+    "zh": "节点已创建，在服务器上执行下方指令即可接入。",
+    "zh_Hant": "節點已建立，在伺服器上執行下方指令即可加入。",
+    "en": "Node created. Run the command below on the server to connect it."
+  },
+  "manageNodeLabel": {
+    "zh": "节点",
+    "zh_Hant": "節點",
+    "en": "Nodes"
+  },
+  "manageInstallOptions": {
+    "zh": "安装选项",
+    "zh_Hant": "安裝選項",
+    "en": "Install options"
+  },
+  "manageOptDisableWebSsh": {
+    "zh": "禁用远程控制",
+    "zh_Hant": "停用遠端控制",
+    "en": "Disable remote control"
+  },
+  "manageOptDisableAutoUpdate": {
+    "zh": "禁用自动更新",
+    "zh_Hant": "停用自動更新",
+    "en": "Disable auto-update"
+  },
+  "manageOptIgnoreUnsafeCert": {
+    "zh": "忽略不安全证书",
+    "zh_Hant": "忽略不安全的憑證",
+    "en": "Ignore insecure certificates"
+  },
+  "manageOptMemoryIncludeCache": {
+    "zh": "包含缓冲区内存",
+    "zh_Hant": "包含緩衝區記憶體",
+    "en": "Include buffer memory"
+  },
+  "manageOptMemoryIncludeCacheHint": {
+    "zh": "Agent 默认监测并上报已用内存，勾选此选项将上报已用内存+缓冲区内存。",
+    "zh_Hant": "Agent 預設監測並回報已用記憶體，勾選此選項將回報已用記憶體+緩衝區記憶體。",
+    "en": "By default, the agent reports used memory. Turn this on to report used memory plus buffers."
+  },
+  "manageOptIpFromNic": {
+    "zh": "从网卡获取 IP 地址",
+    "zh_Hant": "從網路卡取得 IP 位址",
+    "en": "Get IP address from network interface"
+  },
+  "manageOptGpu": {
+    "zh": "启用详细 GPU 监控",
+    "zh_Hant": "啟用詳細 GPU 監控",
+    "en": "Enable detailed GPU monitoring"
+  },
+  "manageOptRustAgent": {
+    "zh": "Rust 版 Agent",
+    "zh_Hant": "Rust 版 Agent",
+    "en": "Rust agent"
+  },
+  "manageOptRustAgentHint": {
+    "zh": "仅 Linux。功能与 Go 版一致，内存占用更小。",
+    "zh_Hant": "僅 Linux。功能與 Go 版一致，記憶體佔用更小。",
+    "en": "Linux only. Same features as the Go version with a smaller memory footprint."
+  },
+  "manageAdvancedOptions": {
+    "zh": "高级选项",
+    "zh_Hant": "進階選項",
+    "en": "Advanced options"
+  },
+  "manageOptInstallVersion": {
+    "zh": "指定安装版本",
+    "zh_Hant": "指定安裝版本",
+    "en": "Install a specific version"
+  },
+  "manageOptGhproxy": {
+    "zh": "GitHub 代理",
+    "zh_Hant": "GitHub 代理",
+    "en": "GitHub proxy"
+  },
+  "manageOptDir": {
+    "zh": "安装目录",
+    "zh_Hant": "安裝目錄",
+    "en": "Install directory"
+  },
+  "manageOptDirHint": {
+    "zh": "安装目录，为空则使用默认目录(/opt/komari-agent)",
+    "zh_Hant": "安裝目錄，為空則使用預設目錄(/opt/komari-agent)",
+    "en": "Install directory (default: /opt/komari-agent)"
+  },
+  "manageOptServiceName": {
+    "zh": "服务名称",
+    "zh_Hant": "服務名稱",
+    "en": "Service name"
+  },
+  "manageOptServiceNameHint": {
+    "zh": "服务名称，为空则使用默认名称(komari-agent)",
+    "zh_Hant": "服務名稱，為空則使用預設名稱(komari-agent)",
+    "en": "Service name (default: komari-agent)"
+  },
+  "manageOptIncludeNics": {
+    "zh": "只监测特定网卡",
+    "zh_Hant": "只監測特定網路卡",
+    "en": "Monitor only specific interfaces"
+  },
+  "manageOptExcludeNics": {
+    "zh": "排除特定网卡",
+    "zh_Hant": "排除特定網路卡",
+    "en": "Exclude specific interfaces"
+  },
+  "manageOptIncludeMountpoints": {
+    "zh": "只监测特定挂载点",
+    "zh_Hant": "只監測特定掛載點",
+    "en": "Monitor only specific mount points"
+  },
+  "manageOptInterval": {
+    "zh": "采集间隔（秒）",
+    "zh_Hant": "採集間隔（秒）",
+    "en": "Collection interval (seconds)"
+  },
+  "manageOptMonthRotate": {
+    "zh": "网络统计月重置日",
+    "zh_Hant": "網路統計月重設日",
+    "en": "Monthly network stats reset day"
+  },
+  "manageOptMonthRotateHint": {
+    "zh": "由被控端在本地按月重置计数器。更推荐在节点「流量管理」中由服务端统一控制周期，可免重启修改并支持校准。",
+    "zh_Hant": "由被控端在本機按月重設計數器。更推薦在節點「流量管理」中由伺服器端統一控制週期，可免重新啟動修改並支援校準。",
+    "en": "The agent resets its counters locally each month. Managing the cycle on the server in the node's “Traffic management” is recommended: changes don't require a restart and calibration is supported."
+  },
+  "manageCommandTitle": {
+    "zh": "指令",
+    "zh_Hant": "指令",
+    "en": "Command"
+  },
+  "manageCopyCommand": {
+    "zh": "复制指令",
+    "zh_Hant": "複製指令",
+    "en": "Copy command"
+  },
+  "manageShareCommand": {
+    "zh": "分享指令",
+    "zh_Hant": "分享指令",
+    "en": "Share command"
+  },
+  "manageRustLinuxOnly": {
+    "zh": "Rust 版 Agent 只有 Linux 版本，其他平台会忽略该选项。",
+    "zh_Hant": "Rust 版 Agent 只有 Linux 版本，其他平台會忽略該選項。",
+    "en": "The Rust agent is Linux only; this option is ignored on other platforms."
+  },
+  "manageDeleteTask": {
+    "zh": "删除任务",
+    "zh_Hant": "刪除任務",
+    "en": "Delete task"
+  },
+  "manageDeleteTaskMessage": {
+    "zh": "确定删除「{name}」？对应的延迟记录将不再更新。",
+    "zh_Hant": "確定刪除「{name}」？對應的延遲記錄將不再更新。",
+    "en": "Delete “{name}”? Its latency records will no longer be updated.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageDefaultOn": {
+    "zh": "默认开启",
+    "zh_Hant": "預設開啟",
+    "en": "On by default"
+  },
+  "manageNoServersAssigned": {
+    "zh": "未分配服务器",
+    "zh_Hant": "未分配伺服器",
+    "en": "No servers assigned"
+  },
+  "manageServersCount": {
+    "zh": "{count} 台服务器",
+    "zh_Hant": "{count} 台伺服器",
+    "en": "{count} servers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageSeconds": {
+    "zh": "{seconds} 秒",
+    "zh_Hant": "{seconds} 秒",
+    "en": "{seconds} sec",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "manageNoPingTasks": {
+    "zh": "暂无延迟监测任务",
+    "zh_Hant": "暫無延遲監測任務",
+    "en": "No latency monitors"
+  },
+  "manageNoPingTasksHint": {
+    "zh": "点击右上角的“+”添加 ICMP、TCP 或 HTTP 监测。",
+    "zh_Hant": "點選右上角的「+」新增 ICMP、TCP 或 HTTP 監測。",
+    "en": "Tap “+” in the top-right corner to add an ICMP, TCP, or HTTP monitor."
+  },
+  "manageSortFooter": {
+    "zh": "点右上角的排序按钮后拖动可调整排序。",
+    "zh_Hant": "點右上角的排序按鈕後拖移可調整排序。",
+    "en": "Tap the sort button at the top right, then drag to reorder."
+  },
+  "manageTaskInvalid": {
+    "zh": "名称、目标和间隔为必填项，间隔须为正整数",
+    "zh_Hant": "名稱、目標和間隔為必填項，間隔須為正整數",
+    "en": "Name, target, and interval are required. The interval must be a positive integer."
+  },
+  "manageTaskName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "manageTaskTarget": {
+    "zh": "目标",
+    "zh_Hant": "目標",
+    "en": "Target"
+  },
+  "manageTaskInterval": {
+    "zh": "间隔（秒）",
+    "zh_Hant": "間隔（秒）",
+    "en": "Interval (seconds)"
+  },
+  "manageServers": {
+    "zh": "服务器",
+    "zh_Hant": "伺服器",
+    "en": "Servers"
+  },
+  "manageSelectedCount": {
+    "zh": "已选 {selected} / 共 {total}",
+    "zh_Hant": "已選 {selected} / 共 {total}",
+    "en": "{selected} of {total} selected",
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "manageDefaultOnFooter": {
+    "zh": "开启后，新加入的服务器会自动启用此监测；已存在的服务器不受影响。",
+    "zh_Hant": "開啟後，新加入的伺服器會自動啟用此監測；已存在的伺服器不受影響。",
+    "en": "When on, newly added servers use this monitor automatically. Existing servers aren't affected."
+  },
+  "manageSelectServers": {
+    "zh": "选择服务器",
+    "zh_Hant": "選擇伺服器",
+    "en": "Select servers"
+  },
+  "manageSelectNone": {
+    "zh": "全不选",
+    "zh_Hant": "取消全選",
+    "en": "Deselect all"
+  },
+  "manageSelectInvert": {
+    "zh": "反选",
+    "zh_Hant": "反向選取",
+    "en": "Invert selection"
+  }
+}

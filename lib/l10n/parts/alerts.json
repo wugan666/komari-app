@@ -1,0 +1,58 @@
+{
+  "alertOffline": {
+    "zh": "{node} 离线",
+    "zh_Hant": "{node} 離線",
+    "en": "{node} is offline",
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOnline": {
+    "zh": "{node} 已恢复在线",
+    "zh_Hant": "{node} 已恢復在線",
+    "en": "{node} is back online",
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "alertExpiry": {
+    "zh": "{node} 将在 {days} 天内到期",
+    "zh_Hant": "{node} 將在 {days} 天內到期",
+    "en": "{node} expires within {days} days",
+    "placeholders": {
+      "node": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "alertTraffic": {
+    "zh": "{node} 流量已用 {percent}%",
+    "zh_Hant": "{node} 流量已用 {percent}%",
+    "en": "{node} has used {percent}% of its traffic",
+    "placeholders": {
+      "node": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "alertChannel": {
+    "zh": "节点告警",
+    "zh_Hant": "節點告警",
+    "en": "Node alerts"
+  },
+  "alertChannelDescription": {
+    "zh": "离线、到期、流量提醒",
+    "zh_Hant": "離線、到期、流量提醒",
+    "en": "Offline, expiry and traffic alerts"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "instancesTitle": {
+    "zh": "面板",
+    "zh_Hant": "面板",
+    "en": "Panels"
+  },
+  "addInstance": {
+    "zh": "添加面板",
+    "zh_Hant": "新增面板",
+    "en": "Add panel"
+  },
+  "editInstance": {
+    "zh": "编辑面板",
+    "zh_Hant": "編輯面板",
+    "en": "Edit panel"
+  },
+  "reloginTitle": {
+    "zh": "重新登录",
+    "zh_Hant": "重新登入",
+    "en": "Sign in again"
+  },
+  "reloginHint": {
+    "zh": "登录已过期，请重新登录。",
+    "zh_Hant": "登入已過期，請重新登入。",
+    "en": "Your session has expired. Please sign in again."
+  },
+  "welcomeTitle": {
+    "zh": "欢迎使用 Komari",
+    "zh_Hant": "歡迎使用 Komari",
+    "en": "Welcome to Komari"
+  },
+  "welcomeSubtitle": {
+    "zh": "添加你的 Komari 面板地址开始监控服务器。",
+    "zh_Hant": "新增你的 Komari 面板位址開始監控伺服器。",
+    "en": "Add your Komari panel to start monitoring your servers."
+  },
+  "fieldUrl": {
+    "zh": "面板地址",
+    "zh_Hant": "面板位址",
+    "en": "Panel URL"
+  },
+  "fieldName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "fieldNameHint": {
+    "zh": "可选，默认用站点名",
+    "zh_Hant": "選填，預設使用站點名稱",
+    "en": "Optional, defaults to site name"
+  },
+  "authMode": {
+    "zh": "登录方式",
+    "zh_Hant": "登入方式",
+    "en": "Sign-in method"
+  },
+  "authPassword": {
+    "zh": "账号密码",
+    "zh_Hant": "帳號密碼",
+    "en": "Password"
+  },
+  "authApiKey": {
+    "zh": "API Key",
+    "zh_Hant": "API Key",
+    "en": "API key"
+  },
+  "authGuest": {
+    "zh": "游客",
+    "zh_Hant": "訪客",
+    "en": "Guest"
+  },
+  "fieldUsername": {
+    "zh": "用户名",
+    "zh_Hant": "使用者名稱",
+    "en": "Username"
+  },
+  "fieldPassword": {
+    "zh": "密码",
+    "zh_Hant": "密碼",
+    "en": "Password"
+  },
+  "fieldPasswordKeep": {
+    "zh": "留空则不修改",
+    "zh_Hant": "留空則不修改",
+    "en": "Leave empty to keep"
+  },
+  "rememberPassword": {
+    "zh": "记住密码",
+    "zh_Hant": "記住密碼",
+    "en": "Remember password"
+  },
+  "rememberPasswordFooter": {
+    "zh": "记住密码后，登录过期时会自动重新登录。密码保存在系统钥匙串中。",
+    "zh_Hant": "記住密碼後，登入過期時會自動重新登入。密碼儲存在系統鑰匙圈中。",
+    "en": "When remembered, the app signs in again automatically after the session expires. The password is stored in the system keychain."
+  },
+  "fieldApiKey": {
+    "zh": "API Key",
+    "zh_Hant": "API Key",
+    "en": "API key"
+  },
+  "fieldOtp": {
+    "zh": "两步验证码",
+    "zh_Hant": "兩步驟驗證碼",
+    "en": "2FA code"
+  },
+  "twoFactorRequired": {
+    "zh": "需要两步验证码",
+    "zh_Hant": "需要兩步驟驗證碼",
+    "en": "A 2FA code is required"
+  },
+  "guestFooter": {
+    "zh": "游客模式只能查看公开节点，不能使用终端、文件管理等管理功能。",
+    "zh_Hant": "訪客模式只能查看公開節點，無法使用終端機、檔案管理等管理功能。",
+    "en": "Guest mode only shows public nodes; admin features such as terminal and files are unavailable."
+  },
+  "connect": {
+    "zh": "连接",
+    "zh_Hant": "連線",
+    "en": "Connect"
+  },
+  "invalidUrl": {
+    "zh": "地址无效",
+    "zh_Hant": "位址無效",
+    "en": "Invalid URL"
+  },
+  "requiredField": {
+    "zh": "必填",
+    "zh_Hant": "必填",
+    "en": "Required"
+  },
+  "deleteInstanceMessage": {
+    "zh": "删除面板「{name}」？保存的登录信息也会删除。",
+    "zh_Hant": "刪除面板「{name}」？儲存的登入資訊也會刪除。",
+    "en": "Delete panel \"{name}\"? Saved credentials are removed too.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "currentInstance": {
+    "zh": "当前",
+    "zh_Hant": "目前",
+    "en": "Current"
+  },
+  "switchInstance": {
+    "zh": "切换面板",
+    "zh_Hant": "切換面板",
+    "en": "Switch panel"
+  }
+}

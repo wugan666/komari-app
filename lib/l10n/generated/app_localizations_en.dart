@@ -1,0 +1,2349 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get addInstance => 'Add panel';
+
+  @override
+  String get alertChannel => 'Node alerts';
+
+  @override
+  String get alertChannelDescription => 'Offline, expiry and traffic alerts';
+
+  @override
+  String alertExpiry(String node, int days) {
+    return '$node expires within $days days';
+  }
+
+  @override
+  String alertOffline(String node) {
+    return '$node is offline';
+  }
+
+  @override
+  String alertOnline(String node) {
+    return '$node is back online';
+  }
+
+  @override
+  String alertTraffic(String node, int percent) {
+    return '$node has used $percent% of its traffic';
+  }
+
+  @override
+  String get appName => 'Komari';
+
+  @override
+  String get authApiKey => 'API key';
+
+  @override
+  String get authGuest => 'Guest';
+
+  @override
+  String get authMode => 'Sign-in method';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get confirmDelete => 'Confirm delete';
+
+  @override
+  String get connect => 'Connect';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get currentInstance => 'Current';
+
+  @override
+  String get cut => 'Cut';
+
+  @override
+  String dashAddCard(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get dashAddableSection => 'Add cards';
+
+  @override
+  String get dashAllOnline => 'All online';
+
+  @override
+  String get dashCardExpiring => 'Expiring soon';
+
+  @override
+  String get dashCardExpiringDesc => 'Nodes that expire within 30 days';
+
+  @override
+  String get dashCardGroups => 'Groups';
+
+  @override
+  String get dashCardOffline => 'Offline nodes';
+
+  @override
+  String get dashCardOnline => 'Online status';
+
+  @override
+  String get dashCardOnlineDesc => 'Nodes online and offline';
+
+  @override
+  String get dashCardRegions => 'Regions';
+
+  @override
+  String get dashCardResources => 'Average usage';
+
+  @override
+  String get dashCardResourcesDesc =>
+      'Average CPU, memory and disk of online nodes';
+
+  @override
+  String get dashCardSpeed => 'Live speed';
+
+  @override
+  String get dashCardSpeedDesc => 'Total upload and download of all nodes';
+
+  @override
+  String get dashCardTopCpu => 'Busiest nodes';
+
+  @override
+  String get dashCardTopCpuDesc => 'Nodes with the highest CPU usage';
+
+  @override
+  String get dashCardTraffic => 'Total traffic';
+
+  @override
+  String get dashCardTrafficAlert => 'Traffic alerts';
+
+  @override
+  String get dashCardTrafficAlertDesc => 'Nodes that used 80% of their traffic';
+
+  @override
+  String get dashCardTrafficDesc => 'Uploaded and downloaded by all nodes';
+
+  @override
+  String get dashCpu => 'CPU';
+
+  @override
+  String dashDays(int days) {
+    return '$days d';
+  }
+
+  @override
+  String get dashDisk => 'Disk';
+
+  @override
+  String get dashDone => 'Done';
+
+  @override
+  String get dashEditCards => 'Edit cards';
+
+  @override
+  String get dashManagePanels => 'Manage panels';
+
+  @override
+  String get dashMemory => 'Memory';
+
+  @override
+  String dashMore(int count) {
+    return '$count more';
+  }
+
+  @override
+  String get dashNoExpiring => 'Nothing expires within 30 days';
+
+  @override
+  String get dashNoNodes => 'No nodes';
+
+  @override
+  String get dashNoOnline => 'No node is online';
+
+  @override
+  String get dashNoTrafficAlert => 'No node is above 80% of its quota';
+
+  @override
+  String dashNodesCount(int count) {
+    return '$count servers';
+  }
+
+  @override
+  String dashOfflineCount(int count) {
+    return '$count offline';
+  }
+
+  @override
+  String dashPeak(String value) {
+    return 'Peak $value';
+  }
+
+  @override
+  String dashRemoveCard(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get dashResetLayout => 'Reset layout';
+
+  @override
+  String dashResizeCard(String name) {
+    return 'Resize $name';
+  }
+
+  @override
+  String get dashTotalDown => 'Total download';
+
+  @override
+  String get dashTotalUp => 'Total upload';
+
+  @override
+  String get dashUngrouped => 'Ungrouped';
+
+  @override
+  String get dashUnknownRegion => 'Unknown';
+
+  @override
+  String daysLeft(int days) {
+    return 'Expires in $days d';
+  }
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String deleteInstanceMessage(String name) {
+    return 'Delete panel \"$name\"? Saved credentials are removed too.';
+  }
+
+  @override
+  String get detailAgent => 'Agent';
+
+  @override
+  String get detailArch => 'Architecture';
+
+  @override
+  String get detailAutoRenewal => 'Auto-renew';
+
+  @override
+  String get detailAvg => 'Avg';
+
+  @override
+  String get detailBillingCycle => 'Billing cycle';
+
+  @override
+  String get detailChartConnections => 'Connections history';
+
+  @override
+  String get detailChartCpu => 'CPU history';
+
+  @override
+  String get detailChartDisk => 'Disk history';
+
+  @override
+  String get detailChartGpu => 'GPU history';
+
+  @override
+  String get detailChartLoad => 'Load history';
+
+  @override
+  String get detailChartMemory => 'Memory history';
+
+  @override
+  String get detailChartNetwork => 'Network history';
+
+  @override
+  String get detailChartPing => 'Latency';
+
+  @override
+  String get detailChartPingDesc => 'Latency of each ping task';
+
+  @override
+  String get detailChartProcesses => 'Processes history';
+
+  @override
+  String get detailChartTemperature => 'Temperature history';
+
+  @override
+  String get detailConnections => 'Connections';
+
+  @override
+  String detailCores(int count) {
+    return '$count cores';
+  }
+
+  @override
+  String get detailCpu => 'CPU';
+
+  @override
+  String get detailCycleAnnually => 'Annually (365 days)';
+
+  @override
+  String get detailCycleBiennially => 'Biennially (730 days)';
+
+  @override
+  String detailCycleDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get detailCycleMonthly => 'Monthly (30 days)';
+
+  @override
+  String get detailCycleOneTime => 'One-time';
+
+  @override
+  String get detailCycleQuarterly => 'Quarterly (92 days)';
+
+  @override
+  String get detailCycleQuinquennially => 'Every 5 years (1825 days)';
+
+  @override
+  String get detailCycleSemiannually => 'Semiannually (184 days)';
+
+  @override
+  String get detailCycleTriennially => 'Triennially (1095 days)';
+
+  @override
+  String get detailDisk => 'Disk';
+
+  @override
+  String get detailExpires => 'Expires';
+
+  @override
+  String get detailFiles => 'Files';
+
+  @override
+  String get detailFree => 'Free';
+
+  @override
+  String get detailGpu => 'GPU';
+
+  @override
+  String get detailGroup => 'Group';
+
+  @override
+  String get detailKernel => 'Kernel';
+
+  @override
+  String get detailLastReport => 'Last report';
+
+  @override
+  String get detailLatest => 'Latest';
+
+  @override
+  String get detailLiveCard => 'Live data';
+
+  @override
+  String get detailLiveCardDesc =>
+      'Load, processes, connections, temperature, uptime and traffic';
+
+  @override
+  String get detailLoad => 'Load';
+
+  @override
+  String get detailLoss => 'Loss';
+
+  @override
+  String get detailMax => 'Max';
+
+  @override
+  String get detailMemory => 'Memory';
+
+  @override
+  String get detailMin => 'Min';
+
+  @override
+  String get detailNoData => 'No data';
+
+  @override
+  String get detailNotFound => 'Node not found';
+
+  @override
+  String get detailNote => 'Note';
+
+  @override
+  String get detailOs => 'OS';
+
+  @override
+  String get detailPingStats => 'Latency stats';
+
+  @override
+  String get detailPrice => 'Price';
+
+  @override
+  String get detailPrivateNote => 'Private note';
+
+  @override
+  String get detailProcesses => 'Processes';
+
+  @override
+  String get detailQuota => 'Traffic quota';
+
+  @override
+  String get detailRange1h => '1 hour';
+
+  @override
+  String get detailRange24h => '24 hours';
+
+  @override
+  String get detailRange30d => '30 days';
+
+  @override
+  String get detailRange6h => '6 hours';
+
+  @override
+  String get detailRange7d => '7 days';
+
+  @override
+  String get detailReturnRoute => 'Return routes';
+
+  @override
+  String get detailSpeedCard => 'Live speed';
+
+  @override
+  String get detailSpeedCardDesc =>
+      'Upload and download over the last two minutes';
+
+  @override
+  String get detailSwap => 'Swap';
+
+  @override
+  String get detailSystemInfo => 'System info';
+
+  @override
+  String get detailTags => 'Tags';
+
+  @override
+  String get detailTarget => 'Target';
+
+  @override
+  String get detailTemperature => 'Temperature';
+
+  @override
+  String get detailTerminal => 'Terminal';
+
+  @override
+  String get detailTotalDown => 'Total download';
+
+  @override
+  String get detailTotalUp => 'Total upload';
+
+  @override
+  String get detailTraffic => 'Traffic';
+
+  @override
+  String get detailUptime => 'Uptime';
+
+  @override
+  String get detailUsageCard => 'Usage';
+
+  @override
+  String get detailUsageCardDesc => 'CPU, memory, disk and swap in use';
+
+  @override
+  String get detailVirtualization => 'Virtualization';
+
+  @override
+  String get dialog => 'Dialog';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get editInstance => 'Edit panel';
+
+  @override
+  String get errorTitle => 'Something went wrong';
+
+  @override
+  String get execAdminOnly => 'Batch commands require an admin account';
+
+  @override
+  String get execAllGroups => 'All';
+
+  @override
+  String get execClearHistory => 'Clear history';
+
+  @override
+  String get execCommand => 'Command';
+
+  @override
+  String get execCommandHint => 'Enter a command to run, e.g. uptime';
+
+  @override
+  String get execCopyOutput => 'Copy output';
+
+  @override
+  String get execDeselectAll => 'Deselect all';
+
+  @override
+  String execExitCode(int code) {
+    return 'Exit code $code';
+  }
+
+  @override
+  String get execFailed => 'Execution failed';
+
+  @override
+  String get execFooter =>
+      'Linux and macOS run commands with sh; Windows uses PowerShell. Nodes that don\'t respond before the timeout are marked as timed out.';
+
+  @override
+  String get execGroup => 'Group';
+
+  @override
+  String get execHistory => 'Command history';
+
+  @override
+  String execMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get execMissingTaskId => 'The panel didn\'t return a task ID';
+
+  @override
+  String get execNoHistory => 'No command history';
+
+  @override
+  String get execNoMatchingNodes => 'No matching nodes';
+
+  @override
+  String get execNoNodes => 'No nodes';
+
+  @override
+  String get execNoOutput => '(No output)';
+
+  @override
+  String get execOnlineOnly => 'Online nodes only';
+
+  @override
+  String get execOutputTruncated =>
+      '…(Output truncated. Copy to get the full output.)';
+
+  @override
+  String execResultsTitle(int done, int total) {
+    return 'Results ($done/$total)';
+  }
+
+  @override
+  String get execRun => 'Run';
+
+  @override
+  String get execRunning => 'Running…';
+
+  @override
+  String execSeconds(int count) {
+    return '$count sec';
+  }
+
+  @override
+  String get execSelectOnline => 'Select online';
+
+  @override
+  String get execStatusFailed => 'Failed';
+
+  @override
+  String get execStatusRunning => 'Running';
+
+  @override
+  String get execStatusStopped => 'Incomplete';
+
+  @override
+  String get execStatusTimedOut => 'Timed out';
+
+  @override
+  String get execStopWaiting => 'Stop waiting';
+
+  @override
+  String get execStoppedWaiting => 'Stopped waiting';
+
+  @override
+  String execTargetNodes(int count) {
+    return 'Target nodes ($count selected)';
+  }
+
+  @override
+  String execTaskId(String id) {
+    return 'Task ID: $id';
+  }
+
+  @override
+  String get execTimedOutNoResult => 'Timed out without a result';
+
+  @override
+  String get execTimeout => 'Timeout';
+
+  @override
+  String get execTitle => 'Batch commands';
+
+  @override
+  String get execTwoFactorHint => '6-digit code';
+
+  @override
+  String get execTwoFactorInvalid => 'Incorrect code. Please try again.';
+
+  @override
+  String get execTwoFactorTitle =>
+      'Remote execution is a sensitive operation. Enter your 2FA code.';
+
+  @override
+  String get execWaitingOutput => 'Waiting for output…';
+
+  @override
+  String get expired => 'Expired';
+
+  @override
+  String get fieldApiKey => 'API key';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldNameHint => 'Optional, defaults to site name';
+
+  @override
+  String get fieldOtp => '2FA code';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldPasswordKeep => 'Leave empty to keep';
+
+  @override
+  String get fieldUrl => 'Panel URL';
+
+  @override
+  String get fieldUsername => 'Username';
+
+  @override
+  String get filesAdminOnly => 'The file manager requires an admin account';
+
+  @override
+  String get filesCannotOpen => 'Can\'t open';
+
+  @override
+  String get filesChmod => 'Change permissions';
+
+  @override
+  String filesChmodItemsMessage(int count) {
+    return 'Change the permissions of $count selected items';
+  }
+
+  @override
+  String get filesChown => 'Change owner';
+
+  @override
+  String filesChownMessage(String target) {
+    return 'Change the user and group of “$target”. Use names or numeric IDs.';
+  }
+
+  @override
+  String get filesCopyCurrentPath => 'Copy current path';
+
+  @override
+  String filesCopyMessage(String target) {
+    return 'Copy “$target” to the directory you enter';
+  }
+
+  @override
+  String get filesCopyPath => 'Copy path';
+
+  @override
+  String get filesCopyTitle => 'Copy to';
+
+  @override
+  String get filesCopyTo => 'Copy to…';
+
+  @override
+  String filesCurrentMode(String mode) {
+    return 'Current permissions: $mode';
+  }
+
+  @override
+  String filesDeleteFileMessage(String name) {
+    return '“$name” will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String filesDeleteFolderMessage(String name) {
+    return 'The folder “$name” and everything in it will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String filesDeleteItemsMessage(int count) {
+    return 'The $count selected items (including everything inside folders) will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String get filesDiscard => 'Discard changes';
+
+  @override
+  String get filesDiscardMessage => 'Your unsaved changes will be lost.';
+
+  @override
+  String get filesDiscardTitle => 'Discard unsaved changes?';
+
+  @override
+  String get filesDownloading => 'Downloading';
+
+  @override
+  String get filesEmptyDirectory => 'This directory is empty';
+
+  @override
+  String get filesErrorBinary =>
+      'This is a binary file and can\'t be opened as text';
+
+  @override
+  String get filesErrorExists =>
+      'A file or folder with this name already exists';
+
+  @override
+  String get filesErrorInvalidMode =>
+      'Permissions must be 3 or 4 octal digits, e.g. 0644';
+
+  @override
+  String get filesErrorInvalidName =>
+      'Names can\'t be empty, contain /, or be . or ..';
+
+  @override
+  String get filesErrorInvalidResponse =>
+      'The panel returned unrecognized data';
+
+  @override
+  String get filesErrorNotUtf8 =>
+      'The file isn\'t UTF-8 text and can\'t be edited here';
+
+  @override
+  String get filesErrorOwnerRequired => 'Enter at least a user or a group';
+
+  @override
+  String get filesErrorReadFailed => 'Couldn\'t read the local file';
+
+  @override
+  String get filesErrorSameLocation =>
+      'The destination is the same as the current location';
+
+  @override
+  String get filesErrorTooLarge =>
+      'The file is larger than 1 MB and can\'t be edited here. Download it to view.';
+
+  @override
+  String get filesErrorTransferBusy => 'Another transfer is in progress';
+
+  @override
+  String get filesFileName => 'File name';
+
+  @override
+  String filesFolderCount(int folders, int files) {
+    return '$folders folders, $files files';
+  }
+
+  @override
+  String get filesFolderName => 'Folder name';
+
+  @override
+  String get filesGoToMessage =>
+      'Enter the path of a directory or file to open';
+
+  @override
+  String get filesGoToPath => 'Go to path';
+
+  @override
+  String get filesGroup => 'Group';
+
+  @override
+  String get filesInThisDirectory => 'Matches in this directory';
+
+  @override
+  String filesItemCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get filesModeHint => 'Octal permissions, e.g. 0644';
+
+  @override
+  String filesMoveMessage(String target) {
+    return 'Move “$target” to the directory you enter';
+  }
+
+  @override
+  String get filesMoveTitle => 'Move to';
+
+  @override
+  String get filesMoveTo => 'Move to…';
+
+  @override
+  String get filesNewFile => 'New file';
+
+  @override
+  String get filesNewFileMessage =>
+      'Create an empty file in the current directory';
+
+  @override
+  String get filesNewFolder => 'New folder';
+
+  @override
+  String get filesNewFolderMessage =>
+      'Create a folder in the current directory';
+
+  @override
+  String get filesNewName => 'New name';
+
+  @override
+  String get filesNoMatches => 'No matches found';
+
+  @override
+  String get filesOpen => 'Open';
+
+  @override
+  String get filesOpenEnclosing => 'Open enclosing directory';
+
+  @override
+  String get filesOperationFailed => 'Operation failed';
+
+  @override
+  String get filesParentDirectory => 'Parent directory';
+
+  @override
+  String get filesPathHint => 'Path (~ supported)';
+
+  @override
+  String get filesRename => 'Rename';
+
+  @override
+  String filesRenameMessage(String name) {
+    return 'Rename “$name”';
+  }
+
+  @override
+  String get filesSaveFailed => 'Couldn\'t save';
+
+  @override
+  String get filesSaved => 'Saved';
+
+  @override
+  String get filesSearchContent => 'File contents';
+
+  @override
+  String filesSearchFound(int count) {
+    return 'Found $count items';
+  }
+
+  @override
+  String filesSearchLimited(int count) {
+    return 'Too many results. Showing the first $count.';
+  }
+
+  @override
+  String get filesSearchName => 'File name';
+
+  @override
+  String filesSearchSubdirectories(String query) {
+    return 'Search “$query” in this directory and subdirectories';
+  }
+
+  @override
+  String get filesSearching => 'Searching…';
+
+  @override
+  String filesSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get filesSortAscending => 'Ascending';
+
+  @override
+  String get filesSortDescending => 'Descending';
+
+  @override
+  String get filesSortModified => 'Date modified';
+
+  @override
+  String get filesSortName => 'Name';
+
+  @override
+  String get filesSortSize => 'Size';
+
+  @override
+  String get filesTargetDirectory => 'Destination directory';
+
+  @override
+  String filesTooLargeMessage(String name) {
+    return '“$name” is larger than 1 MB and can\'t be edited here. Download it to view.';
+  }
+
+  @override
+  String get filesTooLargeTitle => 'File too large';
+
+  @override
+  String get filesUnsaved => 'Unsaved';
+
+  @override
+  String get filesUploadFile => 'Upload file';
+
+  @override
+  String get filesUploading => 'Uploading';
+
+  @override
+  String get filesUser => 'User';
+
+  @override
+  String get filesViewEdit => 'View / Edit';
+
+  @override
+  String get guestFooter =>
+      'Guest mode only shows public nodes; admin features such as terminal and files are unavailable.';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get instancesTitle => 'Panels';
+
+  @override
+  String get invalidUrl => 'Invalid URL';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get manageAddClient => 'Add node';
+
+  @override
+  String get manageAddClientName => 'Name (optional)';
+
+  @override
+  String get manageAdvancedOptions => 'Advanced options';
+
+  @override
+  String get manageAuthApiKey => 'API key';
+
+  @override
+  String get manageAuthGuest => 'Guest';
+
+  @override
+  String get manageAuthPassword => 'Username and password';
+
+  @override
+  String get manageAutoRenewal => 'Auto-renew';
+
+  @override
+  String get manageAutoRenewalFooter =>
+      'With auto-renew on, if the server expires while online, Komari automatically extends its expiration date by one billing cycle.';
+
+  @override
+  String get manageBasicInfo => 'Basic info';
+
+  @override
+  String get manageBilling => 'Billing';
+
+  @override
+  String get manageBillingCycle => 'Billing cycle';
+
+  @override
+  String get manageBillingFooter =>
+      'A price of 0 is hidden; -1 means free. Billing cycles close to a preset renew by calendar period, other values renew strictly by day, and -1 means a one-time payment.';
+
+  @override
+  String get manageClients => 'Node management';
+
+  @override
+  String manageClientsFooter(int count) {
+    return '$count nodes. Tap the sort button at the top right, then drag to reorder.';
+  }
+
+  @override
+  String get manageClientsTitle => 'Node management';
+
+  @override
+  String get manageCommandTitle => 'Command';
+
+  @override
+  String get manageConfirmDelete => 'Confirm delete';
+
+  @override
+  String get manageCopyCommand => 'Copy command';
+
+  @override
+  String get manageCopyToken => 'Copy token';
+
+  @override
+  String get manageCurrency => 'Currency';
+
+  @override
+  String get manageCycleCustom => 'Custom days';
+
+  @override
+  String get manageCycleDays => 'Days';
+
+  @override
+  String get manageCycleFiveYears => 'Every 5 years (1825 days)';
+
+  @override
+  String get manageCycleHalfYear => 'Semiannually (184 days)';
+
+  @override
+  String get manageCycleMonthly => 'Monthly (30 days)';
+
+  @override
+  String get manageCycleOnce => 'One-time';
+
+  @override
+  String get manageCycleQuarterly => 'Quarterly (92 days)';
+
+  @override
+  String get manageCycleThreeYears => 'Triennially (1095 days)';
+
+  @override
+  String get manageCycleTwoYears => 'Biennially (730 days)';
+
+  @override
+  String get manageCycleYearly => 'Annually (365 days)';
+
+  @override
+  String get manageDefaultOn => 'On by default';
+
+  @override
+  String get manageDefaultOnFooter =>
+      'When on, newly added servers use this monitor automatically. Existing servers aren\'t affected.';
+
+  @override
+  String get manageDeleteClient => 'Delete node';
+
+  @override
+  String manageDeleteClientMessage(String name) {
+    return 'Delete “$name”? The node\'s monitoring data and traffic records will also be deleted. This can\'t be undone!';
+  }
+
+  @override
+  String get manageDeleteTask => 'Delete task';
+
+  @override
+  String manageDeleteTaskMessage(String name) {
+    return 'Delete “$name”? Its latency records will no longer be updated.';
+  }
+
+  @override
+  String manageDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String get manageEditInfo => 'Edit info';
+
+  @override
+  String get manageExec => 'Batch commands';
+
+  @override
+  String get manageExpiry => 'Expiration date';
+
+  @override
+  String get manageFieldGroup => 'Group';
+
+  @override
+  String get manageFieldName => 'Name';
+
+  @override
+  String get manageFieldNameHint => 'Enter a name';
+
+  @override
+  String get manageFieldTags => 'Tags';
+
+  @override
+  String get manageFiles => 'Files';
+
+  @override
+  String get manageGuestHint =>
+      'You\'re in guest mode. Sign in as an administrator or use an API key to manage nodes. Existing return route results can still be viewed.';
+
+  @override
+  String get manageGuestTitle => 'Administrator access required';
+
+  @override
+  String get manageHiddenNode => 'Hidden node';
+
+  @override
+  String get manageInstallCommand => 'Install command';
+
+  @override
+  String get manageInstallOptions => 'Install options';
+
+  @override
+  String get manageInstanceAddress => 'Address';
+
+  @override
+  String get manageInstanceAuth => 'Sign-in method';
+
+  @override
+  String get manageInstanceInfo => 'Panel info';
+
+  @override
+  String get manageInstanceName => 'Name';
+
+  @override
+  String get manageInstanceNodes => 'Nodes';
+
+  @override
+  String get manageInstanceVersion => 'Server version';
+
+  @override
+  String get manageInvalidCycle => 'Invalid billing cycle';
+
+  @override
+  String get manageInvalidPrice => 'Invalid price';
+
+  @override
+  String get manageNextMonth => 'Next month';
+
+  @override
+  String get manageNextYear => 'Next year';
+
+  @override
+  String get manageNoClients => 'No servers yet';
+
+  @override
+  String get manageNoClientsHint =>
+      'Tap “Add node” in the top-right corner to get started.';
+
+  @override
+  String get manageNoPingTasks => 'No latency monitors';
+
+  @override
+  String get manageNoPingTasksHint =>
+      'Tap “+” in the top-right corner to add an ICMP, TCP, or HTTP monitor.';
+
+  @override
+  String get manageNoServersAssigned => 'No servers assigned';
+
+  @override
+  String get manageNodeLabel => 'Nodes';
+
+  @override
+  String manageOnlineCount(int online, int total) {
+    return '$online / $total online';
+  }
+
+  @override
+  String get manageOptDir => 'Install directory';
+
+  @override
+  String get manageOptDirHint =>
+      'Install directory (default: /opt/komari-agent)';
+
+  @override
+  String get manageOptDisableAutoUpdate => 'Disable auto-update';
+
+  @override
+  String get manageOptDisableWebSsh => 'Disable remote control';
+
+  @override
+  String get manageOptExcludeNics => 'Exclude specific interfaces';
+
+  @override
+  String get manageOptGhproxy => 'GitHub proxy';
+
+  @override
+  String get manageOptGpu => 'Enable detailed GPU monitoring';
+
+  @override
+  String get manageOptIgnoreUnsafeCert => 'Ignore insecure certificates';
+
+  @override
+  String get manageOptIncludeMountpoints =>
+      'Monitor only specific mount points';
+
+  @override
+  String get manageOptIncludeNics => 'Monitor only specific interfaces';
+
+  @override
+  String get manageOptInstallVersion => 'Install a specific version';
+
+  @override
+  String get manageOptInterval => 'Collection interval (seconds)';
+
+  @override
+  String get manageOptIpFromNic => 'Get IP address from network interface';
+
+  @override
+  String get manageOptMemoryIncludeCache => 'Include buffer memory';
+
+  @override
+  String get manageOptMemoryIncludeCacheHint =>
+      'By default, the agent reports used memory. Turn this on to report used memory plus buffers.';
+
+  @override
+  String get manageOptMonthRotate => 'Monthly network stats reset day';
+
+  @override
+  String get manageOptMonthRotateHint =>
+      'The agent resets its counters locally each month. Managing the cycle on the server in the node\'s “Traffic management” is recommended: changes don\'t require a restart and calibration is supported.';
+
+  @override
+  String get manageOptRustAgent => 'Rust agent';
+
+  @override
+  String get manageOptRustAgentHint =>
+      'Linux only. Same features as the Go version with a smaller memory footprint.';
+
+  @override
+  String get manageOptServiceName => 'Service name';
+
+  @override
+  String get manageOptServiceNameHint => 'Service name (default: komari-agent)';
+
+  @override
+  String manageOrderFailed(String error) {
+    return 'Couldn\'t save order: $error';
+  }
+
+  @override
+  String get managePingTasks => 'Latency monitoring';
+
+  @override
+  String get managePrevMonth => 'Previous month';
+
+  @override
+  String get managePrevYear => 'Previous year';
+
+  @override
+  String get managePrice => 'Price';
+
+  @override
+  String get managePrivateRemark => 'Private note';
+
+  @override
+  String get managePrivateRemarkHint => 'Enter a private note';
+
+  @override
+  String get managePublicRemark => 'Public note';
+
+  @override
+  String get managePublicRemarkHint => 'Enter a public note';
+
+  @override
+  String get manageReturnRoute => 'Return routes';
+
+  @override
+  String get manageRustLinuxOnly =>
+      'The Rust agent is Linux only; this option is ignored on other platforms.';
+
+  @override
+  String manageSeconds(int seconds) {
+    return '$seconds sec';
+  }
+
+  @override
+  String get manageSelectInvert => 'Invert selection';
+
+  @override
+  String get manageSelectNone => 'Deselect all';
+
+  @override
+  String get manageSelectServers => 'Select servers';
+
+  @override
+  String manageSelectedCount(int selected, int total) {
+    return '$selected of $total selected';
+  }
+
+  @override
+  String get manageServers => 'Servers';
+
+  @override
+  String manageServersCount(int count) {
+    return '$count servers';
+  }
+
+  @override
+  String get manageSetExpiry => 'Set expiration date';
+
+  @override
+  String get manageSetLongTerm => 'Set to long-term';
+
+  @override
+  String get manageShareCommand => 'Share command';
+
+  @override
+  String get manageSortFooter =>
+      'Tap the sort button at the top right, then drag to reorder.';
+
+  @override
+  String get manageTagsFooter =>
+      'Separate tags with “;”. Add <color> to the end of a tag to set its color, e.g. 1Gbps<green>. Hidden nodes aren\'t shown to signed-out visitors.';
+
+  @override
+  String get manageTaskInterval => 'Interval (seconds)';
+
+  @override
+  String get manageTaskInvalid =>
+      'Name, target, and interval are required. The interval must be a positive integer.';
+
+  @override
+  String get manageTaskName => 'Name';
+
+  @override
+  String get manageTaskTarget => 'Target';
+
+  @override
+  String get manageTerminal => 'Terminal';
+
+  @override
+  String get manageTokenCopied => 'Token copied';
+
+  @override
+  String get manageTokenCreatedFooter =>
+      'Node created. Run the command below on the server to connect it.';
+
+  @override
+  String get manageTokenTitle => 'Token';
+
+  @override
+  String get manageTools => 'Tools';
+
+  @override
+  String get manageTraffic => 'Traffic';
+
+  @override
+  String get manageTrafficManage => 'Traffic management';
+
+  @override
+  String get manageWeekdays => 'Su Mo Tu We Th Fr Sa';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get navManage => 'Manage';
+
+  @override
+  String get navNodes => 'Nodes';
+
+  @override
+  String get navOverview => 'Overview';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get noData => 'No data';
+
+  @override
+  String get noSearchResults => 'No results';
+
+  @override
+  String get nodesAllGroups => 'All groups';
+
+  @override
+  String nodesCount(int count) {
+    return '$count nodes';
+  }
+
+  @override
+  String get nodesCpu => 'CPU';
+
+  @override
+  String get nodesDisk => 'Disk';
+
+  @override
+  String get nodesEmpty => 'No nodes';
+
+  @override
+  String get nodesExpiringFilter => 'Expiring in 30 days';
+
+  @override
+  String get nodesGridView => 'Grid';
+
+  @override
+  String get nodesGroup => 'Group';
+
+  @override
+  String nodesGroupFilter(String group) {
+    return 'Group $group';
+  }
+
+  @override
+  String get nodesListView => 'List';
+
+  @override
+  String get nodesMemory => 'RAM';
+
+  @override
+  String get nodesNoMatch => 'No matching nodes';
+
+  @override
+  String get nodesOnlineFirst => 'Online first';
+
+  @override
+  String nodesRegionFilter(String region) {
+    return 'Region $region';
+  }
+
+  @override
+  String get nodesSortCpu => 'CPU';
+
+  @override
+  String get nodesSortDefault => 'Default';
+
+  @override
+  String get nodesSortExpiry => 'Expiration date';
+
+  @override
+  String get nodesSortMemory => 'Memory';
+
+  @override
+  String get nodesSortName => 'Name';
+
+  @override
+  String get nodesSortNetwork => 'Network speed';
+
+  @override
+  String get nodesSortTraffic => 'Traffic';
+
+  @override
+  String get nodesTrafficAlertFilter => 'Traffic ≥ 80%';
+
+  @override
+  String get nodesUngrouped => 'Ungrouped';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get permissionDenied => 'Permission denied';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get reloginHint => 'Your session has expired. Please sign in again.';
+
+  @override
+  String get reloginTitle => 'Sign in again';
+
+  @override
+  String get rememberPassword => 'Remember password';
+
+  @override
+  String get rememberPasswordFooter =>
+      'When remembered, the app signs in again automatically after the session expires. The password is stored in the system keychain.';
+
+  @override
+  String get requiredField => 'Required';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get routeCarrierCM => 'China Mobile';
+
+  @override
+  String get routeCarrierCT => 'China Telecom';
+
+  @override
+  String get routeCarrierCU => 'China Unicom';
+
+  @override
+  String routeChangedFrom(String route) {
+    return 'Previously: $route';
+  }
+
+  @override
+  String get routeCityBeijing => 'Beijing';
+
+  @override
+  String routeCityCarriers(String city) {
+    return '$city · 3 ISPs';
+  }
+
+  @override
+  String get routeCityGuangzhou => 'Guangzhou';
+
+  @override
+  String get routeCityShanghai => 'Shanghai';
+
+  @override
+  String get routeCollectingFirst => 'Collecting the first return route record';
+
+  @override
+  String get routeEmptyHint =>
+      'Choose a target city and run a test to see routes for all three carriers with hop-by-hop evidence.';
+
+  @override
+  String get routeErrBusy =>
+      'A test is already running, or all four collection slots are in use. Try again later.';
+
+  @override
+  String get routeErrCooldown =>
+      'Each node can test the same city once every two minutes.';
+
+  @override
+  String get routeErrGeneric =>
+      'Can\'t load return route data right now. Try again later.';
+
+  @override
+  String get routeErrPermission =>
+      'Your session expired or you don\'t have permission. Please sign in again.';
+
+  @override
+  String get routeErrUnsupported =>
+      'The panel doesn\'t support return route tests yet.';
+
+  @override
+  String get routeFailCollection =>
+      'The node didn\'t finish collecting. Check that the agent is running.';
+
+  @override
+  String get routeFailInvalidReport =>
+      'The node\'s result couldn\'t be parsed. Existing records weren\'t overwritten.';
+
+  @override
+  String get routeFailNetwork =>
+      'The node can\'t send probe packets. Check its network and ICMP policy.';
+
+  @override
+  String get routeFailNoReply =>
+      'No valid hop responses were received, so the route can\'t be classified yet.';
+
+  @override
+  String get routeFailOffline =>
+      'The node is offline. Saved results are still available.';
+
+  @override
+  String get routeFailPermission =>
+      'The node process lacks raw ICMP permission. It needs root or CAP_NET_RAW.';
+
+  @override
+  String get routeFailPlatform =>
+      'Only IPv4 return route tests on Linux nodes are currently supported.';
+
+  @override
+  String get routeFailPythonMissing =>
+      'Python 3 is missing on the node. Install it and test again.';
+
+  @override
+  String get routeFailRemoteDisabled =>
+      'Remote control is disabled on this node, so the agent can\'t run the test.';
+
+  @override
+  String get routeFailTimeout =>
+      'The node didn\'t report a result within two minutes. Check the agent\'s connection.';
+
+  @override
+  String get routeFailUnknown =>
+      'This collection didn\'t finish. Saved results are kept.';
+
+  @override
+  String get routeFailUnreachable =>
+      'A network device reported the destination as unreachable. Hops received so far were kept.';
+
+  @override
+  String routeFooter(int count) {
+    return 'Classification is based on measured hops and known backbone IP ranges and doesn\'t reflect current network quality. * means the hop didn\'t respond, which isn\'t the same as packet loss. Different cities may take different routes. The latest $count valid samples are kept for each city.';
+  }
+
+  @override
+  String get routeHistory => 'History';
+
+  @override
+  String get routeHistoryRecord => 'Past sample';
+
+  @override
+  String get routeHopMasked => 'Hidden';
+
+  @override
+  String routeHopTarget(String target) {
+    return 'This VPS → $target';
+  }
+
+  @override
+  String get routeLatestValid => 'Latest valid sample';
+
+  @override
+  String get routeLatestValidResult => 'Latest valid result';
+
+  @override
+  String get routeLinesFooter =>
+      'IPv4 paths from this VPS to China Telecom, China Unicom, and China Mobile.';
+
+  @override
+  String get routeLinesTitle => 'Return routes to China\'s carriers';
+
+  @override
+  String get routeLoadingRecords => 'Loading return route records…';
+
+  @override
+  String get routeNoRecords => 'No return route records';
+
+  @override
+  String get routePartial => 'Partial path';
+
+  @override
+  String routePendingHint(String city) {
+    return 'The node is collecting routes to $city for all three carriers. This usually takes about 30 seconds. Existing results are kept.';
+  }
+
+  @override
+  String get routeProbe => 'Test return route';
+
+  @override
+  String get routeProbing => 'Testing';
+
+  @override
+  String get routeReached => 'Reached target';
+
+  @override
+  String get routeRefresh => 'Refresh return route results';
+
+  @override
+  String routeResponses(int count) {
+    return '$count responses';
+  }
+
+  @override
+  String routeRetryAfter(int seconds) {
+    return 'Retest in ${seconds}s';
+  }
+
+  @override
+  String get routeShowHops => 'View hop-by-hop path';
+
+  @override
+  String get routeStale => 'Over 7 days old';
+
+  @override
+  String get routeTitle => 'Return routes';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsColorStyle => 'Color style';
+
+  @override
+  String get settingsCredits => 'Credits';
+
+  @override
+  String get settingsCreditsFooter =>
+      'UI components from FlClash and prism_ui (GPL-3.0); features inspired by Yanami. This app is open source under GPL-3.0.';
+
+  @override
+  String get settingsKomariProject => 'Komari project';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System';
+
+  @override
+  String get settingsLiquidGlass => 'Liquid glass';
+
+  @override
+  String get settingsManageInstances => 'Manage panels';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotifyAndroidFooter =>
+      'No Google services needed: the app checks in the background about every 15 minutes, which the system may delay to save power. If notifications do not arrive, allow background activity and disable battery optimization for this app.';
+
+  @override
+  String get settingsNotifyCheckNow => 'Check now';
+
+  @override
+  String get settingsNotifyEnabled => 'Notify for this panel';
+
+  @override
+  String get settingsNotifyExpiry => 'Expiring soon (3 days, 1 day)';
+
+  @override
+  String get settingsNotifyOffline => 'Node offline / back online';
+
+  @override
+  String get settingsNotifyTraffic => 'Traffic reaches 90% / 100%';
+
+  @override
+  String get settingsPanel => 'Panel';
+
+  @override
+  String get settingsPushIos => 'Push notifications';
+
+  @override
+  String get settingsPushIosFooter =>
+      'Offline, expiry and traffic alerts are pushed by the panel via APNs. Configure the APNs key under Notifications → iOS push in the panel; unsigned builds cannot receive pushes.';
+
+  @override
+  String get settingsPushRegister => 'Register this device';
+
+  @override
+  String get settingsPushRegistered => 'Registered';
+
+  @override
+  String settingsPushResult(int ok, int failed) {
+    return 'Sent to $ok, failed $failed';
+  }
+
+  @override
+  String get settingsPushTest => 'Send test push';
+
+  @override
+  String get settingsPushUnavailable =>
+      'No push token (unsigned build or notifications not allowed)';
+
+  @override
+  String get settingsSeedColor => 'Accent color';
+
+  @override
+  String get settingsSourceCode => 'Source code';
+
+  @override
+  String get settingsStyleMonochrome => 'Monochrome';
+
+  @override
+  String get settingsStyleSoft => 'Soft';
+
+  @override
+  String get settingsStyleTinted => 'Tinted';
+
+  @override
+  String get settingsStyleVivid => 'Vivid';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeMode => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get sort => 'Sort';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get switchInstance => 'Switch panel';
+
+  @override
+  String get terminalAdminRequired =>
+      'The terminal requires an admin account or an API Key with terminal permission';
+
+  @override
+  String get terminalAgentRejected =>
+      'The agent is offline or refused the terminal request';
+
+  @override
+  String get terminalConnect => 'Connect';
+
+  @override
+  String get terminalConnectingHint => 'Connecting…';
+
+  @override
+  String get terminalConnectionLost => 'Connection lost';
+
+  @override
+  String get terminalDetach => 'Detach and keep session';
+
+  @override
+  String get terminalEndConfirmMessage =>
+      'The remote shell will be closed and the session can\'t be resumed. Closing the terminal page also ends the session; to continue later, use \"Detach and keep session\".';
+
+  @override
+  String get terminalEndConfirmTitle => 'End terminal session?';
+
+  @override
+  String get terminalEndOldAndNew => 'End old session and start new';
+
+  @override
+  String get terminalEndSession => 'End session';
+
+  @override
+  String get terminalFontDecrease => 'Decrease font size';
+
+  @override
+  String get terminalFontIncrease => 'Increase font size';
+
+  @override
+  String get terminalFontReset => 'Reset font size';
+
+  @override
+  String get terminalFontSize => 'Font size';
+
+  @override
+  String terminalFontSizeValue(int size) {
+    return 'Font size $size';
+  }
+
+  @override
+  String get terminalForbidden => 'No terminal permission';
+
+  @override
+  String get terminalKeptOnServer =>
+      'Connection closed. The session is still kept on the panel.';
+
+  @override
+  String get terminalKeyAlt => 'Alt (sticky)';
+
+  @override
+  String get terminalKeyCtrl => 'Ctrl (sticky)';
+
+  @override
+  String get terminalKeyDown => 'Down arrow';
+
+  @override
+  String get terminalKeyLeft => 'Left arrow';
+
+  @override
+  String get terminalKeyRight => 'Right arrow';
+
+  @override
+  String get terminalKeyUp => 'Up arrow';
+
+  @override
+  String get terminalManageSnippets => 'Manage snippets';
+
+  @override
+  String terminalNetworkError(String message) {
+    return 'Network error: $message';
+  }
+
+  @override
+  String get terminalNewSession => 'New session';
+
+  @override
+  String get terminalNoSnippets => 'No saved commands yet';
+
+  @override
+  String get terminalNodeNotFound => 'Node not found';
+
+  @override
+  String get terminalReconnect => 'Reconnect';
+
+  @override
+  String terminalReconnectingHint(int attempt) {
+    return 'Connection lost. Reconnecting (attempt $attempt)…';
+  }
+
+  @override
+  String terminalRecoverableManyOffline(int count) {
+    return 'This node has $count disconnected terminal sessions kept on the panel. You can resume the most recent one (agent temporarily offline).';
+  }
+
+  @override
+  String terminalRecoverableManyOnline(int count) {
+    return 'This node has $count disconnected terminal sessions kept on the panel. You can resume the most recent one (agent online).';
+  }
+
+  @override
+  String get terminalRecoverableOneOffline =>
+      'This node has a disconnected terminal session kept on the panel. You can resume it (agent temporarily offline).';
+
+  @override
+  String get terminalRecoverableOneOnline =>
+      'This node has a disconnected terminal session kept on the panel. You can resume it (agent online).';
+
+  @override
+  String get terminalRecoverableTitle => 'Recoverable session found';
+
+  @override
+  String get terminalResume => 'Resume session';
+
+  @override
+  String get terminalSessionEnded => 'Session ended';
+
+  @override
+  String get terminalSessionExpired =>
+      'The session expired or is open on another device';
+
+  @override
+  String get terminalSnippetCommand => 'Command';
+
+  @override
+  String get terminalSnippetCommandRequired => 'The command can\'t be empty';
+
+  @override
+  String terminalSnippetDeleteMessage(String name) {
+    return 'Delete the snippet \"$name\"?';
+  }
+
+  @override
+  String get terminalSnippetEdit => 'Edit command';
+
+  @override
+  String get terminalSnippetName => 'Name';
+
+  @override
+  String get terminalSnippetNameHint => 'Optional';
+
+  @override
+  String get terminalSnippetNew => 'New command';
+
+  @override
+  String get terminalSnippets => 'Snippets';
+
+  @override
+  String get terminalSnippetsFooter =>
+      'Tap to run. Return is sent automatically after the command.';
+
+  @override
+  String get terminalStatusConnected => 'Connected';
+
+  @override
+  String get terminalStatusConnecting => 'Connecting';
+
+  @override
+  String get terminalStatusDisconnected => 'Disconnected';
+
+  @override
+  String get terminalStatusEnded => 'Ended';
+
+  @override
+  String get terminalStatusFailed => 'Connection failed';
+
+  @override
+  String get terminalStatusReconnecting => 'Reconnecting';
+
+  @override
+  String get terminalStatusWaiting => 'Waiting for agent';
+
+  @override
+  String get terminalTimeout => 'Connection timed out';
+
+  @override
+  String get terminalTitle => 'Terminal';
+
+  @override
+  String get terminalToggleKeyboard => 'Show or hide keyboard';
+
+  @override
+  String get terminalTooManyTwoFactor =>
+      'Too many failed 2FA attempts. Try again later.';
+
+  @override
+  String get terminalTwoFactorFormat => 'Enter the 6-digit code';
+
+  @override
+  String get terminalTwoFactorInvalid =>
+      'The code is invalid or expired. Please enter it again.';
+
+  @override
+  String get terminalTwoFactorMessage =>
+      'Enter your 2FA code to open a new terminal session';
+
+  @override
+  String get terminalTwoFactorNeeded =>
+      'A 2FA code is required to open a new terminal session';
+
+  @override
+  String get terminalTwoFactorPlaceholder => '6-digit code';
+
+  @override
+  String get terminalTwoFactorTitle => 'Two-factor authentication required';
+
+  @override
+  String get terminalUnauthorized => 'Session expired. Please sign in again.';
+
+  @override
+  String get terminalWaitingAgentHint => 'Waiting for the agent to connect…';
+
+  @override
+  String get trafficActualDown => 'Actual download';
+
+  @override
+  String get trafficActualTotal => 'Actual total traffic';
+
+  @override
+  String get trafficActualUp => 'Actual upload';
+
+  @override
+  String get trafficAdminOnly =>
+      'Traffic management requires administrator access.';
+
+  @override
+  String get trafficAgentModeHint =>
+      'Currently following the agent. Switch to a server-side tracking cycle and save to enable calibration and reset.';
+
+  @override
+  String get trafficAgentMonthRotateWarning =>
+      'This node\'s agent still has --month-rotate enabled. Turning it off is recommended to avoid conflicts with the server\'s tracking cycle.';
+
+  @override
+  String get trafficAnchorDate => 'Start date';
+
+  @override
+  String get trafficApplyCalibration => 'Apply calibration';
+
+  @override
+  String trafficAutofillHint(int day) {
+    return 'Detected agent --month-rotate (day $day of each month) and filled in that date.';
+  }
+
+  @override
+  String get trafficCalByDeltas => 'By adjustment';
+
+  @override
+  String get trafficCalByTargets => 'By actual usage';
+
+  @override
+  String get trafficCalByTotal => 'By total traffic';
+
+  @override
+  String get trafficCalibrate => 'Traffic calibration';
+
+  @override
+  String trafficCalibrateFailed(String error) {
+    return 'Traffic calibration failed: $error';
+  }
+
+  @override
+  String get trafficCalibrated => 'Traffic calibration applied';
+
+  @override
+  String get trafficCalibratedBadge => 'Calibrated';
+
+  @override
+  String get trafficCalibrationAndReset => 'Calibration and reset';
+
+  @override
+  String get trafficCalibrationCleared => 'Calibration offset cleared';
+
+  @override
+  String trafficCalibrationPreview(
+    String up,
+    String offsetUp,
+    String down,
+    String offsetDown,
+  ) {
+    return 'After calibration: upload $up (offset $offsetUp) · download $down (offset $offsetDown)';
+  }
+
+  @override
+  String get trafficClearCalibration => 'Clear calibration';
+
+  @override
+  String get trafficClearCalibrationMessage =>
+      'Usage will revert to the cumulative total measured by the server.';
+
+  @override
+  String get trafficConfigSaved => 'Traffic settings saved';
+
+  @override
+  String get trafficConfirmReset => 'Confirm reset';
+
+  @override
+  String get trafficCurrentUsage => 'Current cycle usage';
+
+  @override
+  String get trafficCycleAndLimit => 'Cycle and limit';
+
+  @override
+  String get trafficCyclePeriod => 'Tracking cycle';
+
+  @override
+  String get trafficCycleReset => 'Current cycle traffic reset';
+
+  @override
+  String get trafficCycleTotal => 'Current cycle total';
+
+  @override
+  String get trafficDailyFooter =>
+      'Upload and download increments from historical metrics, summed by local date. For reference only; the current cycle usage is authoritative.';
+
+  @override
+  String get trafficDailyTitle => 'Daily traffic';
+
+  @override
+  String trafficDayOfMonth(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String trafficDaysCount(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get trafficDeltaDown => 'Download adjustment';
+
+  @override
+  String get trafficDeltaUp => 'Upload adjustment';
+
+  @override
+  String get trafficEditConfig => 'Edit cycle and limit';
+
+  @override
+  String get trafficFillAtLeastOne => 'Fill in at least one field';
+
+  @override
+  String get trafficFillBilling => 'Use billing cycle';
+
+  @override
+  String trafficFillBillingFooter(int days) {
+    return 'Set a fixed-length cycle from the node\'s billing cycle ($days days) and expiration date.';
+  }
+
+  @override
+  String get trafficFollowAgent => 'Follows agent reports';
+
+  @override
+  String get trafficFollowGlobal => 'Use global setting';
+
+  @override
+  String trafficIncludesOffset(String offset) {
+    return 'Includes calibration $offset';
+  }
+
+  @override
+  String get trafficIntervalDays => 'Cycle length (days)';
+
+  @override
+  String get trafficInvalidAnchor => 'Invalid start date';
+
+  @override
+  String get trafficInvalidBytes =>
+      'Can\'t parse this value. Use values like 100 GB, 512 MiB, or 2T (up to PB).';
+
+  @override
+  String get trafficInvalidDown => 'Invalid download value';
+
+  @override
+  String get trafficInvalidIntervalDays =>
+      'Cycle length must be an integer from 1 to 36500';
+
+  @override
+  String get trafficInvalidResetDay =>
+      'Monthly reset day must be an integer from 1 to 31';
+
+  @override
+  String get trafficInvalidTimezone =>
+      'Invalid time zone. Enter an IANA time zone such as Asia/Shanghai.';
+
+  @override
+  String get trafficInvalidTotal => 'Invalid actual total traffic';
+
+  @override
+  String get trafficInvalidUp => 'Invalid upload value';
+
+  @override
+  String get trafficLast30Days => 'Last 30 days total';
+
+  @override
+  String get trafficLastCalibrated => 'Last calibration';
+
+  @override
+  String get trafficLimit => 'Traffic limit';
+
+  @override
+  String get trafficLimitDown => 'Download only';
+
+  @override
+  String get trafficLimitFooter =>
+      'Accepts values like 100 GB, 512 MiB, or 2T (up to PB). 0 B means unlimited.';
+
+  @override
+  String get trafficLimitMax => 'Max';
+
+  @override
+  String get trafficLimitMin => 'Min';
+
+  @override
+  String get trafficLimitSum => 'Sum';
+
+  @override
+  String get trafficLimitType => 'Calculation';
+
+  @override
+  String get trafficLimitUp => 'Upload only';
+
+  @override
+  String trafficLoadFailed(String error) {
+    return 'Couldn\'t load traffic data: $error';
+  }
+
+  @override
+  String get trafficMode => 'Tracking mode';
+
+  @override
+  String get trafficModeAgent => 'Follow agent (default)';
+
+  @override
+  String get trafficModeFixedDays => 'Fixed number of days';
+
+  @override
+  String get trafficModeManual => 'Manual reset';
+
+  @override
+  String get trafficModeMonthly => 'Monthly reset';
+
+  @override
+  String get trafficMonthlyFooter =>
+      'If set to the 29th–31st, shorter months use their last day.';
+
+  @override
+  String get trafficNoAutoReset => 'No automatic reset';
+
+  @override
+  String get trafficNoBillingCycle => 'This node has no billing cycle set';
+
+  @override
+  String get trafficNoteHint =>
+      'Note (optional, e.g. match provider dashboard)';
+
+  @override
+  String trafficPreserveUsage(String up, String down) {
+    return 'Keep current usage as the initial offset (upload $up / download $down)';
+  }
+
+  @override
+  String get trafficQuota => 'Limit';
+
+  @override
+  String get trafficQuotaProgress => 'Quota usage';
+
+  @override
+  String trafficRemainingDays(int days, int hours) {
+    return '$days d $hours h left';
+  }
+
+  @override
+  String trafficRemainingHours(int hours, int minutes) {
+    return '$hours h $minutes min left';
+  }
+
+  @override
+  String get trafficResetCycle => 'Reset current cycle traffic';
+
+  @override
+  String get trafficResetCycleMessage =>
+      'Traffic counted in the current cycle and calibration values will be cleared. This can\'t be undone.';
+
+  @override
+  String get trafficResetDay => 'Monthly reset day';
+
+  @override
+  String trafficResetFailed(String error) {
+    return 'Couldn\'t reset current cycle traffic: $error';
+  }
+
+  @override
+  String get trafficSaveConfig => 'Save settings';
+
+  @override
+  String trafficSaveFailed(String error) {
+    return 'Couldn\'t save traffic settings: $error';
+  }
+
+  @override
+  String get trafficSuppressAlert =>
+      'Don\'t trigger traffic alerts for this calibration';
+
+  @override
+  String get trafficTimezone => 'Time zone';
+
+  @override
+  String get trafficTimezoneHint => 'Leave empty to use the global setting';
+
+  @override
+  String get trafficTitle => 'Traffic management';
+
+  @override
+  String get trafficUnlimited => 'Unlimited';
+
+  @override
+  String get trafficWaitingBaseline =>
+      'Waiting for the node\'s first report. Saved calibration values will take effect immediately.';
+
+  @override
+  String get trafficWaitingReset => 'Waiting for cycle reset';
+
+  @override
+  String get twoFactorRequired => 'A 2FA code is required';
+
+  @override
+  String get upload => 'Upload';
+
+  @override
+  String get welcomeSubtitle =>
+      'Add your Komari panel to start monitoring your servers.';
+
+  @override
+  String get welcomeTitle => 'Welcome to Komari';
+}

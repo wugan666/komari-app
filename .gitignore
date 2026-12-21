@@ -1,13 +1,36 @@
-*.xcodeproj/
-*.xcworkspace/
-DerivedData/
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
 build/
+coverage/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/captures/
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+*.jks
+*.keystore
+key.properties
+
+# iOS
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Pods/
+ios/.symlinks/
+**/xcuserdata/
+DerivedData/
 Payload/
 *.ipa
 *.xcarchive
-.DS_Store
-xcuserdata/
-.swiftpm/
-Komari/Info.plist
-KomariWidget/Info.plist
-*.entitlements

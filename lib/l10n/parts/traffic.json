@@ -1,0 +1,525 @@
+{
+  "trafficTitle": {
+    "zh": "流量管理",
+    "zh_Hant": "流量管理",
+    "en": "Traffic management"
+  },
+  "trafficAdminOnly": {
+    "zh": "流量管理需要管理员权限。",
+    "zh_Hant": "流量管理需要管理員權限。",
+    "en": "Traffic management requires administrator access."
+  },
+  "trafficLoadFailed": {
+    "zh": "加载流量数据失败：{error}",
+    "zh_Hant": "載入流量資料失敗：{error}",
+    "en": "Couldn't load traffic data: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficCurrentUsage": {
+    "zh": "当期用量",
+    "zh_Hant": "當期用量",
+    "en": "Current cycle usage"
+  },
+  "trafficAgentMonthRotateWarning": {
+    "zh": "检测到该节点被控端仍开启了 --month-rotate，建议关闭以免与服务端统计周期冲突。",
+    "zh_Hant": "檢測到該節點被控端仍開啟了 --month-rotate，建議關閉以免與伺服器端統計週期衝突。",
+    "en": "This node's agent still has --month-rotate enabled. Turning it off is recommended to avoid conflicts with the server's tracking cycle."
+  },
+  "trafficFollowAgent": {
+    "zh": "跟随被控端上报",
+    "zh_Hant": "跟隨被控端回報",
+    "en": "Follows agent reports"
+  },
+  "trafficNoAutoReset": {
+    "zh": "不自动重置",
+    "zh_Hant": "不自動重設",
+    "en": "No automatic reset"
+  },
+  "trafficWaitingReset": {
+    "zh": "等待周期重置",
+    "zh_Hant": "等待週期重設",
+    "en": "Waiting for cycle reset"
+  },
+  "trafficRemainingDays": {
+    "zh": "剩余 {days} 天 {hours} 小时",
+    "zh_Hant": "剩餘 {days} 天 {hours} 小時",
+    "en": "{days} d {hours} h left",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficRemainingHours": {
+    "zh": "剩余 {hours} 小时 {minutes} 分钟",
+    "zh_Hant": "剩餘 {hours} 小時 {minutes} 分鐘",
+    "en": "{hours} h {minutes} min left",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficQuotaProgress": {
+    "zh": "配额进度",
+    "zh_Hant": "配額進度",
+    "en": "Quota usage"
+  },
+  "trafficCycleTotal": {
+    "zh": "当期总计",
+    "zh_Hant": "當期總計",
+    "en": "Current cycle total"
+  },
+  "trafficCalibratedBadge": {
+    "zh": "已校准",
+    "zh_Hant": "已校準",
+    "en": "Calibrated"
+  },
+  "trafficIncludesOffset": {
+    "zh": "含校准 {offset}",
+    "zh_Hant": "含校準 {offset}",
+    "en": "Includes calibration {offset}",
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficWaitingBaseline": {
+    "zh": "等待节点首次上报，已保存的校准值会立即生效",
+    "zh_Hant": "等待節點首次回報，已儲存的校準值會立即生效",
+    "en": "Waiting for the node's first report. Saved calibration values will take effect immediately."
+  },
+  "trafficDailyTitle": {
+    "zh": "每日流量",
+    "zh_Hant": "每日流量",
+    "en": "Daily traffic"
+  },
+  "trafficDailyFooter": {
+    "zh": "按本地日期汇总历史指标中的上传 / 下载增量，仅供参考，以当期用量为准。",
+    "zh_Hant": "按本機日期彙總歷史指標中的上傳 / 下載增量，僅供參考，以當期用量為準。",
+    "en": "Upload and download increments from historical metrics, summed by local date. For reference only; the current cycle usage is authoritative."
+  },
+  "trafficLast30Days": {
+    "zh": "近 30 天合计",
+    "zh_Hant": "近 30 天合計",
+    "en": "Last 30 days total"
+  },
+  "trafficCycleAndLimit": {
+    "zh": "周期与限额",
+    "zh_Hant": "週期與限額",
+    "en": "Cycle and limit"
+  },
+  "trafficMode": {
+    "zh": "统计方式",
+    "zh_Hant": "統計方式",
+    "en": "Tracking mode"
+  },
+  "trafficResetDay": {
+    "zh": "每月重置日",
+    "zh_Hant": "每月重設日",
+    "en": "Monthly reset day"
+  },
+  "trafficDayOfMonth": {
+    "zh": "{day} 日",
+    "zh_Hant": "{day} 日",
+    "en": "Day {day}",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficIntervalDays": {
+    "zh": "周期天数",
+    "zh_Hant": "週期天數",
+    "en": "Cycle length (days)"
+  },
+  "trafficDaysCount": {
+    "zh": "{days} 天",
+    "zh_Hant": "{days} 天",
+    "en": "{days} days",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficAnchorDate": {
+    "zh": "起始日期",
+    "zh_Hant": "起始日期",
+    "en": "Start date"
+  },
+  "trafficTimezone": {
+    "zh": "时区",
+    "zh_Hant": "時區",
+    "en": "Time zone"
+  },
+  "trafficFollowGlobal": {
+    "zh": "跟随全局设置",
+    "zh_Hant": "跟隨全域設定",
+    "en": "Use global setting"
+  },
+  "trafficLimit": {
+    "zh": "流量上限",
+    "zh_Hant": "流量上限",
+    "en": "Traffic limit"
+  },
+  "trafficUnlimited": {
+    "zh": "不限",
+    "zh_Hant": "不限",
+    "en": "Unlimited"
+  },
+  "trafficLimitType": {
+    "zh": "计算方式",
+    "zh_Hant": "計算方式",
+    "en": "Calculation"
+  },
+  "trafficLastCalibrated": {
+    "zh": "最近校准",
+    "zh_Hant": "最近校準",
+    "en": "Last calibration"
+  },
+  "trafficEditConfig": {
+    "zh": "编辑周期与限额",
+    "zh_Hant": "編輯週期與限額",
+    "en": "Edit cycle and limit"
+  },
+  "trafficCalibrationAndReset": {
+    "zh": "校准与重置",
+    "zh_Hant": "校準與重設",
+    "en": "Calibration and reset"
+  },
+  "trafficAgentModeHint": {
+    "zh": "当前为跟随被控端模式，切换并保存为服务端统计周期后即可校准或重置。",
+    "zh_Hant": "目前為跟隨被控端模式，切換並儲存為伺服器端統計週期後即可校準或重設。",
+    "en": "Currently following the agent. Switch to a server-side tracking cycle and save to enable calibration and reset."
+  },
+  "trafficCalibrate": {
+    "zh": "流量校准",
+    "zh_Hant": "流量校準",
+    "en": "Traffic calibration"
+  },
+  "trafficClearCalibration": {
+    "zh": "清除校准",
+    "zh_Hant": "清除校準",
+    "en": "Clear calibration"
+  },
+  "trafficClearCalibrationMessage": {
+    "zh": "用量将恢复为服务端实际统计的累计值。",
+    "zh_Hant": "用量將恢復為伺服器端實際統計的累計值。",
+    "en": "Usage will revert to the cumulative total measured by the server."
+  },
+  "trafficResetCycle": {
+    "zh": "重置当期流量",
+    "zh_Hant": "重設當期流量",
+    "en": "Reset current cycle traffic"
+  },
+  "trafficResetCycleMessage": {
+    "zh": "将清空当前周期已统计的流量和校准值，此操作无法撤销。",
+    "zh_Hant": "將清除目前週期已統計的流量和校準值，此操作無法復原。",
+    "en": "Traffic counted in the current cycle and calibration values will be cleared. This can't be undone."
+  },
+  "trafficConfirmReset": {
+    "zh": "确认重置",
+    "zh_Hant": "確認重設",
+    "en": "Confirm reset"
+  },
+  "trafficConfigSaved": {
+    "zh": "流量设置已保存",
+    "zh_Hant": "流量設定已儲存",
+    "en": "Traffic settings saved"
+  },
+  "trafficCalibrated": {
+    "zh": "流量校准已生效",
+    "zh_Hant": "流量校準已生效",
+    "en": "Traffic calibration applied"
+  },
+  "trafficCalibrationCleared": {
+    "zh": "已清除校准偏移",
+    "zh_Hant": "已清除校準偏移",
+    "en": "Calibration offset cleared"
+  },
+  "trafficCycleReset": {
+    "zh": "当期流量已重置",
+    "zh_Hant": "當期流量已重設",
+    "en": "Current cycle traffic reset"
+  },
+  "trafficCalibrateFailed": {
+    "zh": "流量校准失败：{error}",
+    "zh_Hant": "流量校準失敗：{error}",
+    "en": "Traffic calibration failed: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficResetFailed": {
+    "zh": "重置当期流量失败：{error}",
+    "zh_Hant": "重設當期流量失敗：{error}",
+    "en": "Couldn't reset current cycle traffic: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSaveFailed": {
+    "zh": "保存流量设置失败：{error}",
+    "zh_Hant": "儲存流量設定失敗：{error}",
+    "en": "Couldn't save traffic settings: {error}",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficModeAgent": {
+    "zh": "跟随被控端（默认）",
+    "zh_Hant": "跟隨被控端（預設）",
+    "en": "Follow agent (default)"
+  },
+  "trafficModeMonthly": {
+    "zh": "按月重置",
+    "zh_Hant": "按月重設",
+    "en": "Monthly reset"
+  },
+  "trafficModeFixedDays": {
+    "zh": "按固定天数",
+    "zh_Hant": "按固定天數",
+    "en": "Fixed number of days"
+  },
+  "trafficModeManual": {
+    "zh": "手动重置",
+    "zh_Hant": "手動重設",
+    "en": "Manual reset"
+  },
+  "trafficLimitSum": {
+    "zh": "总和",
+    "zh_Hant": "總和",
+    "en": "Sum"
+  },
+  "trafficLimitMax": {
+    "zh": "取最大",
+    "zh_Hant": "取最大",
+    "en": "Max"
+  },
+  "trafficLimitMin": {
+    "zh": "取最小",
+    "zh_Hant": "取最小",
+    "en": "Min"
+  },
+  "trafficLimitUp": {
+    "zh": "仅上传",
+    "zh_Hant": "僅上傳",
+    "en": "Upload only"
+  },
+  "trafficLimitDown": {
+    "zh": "仅下载",
+    "zh_Hant": "僅下載",
+    "en": "Download only"
+  },
+  "trafficSaveConfig": {
+    "zh": "保存设置",
+    "zh_Hant": "儲存設定",
+    "en": "Save settings"
+  },
+  "trafficCyclePeriod": {
+    "zh": "统计周期",
+    "zh_Hant": "統計週期",
+    "en": "Tracking cycle"
+  },
+  "trafficMonthlyFooter": {
+    "zh": "设为 29~31 日时，小月自动对齐当月最后一天。",
+    "zh_Hant": "設為 29~31 日時，小月自動對齊當月最後一天。",
+    "en": "If set to the 29th–31st, shorter months use their last day."
+  },
+  "trafficTimezoneHint": {
+    "zh": "留空跟随全局设置",
+    "zh_Hant": "留空跟隨全域設定",
+    "en": "Leave empty to use the global setting"
+  },
+  "trafficQuota": {
+    "zh": "限额",
+    "zh_Hant": "限額",
+    "en": "Limit"
+  },
+  "trafficLimitFooter": {
+    "zh": "支持如 100 GB / 512 MiB / 2T（最大 PB），0 B 表示不限。",
+    "zh_Hant": "支援如 100 GB / 512 MiB / 2T（最大 PB），0 B 表示不限。",
+    "en": "Accepts values like 100 GB, 512 MiB, or 2T (up to PB). 0 B means unlimited."
+  },
+  "trafficPreserveUsage": {
+    "zh": "保留当前用量作为初始偏移（上传 {up} / 下载 {down}）",
+    "zh_Hant": "保留目前用量作為初始偏移（上傳 {up} / 下載 {down}）",
+    "en": "Keep current usage as the initial offset (upload {up} / download {down})",
+    "placeholders": {
+      "up": {
+        "type": "String"
+      },
+      "down": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficAutofillHint": {
+    "zh": "已检测到被控端 --month-rotate（每月 {day} 日），已自动填入对应日期。",
+    "zh_Hant": "已檢測到被控端 --month-rotate（每月 {day} 日），已自動填入對應日期。",
+    "en": "Detected agent --month-rotate (day {day} of each month) and filled in that date.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficFillBilling": {
+    "zh": "填入账单周期",
+    "zh_Hant": "填入帳單週期",
+    "en": "Use billing cycle"
+  },
+  "trafficFillBillingFooter": {
+    "zh": "按节点的计费周期（{days} 天）与到期日设置为固定天数周期。",
+    "zh_Hant": "按節點的計費週期（{days} 天）與到期日設定為固定天數週期。",
+    "en": "Set a fixed-length cycle from the node's billing cycle ({days} days) and expiration date.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficNoBillingCycle": {
+    "zh": "该节点未设置账单周期",
+    "zh_Hant": "該節點未設定帳單週期",
+    "en": "This node has no billing cycle set"
+  },
+  "trafficInvalidBytes": {
+    "zh": "无法解析该数值，支持如 100 GB / 512 MiB / 2T（最大 PB）",
+    "zh_Hant": "無法解析該數值，支援如 100 GB / 512 MiB / 2T（最大 PB）",
+    "en": "Can't parse this value. Use values like 100 GB, 512 MiB, or 2T (up to PB)."
+  },
+  "trafficInvalidResetDay": {
+    "zh": "每月重置日须为 1~31 的整数",
+    "zh_Hant": "每月重設日須為 1~31 的整數",
+    "en": "Monthly reset day must be an integer from 1 to 31"
+  },
+  "trafficInvalidIntervalDays": {
+    "zh": "周期天数须为 1~36500 的整数",
+    "zh_Hant": "週期天數須為 1~36500 的整數",
+    "en": "Cycle length must be an integer from 1 to 36500"
+  },
+  "trafficInvalidAnchor": {
+    "zh": "起始日期无效",
+    "zh_Hant": "起始日期無效",
+    "en": "Invalid start date"
+  },
+  "trafficInvalidTimezone": {
+    "zh": "时区无效，请填写 IANA 时区，如 Asia/Shanghai",
+    "zh_Hant": "時區無效，請填寫 IANA 時區，如 Asia/Shanghai",
+    "en": "Invalid time zone. Enter an IANA time zone such as Asia/Shanghai."
+  },
+  "trafficCalByTargets": {
+    "zh": "按实际用量",
+    "zh_Hant": "按實際用量",
+    "en": "By actual usage"
+  },
+  "trafficCalByTotal": {
+    "zh": "按总流量",
+    "zh_Hant": "按總流量",
+    "en": "By total traffic"
+  },
+  "trafficCalByDeltas": {
+    "zh": "按差值增减",
+    "zh_Hant": "按差值增減",
+    "en": "By adjustment"
+  },
+  "trafficActualTotal": {
+    "zh": "实际总流量",
+    "zh_Hant": "實際總流量",
+    "en": "Actual total traffic"
+  },
+  "trafficActualUp": {
+    "zh": "实际上传",
+    "zh_Hant": "實際上傳",
+    "en": "Actual upload"
+  },
+  "trafficActualDown": {
+    "zh": "实际下载",
+    "zh_Hant": "實際下載",
+    "en": "Actual download"
+  },
+  "trafficDeltaUp": {
+    "zh": "上传增减",
+    "zh_Hant": "上傳增減",
+    "en": "Upload adjustment"
+  },
+  "trafficDeltaDown": {
+    "zh": "下载增减",
+    "zh_Hant": "下載增減",
+    "en": "Download adjustment"
+  },
+  "trafficCalibrationPreview": {
+    "zh": "校准后：上传 {up}（偏移 {offsetUp}）· 下载 {down}（偏移 {offsetDown}）",
+    "zh_Hant": "校準後：上傳 {up}（偏移 {offsetUp}）· 下載 {down}（偏移 {offsetDown}）",
+    "en": "After calibration: upload {up} (offset {offsetUp}) · download {down} (offset {offsetDown})",
+    "placeholders": {
+      "up": {
+        "type": "String"
+      },
+      "offsetUp": {
+        "type": "String"
+      },
+      "down": {
+        "type": "String"
+      },
+      "offsetDown": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSuppressAlert": {
+    "zh": "本次校准不触发流量告警",
+    "zh_Hant": "本次校準不觸發流量警報",
+    "en": "Don't trigger traffic alerts for this calibration"
+  },
+  "trafficNoteHint": {
+    "zh": "备注（可选，如：对齐商家后台）",
+    "zh_Hant": "備註（選填，如：對齊商家後台）",
+    "en": "Note (optional, e.g. match provider dashboard)"
+  },
+  "trafficApplyCalibration": {
+    "zh": "应用校准",
+    "zh_Hant": "套用校準",
+    "en": "Apply calibration"
+  },
+  "trafficInvalidTotal": {
+    "zh": "实际总流量无效",
+    "zh_Hant": "實際總流量無效",
+    "en": "Invalid actual total traffic"
+  },
+  "trafficInvalidUp": {
+    "zh": "上传数值无效",
+    "zh_Hant": "上傳數值無效",
+    "en": "Invalid upload value"
+  },
+  "trafficInvalidDown": {
+    "zh": "下载数值无效",
+    "zh_Hant": "下載數值無效",
+    "en": "Invalid download value"
+  },
+  "trafficFillAtLeastOne": {
+    "zh": "请至少填写一项",
+    "zh_Hant": "請至少填寫一項",
+    "en": "Fill in at least one field"
+  }
+}

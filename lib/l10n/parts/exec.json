@@ -1,0 +1,235 @@
+{
+  "execTitle": {
+    "zh": "批量命令",
+    "zh_Hant": "批次命令",
+    "en": "Batch commands"
+  },
+  "execAdminOnly": {
+    "zh": "批量命令需要管理员账号",
+    "zh_Hant": "批次命令需要管理員帳號",
+    "en": "Batch commands require an admin account"
+  },
+  "execCommand": {
+    "zh": "命令",
+    "zh_Hant": "命令",
+    "en": "Command"
+  },
+  "execCommandHint": {
+    "zh": "输入要执行的命令，例如 uptime",
+    "zh_Hant": "輸入要執行的命令，例如 uptime",
+    "en": "Enter a command to run, e.g. uptime"
+  },
+  "execTimeout": {
+    "zh": "超时时间",
+    "zh_Hant": "逾時時間",
+    "en": "Timeout"
+  },
+  "execFooter": {
+    "zh": "Linux / macOS 使用 sh 执行，Windows 使用 PowerShell。超过超时时间仍未返回的节点标记为超时。",
+    "zh_Hant": "Linux / macOS 使用 sh 執行，Windows 使用 PowerShell。超過逾時時間仍未回應的節點會標記為逾時。",
+    "en": "Linux and macOS run commands with sh; Windows uses PowerShell. Nodes that don't respond before the timeout are marked as timed out."
+  },
+  "execSeconds": {
+    "zh": "{count} 秒",
+    "zh_Hant": "{count} 秒",
+    "en": "{count} sec",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "execMinutes": {
+    "zh": "{count} 分钟",
+    "zh_Hant": "{count} 分鐘",
+    "en": "{count} min",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "execRun": {
+    "zh": "执行",
+    "zh_Hant": "執行",
+    "en": "Run"
+  },
+  "execRunning": {
+    "zh": "执行中…",
+    "zh_Hant": "執行中…",
+    "en": "Running…"
+  },
+  "execStopWaiting": {
+    "zh": "停止等待",
+    "zh_Hant": "停止等待",
+    "en": "Stop waiting"
+  },
+  "execResultsTitle": {
+    "zh": "执行结果（{done}/{total}）",
+    "zh_Hant": "執行結果（{done}/{total}）",
+    "en": "Results ({done}/{total})",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "execTaskId": {
+    "zh": "任务 ID：{id}",
+    "zh_Hant": "任務 ID：{id}",
+    "en": "Task ID: {id}",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "execStatusRunning": {
+    "zh": "执行中",
+    "zh_Hant": "執行中",
+    "en": "Running"
+  },
+  "execStatusTimedOut": {
+    "zh": "超时",
+    "zh_Hant": "逾時",
+    "en": "Timed out"
+  },
+  "execStatusStopped": {
+    "zh": "未完成",
+    "zh_Hant": "未完成",
+    "en": "Incomplete"
+  },
+  "execStatusFailed": {
+    "zh": "失败",
+    "zh_Hant": "失敗",
+    "en": "Failed"
+  },
+  "execExitCode": {
+    "zh": "退出码 {code}",
+    "zh_Hant": "結束代碼 {code}",
+    "en": "Exit code {code}",
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "execWaitingOutput": {
+    "zh": "等待输出…",
+    "zh_Hant": "等待輸出…",
+    "en": "Waiting for output…"
+  },
+  "execTimedOutNoResult": {
+    "zh": "超时未返回结果",
+    "zh_Hant": "逾時未傳回結果",
+    "en": "Timed out without a result"
+  },
+  "execStoppedWaiting": {
+    "zh": "已停止等待",
+    "zh_Hant": "已停止等待",
+    "en": "Stopped waiting"
+  },
+  "execNoOutput": {
+    "zh": "（无输出）",
+    "zh_Hant": "（無輸出）",
+    "en": "(No output)"
+  },
+  "execOutputTruncated": {
+    "zh": "…（输出过长，仅显示前一部分，复制可获得完整内容）",
+    "zh_Hant": "…（輸出過長，僅顯示前一部分，複製可獲得完整內容）",
+    "en": "…(Output truncated. Copy to get the full output.)"
+  },
+  "execCopyOutput": {
+    "zh": "复制输出",
+    "zh_Hant": "複製輸出",
+    "en": "Copy output"
+  },
+  "execTargetNodes": {
+    "zh": "目标节点（已选 {count}）",
+    "zh_Hant": "目標節點（已選 {count}）",
+    "en": "Target nodes ({count} selected)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "execSelectOnline": {
+    "zh": "全选在线",
+    "zh_Hant": "全選線上節點",
+    "en": "Select online"
+  },
+  "execDeselectAll": {
+    "zh": "全不选",
+    "zh_Hant": "取消全選",
+    "en": "Deselect all"
+  },
+  "execGroup": {
+    "zh": "分组",
+    "zh_Hant": "群組",
+    "en": "Group"
+  },
+  "execAllGroups": {
+    "zh": "全部",
+    "zh_Hant": "全部",
+    "en": "All"
+  },
+  "execOnlineOnly": {
+    "zh": "只显示在线节点",
+    "zh_Hant": "只顯示線上節點",
+    "en": "Online nodes only"
+  },
+  "execNoMatchingNodes": {
+    "zh": "没有匹配的节点",
+    "zh_Hant": "沒有符合的節點",
+    "en": "No matching nodes"
+  },
+  "execNoNodes": {
+    "zh": "暂无节点",
+    "zh_Hant": "暫無節點",
+    "en": "No nodes"
+  },
+  "execHistory": {
+    "zh": "历史命令",
+    "zh_Hant": "歷史命令",
+    "en": "Command history"
+  },
+  "execNoHistory": {
+    "zh": "暂无历史命令",
+    "zh_Hant": "暫無歷史命令",
+    "en": "No command history"
+  },
+  "execClearHistory": {
+    "zh": "清空历史",
+    "zh_Hant": "清除歷史",
+    "en": "Clear history"
+  },
+  "execTwoFactorTitle": {
+    "zh": "远程执行属于敏感操作，请输入两步验证码",
+    "zh_Hant": "遠端執行屬於敏感操作，請輸入兩步驟驗證碼",
+    "en": "Remote execution is a sensitive operation. Enter your 2FA code."
+  },
+  "execTwoFactorInvalid": {
+    "zh": "验证码错误，请重新输入",
+    "zh_Hant": "驗證碼錯誤，請重新輸入",
+    "en": "Incorrect code. Please try again."
+  },
+  "execTwoFactorHint": {
+    "zh": "6 位验证码",
+    "zh_Hant": "6 位數驗證碼",
+    "en": "6-digit code"
+  },
+  "execFailed": {
+    "zh": "执行失败",
+    "zh_Hant": "執行失敗",
+    "en": "Execution failed"
+  },
+  "execMissingTaskId": {
+    "zh": "主控没有返回任务 ID",
+    "zh_Hant": "主控沒有傳回任務 ID",
+    "en": "The panel didn't return a task ID"
+  }
+}

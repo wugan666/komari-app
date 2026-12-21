@@ -1,0 +1,301 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../../flclash/ui/ui.dart';
+import '../../l10n/l10n.dart';
+import '../../native/background.dart';
+import '../../native/push.dart';
+import '../../state/instances.dart';
+import '../../state/notify_settings.dart';
+import '../../state/settings.dart';
+import '../../widgets/dialogs.dart';
+import '../instances/instances_page.dart';
+
+const _seedColors = <int>[
+  0xFF2563EB, // 蓝
+  0xFF0EA5E9, // 天蓝
+  0xFF14B8A6, // 青
+  0xFF22C55E, // 绿
+  0xFFEAB308, // 黄
+  0xFFF97316, // 橙
+  0xFFEF4444, // 红
+  0xFFEC4899, // 粉
+  0xFF8B5CF6, // 紫
+  0xFF64748B, // 灰
+];
+
+final _packageInfoProvider = FutureProvider<PackageInfo>((ref) => PackageInfo.fromPlatform());
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  bool get _isIos => defaultTargetPlatform == TargetPlatform.iOS;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final settings = ref.watch(settingsProvider);
+    final settingsNotifier = ref.read(settingsProvider.notifier);
+    final instance = ref.watch(instancesProvider.select((s) => s.selected));
+    final info = ref.watch(_packageInfoProvider).value;
+
+    String styleLabel(ColorStyle style) => switch (style) {
+      ColorStyle.vivid => l10n.settingsStyleVivid,
+      ColorStyle.tinted => l10n.settingsStyleTinted,
+      ColorStyle.soft => l10n.settingsStyleSoft,
+      ColorStyle.monochrome => l10n.settingsStyleMonochrome,
+    };
+    String modeLabel(ThemeMode mode) => switch (mode) {
+      ThemeMode.system => l10n.settingsThemeSystem,
+      ThemeMode.light => l10n.settingsThemeLight,
+      ThemeMode.dark => l10n.settingsThemeDark,
+    };
+    String localeLabel(String? locale) => switch (locale) {
+      'zh' => '简体中文',
+      'zh_Hant' => '繁體中文',
+      'en' => 'English',
+      _ => l10n.settingsLanguageSystem,
+    };
+
+    return Scaffold(
+      title: l10n.navSettings,
+      body: SectionsView(
+        bottom: 120,
+        children: [
+          generateSection(
+            title: l10n.settingsPanel,
+            items: [
+              ListItem.open(
+                leading: const GlyphIcon(AppGlyphs.layers),
+                title: Text(l10n.settingsManageInstances),
+                subtitle: instance == null ? null : Text(instance.displayName),
+                widget: const InstancesPage(),
+              ),
+            ],
+          ),
+          generateSection(
+            title: l10n.settingsAppearance,
+            items: [
+              ListItem<ThemeMode>.options(
+                leading: const GlyphIcon(AppGlyphs.sun),
+                title: Text(l10n.settingsThemeMode),
+                options: ThemeMode.values,
+                value: settings.themeMode,
+                textBuilder: modeLabel,
+                onChanged: (v) => settingsNotifier.update((s) => s.copyWith(themeMode: v)),
+              ),
+              ListItem<ColorStyle>.options(
+                leading: const GlyphIcon(AppGlyphs.palette),
+                title: Text(l10n.settingsColorStyle),
+                options: ColorStyle.values,
+                value: settings.colorStyle,
+                textBuilder: styleLabel,
+                onChanged: (v) => settingsNotifier.update((s) => s.copyWith(colorStyle: v)),
+              ),
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.paintbrush),
+                title: Text(l10n.settingsSeedColor),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      for (final color in _seedColors)
+                        GestureDetector(
+                          onTap: () => settingsNotifier.update((s) => s.copyWith(seedColor: color)),
+                          child: Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              color: Color(color),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: settings.seedColor == color
+                                    ? context.colorScheme.onSurface
+                                    : const Color(0x00000000),
+                                width: 2.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              ListItem.toggle(
+                leading: const GlyphIcon(AppGlyphs.liquidGlass),
+                title: Text(l10n.settingsLiquidGlass),
+                value: settings.liquidGlass,
+                onChanged: (v) => settingsNotifier.update((s) => s.copyWith(liquidGlass: v)),
+              ),
+              ListItem<String?>.options(
+                leading: const GlyphIcon(AppGlyphs.language),
+                title: Text(l10n.settingsLanguage),
+                options: const [null, 'zh', 'zh_Hant', 'en'],
+                value: settings.locale,
+                textBuilder: localeLabel,
+                onChanged: (v) =>
+                    settingsNotifier.update((s) => v == null ? s.copyWith(clearLocale: true) : s.copyWith(locale: v)),
+              ),
+            ],
+          ),
+          if (_isIos) const _IosPushSection() else const _AndroidNotifySection(),
+          generateSection(
+            title: l10n.settingsAbout,
+            footer: l10n.settingsCreditsFooter,
+            last: true,
+            items: [
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.info),
+                title: Text(l10n.settingsVersion),
+                trailing: Text(info == null ? '' : '${info.version} (${info.buildNumber})'),
+              ),
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.code),
+                title: Text(l10n.settingsSourceCode),
+                trailing: const GlyphIcon(AppGlyphs.openExternal),
+                onTap: () => Dialogs.openUrl('https://github.com/wugan666/komari-app'),
+              ),
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.computer),
+                title: Text(l10n.settingsKomariProject),
+                trailing: const GlyphIcon(AppGlyphs.openExternal),
+                onTap: () => Dialogs.openUrl('https://github.com/komari-monitor/komari'),
+              ),
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.star),
+                title: const Text('FlClash · prism_ui'),
+                trailing: const GlyphIcon(AppGlyphs.openExternal),
+                onTap: () => Dialogs.openUrl('https://github.com/concord-net/FlClash'),
+              ),
+              ListItem(
+                leading: const GlyphIcon(AppGlyphs.sparkle),
+                title: const Text('Yanami'),
+                trailing: const GlyphIcon(AppGlyphs.openExternal),
+                onTap: () => Dialogs.openUrl('https://github.com/icylian/Yanami'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AndroidNotifySection extends ConsumerWidget {
+  const _AndroidNotifySection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final instance = ref.watch(instancesProvider.select((s) => s.selected));
+    final types = ref.watch(notifyTypesProvider);
+    final typesNotifier = ref.read(notifyTypesProvider.notifier);
+    final enabled = instance?.notify ?? false;
+    return generateSection(
+      title: l10n.settingsNotifications,
+      footer: l10n.settingsNotifyAndroidFooter,
+      items: [
+        if (instance != null)
+          ListItem.toggle(
+            leading: const GlyphIcon(AppGlyphs.status),
+            title: Text(l10n.settingsNotifyEnabled),
+            subtitle: Text(instance.displayName),
+            value: enabled,
+            onChanged: (v) async {
+              if (v) await BackgroundService.requestPermission();
+              await ref.read(instancesProvider.notifier).update(instance.copyWith(notify: v));
+            },
+          ),
+        ListItem.toggle(
+          leading: const GlyphIcon(AppGlyphs.wifiOff),
+          title: Text(l10n.settingsNotifyOffline),
+          value: types.offline,
+          onChanged: (v) => typesNotifier.update(types.copyWith(offline: v)),
+        ),
+        ListItem.toggle(
+          leading: const GlyphIcon(AppGlyphs.clock),
+          title: Text(l10n.settingsNotifyExpiry),
+          value: types.expiry,
+          onChanged: (v) => typesNotifier.update(types.copyWith(expiry: v)),
+        ),
+        ListItem.toggle(
+          leading: const GlyphIcon(AppGlyphs.dataUsage),
+          title: Text(l10n.settingsNotifyTraffic),
+          value: types.traffic,
+          onChanged: (v) => typesNotifier.update(types.copyWith(traffic: v)),
+        ),
+        ListItem(
+          leading: const GlyphIcon(AppGlyphs.refresh),
+          title: Text(l10n.settingsNotifyCheckNow),
+          onTap: () => unawaited(BackgroundService.runNow()),
+        ),
+      ],
+    );
+  }
+}
+
+class _IosPushSection extends ConsumerStatefulWidget {
+  const _IosPushSection();
+
+  @override
+  ConsumerState<_IosPushSection> createState() => _IosPushSectionState();
+}
+
+class _IosPushSectionState extends ConsumerState<_IosPushSection> {
+  bool _busy = false;
+
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() => _busy = true);
+    try {
+      await action();
+    } catch (e) {
+      Dialogs.error(e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final client = ref.watch(clientProvider);
+    final isAdmin = client?.isAdmin ?? false;
+    return generateSection(
+      title: l10n.settingsPushIos,
+      footer: l10n.settingsPushIosFooter,
+      items: [
+        if (isAdmin)
+          ListItem(
+            leading: const GlyphIcon(AppGlyphs.verified),
+            title: Text(l10n.settingsPushRegister),
+            trailing: _busy ? const ActivityIndicator(size: 16) : null,
+            onTap: _busy
+                ? null
+                : () => _run(() async {
+                    final ok = await PushService.register(client!);
+                    if (!context.mounted) return;
+                    ok ? Dialogs.success(l10n.settingsPushRegistered) : Dialogs.error(l10n.settingsPushUnavailable);
+                  }),
+          ),
+        if (isAdmin)
+          ListItem(
+            leading: const GlyphIcon(AppGlyphs.send),
+            title: Text(l10n.settingsPushTest),
+            onTap: _busy
+                ? null
+                : () => _run(() async {
+                    final (ok, failed) = await PushService.test(client!);
+                    if (!context.mounted) return;
+                    Dialogs.banner(l10n.settingsPushResult(ok, failed));
+                  }),
+          ),
+      ],
+    );
+  }
+}

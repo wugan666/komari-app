@@ -1,0 +1,252 @@
+{
+  "dashDone": {
+    "zh": "完成",
+    "zh_Hant": "完成",
+    "en": "Done"
+  },
+  "dashEditCards": {
+    "zh": "编辑卡片",
+    "zh_Hant": "編輯卡片",
+    "en": "Edit cards"
+  },
+  "dashAddableSection": {
+    "zh": "添加卡片",
+    "zh_Hant": "新增卡片",
+    "en": "Add cards"
+  },
+  "dashAddCard": {
+    "zh": "添加“{name}”",
+    "zh_Hant": "新增「{name}」",
+    "en": "Add {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRemoveCard": {
+    "zh": "移除“{name}”",
+    "zh_Hant": "移除「{name}」",
+    "en": "Remove {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashResizeCard": {
+    "zh": "调整“{name}”的大小",
+    "zh_Hant": "調整「{name}」的大小",
+    "en": "Resize {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashResetLayout": {
+    "zh": "恢复默认布局",
+    "zh_Hant": "恢復預設版面",
+    "en": "Reset layout"
+  },
+  "dashManagePanels": {
+    "zh": "管理面板",
+    "zh_Hant": "管理面板",
+    "en": "Manage panels"
+  },
+  "dashNoNodes": {
+    "zh": "暂无节点",
+    "zh_Hant": "暫無節點",
+    "en": "No nodes"
+  },
+  "dashCardOnline": {
+    "zh": "在线状态",
+    "zh_Hant": "線上狀態",
+    "en": "Online status"
+  },
+  "dashCardOnlineDesc": {
+    "zh": "在线与离线的节点数",
+    "zh_Hant": "線上與離線的節點數",
+    "en": "Nodes online and offline"
+  },
+  "dashOfflineCount": {
+    "zh": "{count} 台离线",
+    "zh_Hant": "{count} 台離線",
+    "en": "{count} offline",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashAllOnline": {
+    "zh": "全部在线",
+    "zh_Hant": "全部線上",
+    "en": "All online"
+  },
+  "dashNodesCount": {
+    "zh": "{count} 台服务器",
+    "zh_Hant": "{count} 台伺服器",
+    "en": "{count} servers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashCardSpeed": {
+    "zh": "实时网速",
+    "zh_Hant": "即時網速",
+    "en": "Live speed"
+  },
+  "dashCardSpeedDesc": {
+    "zh": "所有节点的总上传与下载速率",
+    "zh_Hant": "所有節點的總上傳與下載速率",
+    "en": "Total upload and download of all nodes"
+  },
+  "dashPeak": {
+    "zh": "峰值 {value}",
+    "zh_Hant": "峰值 {value}",
+    "en": "Peak {value}",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCardTraffic": {
+    "zh": "总流量",
+    "zh_Hant": "總流量",
+    "en": "Total traffic"
+  },
+  "dashCardTrafficDesc": {
+    "zh": "所有节点的累计上传与下载",
+    "zh_Hant": "所有節點的累計上傳與下載",
+    "en": "Uploaded and downloaded by all nodes"
+  },
+  "dashTotalUp": {
+    "zh": "总上传",
+    "zh_Hant": "總上傳",
+    "en": "Total upload"
+  },
+  "dashTotalDown": {
+    "zh": "总下载",
+    "zh_Hant": "總下載",
+    "en": "Total download"
+  },
+  "dashCardResources": {
+    "zh": "平均占用",
+    "zh_Hant": "平均佔用",
+    "en": "Average usage"
+  },
+  "dashCardResourcesDesc": {
+    "zh": "在线节点的平均 CPU、内存与磁盘占用",
+    "zh_Hant": "線上節點的平均 CPU、記憶體與磁碟佔用",
+    "en": "Average CPU, memory and disk of online nodes"
+  },
+  "dashCpu": {
+    "zh": "CPU",
+    "zh_Hant": "CPU",
+    "en": "CPU"
+  },
+  "dashMemory": {
+    "zh": "内存",
+    "zh_Hant": "記憶體",
+    "en": "Memory"
+  },
+  "dashDisk": {
+    "zh": "磁盘",
+    "zh_Hant": "磁碟",
+    "en": "Disk"
+  },
+  "dashCardOffline": {
+    "zh": "离线节点",
+    "zh_Hant": "離線節點",
+    "en": "Offline nodes"
+  },
+  "dashCardExpiring": {
+    "zh": "即将到期",
+    "zh_Hant": "即將到期",
+    "en": "Expiring soon"
+  },
+  "dashCardExpiringDesc": {
+    "zh": "30 天内到期的节点",
+    "zh_Hant": "30 天內到期的節點",
+    "en": "Nodes that expire within 30 days"
+  },
+  "dashNoExpiring": {
+    "zh": "30 天内没有到期的节点",
+    "zh_Hant": "30 天內沒有到期的節點",
+    "en": "Nothing expires within 30 days"
+  },
+  "dashDays": {
+    "zh": "{days} 天",
+    "zh_Hant": "{days} 天",
+    "en": "{days} d",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashCardTrafficAlert": {
+    "zh": "流量告警",
+    "zh_Hant": "流量警示",
+    "en": "Traffic alerts"
+  },
+  "dashCardTrafficAlertDesc": {
+    "zh": "流量用量达到 80% 的节点",
+    "zh_Hant": "流量用量達到 80% 的節點",
+    "en": "Nodes that used 80% of their traffic"
+  },
+  "dashNoTrafficAlert": {
+    "zh": "没有节点用量超过 80%",
+    "zh_Hant": "沒有節點用量超過 80%",
+    "en": "No node is above 80% of its quota"
+  },
+  "dashCardRegions": {
+    "zh": "地区分布",
+    "zh_Hant": "地區分佈",
+    "en": "Regions"
+  },
+  "dashUnknownRegion": {
+    "zh": "未知",
+    "zh_Hant": "未知",
+    "en": "Unknown"
+  },
+  "dashCardGroups": {
+    "zh": "分组统计",
+    "zh_Hant": "群組統計",
+    "en": "Groups"
+  },
+  "dashUngrouped": {
+    "zh": "未分组",
+    "zh_Hant": "未分組",
+    "en": "Ungrouped"
+  },
+  "dashCardTopCpu": {
+    "zh": "高负载节点",
+    "zh_Hant": "高負載節點",
+    "en": "Busiest nodes"
+  },
+  "dashCardTopCpuDesc": {
+    "zh": "CPU 占用最高的节点",
+    "zh_Hant": "CPU 佔用最高的節點",
+    "en": "Nodes with the highest CPU usage"
+  },
+  "dashMore": {
+    "zh": "还有 {count} 台",
+    "zh_Hant": "還有 {count} 台",
+    "en": "{count} more",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashNoOnline": {
+    "zh": "没有在线节点",
+    "zh_Hant": "沒有線上節點",
+    "en": "No node is online"
+  }
+}

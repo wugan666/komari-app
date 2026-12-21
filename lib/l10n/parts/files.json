@@ -1,0 +1,475 @@
+{
+  "filesAdminOnly": {
+    "zh": "文件管理需要管理员账号",
+    "zh_Hant": "檔案管理需要管理員帳號",
+    "en": "The file manager requires an admin account"
+  },
+  "filesOperationFailed": {
+    "zh": "操作失败",
+    "zh_Hant": "操作失敗",
+    "en": "Operation failed"
+  },
+  "filesTooLargeTitle": {
+    "zh": "文件过大",
+    "zh_Hant": "檔案過大",
+    "en": "File too large"
+  },
+  "filesTooLargeMessage": {
+    "zh": "“{name}”超过 1 MB，无法在线编辑，可以下载后查看。",
+    "zh_Hant": "「{name}」超過 1 MB，無法線上編輯，可以下載後檢視。",
+    "en": "“{name}” is larger than 1 MB and can't be edited here. Download it to view.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesNewFolder": {
+    "zh": "新建文件夹",
+    "zh_Hant": "新增資料夾",
+    "en": "New folder"
+  },
+  "filesNewFolderMessage": {
+    "zh": "在当前目录中创建文件夹",
+    "zh_Hant": "在目前目錄中建立資料夾",
+    "en": "Create a folder in the current directory"
+  },
+  "filesFolderName": {
+    "zh": "文件夹名称",
+    "zh_Hant": "資料夾名稱",
+    "en": "Folder name"
+  },
+  "filesNewFile": {
+    "zh": "新建文件",
+    "zh_Hant": "新增檔案",
+    "en": "New file"
+  },
+  "filesNewFileMessage": {
+    "zh": "在当前目录中创建空文件",
+    "zh_Hant": "在目前目錄中建立空檔案",
+    "en": "Create an empty file in the current directory"
+  },
+  "filesFileName": {
+    "zh": "文件名",
+    "zh_Hant": "檔名",
+    "en": "File name"
+  },
+  "filesGoToPath": {
+    "zh": "前往路径",
+    "zh_Hant": "前往路徑",
+    "en": "Go to path"
+  },
+  "filesGoToMessage": {
+    "zh": "输入要打开的目录或文件路径",
+    "zh_Hant": "輸入要開啟的目錄或檔案路徑",
+    "en": "Enter the path of a directory or file to open"
+  },
+  "filesPathHint": {
+    "zh": "路径，支持 ~",
+    "zh_Hant": "路徑，支援 ~",
+    "en": "Path (~ supported)"
+  },
+  "filesRename": {
+    "zh": "重命名",
+    "zh_Hant": "重新命名",
+    "en": "Rename"
+  },
+  "filesRenameMessage": {
+    "zh": "重命名“{name}”",
+    "zh_Hant": "重新命名「{name}」",
+    "en": "Rename “{name}”",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesNewName": {
+    "zh": "新名称",
+    "zh_Hant": "新名稱",
+    "en": "New name"
+  },
+  "filesItemCount": {
+    "zh": "{count} 项",
+    "zh_Hant": "{count} 項",
+    "en": "{count} items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesMoveTitle": {
+    "zh": "移动到",
+    "zh_Hant": "移動到",
+    "en": "Move to"
+  },
+  "filesMoveMessage": {
+    "zh": "将“{target}”移动到输入的目录中",
+    "zh_Hant": "將「{target}」移動到輸入的目錄中",
+    "en": "Move “{target}” to the directory you enter",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "filesTargetDirectory": {
+    "zh": "目标目录",
+    "zh_Hant": "目標目錄",
+    "en": "Destination directory"
+  },
+  "filesCopyTitle": {
+    "zh": "复制到",
+    "zh_Hant": "複製到",
+    "en": "Copy to"
+  },
+  "filesCopyMessage": {
+    "zh": "将“{target}”复制到输入的目录中",
+    "zh_Hant": "將「{target}」複製到輸入的目錄中",
+    "en": "Copy “{target}” to the directory you enter",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "filesChmod": {
+    "zh": "修改权限",
+    "zh_Hant": "修改權限",
+    "en": "Change permissions"
+  },
+  "filesChmodItemsMessage": {
+    "zh": "修改选中的 {count} 项的权限",
+    "zh_Hant": "修改選取的 {count} 個項目的權限",
+    "en": "Change the permissions of {count} selected items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesCurrentMode": {
+    "zh": "当前权限：{mode}",
+    "zh_Hant": "目前權限：{mode}",
+    "en": "Current permissions: {mode}",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "filesModeHint": {
+    "zh": "八进制权限，如 0644",
+    "zh_Hant": "八進位權限，如 0644",
+    "en": "Octal permissions, e.g. 0644"
+  },
+  "filesChown": {
+    "zh": "修改所有者",
+    "zh_Hant": "修改擁有者",
+    "en": "Change owner"
+  },
+  "filesChownMessage": {
+    "zh": "修改“{target}”的用户与用户组，可填名称或数字 ID",
+    "zh_Hant": "修改「{target}」的使用者與群組，可填名稱或數字 ID",
+    "en": "Change the user and group of “{target}”. Use names or numeric IDs.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "filesUser": {
+    "zh": "用户",
+    "zh_Hant": "使用者",
+    "en": "User"
+  },
+  "filesGroup": {
+    "zh": "用户组",
+    "zh_Hant": "群組",
+    "en": "Group"
+  },
+  "filesDeleteItemsMessage": {
+    "zh": "将删除选中的 {count} 项（文件夹连同其中的全部内容），无法恢复。",
+    "zh_Hant": "將刪除選取的 {count} 個項目（資料夾連同其中的全部內容），無法恢復。",
+    "en": "The {count} selected items (including everything inside folders) will be deleted. This can't be undone.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesDeleteFolderMessage": {
+    "zh": "将删除文件夹“{name}”及其中的全部内容，无法恢复。",
+    "zh_Hant": "將刪除資料夾「{name}」及其中的全部內容，無法恢復。",
+    "en": "The folder “{name}” and everything in it will be deleted. This can't be undone.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesDeleteFileMessage": {
+    "zh": "将删除“{name}”，无法恢复。",
+    "zh_Hant": "將刪除「{name}」，無法恢復。",
+    "en": "“{name}” will be deleted. This can't be undone.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesOpen": {
+    "zh": "打开",
+    "zh_Hant": "開啟",
+    "en": "Open"
+  },
+  "filesViewEdit": {
+    "zh": "查看 / 编辑",
+    "zh_Hant": "檢視 / 編輯",
+    "en": "View / Edit"
+  },
+  "filesMoveTo": {
+    "zh": "移动到…",
+    "zh_Hant": "移動到…",
+    "en": "Move to…"
+  },
+  "filesCopyTo": {
+    "zh": "复制到…",
+    "zh_Hant": "複製到…",
+    "en": "Copy to…"
+  },
+  "filesCopyPath": {
+    "zh": "复制路径",
+    "zh_Hant": "複製路徑",
+    "en": "Copy path"
+  },
+  "filesCopyCurrentPath": {
+    "zh": "复制当前路径",
+    "zh_Hant": "複製目前路徑",
+    "en": "Copy current path"
+  },
+  "filesOpenEnclosing": {
+    "zh": "打开所在目录",
+    "zh_Hant": "開啟所在目錄",
+    "en": "Open enclosing directory"
+  },
+  "filesUploadFile": {
+    "zh": "上传文件",
+    "zh_Hant": "上傳檔案",
+    "en": "Upload file"
+  },
+  "filesSortName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "filesSortSize": {
+    "zh": "大小",
+    "zh_Hant": "大小",
+    "en": "Size"
+  },
+  "filesSortModified": {
+    "zh": "修改时间",
+    "zh_Hant": "修改時間",
+    "en": "Date modified"
+  },
+  "filesSortAscending": {
+    "zh": "升序",
+    "zh_Hant": "遞增",
+    "en": "Ascending"
+  },
+  "filesSortDescending": {
+    "zh": "降序",
+    "zh_Hant": "遞減",
+    "en": "Descending"
+  },
+  "filesSelectedCount": {
+    "zh": "已选 {count} 项",
+    "zh_Hant": "已選 {count} 項",
+    "en": "{count} selected",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesParentDirectory": {
+    "zh": "上级目录",
+    "zh_Hant": "上層目錄",
+    "en": "Parent directory"
+  },
+  "filesEmptyDirectory": {
+    "zh": "此目录为空",
+    "zh_Hant": "此目錄為空",
+    "en": "This directory is empty"
+  },
+  "filesFolderCount": {
+    "zh": "{folders} 个文件夹，{files} 个文件",
+    "zh_Hant": "{folders} 個資料夾，{files} 個檔案",
+    "en": "{folders} folders, {files} files",
+    "placeholders": {
+      "folders": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSearchName": {
+    "zh": "文件名",
+    "zh_Hant": "檔名",
+    "en": "File name"
+  },
+  "filesSearchContent": {
+    "zh": "文件内容",
+    "zh_Hant": "檔案內容",
+    "en": "File contents"
+  },
+  "filesSearching": {
+    "zh": "正在搜索…",
+    "zh_Hant": "正在搜尋…",
+    "en": "Searching…"
+  },
+  "filesSearchSubdirectories": {
+    "zh": "在当前目录及子目录中搜索“{query}”",
+    "zh_Hant": "在目前目錄及子目錄中搜尋「{query}」",
+    "en": "Search “{query}” in this directory and subdirectories",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filesNoMatches": {
+    "zh": "没有找到匹配项",
+    "zh_Hant": "找不到符合的項目",
+    "en": "No matches found"
+  },
+  "filesSearchLimited": {
+    "zh": "结果过多，仅显示前 {count} 项",
+    "zh_Hant": "結果過多，僅顯示前 {count} 項",
+    "en": "Too many results. Showing the first {count}.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSearchFound": {
+    "zh": "找到 {count} 项",
+    "zh_Hant": "找到 {count} 項",
+    "en": "Found {count} items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesInThisDirectory": {
+    "zh": "当前目录中的匹配",
+    "zh_Hant": "目前目錄中的符合項目",
+    "en": "Matches in this directory"
+  },
+  "filesUploading": {
+    "zh": "上传中",
+    "zh_Hant": "上傳中",
+    "en": "Uploading"
+  },
+  "filesDownloading": {
+    "zh": "下载中",
+    "zh_Hant": "下載中",
+    "en": "Downloading"
+  },
+  "filesErrorTooLarge": {
+    "zh": "文件超过 1 MB，无法在线编辑，请下载后查看",
+    "zh_Hant": "檔案超過 1 MB，無法線上編輯，請下載後檢視",
+    "en": "The file is larger than 1 MB and can't be edited here. Download it to view."
+  },
+  "filesErrorBinary": {
+    "zh": "这是二进制文件，无法以文本方式打开",
+    "zh_Hant": "這是二進位檔案，無法以文字方式開啟",
+    "en": "This is a binary file and can't be opened as text"
+  },
+  "filesErrorNotUtf8": {
+    "zh": "文件不是 UTF-8 文本，无法在线编辑",
+    "zh_Hant": "檔案不是 UTF-8 文字，無法線上編輯",
+    "en": "The file isn't UTF-8 text and can't be edited here"
+  },
+  "filesErrorInvalidResponse": {
+    "zh": "主控返回了无法识别的数据",
+    "zh_Hant": "主控傳回了無法識別的資料",
+    "en": "The panel returned unrecognized data"
+  },
+  "filesErrorReadFailed": {
+    "zh": "读取本地文件失败",
+    "zh_Hant": "讀取本機檔案失敗",
+    "en": "Couldn't read the local file"
+  },
+  "filesErrorInvalidName": {
+    "zh": "名称不能为空、不能包含 /，也不能是 . 或 ..",
+    "zh_Hant": "名稱不能為空、不能包含 /，也不能是 . 或 ..",
+    "en": "Names can't be empty, contain /, or be . or .."
+  },
+  "filesErrorExists": {
+    "zh": "同名文件或文件夹已存在",
+    "zh_Hant": "同名檔案或資料夾已存在",
+    "en": "A file or folder with this name already exists"
+  },
+  "filesErrorSameLocation": {
+    "zh": "目标位置与原位置相同",
+    "zh_Hant": "目標位置與原位置相同",
+    "en": "The destination is the same as the current location"
+  },
+  "filesErrorInvalidMode": {
+    "zh": "权限需为 3 到 4 位八进制数字，例如 0644",
+    "zh_Hant": "權限需為 3 到 4 位八進位數字，例如 0644",
+    "en": "Permissions must be 3 or 4 octal digits, e.g. 0644"
+  },
+  "filesErrorOwnerRequired": {
+    "zh": "请至少填写用户或用户组",
+    "zh_Hant": "請至少填寫使用者或群組",
+    "en": "Enter at least a user or a group"
+  },
+  "filesErrorTransferBusy": {
+    "zh": "已有传输任务正在进行",
+    "zh_Hant": "已有傳輸任務正在進行",
+    "en": "Another transfer is in progress"
+  },
+  "filesSaveFailed": {
+    "zh": "保存失败",
+    "zh_Hant": "儲存失敗",
+    "en": "Couldn't save"
+  },
+  "filesDiscardTitle": {
+    "zh": "放弃未保存的修改？",
+    "zh_Hant": "捨棄未儲存的修改？",
+    "en": "Discard unsaved changes?"
+  },
+  "filesDiscardMessage": {
+    "zh": "未保存的修改将会丢失。",
+    "zh_Hant": "未儲存的修改將會遺失。",
+    "en": "Your unsaved changes will be lost."
+  },
+  "filesDiscard": {
+    "zh": "放弃修改",
+    "zh_Hant": "捨棄修改",
+    "en": "Discard changes"
+  },
+  "filesCannotOpen": {
+    "zh": "无法打开",
+    "zh_Hant": "無法開啟",
+    "en": "Can't open"
+  },
+  "filesUnsaved": {
+    "zh": "未保存",
+    "zh_Hant": "未儲存",
+    "en": "Unsaved"
+  },
+  "filesSaved": {
+    "zh": "已保存",
+    "zh_Hant": "已儲存",
+    "en": "Saved"
+  }
+}

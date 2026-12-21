@@ -1,0 +1,362 @@
+{
+  "terminalTitle": {
+    "zh": "终端",
+    "zh_Hant": "終端機",
+    "en": "Terminal"
+  },
+  "terminalAdminRequired": {
+    "zh": "终端需要管理员账号或带终端权限的 API Key",
+    "zh_Hant": "終端機需要管理員帳號或帶終端機權限的 API Key",
+    "en": "The terminal requires an admin account or an API Key with terminal permission"
+  },
+  "terminalConnectingHint": {
+    "zh": "正在连接…",
+    "zh_Hant": "正在連線…",
+    "en": "Connecting…"
+  },
+  "terminalWaitingAgentHint": {
+    "zh": "等待被控端连接…",
+    "zh_Hant": "等待被控端連線…",
+    "en": "Waiting for the agent to connect…"
+  },
+  "terminalReconnectingHint": {
+    "zh": "连接中断，正在重连（第 {attempt} 次）…",
+    "zh_Hant": "連線中斷，正在重新連線（第 {attempt} 次）…",
+    "en": "Connection lost. Reconnecting (attempt {attempt})…",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalStatusConnecting": {
+    "zh": "连接中",
+    "zh_Hant": "連線中",
+    "en": "Connecting"
+  },
+  "terminalStatusWaiting": {
+    "zh": "等待被控端",
+    "zh_Hant": "等待被控端",
+    "en": "Waiting for agent"
+  },
+  "terminalStatusConnected": {
+    "zh": "已连接",
+    "zh_Hant": "已連線",
+    "en": "Connected"
+  },
+  "terminalStatusReconnecting": {
+    "zh": "重连中",
+    "zh_Hant": "重新連線中",
+    "en": "Reconnecting"
+  },
+  "terminalStatusDisconnected": {
+    "zh": "已断开",
+    "zh_Hant": "已中斷連線",
+    "en": "Disconnected"
+  },
+  "terminalStatusEnded": {
+    "zh": "已结束",
+    "zh_Hant": "已結束",
+    "en": "Ended"
+  },
+  "terminalStatusFailed": {
+    "zh": "连接失败",
+    "zh_Hant": "連線失敗",
+    "en": "Connection failed"
+  },
+  "terminalReconnect": {
+    "zh": "重新连接",
+    "zh_Hant": "重新連線",
+    "en": "Reconnect"
+  },
+  "terminalNewSession": {
+    "zh": "新建会话",
+    "zh_Hant": "新增工作階段",
+    "en": "New session"
+  },
+  "terminalKeptOnServer": {
+    "zh": "连接已关闭，会话仍保留在主控",
+    "zh_Hant": "連線已關閉，工作階段仍保留在主控",
+    "en": "Connection closed. The session is still kept on the panel."
+  },
+  "terminalSessionEnded": {
+    "zh": "会话已结束",
+    "zh_Hant": "工作階段已結束",
+    "en": "Session ended"
+  },
+  "terminalSessionExpired": {
+    "zh": "会话已过期或已在其他设备打开",
+    "zh_Hant": "工作階段已過期或已在其他裝置開啟",
+    "en": "The session expired or is open on another device"
+  },
+  "terminalAgentRejected": {
+    "zh": "被控端离线或拒绝了终端请求",
+    "zh_Hant": "被控端離線或拒絕了終端機請求",
+    "en": "The agent is offline or refused the terminal request"
+  },
+  "terminalNodeNotFound": {
+    "zh": "节点不存在",
+    "zh_Hant": "節點不存在",
+    "en": "Node not found"
+  },
+  "terminalForbidden": {
+    "zh": "没有终端权限",
+    "zh_Hant": "沒有終端機權限",
+    "en": "No terminal permission"
+  },
+  "terminalTooManyTwoFactor": {
+    "zh": "两步验证失败次数过多，请稍后再试",
+    "zh_Hant": "兩步驟驗證失敗次數過多，請稍後再試",
+    "en": "Too many failed 2FA attempts. Try again later."
+  },
+  "terminalUnauthorized": {
+    "zh": "登录已失效，请重新登录",
+    "zh_Hant": "登入已失效，請重新登入",
+    "en": "Session expired. Please sign in again."
+  },
+  "terminalConnectionLost": {
+    "zh": "连接已断开",
+    "zh_Hant": "連線已中斷",
+    "en": "Connection lost"
+  },
+  "terminalTimeout": {
+    "zh": "连接超时",
+    "zh_Hant": "連線逾時",
+    "en": "Connection timed out"
+  },
+  "terminalNetworkError": {
+    "zh": "网络错误：{message}",
+    "zh_Hant": "網路錯誤：{message}",
+    "en": "Network error: {message}",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "terminalTwoFactorTitle": {
+    "zh": "需要两步验证",
+    "zh_Hant": "需要兩步驟驗證",
+    "en": "Two-factor authentication required"
+  },
+  "terminalTwoFactorMessage": {
+    "zh": "打开新的终端会话需要输入两步验证码",
+    "zh_Hant": "開啟新的終端機工作階段需要輸入兩步驟驗證碼",
+    "en": "Enter your 2FA code to open a new terminal session"
+  },
+  "terminalTwoFactorPlaceholder": {
+    "zh": "6 位验证码",
+    "zh_Hant": "6 位數驗證碼",
+    "en": "6-digit code"
+  },
+  "terminalTwoFactorFormat": {
+    "zh": "请输入 6 位数字验证码",
+    "zh_Hant": "請輸入 6 位數字驗證碼",
+    "en": "Enter the 6-digit code"
+  },
+  "terminalTwoFactorInvalid": {
+    "zh": "验证码无效或已过期，请重新输入",
+    "zh_Hant": "驗證碼無效或已過期，請重新輸入",
+    "en": "The code is invalid or expired. Please enter it again."
+  },
+  "terminalTwoFactorNeeded": {
+    "zh": "需要两步验证码才能打开新的终端会话",
+    "zh_Hant": "需要兩步驟驗證碼才能開啟新的終端機工作階段",
+    "en": "A 2FA code is required to open a new terminal session"
+  },
+  "terminalConnect": {
+    "zh": "连接",
+    "zh_Hant": "連線",
+    "en": "Connect"
+  },
+  "terminalRecoverableTitle": {
+    "zh": "发现可恢复的会话",
+    "zh_Hant": "發現可恢復的工作階段",
+    "en": "Recoverable session found"
+  },
+  "terminalRecoverableOneOnline": {
+    "zh": "该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端在线）。",
+    "zh_Hant": "該節點有一個中斷的終端機工作階段仍在主控保留，可以恢復繼續使用（被控端線上）。",
+    "en": "This node has a disconnected terminal session kept on the panel. You can resume it (agent online)."
+  },
+  "terminalRecoverableOneOffline": {
+    "zh": "该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端暂时离线）。",
+    "zh_Hant": "該節點有一個中斷的終端機工作階段仍在主控保留，可以恢復繼續使用（被控端暫時離線）。",
+    "en": "This node has a disconnected terminal session kept on the panel. You can resume it (agent temporarily offline)."
+  },
+  "terminalRecoverableManyOnline": {
+    "zh": "该节点有 {count} 个断开的终端会话仍在主控保留，可以恢复最近的一个继续使用（被控端在线）。",
+    "zh_Hant": "該節點有 {count} 個中斷的終端機工作階段仍在主控保留，可以恢復最近的一個繼續使用（被控端線上）。",
+    "en": "This node has {count} disconnected terminal sessions kept on the panel. You can resume the most recent one (agent online).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalRecoverableManyOffline": {
+    "zh": "该节点有 {count} 个断开的终端会话仍在主控保留，可以恢复最近的一个继续使用（被控端暂时离线）。",
+    "zh_Hant": "該節點有 {count} 個中斷的終端機工作階段仍在主控保留，可以恢復最近的一個繼續使用（被控端暫時離線）。",
+    "en": "This node has {count} disconnected terminal sessions kept on the panel. You can resume the most recent one (agent temporarily offline).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalResume": {
+    "zh": "恢复会话",
+    "zh_Hant": "恢復工作階段",
+    "en": "Resume session"
+  },
+  "terminalEndOldAndNew": {
+    "zh": "结束旧会话并新建",
+    "zh_Hant": "結束舊工作階段並建立新的",
+    "en": "End old session and start new"
+  },
+  "terminalEndSession": {
+    "zh": "结束会话",
+    "zh_Hant": "結束工作階段",
+    "en": "End session"
+  },
+  "terminalEndConfirmTitle": {
+    "zh": "结束终端会话？",
+    "zh_Hant": "結束終端機工作階段？",
+    "en": "End terminal session?"
+  },
+  "terminalEndConfirmMessage": {
+    "zh": "远端 Shell 会被关闭，会话无法再恢复。关闭终端页面同样会结束会话；想稍后继续，请使用“断开并保留会话”。",
+    "zh_Hant": "遠端 Shell 會被關閉，工作階段無法再恢復。關閉終端機頁面同樣會結束工作階段；想稍後繼續，請使用「中斷並保留工作階段」。",
+    "en": "The remote shell will be closed and the session can't be resumed. Closing the terminal page also ends the session; to continue later, use \"Detach and keep session\"."
+  },
+  "terminalDetach": {
+    "zh": "断开并保留会话",
+    "zh_Hant": "中斷並保留工作階段",
+    "en": "Detach and keep session"
+  },
+  "terminalSnippets": {
+    "zh": "命令片段",
+    "zh_Hant": "命令片段",
+    "en": "Snippets"
+  },
+  "terminalManageSnippets": {
+    "zh": "管理命令片段",
+    "zh_Hant": "管理命令片段",
+    "en": "Manage snippets"
+  },
+  "terminalNoSnippets": {
+    "zh": "还没有保存的命令",
+    "zh_Hant": "還沒有儲存的命令",
+    "en": "No saved commands yet"
+  },
+  "terminalSnippetsFooter": {
+    "zh": "点按运行。运行时会在命令末尾自动发送回车。",
+    "zh_Hant": "點一下即可執行。執行時會在命令結尾自動送出 Return。",
+    "en": "Tap to run. Return is sent automatically after the command."
+  },
+  "terminalSnippetNew": {
+    "zh": "新建命令",
+    "zh_Hant": "新增命令",
+    "en": "New command"
+  },
+  "terminalSnippetEdit": {
+    "zh": "编辑命令",
+    "zh_Hant": "編輯命令",
+    "en": "Edit command"
+  },
+  "terminalSnippetName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "terminalSnippetNameHint": {
+    "zh": "可选",
+    "zh_Hant": "選填",
+    "en": "Optional"
+  },
+  "terminalSnippetCommand": {
+    "zh": "命令",
+    "zh_Hant": "命令",
+    "en": "Command"
+  },
+  "terminalSnippetCommandRequired": {
+    "zh": "命令不能为空",
+    "zh_Hant": "命令不能為空",
+    "en": "The command can't be empty"
+  },
+  "terminalSnippetDeleteMessage": {
+    "zh": "删除命令片段“{name}”？",
+    "zh_Hant": "刪除命令片段「{name}」？",
+    "en": "Delete the snippet \"{name}\"?",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "terminalFontSize": {
+    "zh": "字号",
+    "zh_Hant": "字體大小",
+    "en": "Font size"
+  },
+  "terminalFontSizeValue": {
+    "zh": "字号 {size}",
+    "zh_Hant": "字體大小 {size}",
+    "en": "Font size {size}",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalFontIncrease": {
+    "zh": "增大字号",
+    "zh_Hant": "放大字體",
+    "en": "Increase font size"
+  },
+  "terminalFontDecrease": {
+    "zh": "减小字号",
+    "zh_Hant": "縮小字體",
+    "en": "Decrease font size"
+  },
+  "terminalFontReset": {
+    "zh": "恢复默认字号",
+    "zh_Hant": "恢復預設字體大小",
+    "en": "Reset font size"
+  },
+  "terminalToggleKeyboard": {
+    "zh": "显示或隐藏键盘",
+    "zh_Hant": "顯示或隱藏鍵盤",
+    "en": "Show or hide keyboard"
+  },
+  "terminalKeyCtrl": {
+    "zh": "Ctrl（粘滞）",
+    "zh_Hant": "Ctrl（黏滯）",
+    "en": "Ctrl (sticky)"
+  },
+  "terminalKeyAlt": {
+    "zh": "Alt（粘滞）",
+    "zh_Hant": "Alt（黏滯）",
+    "en": "Alt (sticky)"
+  },
+  "terminalKeyLeft": {
+    "zh": "左方向键",
+    "zh_Hant": "左方向鍵",
+    "en": "Left arrow"
+  },
+  "terminalKeyUp": {
+    "zh": "上方向键",
+    "zh_Hant": "上方向鍵",
+    "en": "Up arrow"
+  },
+  "terminalKeyDown": {
+    "zh": "下方向键",
+    "zh_Hant": "下方向鍵",
+    "en": "Down arrow"
+  },
+  "terminalKeyRight": {
+    "zh": "右方向键",
+    "zh_Hant": "右方向鍵",
+    "en": "Right arrow"
+  }
+}

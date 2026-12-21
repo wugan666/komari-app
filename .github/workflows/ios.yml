@@ -1,10 +1,9 @@
 name: iOS
 
+# 只在发版（推送 v* tag）和手动触发时运行；安卓 APK 在本机构建后上传到同一个 Release。
 on:
   push:
-    branches: [main]
     tags: ["v*"]
-  pull_request:
   workflow_dispatch:
     inputs:
       testflight:
@@ -34,11 +33,11 @@ jobs:
           sudo xcode-select -s "$xcode"
           xcodebuild -version
 
-      - name: Generate project
-        run: |
-          defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES
-          brew install xcodegen
-          xcodegen generate
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
 
       - name: Version
         id: ver
@@ -46,39 +45,28 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             version="${GITHUB_REF#refs/tags/v}"
           else
-            version=$(sed -nE 's/^ *MARKETING_VERSION: *"([^"]+)".*/\1/p' project.yml | head -1)
+            version=$(sed -nE 's/^version: *([0-9.]+).*/\1/p' pubspec.yaml)
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "build=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
 
-      - name: Resolve packages
-        run: xcodebuild -resolvePackageDependencies -project Komari.xcodeproj -scheme Komari -skipPackagePluginValidation -quiet
-
-      - name: Unit tests
+      - name: Dependencies
         run: |
-          udid=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
-          devices = json.load(sys.stdin)["devices"]
-          print(next(d["udid"] for runtime, items in sorted(devices.items(), reverse=True) if "iOS" in runtime for d in items if d["name"].startswith("iPhone")))
-          ')
-          xcodebuild test -project Komari.xcodeproj -scheme Komari -destination "id=$udid" \
-            -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO -quiet
+          flutter config --no-analytics
+          flutter pub get
 
       - name: Build unsigned IPA
         run: |
-          xcodebuild build -project Komari.xcodeproj -scheme Komari -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/unsigned \
-            -skipPackagePluginValidation -skipMacroValidation \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            MARKETING_VERSION=${{ steps.ver.outputs.version }} CURRENT_PROJECT_VERSION=${{ steps.ver.outputs.build }} -quiet
+          flutter build ios --release --no-codesign \
+            --build-name=${{ steps.ver.outputs.version }} --build-number=${{ steps.ver.outputs.build }}
           rm -rf Payload && mkdir Payload
-          cp -R build/unsigned/Build/Products/Release-iphoneos/Komari.app Payload/
-          zip -qry "Komari-${{ steps.ver.outputs.version }}-unsigned.ipa" Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry "Komari-${{ steps.ver.outputs.version }}-ios-unsigned.ipa" Payload
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Komari-${{ steps.ver.outputs.version }}-unsigned
-          path: Komari-*-unsigned.ipa
+          name: Komari-${{ steps.ver.outputs.version }}-ios-unsigned
+          path: Komari-*-ios-unsigned.ipa
 
       - name: Archive and upload to TestFlight
         if: env.HAS_ASC == 'true' && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.testflight))
@@ -88,14 +76,14 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
+          flutter build ios --release --config-only \
+            --build-name=${{ steps.ver.outputs.version }} --build-number=${{ steps.ver.outputs.build }}
           key="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
           printf '%s\n' "$ASC_KEY_P8" > "$key"
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
-          xcodebuild archive -project Komari.xcodeproj -scheme Komari -configuration Release \
+          xcodebuild archive -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
             -destination 'generic/platform=iOS' -archivePath build/Komari.xcarchive \
-            -skipPackagePluginValidation -skipMacroValidation \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
-            MARKETING_VERSION=${{ steps.ver.outputs.version }} CURRENT_PROJECT_VERSION=${{ steps.ver.outputs.build }} \
             "${auth[@]}" -quiet
           cat > build/ExportOptions.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -120,7 +108,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" Komari-*-unsigned.ipa \
-            --title "Komari iOS ${{ steps.ver.outputs.version }}" \
-            --notes "未签名 IPA（可用 AltStore / SideStore / TrollStore 等自签安装）。签名版通过 TestFlight 分发。" \
-            || gh release upload "$GITHUB_REF_NAME" Komari-*-unsigned.ipa --clobber
+          gh release upload "$GITHUB_REF_NAME" Komari-*-ios-unsigned.ipa --clobber \
+            || gh release create "$GITHUB_REF_NAME" Komari-*-ios-unsigned.ipa \
+                 --title "Komari ${{ steps.ver.outputs.version }}" \
+                 --notes "iOS 未签名 IPA（AltStore / SideStore / TrollStore 等自签安装），签名版通过 TestFlight 分发。安卓 APK 见本页附件。"

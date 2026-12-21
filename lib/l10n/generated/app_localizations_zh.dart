@@ -1,0 +1,4549 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get add => '添加';
+
+  @override
+  String get addInstance => '添加面板';
+
+  @override
+  String get alertChannel => '节点告警';
+
+  @override
+  String get alertChannelDescription => '离线、到期、流量提醒';
+
+  @override
+  String alertExpiry(String node, int days) {
+    return '$node 将在 $days 天内到期';
+  }
+
+  @override
+  String alertOffline(String node) {
+    return '$node 离线';
+  }
+
+  @override
+  String alertOnline(String node) {
+    return '$node 已恢复在线';
+  }
+
+  @override
+  String alertTraffic(String node, int percent) {
+    return '$node 流量已用 $percent%';
+  }
+
+  @override
+  String get appName => 'Komari';
+
+  @override
+  String get authApiKey => 'API Key';
+
+  @override
+  String get authGuest => '游客';
+
+  @override
+  String get authMode => '登录方式';
+
+  @override
+  String get authPassword => '账号密码';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get clearSearch => '清除搜索';
+
+  @override
+  String get close => '关闭';
+
+  @override
+  String get confirmDelete => '确认删除';
+
+  @override
+  String get connect => '连接';
+
+  @override
+  String get copied => '已复制';
+
+  @override
+  String get copy => '复制';
+
+  @override
+  String get currentInstance => '当前';
+
+  @override
+  String get cut => '剪切';
+
+  @override
+  String dashAddCard(String name) {
+    return '添加“$name”';
+  }
+
+  @override
+  String get dashAddableSection => '添加卡片';
+
+  @override
+  String get dashAllOnline => '全部在线';
+
+  @override
+  String get dashCardExpiring => '即将到期';
+
+  @override
+  String get dashCardExpiringDesc => '30 天内到期的节点';
+
+  @override
+  String get dashCardGroups => '分组统计';
+
+  @override
+  String get dashCardOffline => '离线节点';
+
+  @override
+  String get dashCardOnline => '在线状态';
+
+  @override
+  String get dashCardOnlineDesc => '在线与离线的节点数';
+
+  @override
+  String get dashCardRegions => '地区分布';
+
+  @override
+  String get dashCardResources => '平均占用';
+
+  @override
+  String get dashCardResourcesDesc => '在线节点的平均 CPU、内存与磁盘占用';
+
+  @override
+  String get dashCardSpeed => '实时网速';
+
+  @override
+  String get dashCardSpeedDesc => '所有节点的总上传与下载速率';
+
+  @override
+  String get dashCardTopCpu => '高负载节点';
+
+  @override
+  String get dashCardTopCpuDesc => 'CPU 占用最高的节点';
+
+  @override
+  String get dashCardTraffic => '总流量';
+
+  @override
+  String get dashCardTrafficAlert => '流量告警';
+
+  @override
+  String get dashCardTrafficAlertDesc => '流量用量达到 80% 的节点';
+
+  @override
+  String get dashCardTrafficDesc => '所有节点的累计上传与下载';
+
+  @override
+  String get dashCpu => 'CPU';
+
+  @override
+  String dashDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get dashDisk => '磁盘';
+
+  @override
+  String get dashDone => '完成';
+
+  @override
+  String get dashEditCards => '编辑卡片';
+
+  @override
+  String get dashManagePanels => '管理面板';
+
+  @override
+  String get dashMemory => '内存';
+
+  @override
+  String dashMore(int count) {
+    return '还有 $count 台';
+  }
+
+  @override
+  String get dashNoExpiring => '30 天内没有到期的节点';
+
+  @override
+  String get dashNoNodes => '暂无节点';
+
+  @override
+  String get dashNoOnline => '没有在线节点';
+
+  @override
+  String get dashNoTrafficAlert => '没有节点用量超过 80%';
+
+  @override
+  String dashNodesCount(int count) {
+    return '$count 台服务器';
+  }
+
+  @override
+  String dashOfflineCount(int count) {
+    return '$count 台离线';
+  }
+
+  @override
+  String dashPeak(String value) {
+    return '峰值 $value';
+  }
+
+  @override
+  String dashRemoveCard(String name) {
+    return '移除“$name”';
+  }
+
+  @override
+  String get dashResetLayout => '恢复默认布局';
+
+  @override
+  String dashResizeCard(String name) {
+    return '调整“$name”的大小';
+  }
+
+  @override
+  String get dashTotalDown => '总下载';
+
+  @override
+  String get dashTotalUp => '总上传';
+
+  @override
+  String get dashUngrouped => '未分组';
+
+  @override
+  String get dashUnknownRegion => '未知';
+
+  @override
+  String daysLeft(int days) {
+    return '$days 天后到期';
+  }
+
+  @override
+  String get delete => '删除';
+
+  @override
+  String deleteInstanceMessage(String name) {
+    return '删除面板「$name」？保存的登录信息也会删除。';
+  }
+
+  @override
+  String get detailAgent => 'Agent';
+
+  @override
+  String get detailArch => '架构';
+
+  @override
+  String get detailAutoRenewal => '自动续费';
+
+  @override
+  String get detailAvg => '平均';
+
+  @override
+  String get detailBillingCycle => '计费周期';
+
+  @override
+  String get detailChartConnections => '连接数历史';
+
+  @override
+  String get detailChartCpu => 'CPU 历史';
+
+  @override
+  String get detailChartDisk => '磁盘历史';
+
+  @override
+  String get detailChartGpu => 'GPU 历史';
+
+  @override
+  String get detailChartLoad => '负载历史';
+
+  @override
+  String get detailChartMemory => '内存历史';
+
+  @override
+  String get detailChartNetwork => '网络历史';
+
+  @override
+  String get detailChartPing => '延迟';
+
+  @override
+  String get detailChartPingDesc => '各探测任务的延迟曲线';
+
+  @override
+  String get detailChartProcesses => '进程数历史';
+
+  @override
+  String get detailChartTemperature => '温度历史';
+
+  @override
+  String get detailConnections => '连接数';
+
+  @override
+  String detailCores(int count) {
+    return '$count 核';
+  }
+
+  @override
+  String get detailCpu => 'CPU';
+
+  @override
+  String get detailCycleAnnually => '年付（365 天）';
+
+  @override
+  String get detailCycleBiennially => '两年付（730 天）';
+
+  @override
+  String detailCycleDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get detailCycleMonthly => '月付（30 天）';
+
+  @override
+  String get detailCycleOneTime => '一次性';
+
+  @override
+  String get detailCycleQuarterly => '季付（92 天）';
+
+  @override
+  String get detailCycleQuinquennially => '五年付（1825 天）';
+
+  @override
+  String get detailCycleSemiannually => '半年付（184 天）';
+
+  @override
+  String get detailCycleTriennially => '三年付（1095 天）';
+
+  @override
+  String get detailDisk => '磁盘';
+
+  @override
+  String get detailExpires => '到期';
+
+  @override
+  String get detailFiles => '文件';
+
+  @override
+  String get detailFree => '免费';
+
+  @override
+  String get detailGpu => 'GPU';
+
+  @override
+  String get detailGroup => '分组';
+
+  @override
+  String get detailKernel => '内核';
+
+  @override
+  String get detailLastReport => '最后上报';
+
+  @override
+  String get detailLatest => '最新';
+
+  @override
+  String get detailLiveCard => '实时数据';
+
+  @override
+  String get detailLiveCardDesc => '负载、进程、连接、温度、运行时间与流量';
+
+  @override
+  String get detailLoad => '负载';
+
+  @override
+  String get detailLoss => '丢包';
+
+  @override
+  String get detailMax => '最大';
+
+  @override
+  String get detailMemory => '内存';
+
+  @override
+  String get detailMin => '最小';
+
+  @override
+  String get detailNoData => '暂无数据';
+
+  @override
+  String get detailNotFound => '节点不存在';
+
+  @override
+  String get detailNote => '备注';
+
+  @override
+  String get detailOs => '系统';
+
+  @override
+  String get detailPingStats => '延迟统计';
+
+  @override
+  String get detailPrice => '价格';
+
+  @override
+  String get detailPrivateNote => '私有备注';
+
+  @override
+  String get detailProcesses => '进程';
+
+  @override
+  String get detailQuota => '流量配额';
+
+  @override
+  String get detailRange1h => '1 小时';
+
+  @override
+  String get detailRange24h => '24 小时';
+
+  @override
+  String get detailRange30d => '30 天';
+
+  @override
+  String get detailRange6h => '6 小时';
+
+  @override
+  String get detailRange7d => '7 天';
+
+  @override
+  String get detailReturnRoute => '三网回程';
+
+  @override
+  String get detailSpeedCard => '实时网速';
+
+  @override
+  String get detailSpeedCardDesc => '最近两分钟的上传与下载速率';
+
+  @override
+  String get detailSwap => '交换';
+
+  @override
+  String get detailSystemInfo => '系统信息';
+
+  @override
+  String get detailTags => '标签';
+
+  @override
+  String get detailTarget => '目标';
+
+  @override
+  String get detailTemperature => '温度';
+
+  @override
+  String get detailTerminal => '终端';
+
+  @override
+  String get detailTotalDown => '总下载';
+
+  @override
+  String get detailTotalUp => '总上传';
+
+  @override
+  String get detailTraffic => '流量';
+
+  @override
+  String get detailUptime => '运行时间';
+
+  @override
+  String get detailUsageCard => '资源占用';
+
+  @override
+  String get detailUsageCardDesc => 'CPU、内存、磁盘与交换的占用';
+
+  @override
+  String get detailVirtualization => '虚拟化';
+
+  @override
+  String get dialog => '对话框';
+
+  @override
+  String get download => '下载';
+
+  @override
+  String get edit => '编辑';
+
+  @override
+  String get editInstance => '编辑面板';
+
+  @override
+  String get errorTitle => '出错了';
+
+  @override
+  String get execAdminOnly => '批量命令需要管理员账号';
+
+  @override
+  String get execAllGroups => '全部';
+
+  @override
+  String get execClearHistory => '清空历史';
+
+  @override
+  String get execCommand => '命令';
+
+  @override
+  String get execCommandHint => '输入要执行的命令，例如 uptime';
+
+  @override
+  String get execCopyOutput => '复制输出';
+
+  @override
+  String get execDeselectAll => '全不选';
+
+  @override
+  String execExitCode(int code) {
+    return '退出码 $code';
+  }
+
+  @override
+  String get execFailed => '执行失败';
+
+  @override
+  String get execFooter =>
+      'Linux / macOS 使用 sh 执行，Windows 使用 PowerShell。超过超时时间仍未返回的节点标记为超时。';
+
+  @override
+  String get execGroup => '分组';
+
+  @override
+  String get execHistory => '历史命令';
+
+  @override
+  String execMinutes(int count) {
+    return '$count 分钟';
+  }
+
+  @override
+  String get execMissingTaskId => '主控没有返回任务 ID';
+
+  @override
+  String get execNoHistory => '暂无历史命令';
+
+  @override
+  String get execNoMatchingNodes => '没有匹配的节点';
+
+  @override
+  String get execNoNodes => '暂无节点';
+
+  @override
+  String get execNoOutput => '（无输出）';
+
+  @override
+  String get execOnlineOnly => '只显示在线节点';
+
+  @override
+  String get execOutputTruncated => '…（输出过长，仅显示前一部分，复制可获得完整内容）';
+
+  @override
+  String execResultsTitle(int done, int total) {
+    return '执行结果（$done/$total）';
+  }
+
+  @override
+  String get execRun => '执行';
+
+  @override
+  String get execRunning => '执行中…';
+
+  @override
+  String execSeconds(int count) {
+    return '$count 秒';
+  }
+
+  @override
+  String get execSelectOnline => '全选在线';
+
+  @override
+  String get execStatusFailed => '失败';
+
+  @override
+  String get execStatusRunning => '执行中';
+
+  @override
+  String get execStatusStopped => '未完成';
+
+  @override
+  String get execStatusTimedOut => '超时';
+
+  @override
+  String get execStopWaiting => '停止等待';
+
+  @override
+  String get execStoppedWaiting => '已停止等待';
+
+  @override
+  String execTargetNodes(int count) {
+    return '目标节点（已选 $count）';
+  }
+
+  @override
+  String execTaskId(String id) {
+    return '任务 ID：$id';
+  }
+
+  @override
+  String get execTimedOutNoResult => '超时未返回结果';
+
+  @override
+  String get execTimeout => '超时时间';
+
+  @override
+  String get execTitle => '批量命令';
+
+  @override
+  String get execTwoFactorHint => '6 位验证码';
+
+  @override
+  String get execTwoFactorInvalid => '验证码错误，请重新输入';
+
+  @override
+  String get execTwoFactorTitle => '远程执行属于敏感操作，请输入两步验证码';
+
+  @override
+  String get execWaitingOutput => '等待输出…';
+
+  @override
+  String get expired => '已过期';
+
+  @override
+  String get fieldApiKey => 'API Key';
+
+  @override
+  String get fieldName => '名称';
+
+  @override
+  String get fieldNameHint => '可选，默认用站点名';
+
+  @override
+  String get fieldOtp => '两步验证码';
+
+  @override
+  String get fieldPassword => '密码';
+
+  @override
+  String get fieldPasswordKeep => '留空则不修改';
+
+  @override
+  String get fieldUrl => '面板地址';
+
+  @override
+  String get fieldUsername => '用户名';
+
+  @override
+  String get filesAdminOnly => '文件管理需要管理员账号';
+
+  @override
+  String get filesCannotOpen => '无法打开';
+
+  @override
+  String get filesChmod => '修改权限';
+
+  @override
+  String filesChmodItemsMessage(int count) {
+    return '修改选中的 $count 项的权限';
+  }
+
+  @override
+  String get filesChown => '修改所有者';
+
+  @override
+  String filesChownMessage(String target) {
+    return '修改“$target”的用户与用户组，可填名称或数字 ID';
+  }
+
+  @override
+  String get filesCopyCurrentPath => '复制当前路径';
+
+  @override
+  String filesCopyMessage(String target) {
+    return '将“$target”复制到输入的目录中';
+  }
+
+  @override
+  String get filesCopyPath => '复制路径';
+
+  @override
+  String get filesCopyTitle => '复制到';
+
+  @override
+  String get filesCopyTo => '复制到…';
+
+  @override
+  String filesCurrentMode(String mode) {
+    return '当前权限：$mode';
+  }
+
+  @override
+  String filesDeleteFileMessage(String name) {
+    return '将删除“$name”，无法恢复。';
+  }
+
+  @override
+  String filesDeleteFolderMessage(String name) {
+    return '将删除文件夹“$name”及其中的全部内容，无法恢复。';
+  }
+
+  @override
+  String filesDeleteItemsMessage(int count) {
+    return '将删除选中的 $count 项（文件夹连同其中的全部内容），无法恢复。';
+  }
+
+  @override
+  String get filesDiscard => '放弃修改';
+
+  @override
+  String get filesDiscardMessage => '未保存的修改将会丢失。';
+
+  @override
+  String get filesDiscardTitle => '放弃未保存的修改？';
+
+  @override
+  String get filesDownloading => '下载中';
+
+  @override
+  String get filesEmptyDirectory => '此目录为空';
+
+  @override
+  String get filesErrorBinary => '这是二进制文件，无法以文本方式打开';
+
+  @override
+  String get filesErrorExists => '同名文件或文件夹已存在';
+
+  @override
+  String get filesErrorInvalidMode => '权限需为 3 到 4 位八进制数字，例如 0644';
+
+  @override
+  String get filesErrorInvalidName => '名称不能为空、不能包含 /，也不能是 . 或 ..';
+
+  @override
+  String get filesErrorInvalidResponse => '主控返回了无法识别的数据';
+
+  @override
+  String get filesErrorNotUtf8 => '文件不是 UTF-8 文本，无法在线编辑';
+
+  @override
+  String get filesErrorOwnerRequired => '请至少填写用户或用户组';
+
+  @override
+  String get filesErrorReadFailed => '读取本地文件失败';
+
+  @override
+  String get filesErrorSameLocation => '目标位置与原位置相同';
+
+  @override
+  String get filesErrorTooLarge => '文件超过 1 MB，无法在线编辑，请下载后查看';
+
+  @override
+  String get filesErrorTransferBusy => '已有传输任务正在进行';
+
+  @override
+  String get filesFileName => '文件名';
+
+  @override
+  String filesFolderCount(int folders, int files) {
+    return '$folders 个文件夹，$files 个文件';
+  }
+
+  @override
+  String get filesFolderName => '文件夹名称';
+
+  @override
+  String get filesGoToMessage => '输入要打开的目录或文件路径';
+
+  @override
+  String get filesGoToPath => '前往路径';
+
+  @override
+  String get filesGroup => '用户组';
+
+  @override
+  String get filesInThisDirectory => '当前目录中的匹配';
+
+  @override
+  String filesItemCount(int count) {
+    return '$count 项';
+  }
+
+  @override
+  String get filesModeHint => '八进制权限，如 0644';
+
+  @override
+  String filesMoveMessage(String target) {
+    return '将“$target”移动到输入的目录中';
+  }
+
+  @override
+  String get filesMoveTitle => '移动到';
+
+  @override
+  String get filesMoveTo => '移动到…';
+
+  @override
+  String get filesNewFile => '新建文件';
+
+  @override
+  String get filesNewFileMessage => '在当前目录中创建空文件';
+
+  @override
+  String get filesNewFolder => '新建文件夹';
+
+  @override
+  String get filesNewFolderMessage => '在当前目录中创建文件夹';
+
+  @override
+  String get filesNewName => '新名称';
+
+  @override
+  String get filesNoMatches => '没有找到匹配项';
+
+  @override
+  String get filesOpen => '打开';
+
+  @override
+  String get filesOpenEnclosing => '打开所在目录';
+
+  @override
+  String get filesOperationFailed => '操作失败';
+
+  @override
+  String get filesParentDirectory => '上级目录';
+
+  @override
+  String get filesPathHint => '路径，支持 ~';
+
+  @override
+  String get filesRename => '重命名';
+
+  @override
+  String filesRenameMessage(String name) {
+    return '重命名“$name”';
+  }
+
+  @override
+  String get filesSaveFailed => '保存失败';
+
+  @override
+  String get filesSaved => '已保存';
+
+  @override
+  String get filesSearchContent => '文件内容';
+
+  @override
+  String filesSearchFound(int count) {
+    return '找到 $count 项';
+  }
+
+  @override
+  String filesSearchLimited(int count) {
+    return '结果过多，仅显示前 $count 项';
+  }
+
+  @override
+  String get filesSearchName => '文件名';
+
+  @override
+  String filesSearchSubdirectories(String query) {
+    return '在当前目录及子目录中搜索“$query”';
+  }
+
+  @override
+  String get filesSearching => '正在搜索…';
+
+  @override
+  String filesSelectedCount(int count) {
+    return '已选 $count 项';
+  }
+
+  @override
+  String get filesSortAscending => '升序';
+
+  @override
+  String get filesSortDescending => '降序';
+
+  @override
+  String get filesSortModified => '修改时间';
+
+  @override
+  String get filesSortName => '名称';
+
+  @override
+  String get filesSortSize => '大小';
+
+  @override
+  String get filesTargetDirectory => '目标目录';
+
+  @override
+  String filesTooLargeMessage(String name) {
+    return '“$name”超过 1 MB，无法在线编辑，可以下载后查看。';
+  }
+
+  @override
+  String get filesTooLargeTitle => '文件过大';
+
+  @override
+  String get filesUnsaved => '未保存';
+
+  @override
+  String get filesUploadFile => '上传文件';
+
+  @override
+  String get filesUploading => '上传中';
+
+  @override
+  String get filesUser => '用户';
+
+  @override
+  String get filesViewEdit => '查看 / 编辑';
+
+  @override
+  String get guestFooter => '游客模式只能查看公开节点，不能使用终端、文件管理等管理功能。';
+
+  @override
+  String get hidePassword => '隐藏密码';
+
+  @override
+  String get instancesTitle => '面板';
+
+  @override
+  String get invalidUrl => '地址无效';
+
+  @override
+  String get loading => '加载中…';
+
+  @override
+  String get manageAddClient => '添加节点';
+
+  @override
+  String get manageAddClientName => '名称 (可选)';
+
+  @override
+  String get manageAdvancedOptions => '高级选项';
+
+  @override
+  String get manageAuthApiKey => 'API Key';
+
+  @override
+  String get manageAuthGuest => '游客';
+
+  @override
+  String get manageAuthPassword => '账号密码';
+
+  @override
+  String get manageAutoRenewal => '自动续费';
+
+  @override
+  String get manageAutoRenewalFooter =>
+      '开启自动续费后，如果服务器过期且当前在线，Komari 将自动把到期时间顺延一个计费周期。';
+
+  @override
+  String get manageBasicInfo => '基本信息';
+
+  @override
+  String get manageBilling => '账单';
+
+  @override
+  String get manageBillingCycle => '计费周期';
+
+  @override
+  String get manageBillingFooter =>
+      '价格填 0 不显示，-1 表示免费。计费周期接近预设值时按日历周期续费，其他天数严格按天续费，-1 表示一次性付费。';
+
+  @override
+  String get manageClients => '节点管理';
+
+  @override
+  String manageClientsFooter(int count) {
+    return '共 $count 个节点。点右上角的排序按钮后拖动可调整排序。';
+  }
+
+  @override
+  String get manageClientsTitle => '节点管理';
+
+  @override
+  String get manageCommandTitle => '指令';
+
+  @override
+  String get manageConfirmDelete => '确认删除';
+
+  @override
+  String get manageCopyCommand => '复制指令';
+
+  @override
+  String get manageCopyToken => '复制 Token';
+
+  @override
+  String get manageCurrency => '货币';
+
+  @override
+  String get manageCycleCustom => '自定义天数';
+
+  @override
+  String get manageCycleDays => '天数';
+
+  @override
+  String get manageCycleFiveYears => '五年付（1825 天）';
+
+  @override
+  String get manageCycleHalfYear => '半年付（184 天）';
+
+  @override
+  String get manageCycleMonthly => '月付（30 天）';
+
+  @override
+  String get manageCycleOnce => '一次性';
+
+  @override
+  String get manageCycleQuarterly => '季付（92 天）';
+
+  @override
+  String get manageCycleThreeYears => '三年付（1095 天）';
+
+  @override
+  String get manageCycleTwoYears => '两年付（730 天）';
+
+  @override
+  String get manageCycleYearly => '年付（365 天）';
+
+  @override
+  String get manageDefaultOn => '默认开启';
+
+  @override
+  String get manageDefaultOnFooter => '开启后，新加入的服务器会自动启用此监测；已存在的服务器不受影响。';
+
+  @override
+  String get manageDeleteClient => '删除节点';
+
+  @override
+  String manageDeleteClientMessage(String name) {
+    return '确定删除「$name」？节点的监控数据与流量记录会一并删除，这个操作将无法恢复！';
+  }
+
+  @override
+  String get manageDeleteTask => '删除任务';
+
+  @override
+  String manageDeleteTaskMessage(String name) {
+    return '确定删除「$name」？对应的延迟记录将不再更新。';
+  }
+
+  @override
+  String manageDeleted(String name) {
+    return '已删除 $name';
+  }
+
+  @override
+  String get manageEditInfo => '编辑信息';
+
+  @override
+  String get manageExec => '批量命令';
+
+  @override
+  String get manageExpiry => '到期时间';
+
+  @override
+  String get manageFieldGroup => '分组';
+
+  @override
+  String get manageFieldName => '名称';
+
+  @override
+  String get manageFieldNameHint => '请输入名称';
+
+  @override
+  String get manageFieldTags => '标签';
+
+  @override
+  String get manageFiles => '文件';
+
+  @override
+  String get manageGuestHint =>
+      '当前为游客模式，登录管理员账号或使用 API Key 后可管理节点。三网回程的已有结果仍可查看。';
+
+  @override
+  String get manageGuestTitle => '需要管理员权限';
+
+  @override
+  String get manageHiddenNode => '隐藏节点';
+
+  @override
+  String get manageInstallCommand => '一键部署指令';
+
+  @override
+  String get manageInstallOptions => '安装选项';
+
+  @override
+  String get manageInstanceAddress => '地址';
+
+  @override
+  String get manageInstanceAuth => '登录方式';
+
+  @override
+  String get manageInstanceInfo => '面板信息';
+
+  @override
+  String get manageInstanceName => '名称';
+
+  @override
+  String get manageInstanceNodes => '节点';
+
+  @override
+  String get manageInstanceVersion => '主控版本';
+
+  @override
+  String get manageInvalidCycle => '计费周期无效';
+
+  @override
+  String get manageInvalidPrice => '价格无效';
+
+  @override
+  String get manageNextMonth => '下个月';
+
+  @override
+  String get manageNextYear => '下一年';
+
+  @override
+  String get manageNoClients => '还没有任何服务器';
+
+  @override
+  String get manageNoClientsHint => '点击右上角的“添加节点”开始。';
+
+  @override
+  String get manageNoPingTasks => '暂无延迟监测任务';
+
+  @override
+  String get manageNoPingTasksHint => '点击右上角的“+”添加 ICMP、TCP 或 HTTP 监测。';
+
+  @override
+  String get manageNoServersAssigned => '未分配服务器';
+
+  @override
+  String get manageNodeLabel => '节点';
+
+  @override
+  String manageOnlineCount(int online, int total) {
+    return '$online / $total 在线';
+  }
+
+  @override
+  String get manageOptDir => '安装目录';
+
+  @override
+  String get manageOptDirHint => '安装目录，为空则使用默认目录(/opt/komari-agent)';
+
+  @override
+  String get manageOptDisableAutoUpdate => '禁用自动更新';
+
+  @override
+  String get manageOptDisableWebSsh => '禁用远程控制';
+
+  @override
+  String get manageOptExcludeNics => '排除特定网卡';
+
+  @override
+  String get manageOptGhproxy => 'GitHub 代理';
+
+  @override
+  String get manageOptGpu => '启用详细 GPU 监控';
+
+  @override
+  String get manageOptIgnoreUnsafeCert => '忽略不安全证书';
+
+  @override
+  String get manageOptIncludeMountpoints => '只监测特定挂载点';
+
+  @override
+  String get manageOptIncludeNics => '只监测特定网卡';
+
+  @override
+  String get manageOptInstallVersion => '指定安装版本';
+
+  @override
+  String get manageOptInterval => '采集间隔（秒）';
+
+  @override
+  String get manageOptIpFromNic => '从网卡获取 IP 地址';
+
+  @override
+  String get manageOptMemoryIncludeCache => '包含缓冲区内存';
+
+  @override
+  String get manageOptMemoryIncludeCacheHint =>
+      'Agent 默认监测并上报已用内存，勾选此选项将上报已用内存+缓冲区内存。';
+
+  @override
+  String get manageOptMonthRotate => '网络统计月重置日';
+
+  @override
+  String get manageOptMonthRotateHint =>
+      '由被控端在本地按月重置计数器。更推荐在节点「流量管理」中由服务端统一控制周期，可免重启修改并支持校准。';
+
+  @override
+  String get manageOptRustAgent => 'Rust 版 Agent';
+
+  @override
+  String get manageOptRustAgentHint => '仅 Linux。功能与 Go 版一致，内存占用更小。';
+
+  @override
+  String get manageOptServiceName => '服务名称';
+
+  @override
+  String get manageOptServiceNameHint => '服务名称，为空则使用默认名称(komari-agent)';
+
+  @override
+  String manageOrderFailed(String error) {
+    return '排序保存失败：$error';
+  }
+
+  @override
+  String get managePingTasks => '延迟监测';
+
+  @override
+  String get managePrevMonth => '上个月';
+
+  @override
+  String get managePrevYear => '上一年';
+
+  @override
+  String get managePrice => '价格';
+
+  @override
+  String get managePrivateRemark => '私有备注';
+
+  @override
+  String get managePrivateRemarkHint => '请输入私有备注';
+
+  @override
+  String get managePublicRemark => '公开备注';
+
+  @override
+  String get managePublicRemarkHint => '请输入公开备注';
+
+  @override
+  String get manageReturnRoute => '三网回程';
+
+  @override
+  String get manageRustLinuxOnly => 'Rust 版 Agent 只有 Linux 版本，其他平台会忽略该选项。';
+
+  @override
+  String manageSeconds(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String get manageSelectInvert => '反选';
+
+  @override
+  String get manageSelectNone => '全不选';
+
+  @override
+  String get manageSelectServers => '选择服务器';
+
+  @override
+  String manageSelectedCount(int selected, int total) {
+    return '已选 $selected / 共 $total';
+  }
+
+  @override
+  String get manageServers => '服务器';
+
+  @override
+  String manageServersCount(int count) {
+    return '$count 台服务器';
+  }
+
+  @override
+  String get manageSetExpiry => '设置到期时间';
+
+  @override
+  String get manageSetLongTerm => '设置为长期';
+
+  @override
+  String get manageShareCommand => '分享指令';
+
+  @override
+  String get manageSortFooter => '点右上角的排序按钮后拖动可调整排序。';
+
+  @override
+  String get manageTagsFooter =>
+      '多个标签用“;”分隔，可在标签末尾加 <color> 指定颜色，如 1Gbps<green>。隐藏节点在未登录时不显示。';
+
+  @override
+  String get manageTaskInterval => '间隔（秒）';
+
+  @override
+  String get manageTaskInvalid => '名称、目标和间隔为必填项，间隔须为正整数';
+
+  @override
+  String get manageTaskName => '名称';
+
+  @override
+  String get manageTaskTarget => '目标';
+
+  @override
+  String get manageTerminal => '终端';
+
+  @override
+  String get manageTokenCopied => '已复制 Token';
+
+  @override
+  String get manageTokenCreatedFooter => '节点已创建，在服务器上执行下方指令即可接入。';
+
+  @override
+  String get manageTokenTitle => 'Token 令牌';
+
+  @override
+  String get manageTools => '工具';
+
+  @override
+  String get manageTraffic => '流量';
+
+  @override
+  String get manageTrafficManage => '流量管理';
+
+  @override
+  String get manageWeekdays => '日 一 二 三 四 五 六';
+
+  @override
+  String get more => '更多';
+
+  @override
+  String get navManage => '管理';
+
+  @override
+  String get navNodes => '节点';
+
+  @override
+  String get navOverview => '概览';
+
+  @override
+  String get navSettings => '设置';
+
+  @override
+  String get noData => '暂无数据';
+
+  @override
+  String get noSearchResults => '没有搜索结果';
+
+  @override
+  String get nodesAllGroups => '全部分组';
+
+  @override
+  String nodesCount(int count) {
+    return '$count 个节点';
+  }
+
+  @override
+  String get nodesCpu => 'CPU';
+
+  @override
+  String get nodesDisk => '磁盘';
+
+  @override
+  String get nodesEmpty => '暂无节点';
+
+  @override
+  String get nodesExpiringFilter => '30 天内到期';
+
+  @override
+  String get nodesGridView => '网格';
+
+  @override
+  String get nodesGroup => '分组';
+
+  @override
+  String nodesGroupFilter(String group) {
+    return '分组 $group';
+  }
+
+  @override
+  String get nodesListView => '列表';
+
+  @override
+  String get nodesMemory => '内存';
+
+  @override
+  String get nodesNoMatch => '没有匹配的节点';
+
+  @override
+  String get nodesOnlineFirst => '在线优先';
+
+  @override
+  String nodesRegionFilter(String region) {
+    return '地区 $region';
+  }
+
+  @override
+  String get nodesSortCpu => 'CPU';
+
+  @override
+  String get nodesSortDefault => '默认';
+
+  @override
+  String get nodesSortExpiry => '到期时间';
+
+  @override
+  String get nodesSortMemory => '内存';
+
+  @override
+  String get nodesSortName => '名称';
+
+  @override
+  String get nodesSortNetwork => '网速';
+
+  @override
+  String get nodesSortTraffic => '流量';
+
+  @override
+  String get nodesTrafficAlertFilter => '流量用量 ≥ 80%';
+
+  @override
+  String get nodesUngrouped => '未分组';
+
+  @override
+  String get offline => '离线';
+
+  @override
+  String get ok => '确定';
+
+  @override
+  String get online => '在线';
+
+  @override
+  String get paste => '粘贴';
+
+  @override
+  String get permissionDenied => '没有权限';
+
+  @override
+  String get refresh => '刷新';
+
+  @override
+  String get reloginHint => '登录已过期，请重新登录。';
+
+  @override
+  String get reloginTitle => '重新登录';
+
+  @override
+  String get rememberPassword => '记住密码';
+
+  @override
+  String get rememberPasswordFooter => '记住密码后，登录过期时会自动重新登录。密码保存在系统钥匙串中。';
+
+  @override
+  String get requiredField => '必填';
+
+  @override
+  String get reset => '重置';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get routeCarrierCM => '移动';
+
+  @override
+  String get routeCarrierCT => '电信';
+
+  @override
+  String get routeCarrierCU => '联通';
+
+  @override
+  String routeChangedFrom(String route) {
+    return '上次：$route';
+  }
+
+  @override
+  String get routeCityBeijing => '北京';
+
+  @override
+  String routeCityCarriers(String city) {
+    return '$city三网';
+  }
+
+  @override
+  String get routeCityGuangzhou => '广州';
+
+  @override
+  String get routeCityShanghai => '上海';
+
+  @override
+  String get routeCollectingFirst => '正在采集第一份回程记录';
+
+  @override
+  String get routeEmptyHint => '选择目标城市，检测后可查看三网线路和逐跳依据。';
+
+  @override
+  String get routeErrBusy => '检测正在执行，或四个采集名额已占满，请稍后再试。';
+
+  @override
+  String get routeErrCooldown => '同一节点、同一城市每两分钟可检测一次。';
+
+  @override
+  String get routeErrGeneric => '暂时无法读取回程数据，请稍后重试。';
+
+  @override
+  String get routeErrPermission => '登录已失效或没有权限，请重新登录。';
+
+  @override
+  String get routeErrUnsupported => '主控尚未提供回程检测功能。';
+
+  @override
+  String get routeFailCollection => '节点采集没有完成，请检查 Agent 的运行状态。';
+
+  @override
+  String get routeFailInvalidReport => '节点返回的结果无法解析，未覆盖已有记录。';
+
+  @override
+  String get routeFailNetwork => '节点无法发出探测包，请检查网络和 ICMP 策略。';
+
+  @override
+  String get routeFailNoReply => '未收到有效跳点响应，暂时无法判定线路。';
+
+  @override
+  String get routeFailOffline => '节点当前离线，已保存的结果仍可查看。';
+
+  @override
+  String get routeFailPermission => '节点进程没有原始 ICMP 权限，需要 root 或 CAP_NET_RAW。';
+
+  @override
+  String get routeFailPlatform => '目前支持 Linux 节点的 IPv4 回程检测。';
+
+  @override
+  String get routeFailPythonMissing => '节点缺少 Python 3，安装后可重新检测。';
+
+  @override
+  String get routeFailRemoteDisabled => '此节点已关闭远程控制，无法通过 Agent 发起检测。';
+
+  @override
+  String get routeFailTimeout => '节点未在两分钟内回报结果，请确认 Agent 的连接状态。';
+
+  @override
+  String get routeFailUnknown => '本次采集没有完成，已保存的结果仍然保留。';
+
+  @override
+  String get routeFailUnreachable => '网络设备返回目标不可达，已保留此前收到的跳点。';
+
+  @override
+  String routeFooter(int count) {
+    return '判定基于实测跳点及已知骨干 IP 段，不代表当前网络质量。* 表示该跳未回应，不等于业务丢包；不同城市可能经过不同线路。每个城市保留最近 $count 次有效采集。';
+  }
+
+  @override
+  String get routeHistory => '历史记录';
+
+  @override
+  String get routeHistoryRecord => '历史采集';
+
+  @override
+  String get routeHopMasked => '已隐藏';
+
+  @override
+  String routeHopTarget(String target) {
+    return '此 VPS → $target';
+  }
+
+  @override
+  String get routeLatestValid => '最近有效采集';
+
+  @override
+  String get routeLatestValidResult => '最近有效结果';
+
+  @override
+  String get routeLinesFooter => '从此 VPS 出发，观察到国内电信、联通、移动的 IPv4 路径。';
+
+  @override
+  String get routeLinesTitle => '三网回程线路';
+
+  @override
+  String get routeLoadingRecords => '正在读取回程记录…';
+
+  @override
+  String get routeNoRecords => '暂无回程记录';
+
+  @override
+  String get routePartial => '部分路径';
+
+  @override
+  String routePendingHint(String city) {
+    return '正在由节点采集 $city 三网路径，通常需要约 30 秒。已有结果会继续保留。';
+  }
+
+  @override
+  String get routeProbe => '检测回程';
+
+  @override
+  String get routeProbing => '检测中';
+
+  @override
+  String get routeReached => '到达目标';
+
+  @override
+  String get routeRefresh => '刷新回程结果';
+
+  @override
+  String routeResponses(int count) {
+    return '$count 个响应';
+  }
+
+  @override
+  String routeRetryAfter(int seconds) {
+    return '${seconds}s 后可重测';
+  }
+
+  @override
+  String get routeShowHops => '查看逐跳路径';
+
+  @override
+  String get routeStale => '已超过 7 天';
+
+  @override
+  String get routeTitle => '三网回程';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get search => '搜索';
+
+  @override
+  String get select => '选择';
+
+  @override
+  String get selectAll => '全选';
+
+  @override
+  String get settingsAbout => '关于';
+
+  @override
+  String get settingsAppearance => '外观';
+
+  @override
+  String get settingsColorStyle => '配色风格';
+
+  @override
+  String get settingsCredits => '致谢';
+
+  @override
+  String get settingsCreditsFooter =>
+      '界面组件来自 FlClash 与 prism_ui（GPL-3.0），功能参考 Yanami。本应用以 GPL-3.0 开源。';
+
+  @override
+  String get settingsKomariProject => 'Komari 项目';
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get settingsLanguageSystem => '跟随系统';
+
+  @override
+  String get settingsLiquidGlass => '液态玻璃效果';
+
+  @override
+  String get settingsManageInstances => '管理面板';
+
+  @override
+  String get settingsNotifications => '通知';
+
+  @override
+  String get settingsNotifyAndroidFooter =>
+      '安卓版不依赖谷歌服务：后台大约每 15 分钟检查一次，系统可能因省电推迟。若收不到通知，请在系统设置里允许本应用后台运行、关闭电池优化。';
+
+  @override
+  String get settingsNotifyCheckNow => '立即检查';
+
+  @override
+  String get settingsNotifyEnabled => '为此面板发送通知';
+
+  @override
+  String get settingsNotifyExpiry => '即将到期（3 天、1 天）';
+
+  @override
+  String get settingsNotifyOffline => '节点离线 / 恢复';
+
+  @override
+  String get settingsNotifyTraffic => '流量达到 90% / 100%';
+
+  @override
+  String get settingsPanel => '面板';
+
+  @override
+  String get settingsPushIos => '推送通知';
+
+  @override
+  String get settingsPushIosFooter =>
+      '离线、到期、流量等告警由面板通过 APNs 推送。需在面板「通知 → iOS 推送」中填写 APNs 密钥；未签名安装包无法接收推送。';
+
+  @override
+  String get settingsPushRegister => '注册此设备';
+
+  @override
+  String get settingsPushRegistered => '已注册';
+
+  @override
+  String settingsPushResult(int ok, int failed) {
+    return '已发送 $ok 台，失败 $failed 台';
+  }
+
+  @override
+  String get settingsPushTest => '发送测试推送';
+
+  @override
+  String get settingsPushUnavailable => '没有拿到推送令牌（未签名安装包或未授权通知）';
+
+  @override
+  String get settingsSeedColor => '主题色';
+
+  @override
+  String get settingsSourceCode => '源代码';
+
+  @override
+  String get settingsStyleMonochrome => '单色';
+
+  @override
+  String get settingsStyleSoft => '柔和';
+
+  @override
+  String get settingsStyleTinted => '着色';
+
+  @override
+  String get settingsStyleVivid => '鲜艳';
+
+  @override
+  String get settingsThemeDark => '深色';
+
+  @override
+  String get settingsThemeLight => '浅色';
+
+  @override
+  String get settingsThemeMode => '主题模式';
+
+  @override
+  String get settingsThemeSystem => '跟随系统';
+
+  @override
+  String get settingsVersion => '版本';
+
+  @override
+  String get showLess => '收起';
+
+  @override
+  String get showMore => '展开';
+
+  @override
+  String get showPassword => '显示密码';
+
+  @override
+  String get sort => '排序';
+
+  @override
+  String get submit => '提交';
+
+  @override
+  String get switchInstance => '切换面板';
+
+  @override
+  String get terminalAdminRequired => '终端需要管理员账号或带终端权限的 API Key';
+
+  @override
+  String get terminalAgentRejected => '被控端离线或拒绝了终端请求';
+
+  @override
+  String get terminalConnect => '连接';
+
+  @override
+  String get terminalConnectingHint => '正在连接…';
+
+  @override
+  String get terminalConnectionLost => '连接已断开';
+
+  @override
+  String get terminalDetach => '断开并保留会话';
+
+  @override
+  String get terminalEndConfirmMessage =>
+      '远端 Shell 会被关闭，会话无法再恢复。关闭终端页面同样会结束会话；想稍后继续，请使用“断开并保留会话”。';
+
+  @override
+  String get terminalEndConfirmTitle => '结束终端会话？';
+
+  @override
+  String get terminalEndOldAndNew => '结束旧会话并新建';
+
+  @override
+  String get terminalEndSession => '结束会话';
+
+  @override
+  String get terminalFontDecrease => '减小字号';
+
+  @override
+  String get terminalFontIncrease => '增大字号';
+
+  @override
+  String get terminalFontReset => '恢复默认字号';
+
+  @override
+  String get terminalFontSize => '字号';
+
+  @override
+  String terminalFontSizeValue(int size) {
+    return '字号 $size';
+  }
+
+  @override
+  String get terminalForbidden => '没有终端权限';
+
+  @override
+  String get terminalKeptOnServer => '连接已关闭，会话仍保留在主控';
+
+  @override
+  String get terminalKeyAlt => 'Alt（粘滞）';
+
+  @override
+  String get terminalKeyCtrl => 'Ctrl（粘滞）';
+
+  @override
+  String get terminalKeyDown => '下方向键';
+
+  @override
+  String get terminalKeyLeft => '左方向键';
+
+  @override
+  String get terminalKeyRight => '右方向键';
+
+  @override
+  String get terminalKeyUp => '上方向键';
+
+  @override
+  String get terminalManageSnippets => '管理命令片段';
+
+  @override
+  String terminalNetworkError(String message) {
+    return '网络错误：$message';
+  }
+
+  @override
+  String get terminalNewSession => '新建会话';
+
+  @override
+  String get terminalNoSnippets => '还没有保存的命令';
+
+  @override
+  String get terminalNodeNotFound => '节点不存在';
+
+  @override
+  String get terminalReconnect => '重新连接';
+
+  @override
+  String terminalReconnectingHint(int attempt) {
+    return '连接中断，正在重连（第 $attempt 次）…';
+  }
+
+  @override
+  String terminalRecoverableManyOffline(int count) {
+    return '该节点有 $count 个断开的终端会话仍在主控保留，可以恢复最近的一个继续使用（被控端暂时离线）。';
+  }
+
+  @override
+  String terminalRecoverableManyOnline(int count) {
+    return '该节点有 $count 个断开的终端会话仍在主控保留，可以恢复最近的一个继续使用（被控端在线）。';
+  }
+
+  @override
+  String get terminalRecoverableOneOffline =>
+      '该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端暂时离线）。';
+
+  @override
+  String get terminalRecoverableOneOnline =>
+      '该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端在线）。';
+
+  @override
+  String get terminalRecoverableTitle => '发现可恢复的会话';
+
+  @override
+  String get terminalResume => '恢复会话';
+
+  @override
+  String get terminalSessionEnded => '会话已结束';
+
+  @override
+  String get terminalSessionExpired => '会话已过期或已在其他设备打开';
+
+  @override
+  String get terminalSnippetCommand => '命令';
+
+  @override
+  String get terminalSnippetCommandRequired => '命令不能为空';
+
+  @override
+  String terminalSnippetDeleteMessage(String name) {
+    return '删除命令片段“$name”？';
+  }
+
+  @override
+  String get terminalSnippetEdit => '编辑命令';
+
+  @override
+  String get terminalSnippetName => '名称';
+
+  @override
+  String get terminalSnippetNameHint => '可选';
+
+  @override
+  String get terminalSnippetNew => '新建命令';
+
+  @override
+  String get terminalSnippets => '命令片段';
+
+  @override
+  String get terminalSnippetsFooter => '点按运行。运行时会在命令末尾自动发送回车。';
+
+  @override
+  String get terminalStatusConnected => '已连接';
+
+  @override
+  String get terminalStatusConnecting => '连接中';
+
+  @override
+  String get terminalStatusDisconnected => '已断开';
+
+  @override
+  String get terminalStatusEnded => '已结束';
+
+  @override
+  String get terminalStatusFailed => '连接失败';
+
+  @override
+  String get terminalStatusReconnecting => '重连中';
+
+  @override
+  String get terminalStatusWaiting => '等待被控端';
+
+  @override
+  String get terminalTimeout => '连接超时';
+
+  @override
+  String get terminalTitle => '终端';
+
+  @override
+  String get terminalToggleKeyboard => '显示或隐藏键盘';
+
+  @override
+  String get terminalTooManyTwoFactor => '两步验证失败次数过多，请稍后再试';
+
+  @override
+  String get terminalTwoFactorFormat => '请输入 6 位数字验证码';
+
+  @override
+  String get terminalTwoFactorInvalid => '验证码无效或已过期，请重新输入';
+
+  @override
+  String get terminalTwoFactorMessage => '打开新的终端会话需要输入两步验证码';
+
+  @override
+  String get terminalTwoFactorNeeded => '需要两步验证码才能打开新的终端会话';
+
+  @override
+  String get terminalTwoFactorPlaceholder => '6 位验证码';
+
+  @override
+  String get terminalTwoFactorTitle => '需要两步验证';
+
+  @override
+  String get terminalUnauthorized => '登录已失效，请重新登录';
+
+  @override
+  String get terminalWaitingAgentHint => '等待被控端连接…';
+
+  @override
+  String get trafficActualDown => '实际下载';
+
+  @override
+  String get trafficActualTotal => '实际总流量';
+
+  @override
+  String get trafficActualUp => '实际上传';
+
+  @override
+  String get trafficAdminOnly => '流量管理需要管理员权限。';
+
+  @override
+  String get trafficAgentModeHint => '当前为跟随被控端模式，切换并保存为服务端统计周期后即可校准或重置。';
+
+  @override
+  String get trafficAgentMonthRotateWarning =>
+      '检测到该节点被控端仍开启了 --month-rotate，建议关闭以免与服务端统计周期冲突。';
+
+  @override
+  String get trafficAnchorDate => '起始日期';
+
+  @override
+  String get trafficApplyCalibration => '应用校准';
+
+  @override
+  String trafficAutofillHint(int day) {
+    return '已检测到被控端 --month-rotate（每月 $day 日），已自动填入对应日期。';
+  }
+
+  @override
+  String get trafficCalByDeltas => '按差值增减';
+
+  @override
+  String get trafficCalByTargets => '按实际用量';
+
+  @override
+  String get trafficCalByTotal => '按总流量';
+
+  @override
+  String get trafficCalibrate => '流量校准';
+
+  @override
+  String trafficCalibrateFailed(String error) {
+    return '流量校准失败：$error';
+  }
+
+  @override
+  String get trafficCalibrated => '流量校准已生效';
+
+  @override
+  String get trafficCalibratedBadge => '已校准';
+
+  @override
+  String get trafficCalibrationAndReset => '校准与重置';
+
+  @override
+  String get trafficCalibrationCleared => '已清除校准偏移';
+
+  @override
+  String trafficCalibrationPreview(
+    String up,
+    String offsetUp,
+    String down,
+    String offsetDown,
+  ) {
+    return '校准后：上传 $up（偏移 $offsetUp）· 下载 $down（偏移 $offsetDown）';
+  }
+
+  @override
+  String get trafficClearCalibration => '清除校准';
+
+  @override
+  String get trafficClearCalibrationMessage => '用量将恢复为服务端实际统计的累计值。';
+
+  @override
+  String get trafficConfigSaved => '流量设置已保存';
+
+  @override
+  String get trafficConfirmReset => '确认重置';
+
+  @override
+  String get trafficCurrentUsage => '当期用量';
+
+  @override
+  String get trafficCycleAndLimit => '周期与限额';
+
+  @override
+  String get trafficCyclePeriod => '统计周期';
+
+  @override
+  String get trafficCycleReset => '当期流量已重置';
+
+  @override
+  String get trafficCycleTotal => '当期总计';
+
+  @override
+  String get trafficDailyFooter => '按本地日期汇总历史指标中的上传 / 下载增量，仅供参考，以当期用量为准。';
+
+  @override
+  String get trafficDailyTitle => '每日流量';
+
+  @override
+  String trafficDayOfMonth(int day) {
+    return '$day 日';
+  }
+
+  @override
+  String trafficDaysCount(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get trafficDeltaDown => '下载增减';
+
+  @override
+  String get trafficDeltaUp => '上传增减';
+
+  @override
+  String get trafficEditConfig => '编辑周期与限额';
+
+  @override
+  String get trafficFillAtLeastOne => '请至少填写一项';
+
+  @override
+  String get trafficFillBilling => '填入账单周期';
+
+  @override
+  String trafficFillBillingFooter(int days) {
+    return '按节点的计费周期（$days 天）与到期日设置为固定天数周期。';
+  }
+
+  @override
+  String get trafficFollowAgent => '跟随被控端上报';
+
+  @override
+  String get trafficFollowGlobal => '跟随全局设置';
+
+  @override
+  String trafficIncludesOffset(String offset) {
+    return '含校准 $offset';
+  }
+
+  @override
+  String get trafficIntervalDays => '周期天数';
+
+  @override
+  String get trafficInvalidAnchor => '起始日期无效';
+
+  @override
+  String get trafficInvalidBytes => '无法解析该数值，支持如 100 GB / 512 MiB / 2T（最大 PB）';
+
+  @override
+  String get trafficInvalidDown => '下载数值无效';
+
+  @override
+  String get trafficInvalidIntervalDays => '周期天数须为 1~36500 的整数';
+
+  @override
+  String get trafficInvalidResetDay => '每月重置日须为 1~31 的整数';
+
+  @override
+  String get trafficInvalidTimezone => '时区无效，请填写 IANA 时区，如 Asia/Shanghai';
+
+  @override
+  String get trafficInvalidTotal => '实际总流量无效';
+
+  @override
+  String get trafficInvalidUp => '上传数值无效';
+
+  @override
+  String get trafficLast30Days => '近 30 天合计';
+
+  @override
+  String get trafficLastCalibrated => '最近校准';
+
+  @override
+  String get trafficLimit => '流量上限';
+
+  @override
+  String get trafficLimitDown => '仅下载';
+
+  @override
+  String get trafficLimitFooter => '支持如 100 GB / 512 MiB / 2T（最大 PB），0 B 表示不限。';
+
+  @override
+  String get trafficLimitMax => '取最大';
+
+  @override
+  String get trafficLimitMin => '取最小';
+
+  @override
+  String get trafficLimitSum => '总和';
+
+  @override
+  String get trafficLimitType => '计算方式';
+
+  @override
+  String get trafficLimitUp => '仅上传';
+
+  @override
+  String trafficLoadFailed(String error) {
+    return '加载流量数据失败：$error';
+  }
+
+  @override
+  String get trafficMode => '统计方式';
+
+  @override
+  String get trafficModeAgent => '跟随被控端（默认）';
+
+  @override
+  String get trafficModeFixedDays => '按固定天数';
+
+  @override
+  String get trafficModeManual => '手动重置';
+
+  @override
+  String get trafficModeMonthly => '按月重置';
+
+  @override
+  String get trafficMonthlyFooter => '设为 29~31 日时，小月自动对齐当月最后一天。';
+
+  @override
+  String get trafficNoAutoReset => '不自动重置';
+
+  @override
+  String get trafficNoBillingCycle => '该节点未设置账单周期';
+
+  @override
+  String get trafficNoteHint => '备注（可选，如：对齐商家后台）';
+
+  @override
+  String trafficPreserveUsage(String up, String down) {
+    return '保留当前用量作为初始偏移（上传 $up / 下载 $down）';
+  }
+
+  @override
+  String get trafficQuota => '限额';
+
+  @override
+  String get trafficQuotaProgress => '配额进度';
+
+  @override
+  String trafficRemainingDays(int days, int hours) {
+    return '剩余 $days 天 $hours 小时';
+  }
+
+  @override
+  String trafficRemainingHours(int hours, int minutes) {
+    return '剩余 $hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String get trafficResetCycle => '重置当期流量';
+
+  @override
+  String get trafficResetCycleMessage => '将清空当前周期已统计的流量和校准值，此操作无法撤销。';
+
+  @override
+  String get trafficResetDay => '每月重置日';
+
+  @override
+  String trafficResetFailed(String error) {
+    return '重置当期流量失败：$error';
+  }
+
+  @override
+  String get trafficSaveConfig => '保存设置';
+
+  @override
+  String trafficSaveFailed(String error) {
+    return '保存流量设置失败：$error';
+  }
+
+  @override
+  String get trafficSuppressAlert => '本次校准不触发流量告警';
+
+  @override
+  String get trafficTimezone => '时区';
+
+  @override
+  String get trafficTimezoneHint => '留空跟随全局设置';
+
+  @override
+  String get trafficTitle => '流量管理';
+
+  @override
+  String get trafficUnlimited => '不限';
+
+  @override
+  String get trafficWaitingBaseline => '等待节点首次上报，已保存的校准值会立即生效';
+
+  @override
+  String get trafficWaitingReset => '等待周期重置';
+
+  @override
+  String get twoFactorRequired => '需要两步验证码';
+
+  @override
+  String get upload => '上传';
+
+  @override
+  String get welcomeSubtitle => '添加你的 Komari 面板地址开始监控服务器。';
+
+  @override
+  String get welcomeTitle => '欢迎使用 Komari';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hant`).
+class AppLocalizationsZhHant extends AppLocalizationsZh {
+  AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get add => '新增';
+
+  @override
+  String get addInstance => '新增面板';
+
+  @override
+  String get alertChannel => '節點告警';
+
+  @override
+  String get alertChannelDescription => '離線、到期、流量提醒';
+
+  @override
+  String alertExpiry(String node, int days) {
+    return '$node 將在 $days 天內到期';
+  }
+
+  @override
+  String alertOffline(String node) {
+    return '$node 離線';
+  }
+
+  @override
+  String alertOnline(String node) {
+    return '$node 已恢復在線';
+  }
+
+  @override
+  String alertTraffic(String node, int percent) {
+    return '$node 流量已用 $percent%';
+  }
+
+  @override
+  String get appName => 'Komari';
+
+  @override
+  String get authApiKey => 'API Key';
+
+  @override
+  String get authGuest => '訪客';
+
+  @override
+  String get authMode => '登入方式';
+
+  @override
+  String get authPassword => '帳號密碼';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get clearSearch => '清除搜尋';
+
+  @override
+  String get close => '關閉';
+
+  @override
+  String get confirmDelete => '確認刪除';
+
+  @override
+  String get connect => '連線';
+
+  @override
+  String get copied => '已複製';
+
+  @override
+  String get copy => '複製';
+
+  @override
+  String get currentInstance => '目前';
+
+  @override
+  String get cut => '剪下';
+
+  @override
+  String dashAddCard(String name) {
+    return '新增「$name」';
+  }
+
+  @override
+  String get dashAddableSection => '新增卡片';
+
+  @override
+  String get dashAllOnline => '全部線上';
+
+  @override
+  String get dashCardExpiring => '即將到期';
+
+  @override
+  String get dashCardExpiringDesc => '30 天內到期的節點';
+
+  @override
+  String get dashCardGroups => '群組統計';
+
+  @override
+  String get dashCardOffline => '離線節點';
+
+  @override
+  String get dashCardOnline => '線上狀態';
+
+  @override
+  String get dashCardOnlineDesc => '線上與離線的節點數';
+
+  @override
+  String get dashCardRegions => '地區分佈';
+
+  @override
+  String get dashCardResources => '平均佔用';
+
+  @override
+  String get dashCardResourcesDesc => '線上節點的平均 CPU、記憶體與磁碟佔用';
+
+  @override
+  String get dashCardSpeed => '即時網速';
+
+  @override
+  String get dashCardSpeedDesc => '所有節點的總上傳與下載速率';
+
+  @override
+  String get dashCardTopCpu => '高負載節點';
+
+  @override
+  String get dashCardTopCpuDesc => 'CPU 佔用最高的節點';
+
+  @override
+  String get dashCardTraffic => '總流量';
+
+  @override
+  String get dashCardTrafficAlert => '流量警示';
+
+  @override
+  String get dashCardTrafficAlertDesc => '流量用量達到 80% 的節點';
+
+  @override
+  String get dashCardTrafficDesc => '所有節點的累計上傳與下載';
+
+  @override
+  String get dashCpu => 'CPU';
+
+  @override
+  String dashDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get dashDisk => '磁碟';
+
+  @override
+  String get dashDone => '完成';
+
+  @override
+  String get dashEditCards => '編輯卡片';
+
+  @override
+  String get dashManagePanels => '管理面板';
+
+  @override
+  String get dashMemory => '記憶體';
+
+  @override
+  String dashMore(int count) {
+    return '還有 $count 台';
+  }
+
+  @override
+  String get dashNoExpiring => '30 天內沒有到期的節點';
+
+  @override
+  String get dashNoNodes => '暫無節點';
+
+  @override
+  String get dashNoOnline => '沒有線上節點';
+
+  @override
+  String get dashNoTrafficAlert => '沒有節點用量超過 80%';
+
+  @override
+  String dashNodesCount(int count) {
+    return '$count 台伺服器';
+  }
+
+  @override
+  String dashOfflineCount(int count) {
+    return '$count 台離線';
+  }
+
+  @override
+  String dashPeak(String value) {
+    return '峰值 $value';
+  }
+
+  @override
+  String dashRemoveCard(String name) {
+    return '移除「$name」';
+  }
+
+  @override
+  String get dashResetLayout => '恢復預設版面';
+
+  @override
+  String dashResizeCard(String name) {
+    return '調整「$name」的大小';
+  }
+
+  @override
+  String get dashTotalDown => '總下載';
+
+  @override
+  String get dashTotalUp => '總上傳';
+
+  @override
+  String get dashUngrouped => '未分組';
+
+  @override
+  String get dashUnknownRegion => '未知';
+
+  @override
+  String daysLeft(int days) {
+    return '$days 天後到期';
+  }
+
+  @override
+  String get delete => '刪除';
+
+  @override
+  String deleteInstanceMessage(String name) {
+    return '刪除面板「$name」？儲存的登入資訊也會刪除。';
+  }
+
+  @override
+  String get detailAgent => 'Agent';
+
+  @override
+  String get detailArch => '架構';
+
+  @override
+  String get detailAutoRenewal => '自動續費';
+
+  @override
+  String get detailAvg => '平均';
+
+  @override
+  String get detailBillingCycle => '計費週期';
+
+  @override
+  String get detailChartConnections => '連線數歷史';
+
+  @override
+  String get detailChartCpu => 'CPU 歷史';
+
+  @override
+  String get detailChartDisk => '磁碟歷史';
+
+  @override
+  String get detailChartGpu => 'GPU 歷史';
+
+  @override
+  String get detailChartLoad => '負載歷史';
+
+  @override
+  String get detailChartMemory => '記憶體歷史';
+
+  @override
+  String get detailChartNetwork => '網路歷史';
+
+  @override
+  String get detailChartPing => '延遲';
+
+  @override
+  String get detailChartPingDesc => '各探測任務的延遲曲線';
+
+  @override
+  String get detailChartProcesses => '處理程序數歷史';
+
+  @override
+  String get detailChartTemperature => '溫度歷史';
+
+  @override
+  String get detailConnections => '連線數';
+
+  @override
+  String detailCores(int count) {
+    return '$count 核心';
+  }
+
+  @override
+  String get detailCpu => 'CPU';
+
+  @override
+  String get detailCycleAnnually => '年繳（365 天）';
+
+  @override
+  String get detailCycleBiennially => '兩年繳（730 天）';
+
+  @override
+  String detailCycleDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get detailCycleMonthly => '月繳（30 天）';
+
+  @override
+  String get detailCycleOneTime => '一次性';
+
+  @override
+  String get detailCycleQuarterly => '季繳（92 天）';
+
+  @override
+  String get detailCycleQuinquennially => '五年繳（1825 天）';
+
+  @override
+  String get detailCycleSemiannually => '半年繳（184 天）';
+
+  @override
+  String get detailCycleTriennially => '三年繳（1095 天）';
+
+  @override
+  String get detailDisk => '磁碟';
+
+  @override
+  String get detailExpires => '到期';
+
+  @override
+  String get detailFiles => '檔案';
+
+  @override
+  String get detailFree => '免費';
+
+  @override
+  String get detailGpu => 'GPU';
+
+  @override
+  String get detailGroup => '群組';
+
+  @override
+  String get detailKernel => '核心';
+
+  @override
+  String get detailLastReport => '最後回報';
+
+  @override
+  String get detailLatest => '最新';
+
+  @override
+  String get detailLiveCard => '即時資料';
+
+  @override
+  String get detailLiveCardDesc => '負載、處理程序、連線、溫度、運作時間與流量';
+
+  @override
+  String get detailLoad => '負載';
+
+  @override
+  String get detailLoss => '掉包';
+
+  @override
+  String get detailMax => '最大';
+
+  @override
+  String get detailMemory => '記憶體';
+
+  @override
+  String get detailMin => '最小';
+
+  @override
+  String get detailNoData => '暫無資料';
+
+  @override
+  String get detailNotFound => '節點不存在';
+
+  @override
+  String get detailNote => '備註';
+
+  @override
+  String get detailOs => '系統';
+
+  @override
+  String get detailPingStats => '延遲統計';
+
+  @override
+  String get detailPrice => '價格';
+
+  @override
+  String get detailPrivateNote => '私有備註';
+
+  @override
+  String get detailProcesses => '處理程序';
+
+  @override
+  String get detailQuota => '流量配額';
+
+  @override
+  String get detailRange1h => '1 小時';
+
+  @override
+  String get detailRange24h => '24 小時';
+
+  @override
+  String get detailRange30d => '30 天';
+
+  @override
+  String get detailRange6h => '6 小時';
+
+  @override
+  String get detailRange7d => '7 天';
+
+  @override
+  String get detailReturnRoute => '三網回程';
+
+  @override
+  String get detailSpeedCard => '即時網速';
+
+  @override
+  String get detailSpeedCardDesc => '最近兩分鐘的上傳與下載速率';
+
+  @override
+  String get detailSwap => '置換';
+
+  @override
+  String get detailSystemInfo => '系統資訊';
+
+  @override
+  String get detailTags => '標籤';
+
+  @override
+  String get detailTarget => '目標';
+
+  @override
+  String get detailTemperature => '溫度';
+
+  @override
+  String get detailTerminal => '終端機';
+
+  @override
+  String get detailTotalDown => '總下載';
+
+  @override
+  String get detailTotalUp => '總上傳';
+
+  @override
+  String get detailTraffic => '流量';
+
+  @override
+  String get detailUptime => '運作時間';
+
+  @override
+  String get detailUsageCard => '資源佔用';
+
+  @override
+  String get detailUsageCardDesc => 'CPU、記憶體、磁碟與置換的佔用';
+
+  @override
+  String get detailVirtualization => '虛擬化';
+
+  @override
+  String get dialog => '對話框';
+
+  @override
+  String get download => '下載';
+
+  @override
+  String get edit => '編輯';
+
+  @override
+  String get editInstance => '編輯面板';
+
+  @override
+  String get errorTitle => '發生錯誤';
+
+  @override
+  String get execAdminOnly => '批次命令需要管理員帳號';
+
+  @override
+  String get execAllGroups => '全部';
+
+  @override
+  String get execClearHistory => '清除歷史';
+
+  @override
+  String get execCommand => '命令';
+
+  @override
+  String get execCommandHint => '輸入要執行的命令，例如 uptime';
+
+  @override
+  String get execCopyOutput => '複製輸出';
+
+  @override
+  String get execDeselectAll => '取消全選';
+
+  @override
+  String execExitCode(int code) {
+    return '結束代碼 $code';
+  }
+
+  @override
+  String get execFailed => '執行失敗';
+
+  @override
+  String get execFooter =>
+      'Linux / macOS 使用 sh 執行，Windows 使用 PowerShell。超過逾時時間仍未回應的節點會標記為逾時。';
+
+  @override
+  String get execGroup => '群組';
+
+  @override
+  String get execHistory => '歷史命令';
+
+  @override
+  String execMinutes(int count) {
+    return '$count 分鐘';
+  }
+
+  @override
+  String get execMissingTaskId => '主控沒有傳回任務 ID';
+
+  @override
+  String get execNoHistory => '暫無歷史命令';
+
+  @override
+  String get execNoMatchingNodes => '沒有符合的節點';
+
+  @override
+  String get execNoNodes => '暫無節點';
+
+  @override
+  String get execNoOutput => '（無輸出）';
+
+  @override
+  String get execOnlineOnly => '只顯示線上節點';
+
+  @override
+  String get execOutputTruncated => '…（輸出過長，僅顯示前一部分，複製可獲得完整內容）';
+
+  @override
+  String execResultsTitle(int done, int total) {
+    return '執行結果（$done/$total）';
+  }
+
+  @override
+  String get execRun => '執行';
+
+  @override
+  String get execRunning => '執行中…';
+
+  @override
+  String execSeconds(int count) {
+    return '$count 秒';
+  }
+
+  @override
+  String get execSelectOnline => '全選線上節點';
+
+  @override
+  String get execStatusFailed => '失敗';
+
+  @override
+  String get execStatusRunning => '執行中';
+
+  @override
+  String get execStatusStopped => '未完成';
+
+  @override
+  String get execStatusTimedOut => '逾時';
+
+  @override
+  String get execStopWaiting => '停止等待';
+
+  @override
+  String get execStoppedWaiting => '已停止等待';
+
+  @override
+  String execTargetNodes(int count) {
+    return '目標節點（已選 $count）';
+  }
+
+  @override
+  String execTaskId(String id) {
+    return '任務 ID：$id';
+  }
+
+  @override
+  String get execTimedOutNoResult => '逾時未傳回結果';
+
+  @override
+  String get execTimeout => '逾時時間';
+
+  @override
+  String get execTitle => '批次命令';
+
+  @override
+  String get execTwoFactorHint => '6 位數驗證碼';
+
+  @override
+  String get execTwoFactorInvalid => '驗證碼錯誤，請重新輸入';
+
+  @override
+  String get execTwoFactorTitle => '遠端執行屬於敏感操作，請輸入兩步驟驗證碼';
+
+  @override
+  String get execWaitingOutput => '等待輸出…';
+
+  @override
+  String get expired => '已過期';
+
+  @override
+  String get fieldApiKey => 'API Key';
+
+  @override
+  String get fieldName => '名稱';
+
+  @override
+  String get fieldNameHint => '選填，預設使用站點名稱';
+
+  @override
+  String get fieldOtp => '兩步驟驗證碼';
+
+  @override
+  String get fieldPassword => '密碼';
+
+  @override
+  String get fieldPasswordKeep => '留空則不修改';
+
+  @override
+  String get fieldUrl => '面板位址';
+
+  @override
+  String get fieldUsername => '使用者名稱';
+
+  @override
+  String get filesAdminOnly => '檔案管理需要管理員帳號';
+
+  @override
+  String get filesCannotOpen => '無法開啟';
+
+  @override
+  String get filesChmod => '修改權限';
+
+  @override
+  String filesChmodItemsMessage(int count) {
+    return '修改選取的 $count 個項目的權限';
+  }
+
+  @override
+  String get filesChown => '修改擁有者';
+
+  @override
+  String filesChownMessage(String target) {
+    return '修改「$target」的使用者與群組，可填名稱或數字 ID';
+  }
+
+  @override
+  String get filesCopyCurrentPath => '複製目前路徑';
+
+  @override
+  String filesCopyMessage(String target) {
+    return '將「$target」複製到輸入的目錄中';
+  }
+
+  @override
+  String get filesCopyPath => '複製路徑';
+
+  @override
+  String get filesCopyTitle => '複製到';
+
+  @override
+  String get filesCopyTo => '複製到…';
+
+  @override
+  String filesCurrentMode(String mode) {
+    return '目前權限：$mode';
+  }
+
+  @override
+  String filesDeleteFileMessage(String name) {
+    return '將刪除「$name」，無法恢復。';
+  }
+
+  @override
+  String filesDeleteFolderMessage(String name) {
+    return '將刪除資料夾「$name」及其中的全部內容，無法恢復。';
+  }
+
+  @override
+  String filesDeleteItemsMessage(int count) {
+    return '將刪除選取的 $count 個項目（資料夾連同其中的全部內容），無法恢復。';
+  }
+
+  @override
+  String get filesDiscard => '捨棄修改';
+
+  @override
+  String get filesDiscardMessage => '未儲存的修改將會遺失。';
+
+  @override
+  String get filesDiscardTitle => '捨棄未儲存的修改？';
+
+  @override
+  String get filesDownloading => '下載中';
+
+  @override
+  String get filesEmptyDirectory => '此目錄為空';
+
+  @override
+  String get filesErrorBinary => '這是二進位檔案，無法以文字方式開啟';
+
+  @override
+  String get filesErrorExists => '同名檔案或資料夾已存在';
+
+  @override
+  String get filesErrorInvalidMode => '權限需為 3 到 4 位八進位數字，例如 0644';
+
+  @override
+  String get filesErrorInvalidName => '名稱不能為空、不能包含 /，也不能是 . 或 ..';
+
+  @override
+  String get filesErrorInvalidResponse => '主控傳回了無法識別的資料';
+
+  @override
+  String get filesErrorNotUtf8 => '檔案不是 UTF-8 文字，無法線上編輯';
+
+  @override
+  String get filesErrorOwnerRequired => '請至少填寫使用者或群組';
+
+  @override
+  String get filesErrorReadFailed => '讀取本機檔案失敗';
+
+  @override
+  String get filesErrorSameLocation => '目標位置與原位置相同';
+
+  @override
+  String get filesErrorTooLarge => '檔案超過 1 MB，無法線上編輯，請下載後檢視';
+
+  @override
+  String get filesErrorTransferBusy => '已有傳輸任務正在進行';
+
+  @override
+  String get filesFileName => '檔名';
+
+  @override
+  String filesFolderCount(int folders, int files) {
+    return '$folders 個資料夾，$files 個檔案';
+  }
+
+  @override
+  String get filesFolderName => '資料夾名稱';
+
+  @override
+  String get filesGoToMessage => '輸入要開啟的目錄或檔案路徑';
+
+  @override
+  String get filesGoToPath => '前往路徑';
+
+  @override
+  String get filesGroup => '群組';
+
+  @override
+  String get filesInThisDirectory => '目前目錄中的符合項目';
+
+  @override
+  String filesItemCount(int count) {
+    return '$count 項';
+  }
+
+  @override
+  String get filesModeHint => '八進位權限，如 0644';
+
+  @override
+  String filesMoveMessage(String target) {
+    return '將「$target」移動到輸入的目錄中';
+  }
+
+  @override
+  String get filesMoveTitle => '移動到';
+
+  @override
+  String get filesMoveTo => '移動到…';
+
+  @override
+  String get filesNewFile => '新增檔案';
+
+  @override
+  String get filesNewFileMessage => '在目前目錄中建立空檔案';
+
+  @override
+  String get filesNewFolder => '新增資料夾';
+
+  @override
+  String get filesNewFolderMessage => '在目前目錄中建立資料夾';
+
+  @override
+  String get filesNewName => '新名稱';
+
+  @override
+  String get filesNoMatches => '找不到符合的項目';
+
+  @override
+  String get filesOpen => '開啟';
+
+  @override
+  String get filesOpenEnclosing => '開啟所在目錄';
+
+  @override
+  String get filesOperationFailed => '操作失敗';
+
+  @override
+  String get filesParentDirectory => '上層目錄';
+
+  @override
+  String get filesPathHint => '路徑，支援 ~';
+
+  @override
+  String get filesRename => '重新命名';
+
+  @override
+  String filesRenameMessage(String name) {
+    return '重新命名「$name」';
+  }
+
+  @override
+  String get filesSaveFailed => '儲存失敗';
+
+  @override
+  String get filesSaved => '已儲存';
+
+  @override
+  String get filesSearchContent => '檔案內容';
+
+  @override
+  String filesSearchFound(int count) {
+    return '找到 $count 項';
+  }
+
+  @override
+  String filesSearchLimited(int count) {
+    return '結果過多，僅顯示前 $count 項';
+  }
+
+  @override
+  String get filesSearchName => '檔名';
+
+  @override
+  String filesSearchSubdirectories(String query) {
+    return '在目前目錄及子目錄中搜尋「$query」';
+  }
+
+  @override
+  String get filesSearching => '正在搜尋…';
+
+  @override
+  String filesSelectedCount(int count) {
+    return '已選 $count 項';
+  }
+
+  @override
+  String get filesSortAscending => '遞增';
+
+  @override
+  String get filesSortDescending => '遞減';
+
+  @override
+  String get filesSortModified => '修改時間';
+
+  @override
+  String get filesSortName => '名稱';
+
+  @override
+  String get filesSortSize => '大小';
+
+  @override
+  String get filesTargetDirectory => '目標目錄';
+
+  @override
+  String filesTooLargeMessage(String name) {
+    return '「$name」超過 1 MB，無法線上編輯，可以下載後檢視。';
+  }
+
+  @override
+  String get filesTooLargeTitle => '檔案過大';
+
+  @override
+  String get filesUnsaved => '未儲存';
+
+  @override
+  String get filesUploadFile => '上傳檔案';
+
+  @override
+  String get filesUploading => '上傳中';
+
+  @override
+  String get filesUser => '使用者';
+
+  @override
+  String get filesViewEdit => '檢視 / 編輯';
+
+  @override
+  String get guestFooter => '訪客模式只能查看公開節點，無法使用終端機、檔案管理等管理功能。';
+
+  @override
+  String get hidePassword => '隱藏密碼';
+
+  @override
+  String get instancesTitle => '面板';
+
+  @override
+  String get invalidUrl => '位址無效';
+
+  @override
+  String get loading => '載入中…';
+
+  @override
+  String get manageAddClient => '新增節點';
+
+  @override
+  String get manageAddClientName => '名稱 (選填)';
+
+  @override
+  String get manageAdvancedOptions => '進階選項';
+
+  @override
+  String get manageAuthApiKey => 'API Key';
+
+  @override
+  String get manageAuthGuest => '訪客';
+
+  @override
+  String get manageAuthPassword => '帳號密碼';
+
+  @override
+  String get manageAutoRenewal => '自動續費';
+
+  @override
+  String get manageAutoRenewalFooter =>
+      '開啟自動續費後，如果伺服器過期且目前線上，Komari 將自動把到期時間順延一個計費週期。';
+
+  @override
+  String get manageBasicInfo => '基本資訊';
+
+  @override
+  String get manageBilling => '帳單';
+
+  @override
+  String get manageBillingCycle => '計費週期';
+
+  @override
+  String get manageBillingFooter =>
+      '價格填 0 不顯示，-1 表示免費。計費週期接近預設值時按日曆週期續費，其他天數嚴格按天續費，-1 表示一次性付費。';
+
+  @override
+  String get manageClients => '節點管理';
+
+  @override
+  String manageClientsFooter(int count) {
+    return '共 $count 個節點。點右上角的排序按鈕後拖移可調整排序。';
+  }
+
+  @override
+  String get manageClientsTitle => '節點管理';
+
+  @override
+  String get manageCommandTitle => '指令';
+
+  @override
+  String get manageConfirmDelete => '確認刪除';
+
+  @override
+  String get manageCopyCommand => '複製指令';
+
+  @override
+  String get manageCopyToken => '複製 Token';
+
+  @override
+  String get manageCurrency => '幣別';
+
+  @override
+  String get manageCycleCustom => '自訂天數';
+
+  @override
+  String get manageCycleDays => '天數';
+
+  @override
+  String get manageCycleFiveYears => '五年繳（1825 天）';
+
+  @override
+  String get manageCycleHalfYear => '半年繳（184 天）';
+
+  @override
+  String get manageCycleMonthly => '月繳（30 天）';
+
+  @override
+  String get manageCycleOnce => '一次性';
+
+  @override
+  String get manageCycleQuarterly => '季繳（92 天）';
+
+  @override
+  String get manageCycleThreeYears => '三年繳（1095 天）';
+
+  @override
+  String get manageCycleTwoYears => '兩年繳（730 天）';
+
+  @override
+  String get manageCycleYearly => '年繳（365 天）';
+
+  @override
+  String get manageDefaultOn => '預設開啟';
+
+  @override
+  String get manageDefaultOnFooter => '開啟後，新加入的伺服器會自動啟用此監測；已存在的伺服器不受影響。';
+
+  @override
+  String get manageDeleteClient => '刪除節點';
+
+  @override
+  String manageDeleteClientMessage(String name) {
+    return '確定刪除「$name」？節點的監控資料與流量記錄會一併刪除，這個操作將無法恢復！';
+  }
+
+  @override
+  String get manageDeleteTask => '刪除任務';
+
+  @override
+  String manageDeleteTaskMessage(String name) {
+    return '確定刪除「$name」？對應的延遲記錄將不再更新。';
+  }
+
+  @override
+  String manageDeleted(String name) {
+    return '已刪除 $name';
+  }
+
+  @override
+  String get manageEditInfo => '編輯資訊';
+
+  @override
+  String get manageExec => '批次命令';
+
+  @override
+  String get manageExpiry => '到期時間';
+
+  @override
+  String get manageFieldGroup => '群組';
+
+  @override
+  String get manageFieldName => '名稱';
+
+  @override
+  String get manageFieldNameHint => '請輸入名稱';
+
+  @override
+  String get manageFieldTags => '標籤';
+
+  @override
+  String get manageFiles => '檔案';
+
+  @override
+  String get manageGuestHint =>
+      '目前為訪客模式，登入管理員帳號或使用 API Key 後可管理節點。三網回程的既有結果仍可查看。';
+
+  @override
+  String get manageGuestTitle => '需要管理員權限';
+
+  @override
+  String get manageHiddenNode => '隱藏節點';
+
+  @override
+  String get manageInstallCommand => '一鍵部署指令';
+
+  @override
+  String get manageInstallOptions => '安裝選項';
+
+  @override
+  String get manageInstanceAddress => '位址';
+
+  @override
+  String get manageInstanceAuth => '登入方式';
+
+  @override
+  String get manageInstanceInfo => '面板資訊';
+
+  @override
+  String get manageInstanceName => '名稱';
+
+  @override
+  String get manageInstanceNodes => '節點';
+
+  @override
+  String get manageInstanceVersion => '主控版本';
+
+  @override
+  String get manageInvalidCycle => '計費週期無效';
+
+  @override
+  String get manageInvalidPrice => '價格無效';
+
+  @override
+  String get manageNextMonth => '下個月';
+
+  @override
+  String get manageNextYear => '下一年';
+
+  @override
+  String get manageNoClients => '還沒有任何伺服器';
+
+  @override
+  String get manageNoClientsHint => '點選右上角的「新增節點」開始。';
+
+  @override
+  String get manageNoPingTasks => '暫無延遲監測任務';
+
+  @override
+  String get manageNoPingTasksHint => '點選右上角的「+」新增 ICMP、TCP 或 HTTP 監測。';
+
+  @override
+  String get manageNoServersAssigned => '未分配伺服器';
+
+  @override
+  String get manageNodeLabel => '節點';
+
+  @override
+  String manageOnlineCount(int online, int total) {
+    return '$online / $total 在線';
+  }
+
+  @override
+  String get manageOptDir => '安裝目錄';
+
+  @override
+  String get manageOptDirHint => '安裝目錄，為空則使用預設目錄(/opt/komari-agent)';
+
+  @override
+  String get manageOptDisableAutoUpdate => '停用自動更新';
+
+  @override
+  String get manageOptDisableWebSsh => '停用遠端控制';
+
+  @override
+  String get manageOptExcludeNics => '排除特定網路卡';
+
+  @override
+  String get manageOptGhproxy => 'GitHub 代理';
+
+  @override
+  String get manageOptGpu => '啟用詳細 GPU 監控';
+
+  @override
+  String get manageOptIgnoreUnsafeCert => '忽略不安全的憑證';
+
+  @override
+  String get manageOptIncludeMountpoints => '只監測特定掛載點';
+
+  @override
+  String get manageOptIncludeNics => '只監測特定網路卡';
+
+  @override
+  String get manageOptInstallVersion => '指定安裝版本';
+
+  @override
+  String get manageOptInterval => '採集間隔（秒）';
+
+  @override
+  String get manageOptIpFromNic => '從網路卡取得 IP 位址';
+
+  @override
+  String get manageOptMemoryIncludeCache => '包含緩衝區記憶體';
+
+  @override
+  String get manageOptMemoryIncludeCacheHint =>
+      'Agent 預設監測並回報已用記憶體，勾選此選項將回報已用記憶體+緩衝區記憶體。';
+
+  @override
+  String get manageOptMonthRotate => '網路統計月重設日';
+
+  @override
+  String get manageOptMonthRotateHint =>
+      '由被控端在本機按月重設計數器。更推薦在節點「流量管理」中由伺服器端統一控制週期，可免重新啟動修改並支援校準。';
+
+  @override
+  String get manageOptRustAgent => 'Rust 版 Agent';
+
+  @override
+  String get manageOptRustAgentHint => '僅 Linux。功能與 Go 版一致，記憶體佔用更小。';
+
+  @override
+  String get manageOptServiceName => '服務名稱';
+
+  @override
+  String get manageOptServiceNameHint => '服務名稱，為空則使用預設名稱(komari-agent)';
+
+  @override
+  String manageOrderFailed(String error) {
+    return '排序儲存失敗：$error';
+  }
+
+  @override
+  String get managePingTasks => '延遲監測';
+
+  @override
+  String get managePrevMonth => '上個月';
+
+  @override
+  String get managePrevYear => '上一年';
+
+  @override
+  String get managePrice => '價格';
+
+  @override
+  String get managePrivateRemark => '私有備註';
+
+  @override
+  String get managePrivateRemarkHint => '請輸入私有備註';
+
+  @override
+  String get managePublicRemark => '公開備註';
+
+  @override
+  String get managePublicRemarkHint => '請輸入公開備註';
+
+  @override
+  String get manageReturnRoute => '三網回程';
+
+  @override
+  String get manageRustLinuxOnly => 'Rust 版 Agent 只有 Linux 版本，其他平台會忽略該選項。';
+
+  @override
+  String manageSeconds(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String get manageSelectInvert => '反向選取';
+
+  @override
+  String get manageSelectNone => '取消全選';
+
+  @override
+  String get manageSelectServers => '選擇伺服器';
+
+  @override
+  String manageSelectedCount(int selected, int total) {
+    return '已選 $selected / 共 $total';
+  }
+
+  @override
+  String get manageServers => '伺服器';
+
+  @override
+  String manageServersCount(int count) {
+    return '$count 台伺服器';
+  }
+
+  @override
+  String get manageSetExpiry => '設定到期時間';
+
+  @override
+  String get manageSetLongTerm => '設定為長期';
+
+  @override
+  String get manageShareCommand => '分享指令';
+
+  @override
+  String get manageSortFooter => '點右上角的排序按鈕後拖移可調整排序。';
+
+  @override
+  String get manageTagsFooter =>
+      '多個標籤用「;」分隔，可在標籤末尾加 <color> 指定顏色，如 1Gbps<green>。隱藏節點在未登入時不顯示。';
+
+  @override
+  String get manageTaskInterval => '間隔（秒）';
+
+  @override
+  String get manageTaskInvalid => '名稱、目標和間隔為必填項，間隔須為正整數';
+
+  @override
+  String get manageTaskName => '名稱';
+
+  @override
+  String get manageTaskTarget => '目標';
+
+  @override
+  String get manageTerminal => '終端機';
+
+  @override
+  String get manageTokenCopied => '已複製 Token';
+
+  @override
+  String get manageTokenCreatedFooter => '節點已建立，在伺服器上執行下方指令即可加入。';
+
+  @override
+  String get manageTokenTitle => 'Token 權杖';
+
+  @override
+  String get manageTools => '工具';
+
+  @override
+  String get manageTraffic => '流量';
+
+  @override
+  String get manageTrafficManage => '流量管理';
+
+  @override
+  String get manageWeekdays => '日 一 二 三 四 五 六';
+
+  @override
+  String get more => '更多';
+
+  @override
+  String get navManage => '管理';
+
+  @override
+  String get navNodes => '節點';
+
+  @override
+  String get navOverview => '概覽';
+
+  @override
+  String get navSettings => '設定';
+
+  @override
+  String get noData => '暫無資料';
+
+  @override
+  String get noSearchResults => '沒有搜尋結果';
+
+  @override
+  String get nodesAllGroups => '全部群組';
+
+  @override
+  String nodesCount(int count) {
+    return '$count 個節點';
+  }
+
+  @override
+  String get nodesCpu => 'CPU';
+
+  @override
+  String get nodesDisk => '磁碟';
+
+  @override
+  String get nodesEmpty => '暫無節點';
+
+  @override
+  String get nodesExpiringFilter => '30 天內到期';
+
+  @override
+  String get nodesGridView => '網格';
+
+  @override
+  String get nodesGroup => '群組';
+
+  @override
+  String nodesGroupFilter(String group) {
+    return '群組 $group';
+  }
+
+  @override
+  String get nodesListView => '列表';
+
+  @override
+  String get nodesMemory => '記憶體';
+
+  @override
+  String get nodesNoMatch => '沒有符合的節點';
+
+  @override
+  String get nodesOnlineFirst => '線上優先';
+
+  @override
+  String nodesRegionFilter(String region) {
+    return '地區 $region';
+  }
+
+  @override
+  String get nodesSortCpu => 'CPU';
+
+  @override
+  String get nodesSortDefault => '預設';
+
+  @override
+  String get nodesSortExpiry => '到期時間';
+
+  @override
+  String get nodesSortMemory => '記憶體';
+
+  @override
+  String get nodesSortName => '名稱';
+
+  @override
+  String get nodesSortNetwork => '網速';
+
+  @override
+  String get nodesSortTraffic => '流量';
+
+  @override
+  String get nodesTrafficAlertFilter => '流量用量 ≥ 80%';
+
+  @override
+  String get nodesUngrouped => '未分組';
+
+  @override
+  String get offline => '離線';
+
+  @override
+  String get ok => '確定';
+
+  @override
+  String get online => '在線';
+
+  @override
+  String get paste => '貼上';
+
+  @override
+  String get permissionDenied => '沒有權限';
+
+  @override
+  String get refresh => '重新整理';
+
+  @override
+  String get reloginHint => '登入已過期，請重新登入。';
+
+  @override
+  String get reloginTitle => '重新登入';
+
+  @override
+  String get rememberPassword => '記住密碼';
+
+  @override
+  String get rememberPasswordFooter => '記住密碼後，登入過期時會自動重新登入。密碼儲存在系統鑰匙圈中。';
+
+  @override
+  String get requiredField => '必填';
+
+  @override
+  String get reset => '重設';
+
+  @override
+  String get retry => '重試';
+
+  @override
+  String get routeCarrierCM => '移動';
+
+  @override
+  String get routeCarrierCT => '電信';
+
+  @override
+  String get routeCarrierCU => '聯通';
+
+  @override
+  String routeChangedFrom(String route) {
+    return '上次：$route';
+  }
+
+  @override
+  String get routeCityBeijing => '北京';
+
+  @override
+  String routeCityCarriers(String city) {
+    return '$city三網';
+  }
+
+  @override
+  String get routeCityGuangzhou => '廣州';
+
+  @override
+  String get routeCityShanghai => '上海';
+
+  @override
+  String get routeCollectingFirst => '正在採集第一份回程記錄';
+
+  @override
+  String get routeEmptyHint => '選擇目標城市，檢測後可檢視三網線路和逐跳依據。';
+
+  @override
+  String get routeErrBusy => '檢測正在執行，或四個採集名額已佔滿，請稍後再試。';
+
+  @override
+  String get routeErrCooldown => '同一節點、同一城市每兩分鐘可檢測一次。';
+
+  @override
+  String get routeErrGeneric => '暫時無法讀取回程資料，請稍後重試。';
+
+  @override
+  String get routeErrPermission => '登入已失效或沒有權限，請重新登入。';
+
+  @override
+  String get routeErrUnsupported => '主控尚未提供回程檢測功能。';
+
+  @override
+  String get routeFailCollection => '節點採集沒有完成，請檢查 Agent 的執行狀態。';
+
+  @override
+  String get routeFailInvalidReport => '節點傳回的結果無法解析，未覆寫已有記錄。';
+
+  @override
+  String get routeFailNetwork => '節點無法發出探測封包，請檢查網路和 ICMP 策略。';
+
+  @override
+  String get routeFailNoReply => '未收到有效跳點回應，暫時無法判定線路。';
+
+  @override
+  String get routeFailOffline => '節點目前離線，已儲存的結果仍可檢視。';
+
+  @override
+  String get routeFailPermission => '節點處理程序沒有原始 ICMP 權限，需要 root 或 CAP_NET_RAW。';
+
+  @override
+  String get routeFailPlatform => '目前支援 Linux 節點的 IPv4 回程檢測。';
+
+  @override
+  String get routeFailPythonMissing => '節點缺少 Python 3，安裝後可重新檢測。';
+
+  @override
+  String get routeFailRemoteDisabled => '此節點已關閉遠端控制，無法透過 Agent 發起檢測。';
+
+  @override
+  String get routeFailTimeout => '節點未在兩分鐘內回報結果，請確認 Agent 的連線狀態。';
+
+  @override
+  String get routeFailUnknown => '本次採集沒有完成，已儲存的結果仍然保留。';
+
+  @override
+  String get routeFailUnreachable => '網路裝置回報目標無法連線，已保留先前收到的跳點。';
+
+  @override
+  String routeFooter(int count) {
+    return '判定基於實測跳點及已知骨幹 IP 段，不代表目前網路品質。* 表示該跳未回應，不等於業務掉包；不同城市可能經過不同線路。每個城市保留最近 $count 次有效採集。';
+  }
+
+  @override
+  String get routeHistory => '歷史記錄';
+
+  @override
+  String get routeHistoryRecord => '歷史採集';
+
+  @override
+  String get routeHopMasked => '已隱藏';
+
+  @override
+  String routeHopTarget(String target) {
+    return '此 VPS → $target';
+  }
+
+  @override
+  String get routeLatestValid => '最近有效採集';
+
+  @override
+  String get routeLatestValidResult => '最近有效結果';
+
+  @override
+  String get routeLinesFooter => '從此 VPS 出發，觀察到中國大陸電信、聯通、移動的 IPv4 路徑。';
+
+  @override
+  String get routeLinesTitle => '三網回程線路';
+
+  @override
+  String get routeLoadingRecords => '正在讀取回程記錄…';
+
+  @override
+  String get routeNoRecords => '暫無回程記錄';
+
+  @override
+  String get routePartial => '部分路徑';
+
+  @override
+  String routePendingHint(String city) {
+    return '正在由節點採集 $city 三網路徑，通常需要約 30 秒。已有結果會繼續保留。';
+  }
+
+  @override
+  String get routeProbe => '檢測回程';
+
+  @override
+  String get routeProbing => '檢測中';
+
+  @override
+  String get routeReached => '到達目標';
+
+  @override
+  String get routeRefresh => '重新整理回程結果';
+
+  @override
+  String routeResponses(int count) {
+    return '$count 個回應';
+  }
+
+  @override
+  String routeRetryAfter(int seconds) {
+    return '${seconds}s 後可重測';
+  }
+
+  @override
+  String get routeShowHops => '檢視逐跳路徑';
+
+  @override
+  String get routeStale => '已超過 7 天';
+
+  @override
+  String get routeTitle => '三網回程';
+
+  @override
+  String get save => '儲存';
+
+  @override
+  String get search => '搜尋';
+
+  @override
+  String get select => '選擇';
+
+  @override
+  String get selectAll => '全選';
+
+  @override
+  String get settingsAbout => '關於';
+
+  @override
+  String get settingsAppearance => '外觀';
+
+  @override
+  String get settingsColorStyle => '配色風格';
+
+  @override
+  String get settingsCredits => '致謝';
+
+  @override
+  String get settingsCreditsFooter =>
+      '介面元件來自 FlClash 與 prism_ui（GPL-3.0），功能參考 Yanami。本應用程式以 GPL-3.0 開源。';
+
+  @override
+  String get settingsKomariProject => 'Komari 專案';
+
+  @override
+  String get settingsLanguage => '語言';
+
+  @override
+  String get settingsLanguageSystem => '跟隨系統';
+
+  @override
+  String get settingsLiquidGlass => '液態玻璃效果';
+
+  @override
+  String get settingsManageInstances => '管理面板';
+
+  @override
+  String get settingsNotifications => '通知';
+
+  @override
+  String get settingsNotifyAndroidFooter =>
+      '安卓版不依賴 Google 服務：背景大約每 15 分鐘檢查一次，系統可能因省電延後。若收不到通知，請在系統設定中允許本應用程式背景執行、關閉電池最佳化。';
+
+  @override
+  String get settingsNotifyCheckNow => '立即檢查';
+
+  @override
+  String get settingsNotifyEnabled => '為此面板傳送通知';
+
+  @override
+  String get settingsNotifyExpiry => '即將到期（3 天、1 天）';
+
+  @override
+  String get settingsNotifyOffline => '節點離線 / 恢復';
+
+  @override
+  String get settingsNotifyTraffic => '流量達到 90% / 100%';
+
+  @override
+  String get settingsPanel => '面板';
+
+  @override
+  String get settingsPushIos => '推播通知';
+
+  @override
+  String get settingsPushIosFooter =>
+      '離線、到期、流量等告警由面板透過 APNs 推播。需在面板「通知 → iOS 推播」中填寫 APNs 金鑰；未簽名安裝包無法接收推播。';
+
+  @override
+  String get settingsPushRegister => '註冊此裝置';
+
+  @override
+  String get settingsPushRegistered => '已註冊';
+
+  @override
+  String settingsPushResult(int ok, int failed) {
+    return '已傳送 $ok 台，失敗 $failed 台';
+  }
+
+  @override
+  String get settingsPushTest => '傳送測試推播';
+
+  @override
+  String get settingsPushUnavailable => '沒有取得推播權杖（未簽名安裝包或未授權通知）';
+
+  @override
+  String get settingsSeedColor => '主題色';
+
+  @override
+  String get settingsSourceCode => '原始碼';
+
+  @override
+  String get settingsStyleMonochrome => '單色';
+
+  @override
+  String get settingsStyleSoft => '柔和';
+
+  @override
+  String get settingsStyleTinted => '著色';
+
+  @override
+  String get settingsStyleVivid => '鮮豔';
+
+  @override
+  String get settingsThemeDark => '深色';
+
+  @override
+  String get settingsThemeLight => '淺色';
+
+  @override
+  String get settingsThemeMode => '主題模式';
+
+  @override
+  String get settingsThemeSystem => '跟隨系統';
+
+  @override
+  String get settingsVersion => '版本';
+
+  @override
+  String get showLess => '收起';
+
+  @override
+  String get showMore => '展開';
+
+  @override
+  String get showPassword => '顯示密碼';
+
+  @override
+  String get sort => '排序';
+
+  @override
+  String get submit => '送出';
+
+  @override
+  String get switchInstance => '切換面板';
+
+  @override
+  String get terminalAdminRequired => '終端機需要管理員帳號或帶終端機權限的 API Key';
+
+  @override
+  String get terminalAgentRejected => '被控端離線或拒絕了終端機請求';
+
+  @override
+  String get terminalConnect => '連線';
+
+  @override
+  String get terminalConnectingHint => '正在連線…';
+
+  @override
+  String get terminalConnectionLost => '連線已中斷';
+
+  @override
+  String get terminalDetach => '中斷並保留工作階段';
+
+  @override
+  String get terminalEndConfirmMessage =>
+      '遠端 Shell 會被關閉，工作階段無法再恢復。關閉終端機頁面同樣會結束工作階段；想稍後繼續，請使用「中斷並保留工作階段」。';
+
+  @override
+  String get terminalEndConfirmTitle => '結束終端機工作階段？';
+
+  @override
+  String get terminalEndOldAndNew => '結束舊工作階段並建立新的';
+
+  @override
+  String get terminalEndSession => '結束工作階段';
+
+  @override
+  String get terminalFontDecrease => '縮小字體';
+
+  @override
+  String get terminalFontIncrease => '放大字體';
+
+  @override
+  String get terminalFontReset => '恢復預設字體大小';
+
+  @override
+  String get terminalFontSize => '字體大小';
+
+  @override
+  String terminalFontSizeValue(int size) {
+    return '字體大小 $size';
+  }
+
+  @override
+  String get terminalForbidden => '沒有終端機權限';
+
+  @override
+  String get terminalKeptOnServer => '連線已關閉，工作階段仍保留在主控';
+
+  @override
+  String get terminalKeyAlt => 'Alt（黏滯）';
+
+  @override
+  String get terminalKeyCtrl => 'Ctrl（黏滯）';
+
+  @override
+  String get terminalKeyDown => '下方向鍵';
+
+  @override
+  String get terminalKeyLeft => '左方向鍵';
+
+  @override
+  String get terminalKeyRight => '右方向鍵';
+
+  @override
+  String get terminalKeyUp => '上方向鍵';
+
+  @override
+  String get terminalManageSnippets => '管理命令片段';
+
+  @override
+  String terminalNetworkError(String message) {
+    return '網路錯誤：$message';
+  }
+
+  @override
+  String get terminalNewSession => '新增工作階段';
+
+  @override
+  String get terminalNoSnippets => '還沒有儲存的命令';
+
+  @override
+  String get terminalNodeNotFound => '節點不存在';
+
+  @override
+  String get terminalReconnect => '重新連線';
+
+  @override
+  String terminalReconnectingHint(int attempt) {
+    return '連線中斷，正在重新連線（第 $attempt 次）…';
+  }
+
+  @override
+  String terminalRecoverableManyOffline(int count) {
+    return '該節點有 $count 個中斷的終端機工作階段仍在主控保留，可以恢復最近的一個繼續使用（被控端暫時離線）。';
+  }
+
+  @override
+  String terminalRecoverableManyOnline(int count) {
+    return '該節點有 $count 個中斷的終端機工作階段仍在主控保留，可以恢復最近的一個繼續使用（被控端線上）。';
+  }
+
+  @override
+  String get terminalRecoverableOneOffline =>
+      '該節點有一個中斷的終端機工作階段仍在主控保留，可以恢復繼續使用（被控端暫時離線）。';
+
+  @override
+  String get terminalRecoverableOneOnline =>
+      '該節點有一個中斷的終端機工作階段仍在主控保留，可以恢復繼續使用（被控端線上）。';
+
+  @override
+  String get terminalRecoverableTitle => '發現可恢復的工作階段';
+
+  @override
+  String get terminalResume => '恢復工作階段';
+
+  @override
+  String get terminalSessionEnded => '工作階段已結束';
+
+  @override
+  String get terminalSessionExpired => '工作階段已過期或已在其他裝置開啟';
+
+  @override
+  String get terminalSnippetCommand => '命令';
+
+  @override
+  String get terminalSnippetCommandRequired => '命令不能為空';
+
+  @override
+  String terminalSnippetDeleteMessage(String name) {
+    return '刪除命令片段「$name」？';
+  }
+
+  @override
+  String get terminalSnippetEdit => '編輯命令';
+
+  @override
+  String get terminalSnippetName => '名稱';
+
+  @override
+  String get terminalSnippetNameHint => '選填';
+
+  @override
+  String get terminalSnippetNew => '新增命令';
+
+  @override
+  String get terminalSnippets => '命令片段';
+
+  @override
+  String get terminalSnippetsFooter => '點一下即可執行。執行時會在命令結尾自動送出 Return。';
+
+  @override
+  String get terminalStatusConnected => '已連線';
+
+  @override
+  String get terminalStatusConnecting => '連線中';
+
+  @override
+  String get terminalStatusDisconnected => '已中斷連線';
+
+  @override
+  String get terminalStatusEnded => '已結束';
+
+  @override
+  String get terminalStatusFailed => '連線失敗';
+
+  @override
+  String get terminalStatusReconnecting => '重新連線中';
+
+  @override
+  String get terminalStatusWaiting => '等待被控端';
+
+  @override
+  String get terminalTimeout => '連線逾時';
+
+  @override
+  String get terminalTitle => '終端機';
+
+  @override
+  String get terminalToggleKeyboard => '顯示或隱藏鍵盤';
+
+  @override
+  String get terminalTooManyTwoFactor => '兩步驟驗證失敗次數過多，請稍後再試';
+
+  @override
+  String get terminalTwoFactorFormat => '請輸入 6 位數字驗證碼';
+
+  @override
+  String get terminalTwoFactorInvalid => '驗證碼無效或已過期，請重新輸入';
+
+  @override
+  String get terminalTwoFactorMessage => '開啟新的終端機工作階段需要輸入兩步驟驗證碼';
+
+  @override
+  String get terminalTwoFactorNeeded => '需要兩步驟驗證碼才能開啟新的終端機工作階段';
+
+  @override
+  String get terminalTwoFactorPlaceholder => '6 位數驗證碼';
+
+  @override
+  String get terminalTwoFactorTitle => '需要兩步驟驗證';
+
+  @override
+  String get terminalUnauthorized => '登入已失效，請重新登入';
+
+  @override
+  String get terminalWaitingAgentHint => '等待被控端連線…';
+
+  @override
+  String get trafficActualDown => '實際下載';
+
+  @override
+  String get trafficActualTotal => '實際總流量';
+
+  @override
+  String get trafficActualUp => '實際上傳';
+
+  @override
+  String get trafficAdminOnly => '流量管理需要管理員權限。';
+
+  @override
+  String get trafficAgentModeHint => '目前為跟隨被控端模式，切換並儲存為伺服器端統計週期後即可校準或重設。';
+
+  @override
+  String get trafficAgentMonthRotateWarning =>
+      '檢測到該節點被控端仍開啟了 --month-rotate，建議關閉以免與伺服器端統計週期衝突。';
+
+  @override
+  String get trafficAnchorDate => '起始日期';
+
+  @override
+  String get trafficApplyCalibration => '套用校準';
+
+  @override
+  String trafficAutofillHint(int day) {
+    return '已檢測到被控端 --month-rotate（每月 $day 日），已自動填入對應日期。';
+  }
+
+  @override
+  String get trafficCalByDeltas => '按差值增減';
+
+  @override
+  String get trafficCalByTargets => '按實際用量';
+
+  @override
+  String get trafficCalByTotal => '按總流量';
+
+  @override
+  String get trafficCalibrate => '流量校準';
+
+  @override
+  String trafficCalibrateFailed(String error) {
+    return '流量校準失敗：$error';
+  }
+
+  @override
+  String get trafficCalibrated => '流量校準已生效';
+
+  @override
+  String get trafficCalibratedBadge => '已校準';
+
+  @override
+  String get trafficCalibrationAndReset => '校準與重設';
+
+  @override
+  String get trafficCalibrationCleared => '已清除校準偏移';
+
+  @override
+  String trafficCalibrationPreview(
+    String up,
+    String offsetUp,
+    String down,
+    String offsetDown,
+  ) {
+    return '校準後：上傳 $up（偏移 $offsetUp）· 下載 $down（偏移 $offsetDown）';
+  }
+
+  @override
+  String get trafficClearCalibration => '清除校準';
+
+  @override
+  String get trafficClearCalibrationMessage => '用量將恢復為伺服器端實際統計的累計值。';
+
+  @override
+  String get trafficConfigSaved => '流量設定已儲存';
+
+  @override
+  String get trafficConfirmReset => '確認重設';
+
+  @override
+  String get trafficCurrentUsage => '當期用量';
+
+  @override
+  String get trafficCycleAndLimit => '週期與限額';
+
+  @override
+  String get trafficCyclePeriod => '統計週期';
+
+  @override
+  String get trafficCycleReset => '當期流量已重設';
+
+  @override
+  String get trafficCycleTotal => '當期總計';
+
+  @override
+  String get trafficDailyFooter => '按本機日期彙總歷史指標中的上傳 / 下載增量，僅供參考，以當期用量為準。';
+
+  @override
+  String get trafficDailyTitle => '每日流量';
+
+  @override
+  String trafficDayOfMonth(int day) {
+    return '$day 日';
+  }
+
+  @override
+  String trafficDaysCount(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String get trafficDeltaDown => '下載增減';
+
+  @override
+  String get trafficDeltaUp => '上傳增減';
+
+  @override
+  String get trafficEditConfig => '編輯週期與限額';
+
+  @override
+  String get trafficFillAtLeastOne => '請至少填寫一項';
+
+  @override
+  String get trafficFillBilling => '填入帳單週期';
+
+  @override
+  String trafficFillBillingFooter(int days) {
+    return '按節點的計費週期（$days 天）與到期日設定為固定天數週期。';
+  }
+
+  @override
+  String get trafficFollowAgent => '跟隨被控端回報';
+
+  @override
+  String get trafficFollowGlobal => '跟隨全域設定';
+
+  @override
+  String trafficIncludesOffset(String offset) {
+    return '含校準 $offset';
+  }
+
+  @override
+  String get trafficIntervalDays => '週期天數';
+
+  @override
+  String get trafficInvalidAnchor => '起始日期無效';
+
+  @override
+  String get trafficInvalidBytes => '無法解析該數值，支援如 100 GB / 512 MiB / 2T（最大 PB）';
+
+  @override
+  String get trafficInvalidDown => '下載數值無效';
+
+  @override
+  String get trafficInvalidIntervalDays => '週期天數須為 1~36500 的整數';
+
+  @override
+  String get trafficInvalidResetDay => '每月重設日須為 1~31 的整數';
+
+  @override
+  String get trafficInvalidTimezone => '時區無效，請填寫 IANA 時區，如 Asia/Shanghai';
+
+  @override
+  String get trafficInvalidTotal => '實際總流量無效';
+
+  @override
+  String get trafficInvalidUp => '上傳數值無效';
+
+  @override
+  String get trafficLast30Days => '近 30 天合計';
+
+  @override
+  String get trafficLastCalibrated => '最近校準';
+
+  @override
+  String get trafficLimit => '流量上限';
+
+  @override
+  String get trafficLimitDown => '僅下載';
+
+  @override
+  String get trafficLimitFooter => '支援如 100 GB / 512 MiB / 2T（最大 PB），0 B 表示不限。';
+
+  @override
+  String get trafficLimitMax => '取最大';
+
+  @override
+  String get trafficLimitMin => '取最小';
+
+  @override
+  String get trafficLimitSum => '總和';
+
+  @override
+  String get trafficLimitType => '計算方式';
+
+  @override
+  String get trafficLimitUp => '僅上傳';
+
+  @override
+  String trafficLoadFailed(String error) {
+    return '載入流量資料失敗：$error';
+  }
+
+  @override
+  String get trafficMode => '統計方式';
+
+  @override
+  String get trafficModeAgent => '跟隨被控端（預設）';
+
+  @override
+  String get trafficModeFixedDays => '按固定天數';
+
+  @override
+  String get trafficModeManual => '手動重設';
+
+  @override
+  String get trafficModeMonthly => '按月重設';
+
+  @override
+  String get trafficMonthlyFooter => '設為 29~31 日時，小月自動對齊當月最後一天。';
+
+  @override
+  String get trafficNoAutoReset => '不自動重設';
+
+  @override
+  String get trafficNoBillingCycle => '該節點未設定帳單週期';
+
+  @override
+  String get trafficNoteHint => '備註（選填，如：對齊商家後台）';
+
+  @override
+  String trafficPreserveUsage(String up, String down) {
+    return '保留目前用量作為初始偏移（上傳 $up / 下載 $down）';
+  }
+
+  @override
+  String get trafficQuota => '限額';
+
+  @override
+  String get trafficQuotaProgress => '配額進度';
+
+  @override
+  String trafficRemainingDays(int days, int hours) {
+    return '剩餘 $days 天 $hours 小時';
+  }
+
+  @override
+  String trafficRemainingHours(int hours, int minutes) {
+    return '剩餘 $hours 小時 $minutes 分鐘';
+  }
+
+  @override
+  String get trafficResetCycle => '重設當期流量';
+
+  @override
+  String get trafficResetCycleMessage => '將清除目前週期已統計的流量和校準值，此操作無法復原。';
+
+  @override
+  String get trafficResetDay => '每月重設日';
+
+  @override
+  String trafficResetFailed(String error) {
+    return '重設當期流量失敗：$error';
+  }
+
+  @override
+  String get trafficSaveConfig => '儲存設定';
+
+  @override
+  String trafficSaveFailed(String error) {
+    return '儲存流量設定失敗：$error';
+  }
+
+  @override
+  String get trafficSuppressAlert => '本次校準不觸發流量警報';
+
+  @override
+  String get trafficTimezone => '時區';
+
+  @override
+  String get trafficTimezoneHint => '留空跟隨全域設定';
+
+  @override
+  String get trafficTitle => '流量管理';
+
+  @override
+  String get trafficUnlimited => '不限';
+
+  @override
+  String get trafficWaitingBaseline => '等待節點首次回報，已儲存的校準值會立即生效';
+
+  @override
+  String get trafficWaitingReset => '等待週期重設';
+
+  @override
+  String get twoFactorRequired => '需要兩步驟驗證碼';
+
+  @override
+  String get upload => '上傳';
+
+  @override
+  String get welcomeSubtitle => '新增你的 Komari 面板位址開始監控伺服器。';
+
+  @override
+  String get welcomeTitle => '歡迎使用 Komari';
+}

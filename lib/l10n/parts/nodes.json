@@ -1,0 +1,132 @@
+{
+  "nodesSortDefault": {
+    "zh": "默认",
+    "zh_Hant": "預設",
+    "en": "Default"
+  },
+  "nodesSortName": {
+    "zh": "名称",
+    "zh_Hant": "名稱",
+    "en": "Name"
+  },
+  "nodesSortCpu": {
+    "zh": "CPU",
+    "zh_Hant": "CPU",
+    "en": "CPU"
+  },
+  "nodesSortMemory": {
+    "zh": "内存",
+    "zh_Hant": "記憶體",
+    "en": "Memory"
+  },
+  "nodesSortNetwork": {
+    "zh": "网速",
+    "zh_Hant": "網速",
+    "en": "Network speed"
+  },
+  "nodesSortTraffic": {
+    "zh": "流量",
+    "zh_Hant": "流量",
+    "en": "Traffic"
+  },
+  "nodesSortExpiry": {
+    "zh": "到期时间",
+    "zh_Hant": "到期時間",
+    "en": "Expiration date"
+  },
+  "nodesGroup": {
+    "zh": "分组",
+    "zh_Hant": "群組",
+    "en": "Group"
+  },
+  "nodesAllGroups": {
+    "zh": "全部分组",
+    "zh_Hant": "全部群組",
+    "en": "All groups"
+  },
+  "nodesUngrouped": {
+    "zh": "未分组",
+    "zh_Hant": "未分組",
+    "en": "Ungrouped"
+  },
+  "nodesOnlineFirst": {
+    "zh": "在线优先",
+    "zh_Hant": "線上優先",
+    "en": "Online first"
+  },
+  "nodesListView": {
+    "zh": "列表",
+    "zh_Hant": "列表",
+    "en": "List"
+  },
+  "nodesGridView": {
+    "zh": "网格",
+    "zh_Hant": "網格",
+    "en": "Grid"
+  },
+  "nodesEmpty": {
+    "zh": "暂无节点",
+    "zh_Hant": "暫無節點",
+    "en": "No nodes"
+  },
+  "nodesNoMatch": {
+    "zh": "没有匹配的节点",
+    "zh_Hant": "沒有符合的節點",
+    "en": "No matching nodes"
+  },
+  "nodesRegionFilter": {
+    "zh": "地区 {region}",
+    "zh_Hant": "地區 {region}",
+    "en": "Region {region}",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "nodesGroupFilter": {
+    "zh": "分组 {group}",
+    "zh_Hant": "群組 {group}",
+    "en": "Group {group}",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "nodesExpiringFilter": {
+    "zh": "30 天内到期",
+    "zh_Hant": "30 天內到期",
+    "en": "Expiring in 30 days"
+  },
+  "nodesTrafficAlertFilter": {
+    "zh": "流量用量 ≥ 80%",
+    "zh_Hant": "流量用量 ≥ 80%",
+    "en": "Traffic ≥ 80%"
+  },
+  "nodesCount": {
+    "zh": "{count} 个节点",
+    "zh_Hant": "{count} 個節點",
+    "en": "{count} nodes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nodesCpu": {
+    "zh": "CPU",
+    "zh_Hant": "CPU",
+    "en": "CPU"
+  },
+  "nodesMemory": {
+    "zh": "内存",
+    "zh_Hant": "記憶體",
+    "en": "RAM"
+  },
+  "nodesDisk": {
+    "zh": "磁盘",
+    "zh_Hant": "磁碟",
+    "en": "Disk"
+  }
+}

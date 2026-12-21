@@ -1,0 +1,1279 @@
+{
+  "@@locale": "zh",
+  "add": "添加",
+  "addInstance": "添加面板",
+  "alertChannel": "节点告警",
+  "alertChannelDescription": "离线、到期、流量提醒",
+  "alertExpiry": "{node} 将在 {days} 天内到期",
+  "@alertExpiry": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "alertOffline": "{node} 离线",
+  "@alertOffline": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "alertOnline": "{node} 已恢复在线",
+  "@alertOnline": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTraffic": "{node} 流量已用 {percent}%",
+  "@alertTraffic": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "appName": "Komari",
+  "authApiKey": "API Key",
+  "authGuest": "游客",
+  "authMode": "登录方式",
+  "authPassword": "账号密码",
+  "back": "返回",
+  "cancel": "取消",
+  "clearSearch": "清除搜索",
+  "close": "关闭",
+  "confirmDelete": "确认删除",
+  "connect": "连接",
+  "copied": "已复制",
+  "copy": "复制",
+  "currentInstance": "当前",
+  "cut": "剪切",
+  "dashAddCard": "添加“{name}”",
+  "@dashAddCard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashAddableSection": "添加卡片",
+  "dashAllOnline": "全部在线",
+  "dashCardExpiring": "即将到期",
+  "dashCardExpiringDesc": "30 天内到期的节点",
+  "dashCardGroups": "分组统计",
+  "dashCardOffline": "离线节点",
+  "dashCardOnline": "在线状态",
+  "dashCardOnlineDesc": "在线与离线的节点数",
+  "dashCardRegions": "地区分布",
+  "dashCardResources": "平均占用",
+  "dashCardResourcesDesc": "在线节点的平均 CPU、内存与磁盘占用",
+  "dashCardSpeed": "实时网速",
+  "dashCardSpeedDesc": "所有节点的总上传与下载速率",
+  "dashCardTopCpu": "高负载节点",
+  "dashCardTopCpuDesc": "CPU 占用最高的节点",
+  "dashCardTraffic": "总流量",
+  "dashCardTrafficAlert": "流量告警",
+  "dashCardTrafficAlertDesc": "流量用量达到 80% 的节点",
+  "dashCardTrafficDesc": "所有节点的累计上传与下载",
+  "dashCpu": "CPU",
+  "dashDays": "{days} 天",
+  "@dashDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dashDisk": "磁盘",
+  "dashDone": "完成",
+  "dashEditCards": "编辑卡片",
+  "dashManagePanels": "管理面板",
+  "dashMemory": "内存",
+  "dashMore": "还有 {count} 台",
+  "@dashMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashNoExpiring": "30 天内没有到期的节点",
+  "dashNoNodes": "暂无节点",
+  "dashNoOnline": "没有在线节点",
+  "dashNoTrafficAlert": "没有节点用量超过 80%",
+  "dashNodesCount": "{count} 台服务器",
+  "@dashNodesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashOfflineCount": "{count} 台离线",
+  "@dashOfflineCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashPeak": "峰值 {value}",
+  "@dashPeak": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRemoveCard": "移除“{name}”",
+  "@dashRemoveCard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashResetLayout": "恢复默认布局",
+  "dashResizeCard": "调整“{name}”的大小",
+  "@dashResizeCard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashTotalDown": "总下载",
+  "dashTotalUp": "总上传",
+  "dashUngrouped": "未分组",
+  "dashUnknownRegion": "未知",
+  "daysLeft": "{days} 天后到期",
+  "@daysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "delete": "删除",
+  "deleteInstanceMessage": "删除面板「{name}」？保存的登录信息也会删除。",
+  "@deleteInstanceMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailAgent": "Agent",
+  "detailArch": "架构",
+  "detailAutoRenewal": "自动续费",
+  "detailAvg": "平均",
+  "detailBillingCycle": "计费周期",
+  "detailChartConnections": "连接数历史",
+  "detailChartCpu": "CPU 历史",
+  "detailChartDisk": "磁盘历史",
+  "detailChartGpu": "GPU 历史",
+  "detailChartLoad": "负载历史",
+  "detailChartMemory": "内存历史",
+  "detailChartNetwork": "网络历史",
+  "detailChartPing": "延迟",
+  "detailChartPingDesc": "各探测任务的延迟曲线",
+  "detailChartProcesses": "进程数历史",
+  "detailChartTemperature": "温度历史",
+  "detailConnections": "连接数",
+  "detailCores": "{count} 核",
+  "@detailCores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailCpu": "CPU",
+  "detailCycleAnnually": "年付（365 天）",
+  "detailCycleBiennially": "两年付（730 天）",
+  "detailCycleDays": "{days} 天",
+  "@detailCycleDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "detailCycleMonthly": "月付（30 天）",
+  "detailCycleOneTime": "一次性",
+  "detailCycleQuarterly": "季付（92 天）",
+  "detailCycleQuinquennially": "五年付（1825 天）",
+  "detailCycleSemiannually": "半年付（184 天）",
+  "detailCycleTriennially": "三年付（1095 天）",
+  "detailDisk": "磁盘",
+  "detailExpires": "到期",
+  "detailFiles": "文件",
+  "detailFree": "免费",
+  "detailGpu": "GPU",
+  "detailGroup": "分组",
+  "detailKernel": "内核",
+  "detailLastReport": "最后上报",
+  "detailLatest": "最新",
+  "detailLiveCard": "实时数据",
+  "detailLiveCardDesc": "负载、进程、连接、温度、运行时间与流量",
+  "detailLoad": "负载",
+  "detailLoss": "丢包",
+  "detailMax": "最大",
+  "detailMemory": "内存",
+  "detailMin": "最小",
+  "detailNoData": "暂无数据",
+  "detailNotFound": "节点不存在",
+  "detailNote": "备注",
+  "detailOs": "系统",
+  "detailPingStats": "延迟统计",
+  "detailPrice": "价格",
+  "detailPrivateNote": "私有备注",
+  "detailProcesses": "进程",
+  "detailQuota": "流量配额",
+  "detailRange1h": "1 小时",
+  "detailRange24h": "24 小时",
+  "detailRange30d": "30 天",
+  "detailRange6h": "6 小时",
+  "detailRange7d": "7 天",
+  "detailReturnRoute": "三网回程",
+  "detailSpeedCard": "实时网速",
+  "detailSpeedCardDesc": "最近两分钟的上传与下载速率",
+  "detailSwap": "交换",
+  "detailSystemInfo": "系统信息",
+  "detailTags": "标签",
+  "detailTarget": "目标",
+  "detailTemperature": "温度",
+  "detailTerminal": "终端",
+  "detailTotalDown": "总下载",
+  "detailTotalUp": "总上传",
+  "detailTraffic": "流量",
+  "detailUptime": "运行时间",
+  "detailUsageCard": "资源占用",
+  "detailUsageCardDesc": "CPU、内存、磁盘与交换的占用",
+  "detailVirtualization": "虚拟化",
+  "dialog": "对话框",
+  "download": "下载",
+  "edit": "编辑",
+  "editInstance": "编辑面板",
+  "errorTitle": "出错了",
+  "execAdminOnly": "批量命令需要管理员账号",
+  "execAllGroups": "全部",
+  "execClearHistory": "清空历史",
+  "execCommand": "命令",
+  "execCommandHint": "输入要执行的命令，例如 uptime",
+  "execCopyOutput": "复制输出",
+  "execDeselectAll": "全不选",
+  "execExitCode": "退出码 {code}",
+  "@execExitCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "execFailed": "执行失败",
+  "execFooter": "Linux / macOS 使用 sh 执行，Windows 使用 PowerShell。超过超时时间仍未返回的节点标记为超时。",
+  "execGroup": "分组",
+  "execHistory": "历史命令",
+  "execMinutes": "{count} 分钟",
+  "@execMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "execMissingTaskId": "主控没有返回任务 ID",
+  "execNoHistory": "暂无历史命令",
+  "execNoMatchingNodes": "没有匹配的节点",
+  "execNoNodes": "暂无节点",
+  "execNoOutput": "（无输出）",
+  "execOnlineOnly": "只显示在线节点",
+  "execOutputTruncated": "…（输出过长，仅显示前一部分，复制可获得完整内容）",
+  "execResultsTitle": "执行结果（{done}/{total}）",
+  "@execResultsTitle": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "execRun": "执行",
+  "execRunning": "执行中…",
+  "execSeconds": "{count} 秒",
+  "@execSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "execSelectOnline": "全选在线",
+  "execStatusFailed": "失败",
+  "execStatusRunning": "执行中",
+  "execStatusStopped": "未完成",
+  "execStatusTimedOut": "超时",
+  "execStopWaiting": "停止等待",
+  "execStoppedWaiting": "已停止等待",
+  "execTargetNodes": "目标节点（已选 {count}）",
+  "@execTargetNodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "execTaskId": "任务 ID：{id}",
+  "@execTaskId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "execTimedOutNoResult": "超时未返回结果",
+  "execTimeout": "超时时间",
+  "execTitle": "批量命令",
+  "execTwoFactorHint": "6 位验证码",
+  "execTwoFactorInvalid": "验证码错误，请重新输入",
+  "execTwoFactorTitle": "远程执行属于敏感操作，请输入两步验证码",
+  "execWaitingOutput": "等待输出…",
+  "expired": "已过期",
+  "fieldApiKey": "API Key",
+  "fieldName": "名称",
+  "fieldNameHint": "可选，默认用站点名",
+  "fieldOtp": "两步验证码",
+  "fieldPassword": "密码",
+  "fieldPasswordKeep": "留空则不修改",
+  "fieldUrl": "面板地址",
+  "fieldUsername": "用户名",
+  "filesAdminOnly": "文件管理需要管理员账号",
+  "filesCannotOpen": "无法打开",
+  "filesChmod": "修改权限",
+  "filesChmodItemsMessage": "修改选中的 {count} 项的权限",
+  "@filesChmodItemsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesChown": "修改所有者",
+  "filesChownMessage": "修改“{target}”的用户与用户组，可填名称或数字 ID",
+  "@filesChownMessage": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "filesCopyCurrentPath": "复制当前路径",
+  "filesCopyMessage": "将“{target}”复制到输入的目录中",
+  "@filesCopyMessage": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "filesCopyPath": "复制路径",
+  "filesCopyTitle": "复制到",
+  "filesCopyTo": "复制到…",
+  "filesCurrentMode": "当前权限：{mode}",
+  "@filesCurrentMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "filesDeleteFileMessage": "将删除“{name}”，无法恢复。",
+  "@filesDeleteFileMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesDeleteFolderMessage": "将删除文件夹“{name}”及其中的全部内容，无法恢复。",
+  "@filesDeleteFolderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesDeleteItemsMessage": "将删除选中的 {count} 项（文件夹连同其中的全部内容），无法恢复。",
+  "@filesDeleteItemsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesDiscard": "放弃修改",
+  "filesDiscardMessage": "未保存的修改将会丢失。",
+  "filesDiscardTitle": "放弃未保存的修改？",
+  "filesDownloading": "下载中",
+  "filesEmptyDirectory": "此目录为空",
+  "filesErrorBinary": "这是二进制文件，无法以文本方式打开",
+  "filesErrorExists": "同名文件或文件夹已存在",
+  "filesErrorInvalidMode": "权限需为 3 到 4 位八进制数字，例如 0644",
+  "filesErrorInvalidName": "名称不能为空、不能包含 /，也不能是 . 或 ..",
+  "filesErrorInvalidResponse": "主控返回了无法识别的数据",
+  "filesErrorNotUtf8": "文件不是 UTF-8 文本，无法在线编辑",
+  "filesErrorOwnerRequired": "请至少填写用户或用户组",
+  "filesErrorReadFailed": "读取本地文件失败",
+  "filesErrorSameLocation": "目标位置与原位置相同",
+  "filesErrorTooLarge": "文件超过 1 MB，无法在线编辑，请下载后查看",
+  "filesErrorTransferBusy": "已有传输任务正在进行",
+  "filesFileName": "文件名",
+  "filesFolderCount": "{folders} 个文件夹，{files} 个文件",
+  "@filesFolderCount": {
+    "placeholders": {
+      "folders": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "filesFolderName": "文件夹名称",
+  "filesGoToMessage": "输入要打开的目录或文件路径",
+  "filesGoToPath": "前往路径",
+  "filesGroup": "用户组",
+  "filesInThisDirectory": "当前目录中的匹配",
+  "filesItemCount": "{count} 项",
+  "@filesItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesModeHint": "八进制权限，如 0644",
+  "filesMoveMessage": "将“{target}”移动到输入的目录中",
+  "@filesMoveMessage": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "filesMoveTitle": "移动到",
+  "filesMoveTo": "移动到…",
+  "filesNewFile": "新建文件",
+  "filesNewFileMessage": "在当前目录中创建空文件",
+  "filesNewFolder": "新建文件夹",
+  "filesNewFolderMessage": "在当前目录中创建文件夹",
+  "filesNewName": "新名称",
+  "filesNoMatches": "没有找到匹配项",
+  "filesOpen": "打开",
+  "filesOpenEnclosing": "打开所在目录",
+  "filesOperationFailed": "操作失败",
+  "filesParentDirectory": "上级目录",
+  "filesPathHint": "路径，支持 ~",
+  "filesRename": "重命名",
+  "filesRenameMessage": "重命名“{name}”",
+  "@filesRenameMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesSaveFailed": "保存失败",
+  "filesSaved": "已保存",
+  "filesSearchContent": "文件内容",
+  "filesSearchFound": "找到 {count} 项",
+  "@filesSearchFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSearchLimited": "结果过多，仅显示前 {count} 项",
+  "@filesSearchLimited": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSearchName": "文件名",
+  "filesSearchSubdirectories": "在当前目录及子目录中搜索“{query}”",
+  "@filesSearchSubdirectories": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filesSearching": "正在搜索…",
+  "filesSelectedCount": "已选 {count} 项",
+  "@filesSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesSortAscending": "升序",
+  "filesSortDescending": "降序",
+  "filesSortModified": "修改时间",
+  "filesSortName": "名称",
+  "filesSortSize": "大小",
+  "filesTargetDirectory": "目标目录",
+  "filesTooLargeMessage": "“{name}”超过 1 MB，无法在线编辑，可以下载后查看。",
+  "@filesTooLargeMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filesTooLargeTitle": "文件过大",
+  "filesUnsaved": "未保存",
+  "filesUploadFile": "上传文件",
+  "filesUploading": "上传中",
+  "filesUser": "用户",
+  "filesViewEdit": "查看 / 编辑",
+  "guestFooter": "游客模式只能查看公开节点，不能使用终端、文件管理等管理功能。",
+  "hidePassword": "隐藏密码",
+  "instancesTitle": "面板",
+  "invalidUrl": "地址无效",
+  "loading": "加载中…",
+  "manageAddClient": "添加节点",
+  "manageAddClientName": "名称 (可选)",
+  "manageAdvancedOptions": "高级选项",
+  "manageAuthApiKey": "API Key",
+  "manageAuthGuest": "游客",
+  "manageAuthPassword": "账号密码",
+  "manageAutoRenewal": "自动续费",
+  "manageAutoRenewalFooter": "开启自动续费后，如果服务器过期且当前在线，Komari 将自动把到期时间顺延一个计费周期。",
+  "manageBasicInfo": "基本信息",
+  "manageBilling": "账单",
+  "manageBillingCycle": "计费周期",
+  "manageBillingFooter": "价格填 0 不显示，-1 表示免费。计费周期接近预设值时按日历周期续费，其他天数严格按天续费，-1 表示一次性付费。",
+  "manageClients": "节点管理",
+  "manageClientsFooter": "共 {count} 个节点。点右上角的排序按钮后拖动可调整排序。",
+  "@manageClientsFooter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageClientsTitle": "节点管理",
+  "manageCommandTitle": "指令",
+  "manageConfirmDelete": "确认删除",
+  "manageCopyCommand": "复制指令",
+  "manageCopyToken": "复制 Token",
+  "manageCurrency": "货币",
+  "manageCycleCustom": "自定义天数",
+  "manageCycleDays": "天数",
+  "manageCycleFiveYears": "五年付（1825 天）",
+  "manageCycleHalfYear": "半年付（184 天）",
+  "manageCycleMonthly": "月付（30 天）",
+  "manageCycleOnce": "一次性",
+  "manageCycleQuarterly": "季付（92 天）",
+  "manageCycleThreeYears": "三年付（1095 天）",
+  "manageCycleTwoYears": "两年付（730 天）",
+  "manageCycleYearly": "年付（365 天）",
+  "manageDefaultOn": "默认开启",
+  "manageDefaultOnFooter": "开启后，新加入的服务器会自动启用此监测；已存在的服务器不受影响。",
+  "manageDeleteClient": "删除节点",
+  "manageDeleteClientMessage": "确定删除「{name}」？节点的监控数据与流量记录会一并删除，这个操作将无法恢复！",
+  "@manageDeleteClientMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageDeleteTask": "删除任务",
+  "manageDeleteTaskMessage": "确定删除「{name}」？对应的延迟记录将不再更新。",
+  "@manageDeleteTaskMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageDeleted": "已删除 {name}",
+  "@manageDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageEditInfo": "编辑信息",
+  "manageExec": "批量命令",
+  "manageExpiry": "到期时间",
+  "manageFieldGroup": "分组",
+  "manageFieldName": "名称",
+  "manageFieldNameHint": "请输入名称",
+  "manageFieldTags": "标签",
+  "manageFiles": "文件",
+  "manageGuestHint": "当前为游客模式，登录管理员账号或使用 API Key 后可管理节点。三网回程的已有结果仍可查看。",
+  "manageGuestTitle": "需要管理员权限",
+  "manageHiddenNode": "隐藏节点",
+  "manageInstallCommand": "一键部署指令",
+  "manageInstallOptions": "安装选项",
+  "manageInstanceAddress": "地址",
+  "manageInstanceAuth": "登录方式",
+  "manageInstanceInfo": "面板信息",
+  "manageInstanceName": "名称",
+  "manageInstanceNodes": "节点",
+  "manageInstanceVersion": "主控版本",
+  "manageInvalidCycle": "计费周期无效",
+  "manageInvalidPrice": "价格无效",
+  "manageNextMonth": "下个月",
+  "manageNextYear": "下一年",
+  "manageNoClients": "还没有任何服务器",
+  "manageNoClientsHint": "点击右上角的“添加节点”开始。",
+  "manageNoPingTasks": "暂无延迟监测任务",
+  "manageNoPingTasksHint": "点击右上角的“+”添加 ICMP、TCP 或 HTTP 监测。",
+  "manageNoServersAssigned": "未分配服务器",
+  "manageNodeLabel": "节点",
+  "manageOnlineCount": "{online} / {total} 在线",
+  "@manageOnlineCount": {
+    "placeholders": {
+      "online": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "manageOptDir": "安装目录",
+  "manageOptDirHint": "安装目录，为空则使用默认目录(/opt/komari-agent)",
+  "manageOptDisableAutoUpdate": "禁用自动更新",
+  "manageOptDisableWebSsh": "禁用远程控制",
+  "manageOptExcludeNics": "排除特定网卡",
+  "manageOptGhproxy": "GitHub 代理",
+  "manageOptGpu": "启用详细 GPU 监控",
+  "manageOptIgnoreUnsafeCert": "忽略不安全证书",
+  "manageOptIncludeMountpoints": "只监测特定挂载点",
+  "manageOptIncludeNics": "只监测特定网卡",
+  "manageOptInstallVersion": "指定安装版本",
+  "manageOptInterval": "采集间隔（秒）",
+  "manageOptIpFromNic": "从网卡获取 IP 地址",
+  "manageOptMemoryIncludeCache": "包含缓冲区内存",
+  "manageOptMemoryIncludeCacheHint": "Agent 默认监测并上报已用内存，勾选此选项将上报已用内存+缓冲区内存。",
+  "manageOptMonthRotate": "网络统计月重置日",
+  "manageOptMonthRotateHint": "由被控端在本地按月重置计数器。更推荐在节点「流量管理」中由服务端统一控制周期，可免重启修改并支持校准。",
+  "manageOptRustAgent": "Rust 版 Agent",
+  "manageOptRustAgentHint": "仅 Linux。功能与 Go 版一致，内存占用更小。",
+  "manageOptServiceName": "服务名称",
+  "manageOptServiceNameHint": "服务名称，为空则使用默认名称(komari-agent)",
+  "manageOrderFailed": "排序保存失败：{error}",
+  "@manageOrderFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "managePingTasks": "延迟监测",
+  "managePrevMonth": "上个月",
+  "managePrevYear": "上一年",
+  "managePrice": "价格",
+  "managePrivateRemark": "私有备注",
+  "managePrivateRemarkHint": "请输入私有备注",
+  "managePublicRemark": "公开备注",
+  "managePublicRemarkHint": "请输入公开备注",
+  "manageReturnRoute": "三网回程",
+  "manageRustLinuxOnly": "Rust 版 Agent 只有 Linux 版本，其他平台会忽略该选项。",
+  "manageSeconds": "{seconds} 秒",
+  "@manageSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "manageSelectInvert": "反选",
+  "manageSelectNone": "全不选",
+  "manageSelectServers": "选择服务器",
+  "manageSelectedCount": "已选 {selected} / 共 {total}",
+  "@manageSelectedCount": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "manageServers": "服务器",
+  "manageServersCount": "{count} 台服务器",
+  "@manageServersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageSetExpiry": "设置到期时间",
+  "manageSetLongTerm": "设置为长期",
+  "manageShareCommand": "分享指令",
+  "manageSortFooter": "点右上角的排序按钮后拖动可调整排序。",
+  "manageTagsFooter": "多个标签用“;”分隔，可在标签末尾加 <color> 指定颜色，如 1Gbps<green>。隐藏节点在未登录时不显示。",
+  "manageTaskInterval": "间隔（秒）",
+  "manageTaskInvalid": "名称、目标和间隔为必填项，间隔须为正整数",
+  "manageTaskName": "名称",
+  "manageTaskTarget": "目标",
+  "manageTerminal": "终端",
+  "manageTokenCopied": "已复制 Token",
+  "manageTokenCreatedFooter": "节点已创建，在服务器上执行下方指令即可接入。",
+  "manageTokenTitle": "Token 令牌",
+  "manageTools": "工具",
+  "manageTraffic": "流量",
+  "manageTrafficManage": "流量管理",
+  "manageWeekdays": "日 一 二 三 四 五 六",
+  "more": "更多",
+  "navManage": "管理",
+  "navNodes": "节点",
+  "navOverview": "概览",
+  "navSettings": "设置",
+  "noData": "暂无数据",
+  "noSearchResults": "没有搜索结果",
+  "nodesAllGroups": "全部分组",
+  "nodesCount": "{count} 个节点",
+  "@nodesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nodesCpu": "CPU",
+  "nodesDisk": "磁盘",
+  "nodesEmpty": "暂无节点",
+  "nodesExpiringFilter": "30 天内到期",
+  "nodesGridView": "网格",
+  "nodesGroup": "分组",
+  "nodesGroupFilter": "分组 {group}",
+  "@nodesGroupFilter": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "nodesListView": "列表",
+  "nodesMemory": "内存",
+  "nodesNoMatch": "没有匹配的节点",
+  "nodesOnlineFirst": "在线优先",
+  "nodesRegionFilter": "地区 {region}",
+  "@nodesRegionFilter": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "nodesSortCpu": "CPU",
+  "nodesSortDefault": "默认",
+  "nodesSortExpiry": "到期时间",
+  "nodesSortMemory": "内存",
+  "nodesSortName": "名称",
+  "nodesSortNetwork": "网速",
+  "nodesSortTraffic": "流量",
+  "nodesTrafficAlertFilter": "流量用量 ≥ 80%",
+  "nodesUngrouped": "未分组",
+  "offline": "离线",
+  "ok": "确定",
+  "online": "在线",
+  "paste": "粘贴",
+  "permissionDenied": "没有权限",
+  "refresh": "刷新",
+  "reloginHint": "登录已过期，请重新登录。",
+  "reloginTitle": "重新登录",
+  "rememberPassword": "记住密码",
+  "rememberPasswordFooter": "记住密码后，登录过期时会自动重新登录。密码保存在系统钥匙串中。",
+  "requiredField": "必填",
+  "reset": "重置",
+  "retry": "重试",
+  "routeCarrierCM": "移动",
+  "routeCarrierCT": "电信",
+  "routeCarrierCU": "联通",
+  "routeChangedFrom": "上次：{route}",
+  "@routeChangedFrom": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "routeCityBeijing": "北京",
+  "routeCityCarriers": "{city}三网",
+  "@routeCityCarriers": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "routeCityGuangzhou": "广州",
+  "routeCityShanghai": "上海",
+  "routeCollectingFirst": "正在采集第一份回程记录",
+  "routeEmptyHint": "选择目标城市，检测后可查看三网线路和逐跳依据。",
+  "routeErrBusy": "检测正在执行，或四个采集名额已占满，请稍后再试。",
+  "routeErrCooldown": "同一节点、同一城市每两分钟可检测一次。",
+  "routeErrGeneric": "暂时无法读取回程数据，请稍后重试。",
+  "routeErrPermission": "登录已失效或没有权限，请重新登录。",
+  "routeErrUnsupported": "主控尚未提供回程检测功能。",
+  "routeFailCollection": "节点采集没有完成，请检查 Agent 的运行状态。",
+  "routeFailInvalidReport": "节点返回的结果无法解析，未覆盖已有记录。",
+  "routeFailNetwork": "节点无法发出探测包，请检查网络和 ICMP 策略。",
+  "routeFailNoReply": "未收到有效跳点响应，暂时无法判定线路。",
+  "routeFailOffline": "节点当前离线，已保存的结果仍可查看。",
+  "routeFailPermission": "节点进程没有原始 ICMP 权限，需要 root 或 CAP_NET_RAW。",
+  "routeFailPlatform": "目前支持 Linux 节点的 IPv4 回程检测。",
+  "routeFailPythonMissing": "节点缺少 Python 3，安装后可重新检测。",
+  "routeFailRemoteDisabled": "此节点已关闭远程控制，无法通过 Agent 发起检测。",
+  "routeFailTimeout": "节点未在两分钟内回报结果，请确认 Agent 的连接状态。",
+  "routeFailUnknown": "本次采集没有完成，已保存的结果仍然保留。",
+  "routeFailUnreachable": "网络设备返回目标不可达，已保留此前收到的跳点。",
+  "routeFooter": "判定基于实测跳点及已知骨干 IP 段，不代表当前网络质量。* 表示该跳未回应，不等于业务丢包；不同城市可能经过不同线路。每个城市保留最近 {count} 次有效采集。",
+  "@routeFooter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeHistory": "历史记录",
+  "routeHistoryRecord": "历史采集",
+  "routeHopMasked": "已隐藏",
+  "routeHopTarget": "此 VPS → {target}",
+  "@routeHopTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "routeLatestValid": "最近有效采集",
+  "routeLatestValidResult": "最近有效结果",
+  "routeLinesFooter": "从此 VPS 出发，观察到国内电信、联通、移动的 IPv4 路径。",
+  "routeLinesTitle": "三网回程线路",
+  "routeLoadingRecords": "正在读取回程记录…",
+  "routeNoRecords": "暂无回程记录",
+  "routePartial": "部分路径",
+  "routePendingHint": "正在由节点采集 {city} 三网路径，通常需要约 30 秒。已有结果会继续保留。",
+  "@routePendingHint": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "routeProbe": "检测回程",
+  "routeProbing": "检测中",
+  "routeReached": "到达目标",
+  "routeRefresh": "刷新回程结果",
+  "routeResponses": "{count} 个响应",
+  "@routeResponses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeRetryAfter": "{seconds}s 后可重测",
+  "@routeRetryAfter": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "routeShowHops": "查看逐跳路径",
+  "routeStale": "已超过 7 天",
+  "routeTitle": "三网回程",
+  "save": "保存",
+  "search": "搜索",
+  "select": "选择",
+  "selectAll": "全选",
+  "settingsAbout": "关于",
+  "settingsAppearance": "外观",
+  "settingsColorStyle": "配色风格",
+  "settingsCredits": "致谢",
+  "settingsCreditsFooter": "界面组件来自 FlClash 与 prism_ui（GPL-3.0），功能参考 Yanami。本应用以 GPL-3.0 开源。",
+  "settingsKomariProject": "Komari 项目",
+  "settingsLanguage": "语言",
+  "settingsLanguageSystem": "跟随系统",
+  "settingsLiquidGlass": "液态玻璃效果",
+  "settingsManageInstances": "管理面板",
+  "settingsNotifications": "通知",
+  "settingsNotifyAndroidFooter": "安卓版不依赖谷歌服务：后台大约每 15 分钟检查一次，系统可能因省电推迟。若收不到通知，请在系统设置里允许本应用后台运行、关闭电池优化。",
+  "settingsNotifyCheckNow": "立即检查",
+  "settingsNotifyEnabled": "为此面板发送通知",
+  "settingsNotifyExpiry": "即将到期（3 天、1 天）",
+  "settingsNotifyOffline": "节点离线 / 恢复",
+  "settingsNotifyTraffic": "流量达到 90% / 100%",
+  "settingsPanel": "面板",
+  "settingsPushIos": "推送通知",
+  "settingsPushIosFooter": "离线、到期、流量等告警由面板通过 APNs 推送。需在面板「通知 → iOS 推送」中填写 APNs 密钥；未签名安装包无法接收推送。",
+  "settingsPushRegister": "注册此设备",
+  "settingsPushRegistered": "已注册",
+  "settingsPushResult": "已发送 {ok} 台，失败 {failed} 台",
+  "@settingsPushResult": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPushTest": "发送测试推送",
+  "settingsPushUnavailable": "没有拿到推送令牌（未签名安装包或未授权通知）",
+  "settingsSeedColor": "主题色",
+  "settingsSourceCode": "源代码",
+  "settingsStyleMonochrome": "单色",
+  "settingsStyleSoft": "柔和",
+  "settingsStyleTinted": "着色",
+  "settingsStyleVivid": "鲜艳",
+  "settingsThemeDark": "深色",
+  "settingsThemeLight": "浅色",
+  "settingsThemeMode": "主题模式",
+  "settingsThemeSystem": "跟随系统",
+  "settingsVersion": "版本",
+  "showLess": "收起",
+  "showMore": "展开",
+  "showPassword": "显示密码",
+  "sort": "排序",
+  "submit": "提交",
+  "switchInstance": "切换面板",
+  "terminalAdminRequired": "终端需要管理员账号或带终端权限的 API Key",
+  "terminalAgentRejected": "被控端离线或拒绝了终端请求",
+  "terminalConnect": "连接",
+  "terminalConnectingHint": "正在连接…",
+  "terminalConnectionLost": "连接已断开",
+  "terminalDetach": "断开并保留会话",
+  "terminalEndConfirmMessage": "远端 Shell 会被关闭，会话无法再恢复。关闭终端页面同样会结束会话；想稍后继续，请使用“断开并保留会话”。",
+  "terminalEndConfirmTitle": "结束终端会话？",
+  "terminalEndOldAndNew": "结束旧会话并新建",
+  "terminalEndSession": "结束会话",
+  "terminalFontDecrease": "减小字号",
+  "terminalFontIncrease": "增大字号",
+  "terminalFontReset": "恢复默认字号",
+  "terminalFontSize": "字号",
+  "terminalFontSizeValue": "字号 {size}",
+  "@terminalFontSizeValue": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalForbidden": "没有终端权限",
+  "terminalKeptOnServer": "连接已关闭，会话仍保留在主控",
+  "terminalKeyAlt": "Alt（粘滞）",
+  "terminalKeyCtrl": "Ctrl（粘滞）",
+  "terminalKeyDown": "下方向键",
+  "terminalKeyLeft": "左方向键",
+  "terminalKeyRight": "右方向键",
+  "terminalKeyUp": "上方向键",
+  "terminalManageSnippets": "管理命令片段",
+  "terminalNetworkError": "网络错误：{message}",
+  "@terminalNetworkError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "terminalNewSession": "新建会话",
+  "terminalNoSnippets": "还没有保存的命令",
+  "terminalNodeNotFound": "节点不存在",
+  "terminalReconnect": "重新连接",
+  "terminalReconnectingHint": "连接中断，正在重连（第 {attempt} 次）…",
+  "@terminalReconnectingHint": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalRecoverableManyOffline": "该节点有 {count} 个断开的终端会话仍在主控保留，可以恢复最近的一个继续使用（被控端暂时离线）。",
+  "@terminalRecoverableManyOffline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalRecoverableManyOnline": "该节点有 {count} 个断开的终端会话仍在主控保留，可以恢复最近的一个继续使用（被控端在线）。",
+  "@terminalRecoverableManyOnline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "terminalRecoverableOneOffline": "该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端暂时离线）。",
+  "terminalRecoverableOneOnline": "该节点有一个断开的终端会话仍在主控保留，可以恢复继续使用（被控端在线）。",
+  "terminalRecoverableTitle": "发现可恢复的会话",
+  "terminalResume": "恢复会话",
+  "terminalSessionEnded": "会话已结束",
+  "terminalSessionExpired": "会话已过期或已在其他设备打开",
+  "terminalSnippetCommand": "命令",
+  "terminalSnippetCommandRequired": "命令不能为空",
+  "terminalSnippetDeleteMessage": "删除命令片段“{name}”？",
+  "@terminalSnippetDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "terminalSnippetEdit": "编辑命令",
+  "terminalSnippetName": "名称",
+  "terminalSnippetNameHint": "可选",
+  "terminalSnippetNew": "新建命令",
+  "terminalSnippets": "命令片段",
+  "terminalSnippetsFooter": "点按运行。运行时会在命令末尾自动发送回车。",
+  "terminalStatusConnected": "已连接",
+  "terminalStatusConnecting": "连接中",
+  "terminalStatusDisconnected": "已断开",
+  "terminalStatusEnded": "已结束",
+  "terminalStatusFailed": "连接失败",
+  "terminalStatusReconnecting": "重连中",
+  "terminalStatusWaiting": "等待被控端",
+  "terminalTimeout": "连接超时",
+  "terminalTitle": "终端",
+  "terminalToggleKeyboard": "显示或隐藏键盘",
+  "terminalTooManyTwoFactor": "两步验证失败次数过多，请稍后再试",
+  "terminalTwoFactorFormat": "请输入 6 位数字验证码",
+  "terminalTwoFactorInvalid": "验证码无效或已过期，请重新输入",
+  "terminalTwoFactorMessage": "打开新的终端会话需要输入两步验证码",
+  "terminalTwoFactorNeeded": "需要两步验证码才能打开新的终端会话",
+  "terminalTwoFactorPlaceholder": "6 位验证码",
+  "terminalTwoFactorTitle": "需要两步验证",
+  "terminalUnauthorized": "登录已失效，请重新登录",
+  "terminalWaitingAgentHint": "等待被控端连接…",
+  "trafficActualDown": "实际下载",
+  "trafficActualTotal": "实际总流量",
+  "trafficActualUp": "实际上传",
+  "trafficAdminOnly": "流量管理需要管理员权限。",
+  "trafficAgentModeHint": "当前为跟随被控端模式，切换并保存为服务端统计周期后即可校准或重置。",
+  "trafficAgentMonthRotateWarning": "检测到该节点被控端仍开启了 --month-rotate，建议关闭以免与服务端统计周期冲突。",
+  "trafficAnchorDate": "起始日期",
+  "trafficApplyCalibration": "应用校准",
+  "trafficAutofillHint": "已检测到被控端 --month-rotate（每月 {day} 日），已自动填入对应日期。",
+  "@trafficAutofillHint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficCalByDeltas": "按差值增减",
+  "trafficCalByTargets": "按实际用量",
+  "trafficCalByTotal": "按总流量",
+  "trafficCalibrate": "流量校准",
+  "trafficCalibrateFailed": "流量校准失败：{error}",
+  "@trafficCalibrateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficCalibrated": "流量校准已生效",
+  "trafficCalibratedBadge": "已校准",
+  "trafficCalibrationAndReset": "校准与重置",
+  "trafficCalibrationCleared": "已清除校准偏移",
+  "trafficCalibrationPreview": "校准后：上传 {up}（偏移 {offsetUp}）· 下载 {down}（偏移 {offsetDown}）",
+  "@trafficCalibrationPreview": {
+    "placeholders": {
+      "up": {
+        "type": "String"
+      },
+      "offsetUp": {
+        "type": "String"
+      },
+      "down": {
+        "type": "String"
+      },
+      "offsetDown": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficClearCalibration": "清除校准",
+  "trafficClearCalibrationMessage": "用量将恢复为服务端实际统计的累计值。",
+  "trafficConfigSaved": "流量设置已保存",
+  "trafficConfirmReset": "确认重置",
+  "trafficCurrentUsage": "当期用量",
+  "trafficCycleAndLimit": "周期与限额",
+  "trafficCyclePeriod": "统计周期",
+  "trafficCycleReset": "当期流量已重置",
+  "trafficCycleTotal": "当期总计",
+  "trafficDailyFooter": "按本地日期汇总历史指标中的上传 / 下载增量，仅供参考，以当期用量为准。",
+  "trafficDailyTitle": "每日流量",
+  "trafficDayOfMonth": "{day} 日",
+  "@trafficDayOfMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficDaysCount": "{days} 天",
+  "@trafficDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficDeltaDown": "下载增减",
+  "trafficDeltaUp": "上传增减",
+  "trafficEditConfig": "编辑周期与限额",
+  "trafficFillAtLeastOne": "请至少填写一项",
+  "trafficFillBilling": "填入账单周期",
+  "trafficFillBillingFooter": "按节点的计费周期（{days} 天）与到期日设置为固定天数周期。",
+  "@trafficFillBillingFooter": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficFollowAgent": "跟随被控端上报",
+  "trafficFollowGlobal": "跟随全局设置",
+  "trafficIncludesOffset": "含校准 {offset}",
+  "@trafficIncludesOffset": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficIntervalDays": "周期天数",
+  "trafficInvalidAnchor": "起始日期无效",
+  "trafficInvalidBytes": "无法解析该数值，支持如 100 GB / 512 MiB / 2T（最大 PB）",
+  "trafficInvalidDown": "下载数值无效",
+  "trafficInvalidIntervalDays": "周期天数须为 1~36500 的整数",
+  "trafficInvalidResetDay": "每月重置日须为 1~31 的整数",
+  "trafficInvalidTimezone": "时区无效，请填写 IANA 时区，如 Asia/Shanghai",
+  "trafficInvalidTotal": "实际总流量无效",
+  "trafficInvalidUp": "上传数值无效",
+  "trafficLast30Days": "近 30 天合计",
+  "trafficLastCalibrated": "最近校准",
+  "trafficLimit": "流量上限",
+  "trafficLimitDown": "仅下载",
+  "trafficLimitFooter": "支持如 100 GB / 512 MiB / 2T（最大 PB），0 B 表示不限。",
+  "trafficLimitMax": "取最大",
+  "trafficLimitMin": "取最小",
+  "trafficLimitSum": "总和",
+  "trafficLimitType": "计算方式",
+  "trafficLimitUp": "仅上传",
+  "trafficLoadFailed": "加载流量数据失败：{error}",
+  "@trafficLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficMode": "统计方式",
+  "trafficModeAgent": "跟随被控端（默认）",
+  "trafficModeFixedDays": "按固定天数",
+  "trafficModeManual": "手动重置",
+  "trafficModeMonthly": "按月重置",
+  "trafficMonthlyFooter": "设为 29~31 日时，小月自动对齐当月最后一天。",
+  "trafficNoAutoReset": "不自动重置",
+  "trafficNoBillingCycle": "该节点未设置账单周期",
+  "trafficNoteHint": "备注（可选，如：对齐商家后台）",
+  "trafficPreserveUsage": "保留当前用量作为初始偏移（上传 {up} / 下载 {down}）",
+  "@trafficPreserveUsage": {
+    "placeholders": {
+      "up": {
+        "type": "String"
+      },
+      "down": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficQuota": "限额",
+  "trafficQuotaProgress": "配额进度",
+  "trafficRemainingDays": "剩余 {days} 天 {hours} 小时",
+  "@trafficRemainingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficRemainingHours": "剩余 {hours} 小时 {minutes} 分钟",
+  "@trafficRemainingHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficResetCycle": "重置当期流量",
+  "trafficResetCycleMessage": "将清空当前周期已统计的流量和校准值，此操作无法撤销。",
+  "trafficResetDay": "每月重置日",
+  "trafficResetFailed": "重置当期流量失败：{error}",
+  "@trafficResetFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSaveConfig": "保存设置",
+  "trafficSaveFailed": "保存流量设置失败：{error}",
+  "@trafficSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficSuppressAlert": "本次校准不触发流量告警",
+  "trafficTimezone": "时区",
+  "trafficTimezoneHint": "留空跟随全局设置",
+  "trafficTitle": "流量管理",
+  "trafficUnlimited": "不限",
+  "trafficWaitingBaseline": "等待节点首次上报，已保存的校准值会立即生效",
+  "trafficWaitingReset": "等待周期重置",
+  "twoFactorRequired": "需要两步验证码",
+  "upload": "上传",
+  "welcomeSubtitle": "添加你的 Komari 面板地址开始监控服务器。",
+  "welcomeTitle": "欢迎使用 Komari"
+}

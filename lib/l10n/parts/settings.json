@@ -1,0 +1,190 @@
+{
+  "settingsPanel": {
+    "zh": "面板",
+    "zh_Hant": "面板",
+    "en": "Panel"
+  },
+  "settingsManageInstances": {
+    "zh": "管理面板",
+    "zh_Hant": "管理面板",
+    "en": "Manage panels"
+  },
+  "settingsAppearance": {
+    "zh": "外观",
+    "zh_Hant": "外觀",
+    "en": "Appearance"
+  },
+  "settingsThemeMode": {
+    "zh": "主题模式",
+    "zh_Hant": "主題模式",
+    "en": "Theme"
+  },
+  "settingsThemeSystem": {
+    "zh": "跟随系统",
+    "zh_Hant": "跟隨系統",
+    "en": "System"
+  },
+  "settingsThemeLight": {
+    "zh": "浅色",
+    "zh_Hant": "淺色",
+    "en": "Light"
+  },
+  "settingsThemeDark": {
+    "zh": "深色",
+    "zh_Hant": "深色",
+    "en": "Dark"
+  },
+  "settingsColorStyle": {
+    "zh": "配色风格",
+    "zh_Hant": "配色風格",
+    "en": "Color style"
+  },
+  "settingsStyleVivid": {
+    "zh": "鲜艳",
+    "zh_Hant": "鮮豔",
+    "en": "Vivid"
+  },
+  "settingsStyleTinted": {
+    "zh": "着色",
+    "zh_Hant": "著色",
+    "en": "Tinted"
+  },
+  "settingsStyleSoft": {
+    "zh": "柔和",
+    "zh_Hant": "柔和",
+    "en": "Soft"
+  },
+  "settingsStyleMonochrome": {
+    "zh": "单色",
+    "zh_Hant": "單色",
+    "en": "Monochrome"
+  },
+  "settingsSeedColor": {
+    "zh": "主题色",
+    "zh_Hant": "主題色",
+    "en": "Accent color"
+  },
+  "settingsLiquidGlass": {
+    "zh": "液态玻璃效果",
+    "zh_Hant": "液態玻璃效果",
+    "en": "Liquid glass"
+  },
+  "settingsLanguage": {
+    "zh": "语言",
+    "zh_Hant": "語言",
+    "en": "Language"
+  },
+  "settingsLanguageSystem": {
+    "zh": "跟随系统",
+    "zh_Hant": "跟隨系統",
+    "en": "System"
+  },
+  "settingsNotifications": {
+    "zh": "通知",
+    "zh_Hant": "通知",
+    "en": "Notifications"
+  },
+  "settingsNotifyEnabled": {
+    "zh": "为此面板发送通知",
+    "zh_Hant": "為此面板傳送通知",
+    "en": "Notify for this panel"
+  },
+  "settingsNotifyOffline": {
+    "zh": "节点离线 / 恢复",
+    "zh_Hant": "節點離線 / 恢復",
+    "en": "Node offline / back online"
+  },
+  "settingsNotifyExpiry": {
+    "zh": "即将到期（3 天、1 天）",
+    "zh_Hant": "即將到期（3 天、1 天）",
+    "en": "Expiring soon (3 days, 1 day)"
+  },
+  "settingsNotifyTraffic": {
+    "zh": "流量达到 90% / 100%",
+    "zh_Hant": "流量達到 90% / 100%",
+    "en": "Traffic reaches 90% / 100%"
+  },
+  "settingsNotifyAndroidFooter": {
+    "zh": "安卓版不依赖谷歌服务：后台大约每 15 分钟检查一次，系统可能因省电推迟。若收不到通知，请在系统设置里允许本应用后台运行、关闭电池优化。",
+    "zh_Hant": "安卓版不依賴 Google 服務：背景大約每 15 分鐘檢查一次，系統可能因省電延後。若收不到通知，請在系統設定中允許本應用程式背景執行、關閉電池最佳化。",
+    "en": "No Google services needed: the app checks in the background about every 15 minutes, which the system may delay to save power. If notifications do not arrive, allow background activity and disable battery optimization for this app."
+  },
+  "settingsNotifyCheckNow": {
+    "zh": "立即检查",
+    "zh_Hant": "立即檢查",
+    "en": "Check now"
+  },
+  "settingsPushIos": {
+    "zh": "推送通知",
+    "zh_Hant": "推播通知",
+    "en": "Push notifications"
+  },
+  "settingsPushTest": {
+    "zh": "发送测试推送",
+    "zh_Hant": "傳送測試推播",
+    "en": "Send test push"
+  },
+  "settingsPushRegister": {
+    "zh": "注册此设备",
+    "zh_Hant": "註冊此裝置",
+    "en": "Register this device"
+  },
+  "settingsPushIosFooter": {
+    "zh": "离线、到期、流量等告警由面板通过 APNs 推送。需在面板「通知 → iOS 推送」中填写 APNs 密钥；未签名安装包无法接收推送。",
+    "zh_Hant": "離線、到期、流量等告警由面板透過 APNs 推播。需在面板「通知 → iOS 推播」中填寫 APNs 金鑰；未簽名安裝包無法接收推播。",
+    "en": "Offline, expiry and traffic alerts are pushed by the panel via APNs. Configure the APNs key under Notifications → iOS push in the panel; unsigned builds cannot receive pushes."
+  },
+  "settingsPushResult": {
+    "zh": "已发送 {ok} 台，失败 {failed} 台",
+    "zh_Hant": "已傳送 {ok} 台，失敗 {failed} 台",
+    "en": "Sent to {ok}, failed {failed}",
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPushRegistered": {
+    "zh": "已注册",
+    "zh_Hant": "已註冊",
+    "en": "Registered"
+  },
+  "settingsPushUnavailable": {
+    "zh": "没有拿到推送令牌（未签名安装包或未授权通知）",
+    "zh_Hant": "沒有取得推播權杖（未簽名安裝包或未授權通知）",
+    "en": "No push token (unsigned build or notifications not allowed)"
+  },
+  "settingsAbout": {
+    "zh": "关于",
+    "zh_Hant": "關於",
+    "en": "About"
+  },
+  "settingsVersion": {
+    "zh": "版本",
+    "zh_Hant": "版本",
+    "en": "Version"
+  },
+  "settingsSourceCode": {
+    "zh": "源代码",
+    "zh_Hant": "原始碼",
+    "en": "Source code"
+  },
+  "settingsKomariProject": {
+    "zh": "Komari 项目",
+    "zh_Hant": "Komari 專案",
+    "en": "Komari project"
+  },
+  "settingsCredits": {
+    "zh": "致谢",
+    "zh_Hant": "致謝",
+    "en": "Credits"
+  },
+  "settingsCreditsFooter": {
+    "zh": "界面组件来自 FlClash 与 prism_ui（GPL-3.0），功能参考 Yanami。本应用以 GPL-3.0 开源。",
+    "zh_Hant": "介面元件來自 FlClash 與 prism_ui（GPL-3.0），功能參考 Yanami。本應用程式以 GPL-3.0 開源。",
+    "en": "UI components from FlClash and prism_ui (GPL-3.0); features inspired by Yanami. This app is open source under GPL-3.0."
+  }
+}

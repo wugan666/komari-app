@@ -1,0 +1,282 @@
+{
+  "routeTitle": {
+    "zh": "三网回程",
+    "zh_Hant": "三網回程",
+    "en": "Return routes"
+  },
+  "routeRefresh": {
+    "zh": "刷新回程结果",
+    "zh_Hant": "重新整理回程結果",
+    "en": "Refresh return route results"
+  },
+  "routeLinesTitle": {
+    "zh": "三网回程线路",
+    "zh_Hant": "三網回程線路",
+    "en": "Return routes to China's carriers"
+  },
+  "routeLinesFooter": {
+    "zh": "从此 VPS 出发，观察到国内电信、联通、移动的 IPv4 路径。",
+    "zh_Hant": "從此 VPS 出發，觀察到中國大陸電信、聯通、移動的 IPv4 路徑。",
+    "en": "IPv4 paths from this VPS to China Telecom, China Unicom, and China Mobile."
+  },
+  "routeCityBeijing": {
+    "zh": "北京",
+    "zh_Hant": "北京",
+    "en": "Beijing"
+  },
+  "routeCityShanghai": {
+    "zh": "上海",
+    "zh_Hant": "上海",
+    "en": "Shanghai"
+  },
+  "routeCityGuangzhou": {
+    "zh": "广州",
+    "zh_Hant": "廣州",
+    "en": "Guangzhou"
+  },
+  "routeCityCarriers": {
+    "zh": "{city}三网",
+    "zh_Hant": "{city}三網",
+    "en": "{city} · 3 ISPs",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "routeCarrierCT": {
+    "zh": "电信",
+    "zh_Hant": "電信",
+    "en": "China Telecom"
+  },
+  "routeCarrierCU": {
+    "zh": "联通",
+    "zh_Hant": "聯通",
+    "en": "China Unicom"
+  },
+  "routeCarrierCM": {
+    "zh": "移动",
+    "zh_Hant": "移動",
+    "en": "China Mobile"
+  },
+  "routeProbe": {
+    "zh": "检测回程",
+    "zh_Hant": "檢測回程",
+    "en": "Test return route"
+  },
+  "routeProbing": {
+    "zh": "检测中",
+    "zh_Hant": "檢測中",
+    "en": "Testing"
+  },
+  "routeRetryAfter": {
+    "zh": "{seconds}s 后可重测",
+    "zh_Hant": "{seconds}s 後可重測",
+    "en": "Retest in {seconds}s",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "routePendingHint": {
+    "zh": "正在由节点采集 {city} 三网路径，通常需要约 30 秒。已有结果会继续保留。",
+    "zh_Hant": "正在由節點採集 {city} 三網路徑，通常需要約 30 秒。已有結果會繼續保留。",
+    "en": "The node is collecting routes to {city} for all three carriers. This usually takes about 30 seconds. Existing results are kept.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "routeLoadingRecords": {
+    "zh": "正在读取回程记录…",
+    "zh_Hant": "正在讀取回程記錄…",
+    "en": "Loading return route records…"
+  },
+  "routeLatestValid": {
+    "zh": "最近有效采集",
+    "zh_Hant": "最近有效採集",
+    "en": "Latest valid sample"
+  },
+  "routeHistoryRecord": {
+    "zh": "历史采集",
+    "zh_Hant": "歷史採集",
+    "en": "Past sample"
+  },
+  "routeStale": {
+    "zh": "已超过 7 天",
+    "zh_Hant": "已超過 7 天",
+    "en": "Over 7 days old"
+  },
+  "routeHistory": {
+    "zh": "历史记录",
+    "zh_Hant": "歷史記錄",
+    "en": "History"
+  },
+  "routeLatestValidResult": {
+    "zh": "最近有效结果",
+    "zh_Hant": "最近有效結果",
+    "en": "Latest valid result"
+  },
+  "routeReached": {
+    "zh": "到达目标",
+    "zh_Hant": "到達目標",
+    "en": "Reached target"
+  },
+  "routePartial": {
+    "zh": "部分路径",
+    "zh_Hant": "部分路徑",
+    "en": "Partial path"
+  },
+  "routeShowHops": {
+    "zh": "查看逐跳路径",
+    "zh_Hant": "檢視逐跳路徑",
+    "en": "View hop-by-hop path"
+  },
+  "routeResponses": {
+    "zh": "{count} 个响应",
+    "zh_Hant": "{count} 個回應",
+    "en": "{count} responses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeChangedFrom": {
+    "zh": "上次：{route}",
+    "zh_Hant": "上次：{route}",
+    "en": "Previously: {route}",
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "routeHopTarget": {
+    "zh": "此 VPS → {target}",
+    "zh_Hant": "此 VPS → {target}",
+    "en": "This VPS → {target}",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "routeHopMasked": {
+    "zh": "已隐藏",
+    "zh_Hant": "已隱藏",
+    "en": "Hidden"
+  },
+  "routeFooter": {
+    "zh": "判定基于实测跳点及已知骨干 IP 段，不代表当前网络质量。* 表示该跳未回应，不等于业务丢包；不同城市可能经过不同线路。每个城市保留最近 {count} 次有效采集。",
+    "zh_Hant": "判定基於實測跳點及已知骨幹 IP 段，不代表目前網路品質。* 表示該跳未回應，不等於業務掉包；不同城市可能經過不同線路。每個城市保留最近 {count} 次有效採集。",
+    "en": "Classification is based on measured hops and known backbone IP ranges and doesn't reflect current network quality. * means the hop didn't respond, which isn't the same as packet loss. Different cities may take different routes. The latest {count} valid samples are kept for each city.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeCollectingFirst": {
+    "zh": "正在采集第一份回程记录",
+    "zh_Hant": "正在採集第一份回程記錄",
+    "en": "Collecting the first return route record"
+  },
+  "routeNoRecords": {
+    "zh": "暂无回程记录",
+    "zh_Hant": "暫無回程記錄",
+    "en": "No return route records"
+  },
+  "routeEmptyHint": {
+    "zh": "选择目标城市，检测后可查看三网线路和逐跳依据。",
+    "zh_Hant": "選擇目標城市，檢測後可檢視三網線路和逐跳依據。",
+    "en": "Choose a target city and run a test to see routes for all three carriers with hop-by-hop evidence."
+  },
+  "routeFailRemoteDisabled": {
+    "zh": "此节点已关闭远程控制，无法通过 Agent 发起检测。",
+    "zh_Hant": "此節點已關閉遠端控制，無法透過 Agent 發起檢測。",
+    "en": "Remote control is disabled on this node, so the agent can't run the test."
+  },
+  "routeFailPythonMissing": {
+    "zh": "节点缺少 Python 3，安装后可重新检测。",
+    "zh_Hant": "節點缺少 Python 3，安裝後可重新檢測。",
+    "en": "Python 3 is missing on the node. Install it and test again."
+  },
+  "routeFailPermission": {
+    "zh": "节点进程没有原始 ICMP 权限，需要 root 或 CAP_NET_RAW。",
+    "zh_Hant": "節點處理程序沒有原始 ICMP 權限，需要 root 或 CAP_NET_RAW。",
+    "en": "The node process lacks raw ICMP permission. It needs root or CAP_NET_RAW."
+  },
+  "routeFailNetwork": {
+    "zh": "节点无法发出探测包，请检查网络和 ICMP 策略。",
+    "zh_Hant": "節點無法發出探測封包，請檢查網路和 ICMP 策略。",
+    "en": "The node can't send probe packets. Check its network and ICMP policy."
+  },
+  "routeFailUnreachable": {
+    "zh": "网络设备返回目标不可达，已保留此前收到的跳点。",
+    "zh_Hant": "網路裝置回報目標無法連線，已保留先前收到的跳點。",
+    "en": "A network device reported the destination as unreachable. Hops received so far were kept."
+  },
+  "routeFailPlatform": {
+    "zh": "目前支持 Linux 节点的 IPv4 回程检测。",
+    "zh_Hant": "目前支援 Linux 節點的 IPv4 回程檢測。",
+    "en": "Only IPv4 return route tests on Linux nodes are currently supported."
+  },
+  "routeFailNoReply": {
+    "zh": "未收到有效跳点响应，暂时无法判定线路。",
+    "zh_Hant": "未收到有效跳點回應，暫時無法判定線路。",
+    "en": "No valid hop responses were received, so the route can't be classified yet."
+  },
+  "routeFailTimeout": {
+    "zh": "节点未在两分钟内回报结果，请确认 Agent 的连接状态。",
+    "zh_Hant": "節點未在兩分鐘內回報結果，請確認 Agent 的連線狀態。",
+    "en": "The node didn't report a result within two minutes. Check the agent's connection."
+  },
+  "routeFailOffline": {
+    "zh": "节点当前离线，已保存的结果仍可查看。",
+    "zh_Hant": "節點目前離線，已儲存的結果仍可檢視。",
+    "en": "The node is offline. Saved results are still available."
+  },
+  "routeFailCollection": {
+    "zh": "节点采集没有完成，请检查 Agent 的运行状态。",
+    "zh_Hant": "節點採集沒有完成，請檢查 Agent 的執行狀態。",
+    "en": "The node didn't finish collecting. Check that the agent is running."
+  },
+  "routeFailInvalidReport": {
+    "zh": "节点返回的结果无法解析，未覆盖已有记录。",
+    "zh_Hant": "節點傳回的結果無法解析，未覆寫已有記錄。",
+    "en": "The node's result couldn't be parsed. Existing records weren't overwritten."
+  },
+  "routeFailUnknown": {
+    "zh": "本次采集没有完成，已保存的结果仍然保留。",
+    "zh_Hant": "本次採集沒有完成，已儲存的結果仍然保留。",
+    "en": "This collection didn't finish. Saved results are kept."
+  },
+  "routeErrCooldown": {
+    "zh": "同一节点、同一城市每两分钟可检测一次。",
+    "zh_Hant": "同一節點、同一城市每兩分鐘可檢測一次。",
+    "en": "Each node can test the same city once every two minutes."
+  },
+  "routeErrBusy": {
+    "zh": "检测正在执行，或四个采集名额已占满，请稍后再试。",
+    "zh_Hant": "檢測正在執行，或四個採集名額已佔滿，請稍後再試。",
+    "en": "A test is already running, or all four collection slots are in use. Try again later."
+  },
+  "routeErrPermission": {
+    "zh": "登录已失效或没有权限，请重新登录。",
+    "zh_Hant": "登入已失效或沒有權限，請重新登入。",
+    "en": "Your session expired or you don't have permission. Please sign in again."
+  },
+  "routeErrUnsupported": {
+    "zh": "主控尚未提供回程检测功能。",
+    "zh_Hant": "主控尚未提供回程檢測功能。",
+    "en": "The panel doesn't support return route tests yet."
+  },
+  "routeErrGeneric": {
+    "zh": "暂时无法读取回程数据，请稍后重试。",
+    "zh_Hant": "暫時無法讀取回程資料，請稍後重試。",
+    "en": "Can't load return route data right now. Try again later."
+  }
+}

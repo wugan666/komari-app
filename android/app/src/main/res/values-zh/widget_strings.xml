@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">一眼查看节点状态</string>
+    <string name="widget_empty">打开 Komari 以加载数据</string>
+    <string name="widget_offline">离线</string>
+</resources>

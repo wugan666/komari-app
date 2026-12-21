@@ -1,0 +1,227 @@
+{
+  "appName": {
+    "zh": "Komari",
+    "zh_Hant": "Komari",
+    "en": "Komari"
+  },
+  "navOverview": {
+    "zh": "概览",
+    "zh_Hant": "概覽",
+    "en": "Overview"
+  },
+  "navNodes": {
+    "zh": "节点",
+    "zh_Hant": "節點",
+    "en": "Nodes"
+  },
+  "navManage": {
+    "zh": "管理",
+    "zh_Hant": "管理",
+    "en": "Manage"
+  },
+  "navSettings": {
+    "zh": "设置",
+    "zh_Hant": "設定",
+    "en": "Settings"
+  },
+  "online": {
+    "zh": "在线",
+    "zh_Hant": "在線",
+    "en": "Online"
+  },
+  "offline": {
+    "zh": "离线",
+    "zh_Hant": "離線",
+    "en": "Offline"
+  },
+  "upload": {
+    "zh": "上传",
+    "zh_Hant": "上傳",
+    "en": "Upload"
+  },
+  "download": {
+    "zh": "下载",
+    "zh_Hant": "下載",
+    "en": "Download"
+  },
+  "ok": {
+    "zh": "确定",
+    "zh_Hant": "確定",
+    "en": "OK"
+  },
+  "save": {
+    "zh": "保存",
+    "zh_Hant": "儲存",
+    "en": "Save"
+  },
+  "delete": {
+    "zh": "删除",
+    "zh_Hant": "刪除",
+    "en": "Delete"
+  },
+  "edit": {
+    "zh": "编辑",
+    "zh_Hant": "編輯",
+    "en": "Edit"
+  },
+  "add": {
+    "zh": "添加",
+    "zh_Hant": "新增",
+    "en": "Add"
+  },
+  "retry": {
+    "zh": "重试",
+    "zh_Hant": "重試",
+    "en": "Retry"
+  },
+  "refresh": {
+    "zh": "刷新",
+    "zh_Hant": "重新整理",
+    "en": "Refresh"
+  },
+  "loading": {
+    "zh": "加载中…",
+    "zh_Hant": "載入中…",
+    "en": "Loading…"
+  },
+  "noData": {
+    "zh": "暂无数据",
+    "zh_Hant": "暫無資料",
+    "en": "No data"
+  },
+  "copied": {
+    "zh": "已复制",
+    "zh_Hant": "已複製",
+    "en": "Copied"
+  },
+  "confirmDelete": {
+    "zh": "确认删除",
+    "zh_Hant": "確認刪除",
+    "en": "Confirm delete"
+  },
+  "errorTitle": {
+    "zh": "出错了",
+    "zh_Hant": "發生錯誤",
+    "en": "Something went wrong"
+  },
+  "permissionDenied": {
+    "zh": "没有权限",
+    "zh_Hant": "沒有權限",
+    "en": "Permission denied"
+  },
+  "daysLeft": {
+    "zh": "{days} 天后到期",
+    "zh_Hant": "{days} 天後到期",
+    "en": "Expires in {days} d",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expired": {
+    "zh": "已过期",
+    "zh_Hant": "已過期",
+    "en": "Expired"
+  },
+  "back": {
+    "zh": "返回",
+    "zh_Hant": "返回",
+    "en": "Back"
+  },
+  "cancel": {
+    "zh": "取消",
+    "zh_Hant": "取消",
+    "en": "Cancel"
+  },
+  "clearSearch": {
+    "zh": "清除搜索",
+    "zh_Hant": "清除搜尋",
+    "en": "Clear search"
+  },
+  "close": {
+    "zh": "关闭",
+    "zh_Hant": "關閉",
+    "en": "Close"
+  },
+  "copy": {
+    "zh": "复制",
+    "zh_Hant": "複製",
+    "en": "Copy"
+  },
+  "cut": {
+    "zh": "剪切",
+    "zh_Hant": "剪下",
+    "en": "Cut"
+  },
+  "dialog": {
+    "zh": "对话框",
+    "zh_Hant": "對話框",
+    "en": "Dialog"
+  },
+  "hidePassword": {
+    "zh": "隐藏密码",
+    "zh_Hant": "隱藏密碼",
+    "en": "Hide password"
+  },
+  "more": {
+    "zh": "更多",
+    "zh_Hant": "更多",
+    "en": "More"
+  },
+  "noSearchResults": {
+    "zh": "没有搜索结果",
+    "zh_Hant": "沒有搜尋結果",
+    "en": "No results"
+  },
+  "paste": {
+    "zh": "粘贴",
+    "zh_Hant": "貼上",
+    "en": "Paste"
+  },
+  "reset": {
+    "zh": "重置",
+    "zh_Hant": "重設",
+    "en": "Reset"
+  },
+  "search": {
+    "zh": "搜索",
+    "zh_Hant": "搜尋",
+    "en": "Search"
+  },
+  "select": {
+    "zh": "选择",
+    "zh_Hant": "選擇",
+    "en": "Select"
+  },
+  "selectAll": {
+    "zh": "全选",
+    "zh_Hant": "全選",
+    "en": "Select all"
+  },
+  "showLess": {
+    "zh": "收起",
+    "zh_Hant": "收起",
+    "en": "Show less"
+  },
+  "showMore": {
+    "zh": "展开",
+    "zh_Hant": "展開",
+    "en": "Show more"
+  },
+  "showPassword": {
+    "zh": "显示密码",
+    "zh_Hant": "顯示密碼",
+    "en": "Show password"
+  },
+  "sort": {
+    "zh": "排序",
+    "zh_Hant": "排序",
+    "en": "Sort"
+  },
+  "submit": {
+    "zh": "提交",
+    "zh_Hant": "送出",
+    "en": "Submit"
+  }
+}

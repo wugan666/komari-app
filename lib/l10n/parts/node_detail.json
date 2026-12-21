@@ -1,0 +1,382 @@
+{
+  "detailNotFound": {
+    "zh": "节点不存在",
+    "zh_Hant": "節點不存在",
+    "en": "Node not found"
+  },
+  "detailTerminal": {
+    "zh": "终端",
+    "zh_Hant": "終端機",
+    "en": "Terminal"
+  },
+  "detailFiles": {
+    "zh": "文件",
+    "zh_Hant": "檔案",
+    "en": "Files"
+  },
+  "detailTraffic": {
+    "zh": "流量",
+    "zh_Hant": "流量",
+    "en": "Traffic"
+  },
+  "detailReturnRoute": {
+    "zh": "三网回程",
+    "zh_Hant": "三網回程",
+    "en": "Return routes"
+  },
+  "detailRange1h": {
+    "zh": "1 小时",
+    "zh_Hant": "1 小時",
+    "en": "1 hour"
+  },
+  "detailRange6h": {
+    "zh": "6 小时",
+    "zh_Hant": "6 小時",
+    "en": "6 hours"
+  },
+  "detailRange24h": {
+    "zh": "24 小时",
+    "zh_Hant": "24 小時",
+    "en": "24 hours"
+  },
+  "detailRange7d": {
+    "zh": "7 天",
+    "zh_Hant": "7 天",
+    "en": "7 days"
+  },
+  "detailRange30d": {
+    "zh": "30 天",
+    "zh_Hant": "30 天",
+    "en": "30 days"
+  },
+  "detailCpu": {
+    "zh": "CPU",
+    "zh_Hant": "CPU",
+    "en": "CPU"
+  },
+  "detailMemory": {
+    "zh": "内存",
+    "zh_Hant": "記憶體",
+    "en": "Memory"
+  },
+  "detailDisk": {
+    "zh": "磁盘",
+    "zh_Hant": "磁碟",
+    "en": "Disk"
+  },
+  "detailSwap": {
+    "zh": "交换",
+    "zh_Hant": "置換",
+    "en": "Swap"
+  },
+  "detailGpu": {
+    "zh": "GPU",
+    "zh_Hant": "GPU",
+    "en": "GPU"
+  },
+  "detailCores": {
+    "zh": "{count} 核",
+    "zh_Hant": "{count} 核心",
+    "en": "{count} cores",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailUsageCard": {
+    "zh": "资源占用",
+    "zh_Hant": "資源佔用",
+    "en": "Usage"
+  },
+  "detailUsageCardDesc": {
+    "zh": "CPU、内存、磁盘与交换的占用",
+    "zh_Hant": "CPU、記憶體、磁碟與置換的佔用",
+    "en": "CPU, memory, disk and swap in use"
+  },
+  "detailSpeedCard": {
+    "zh": "实时网速",
+    "zh_Hant": "即時網速",
+    "en": "Live speed"
+  },
+  "detailSpeedCardDesc": {
+    "zh": "最近两分钟的上传与下载速率",
+    "zh_Hant": "最近兩分鐘的上傳與下載速率",
+    "en": "Upload and download over the last two minutes"
+  },
+  "detailLiveCard": {
+    "zh": "实时数据",
+    "zh_Hant": "即時資料",
+    "en": "Live data"
+  },
+  "detailLiveCardDesc": {
+    "zh": "负载、进程、连接、温度、运行时间与流量",
+    "zh_Hant": "負載、處理程序、連線、溫度、運作時間與流量",
+    "en": "Load, processes, connections, temperature, uptime and traffic"
+  },
+  "detailTotalUp": {
+    "zh": "总上传",
+    "zh_Hant": "總上傳",
+    "en": "Total upload"
+  },
+  "detailTotalDown": {
+    "zh": "总下载",
+    "zh_Hant": "總下載",
+    "en": "Total download"
+  },
+  "detailLoad": {
+    "zh": "负载",
+    "zh_Hant": "負載",
+    "en": "Load"
+  },
+  "detailProcesses": {
+    "zh": "进程",
+    "zh_Hant": "處理程序",
+    "en": "Processes"
+  },
+  "detailConnections": {
+    "zh": "连接数",
+    "zh_Hant": "連線數",
+    "en": "Connections"
+  },
+  "detailTemperature": {
+    "zh": "温度",
+    "zh_Hant": "溫度",
+    "en": "Temperature"
+  },
+  "detailUptime": {
+    "zh": "运行时间",
+    "zh_Hant": "運作時間",
+    "en": "Uptime"
+  },
+  "detailQuota": {
+    "zh": "流量配额",
+    "zh_Hant": "流量配額",
+    "en": "Traffic quota"
+  },
+  "detailPingStats": {
+    "zh": "延迟统计",
+    "zh_Hant": "延遲統計",
+    "en": "Latency stats"
+  },
+  "detailTarget": {
+    "zh": "目标",
+    "zh_Hant": "目標",
+    "en": "Target"
+  },
+  "detailLatest": {
+    "zh": "最新",
+    "zh_Hant": "最新",
+    "en": "Latest"
+  },
+  "detailAvg": {
+    "zh": "平均",
+    "zh_Hant": "平均",
+    "en": "Avg"
+  },
+  "detailLoss": {
+    "zh": "丢包",
+    "zh_Hant": "掉包",
+    "en": "Loss"
+  },
+  "detailSystemInfo": {
+    "zh": "系统信息",
+    "zh_Hant": "系統資訊",
+    "en": "System info"
+  },
+  "detailArch": {
+    "zh": "架构",
+    "zh_Hant": "架構",
+    "en": "Architecture"
+  },
+  "detailVirtualization": {
+    "zh": "虚拟化",
+    "zh_Hant": "虛擬化",
+    "en": "Virtualization"
+  },
+  "detailOs": {
+    "zh": "系统",
+    "zh_Hant": "系統",
+    "en": "OS"
+  },
+  "detailKernel": {
+    "zh": "内核",
+    "zh_Hant": "核心",
+    "en": "Kernel"
+  },
+  "detailAgent": {
+    "zh": "Agent",
+    "zh_Hant": "Agent",
+    "en": "Agent"
+  },
+  "detailPrice": {
+    "zh": "价格",
+    "zh_Hant": "價格",
+    "en": "Price"
+  },
+  "detailFree": {
+    "zh": "免费",
+    "zh_Hant": "免費",
+    "en": "Free"
+  },
+  "detailBillingCycle": {
+    "zh": "计费周期",
+    "zh_Hant": "計費週期",
+    "en": "Billing cycle"
+  },
+  "detailAutoRenewal": {
+    "zh": "自动续费",
+    "zh_Hant": "自動續費",
+    "en": "Auto-renew"
+  },
+  "detailExpires": {
+    "zh": "到期",
+    "zh_Hant": "到期",
+    "en": "Expires"
+  },
+  "detailGroup": {
+    "zh": "分组",
+    "zh_Hant": "群組",
+    "en": "Group"
+  },
+  "detailTags": {
+    "zh": "标签",
+    "zh_Hant": "標籤",
+    "en": "Tags"
+  },
+  "detailNote": {
+    "zh": "备注",
+    "zh_Hant": "備註",
+    "en": "Note"
+  },
+  "detailPrivateNote": {
+    "zh": "私有备注",
+    "zh_Hant": "私有備註",
+    "en": "Private note"
+  },
+  "detailLastReport": {
+    "zh": "最后上报",
+    "zh_Hant": "最後回報",
+    "en": "Last report"
+  },
+  "detailNoData": {
+    "zh": "暂无数据",
+    "zh_Hant": "暫無資料",
+    "en": "No data"
+  },
+  "detailCycleMonthly": {
+    "zh": "月付（30 天）",
+    "zh_Hant": "月繳（30 天）",
+    "en": "Monthly (30 days)"
+  },
+  "detailCycleQuarterly": {
+    "zh": "季付（92 天）",
+    "zh_Hant": "季繳（92 天）",
+    "en": "Quarterly (92 days)"
+  },
+  "detailCycleSemiannually": {
+    "zh": "半年付（184 天）",
+    "zh_Hant": "半年繳（184 天）",
+    "en": "Semiannually (184 days)"
+  },
+  "detailCycleAnnually": {
+    "zh": "年付（365 天）",
+    "zh_Hant": "年繳（365 天）",
+    "en": "Annually (365 days)"
+  },
+  "detailCycleBiennially": {
+    "zh": "两年付（730 天）",
+    "zh_Hant": "兩年繳（730 天）",
+    "en": "Biennially (730 days)"
+  },
+  "detailCycleTriennially": {
+    "zh": "三年付（1095 天）",
+    "zh_Hant": "三年繳（1095 天）",
+    "en": "Triennially (1095 days)"
+  },
+  "detailCycleQuinquennially": {
+    "zh": "五年付（1825 天）",
+    "zh_Hant": "五年繳（1825 天）",
+    "en": "Every 5 years (1825 days)"
+  },
+  "detailCycleOneTime": {
+    "zh": "一次性",
+    "zh_Hant": "一次性",
+    "en": "One-time"
+  },
+  "detailCycleDays": {
+    "zh": "{days} 天",
+    "zh_Hant": "{days} 天",
+    "en": "{days} days",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "detailChartCpu": {
+    "zh": "CPU 历史",
+    "zh_Hant": "CPU 歷史",
+    "en": "CPU history"
+  },
+  "detailChartMemory": {
+    "zh": "内存历史",
+    "zh_Hant": "記憶體歷史",
+    "en": "Memory history"
+  },
+  "detailChartDisk": {
+    "zh": "磁盘历史",
+    "zh_Hant": "磁碟歷史",
+    "en": "Disk history"
+  },
+  "detailChartNetwork": {
+    "zh": "网络历史",
+    "zh_Hant": "網路歷史",
+    "en": "Network history"
+  },
+  "detailChartLoad": {
+    "zh": "负载历史",
+    "zh_Hant": "負載歷史",
+    "en": "Load history"
+  },
+  "detailChartConnections": {
+    "zh": "连接数历史",
+    "zh_Hant": "連線數歷史",
+    "en": "Connections history"
+  },
+  "detailChartProcesses": {
+    "zh": "进程数历史",
+    "zh_Hant": "處理程序數歷史",
+    "en": "Processes history"
+  },
+  "detailChartGpu": {
+    "zh": "GPU 历史",
+    "zh_Hant": "GPU 歷史",
+    "en": "GPU history"
+  },
+  "detailChartTemperature": {
+    "zh": "温度历史",
+    "zh_Hant": "溫度歷史",
+    "en": "Temperature history"
+  },
+  "detailChartPing": {
+    "zh": "延迟",
+    "zh_Hant": "延遲",
+    "en": "Latency"
+  },
+  "detailChartPingDesc": {
+    "zh": "各探测任务的延迟曲线",
+    "zh_Hant": "各探測任務的延遲曲線",
+    "en": "Latency of each ping task"
+  },
+  "detailMin": {
+    "zh": "最小",
+    "zh_Hant": "最小",
+    "en": "Min"
+  },
+  "detailMax": {
+    "zh": "最大",
+    "zh_Hant": "最大",
+    "en": "Max"
+  }
+}
