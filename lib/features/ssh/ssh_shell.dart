@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show SocketException;
+import 'dart:typed_data';
 
 import 'package:dartssh2/dartssh2.dart';
 import 'package:flutter/foundation.dart';
@@ -9,6 +10,8 @@ import 'package:xterm/xterm.dart';
 
 import '../../l10n/l10n.dart';
 import '../terminal/terminal_input.dart';
+import '../tmux/tmux_host.dart';
+import '../tmux/tmux_model.dart';
 import 'line_editor.dart';
 import 'ssh_command.dart';
 import 'ssh_store.dart';
@@ -19,7 +22,7 @@ enum SshShellPhase { local, connecting, connected }
 ///
 /// 手机上不能运行系统的 ssh（iOS 不允许启动子进程，Android 也没有 ssh），这里用纯 Dart 的 dartssh2 实现，
 /// 各平台行为一致。主机公钥按 OpenSSH 的方式首次确认（TOFU）、之后校验；密码只在登录时输入，从不保存。
-class SshShellSession extends ChangeNotifier with TerminalInput {
+class SshShellSession extends ChangeNotifier with TerminalInput implements TmuxHost {
   SshShellSession({required SharedPreferences prefs, required this.keys, required this.knownHosts}) : _prefs = prefs {
     terminal = Terminal(
       maxLines: 5000,
@@ -64,6 +67,10 @@ class SshShellSession extends ChangeNotifier with TerminalInput {
   _PendingPrompt? _pending;
   bool _started = false;
   bool _disposed = false;
+
+  /// 这条连接开不了第二个通道（服务器限制了 MaxSessions 等）：tmux 面板退回按键菜单
+  bool _tmuxBlocked = false;
+  Future<void> _tmuxQueue = Future.value();
 
   /// exit 命令或在空行按 Ctrl+D：由页面关闭
   VoidCallback? onExit;
@@ -126,6 +133,75 @@ class SshShellSession extends ChangeNotifier with TerminalInput {
     _generation++;
     _teardown();
     super.dispose();
+  }
+
+  // MARK: - tmux
+  //
+  // 在同一条 SSH 连接上另开一个通道执行 tmux 命令，不往终端里打字。
+
+  @override
+  TmuxLink get tmuxLink {
+    // 只在交互 shell 里提供：ssh host command 那种连接不是给人敲命令的
+    if (_phase != SshShellPhase.connected || _client == null || _target?.command != null) return TmuxLink.offline;
+    return _tmuxBlocked ? TmuxLink.unsupported : TmuxLink.ready;
+  }
+
+  @override
+  Object? get tmuxContext => null;
+
+  static const _tmuxTimeout = Duration(seconds: 9);
+  static const _tmuxMaxOutput = 512 * 1024;
+
+  @override
+  Future<TmuxResult> runTmux(List<String> args) {
+    // 一次只开一个通道，免得撞上服务器的 MaxSessions
+    final result = _tmuxQueue.then((_) => _runTmux(args));
+    _tmuxQueue = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  Future<TmuxResult> _runTmux(List<String> args) async {
+    final client = _client;
+    final gen = _generation;
+    if (client == null || tmuxLink != TmuxLink.ready) throw const TmuxUnavailableException();
+    final SSHSession session;
+    try {
+      session = await client.execute('sh -s').timeout(_tmuxTimeout);
+    } on SSHChannelOpenError {
+      // 服务器不让开第二个通道（MaxSessions 1 之类）：这条连接上不再尝试
+      if (gen == _generation && !_disposed && !_tmuxBlocked) {
+        _tmuxBlocked = true;
+        notifyListeners();
+      }
+      throw const TmuxUnavailableException();
+    } catch (_) {
+      throw const TmuxUnavailableException();
+    }
+    try {
+      final out = BytesBuilder(copy: false);
+      final err = BytesBuilder(copy: false);
+      void collect(BytesBuilder into, Uint8List data) {
+        if (into.length < _tmuxMaxOutput) into.add(data);
+      }
+
+      final stdoutDone = session.stdout.forEach((data) => collect(out, data));
+      final stderrDone = session.stderr.forEach((data) => collect(err, data));
+      session.stdin.add(utf8.encode(sshTmuxScript(args)));
+      await session.stdin.close();
+      await session.done.timeout(_tmuxTimeout);
+      await Future.wait([stdoutDone, stderrDone]).timeout(const Duration(seconds: 3), onTimeout: () => const []);
+      if (gen != _generation) throw const TmuxUnavailableException();
+      final (tty, foreground, rest) = splitSshTmuxOutput(utf8.decode(out.takeBytes(), allowMalformed: true));
+      return TmuxResult(
+        code: session.exitCode ?? -1,
+        out: rest,
+        err: utf8.decode(err.takeBytes(), allowMalformed: true).trim(),
+        tty: tty,
+        foreground: foreground,
+      );
+    } finally {
+      session.close();
+    }
   }
 
   // MARK: - 输入
@@ -853,6 +929,7 @@ class SshShellSession extends ChangeNotifier with TerminalInput {
     _socket?.destroy();
     _socket = null;
     _title = null;
+    _tmuxBlocked = false;
   }
 
   // MARK: - 输出

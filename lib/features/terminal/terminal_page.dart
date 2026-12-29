@@ -16,6 +16,10 @@ import '../../state/providers.dart';
 import '../../state/settings.dart';
 import '../../widgets/dialogs.dart';
 import '../../widgets/status.dart';
+import '../tmux/tmux_controller.dart';
+import '../tmux/tmux_host.dart';
+import '../tmux/tmux_panel_page.dart';
+import '../tmux/tmux_strip.dart';
 import 'terminal_key_bar.dart';
 import 'terminal_search.dart';
 import 'terminal_session.dart';
@@ -36,6 +40,7 @@ class TerminalPage extends ConsumerStatefulWidget {
 
 class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBindingObserver {
   TerminalSession? _session;
+  TmuxController? _tmux;
   late final TerminalSnippetStore _snippets;
   final _controller = TerminalController();
   final _focusNode = FocusNode();
@@ -66,6 +71,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
         ..onUnauthorized = _handleUnauthorized
         ..tmuxPrefixByte = TmuxPrefix.load(prefs)
         ..addListener(_syncKeepAlive);
+      _tmux = TmuxController(_session!);
       _search = TerminalSearch(
         terminal: _session!.terminal,
         controller: _controller,
@@ -77,7 +83,21 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
 
   // MARK: - tmux
   //
-  // 全部通过前缀键和 tmux 命令行（前缀 + :）完成，不依赖主控，原版 Komari 也能用。
+  // 被控端支持时自动识别服务器上的 tmux，用标签栏和面板操作（features/tmux）；
+  // 不支持时（原版 Komari、旧版被控端）退回按键菜单：通过前缀键和 tmux 命令行（前缀 + :）完成。
+
+  Future<void> _openTmuxPanel() async {
+    final session = _session;
+    final tmux = _tmux;
+    if (session == null || tmux == null) return;
+    final typing = _focusNode.hasFocus;
+    await pushPage<void>(
+      context,
+      TmuxPanelPage(controller: tmux, prefixByte: session.tmuxPrefixByte, onPrefix: _setTmuxPrefix),
+    );
+    // 回到终端后接着打字
+    if (mounted && typing) _viewKey.currentState?.requestKeyboard();
+  }
 
   Future<void> _startTmux() async {
     final session = _session;
@@ -109,6 +129,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
       onStart: () => unawaited(_startTmux()),
       requestKeyboard: () => _viewKey.currentState?.requestKeyboard(),
       onPrefix: _setTmuxPrefix,
+      notice: session.tmuxLink == TmuxLink.unsupported ? context.l10n.tmuxLegacyAgent : null,
     );
   }
 
@@ -149,8 +170,10 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
     switch (state) {
       case AppLifecycleState.resumed:
         _session?.appResumed();
+        _tmux?.active = true;
       case AppLifecycleState.hidden || AppLifecycleState.paused:
         _session?.appPaused();
+        _tmux?.active = false;
       default:
         break;
     }
@@ -161,6 +184,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
     WidgetsBinding.instance.removeObserver(this);
     TerminalKeepAlive.release(this);
     _session?.removeListener(_syncKeepAlive);
+    _tmux?.dispose();
     // 关闭页面时正常结束会话；“断开并保留会话”离开的保留在主控，下次进入可以恢复
     _session?.close(terminate: !_detached);
     _snippets.dispose();
@@ -381,7 +405,10 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
                 onPressed: null,
                 menuItems: _fontMenu,
               ),
-              IconButtonData(glyph: AppGlyphs.layers, tooltip: l10n.tmuxMenu, onPressed: null, menuItems: _tmuxMenu),
+              if (session.tmuxLink == TmuxLink.ready)
+                IconButtonData(glyph: AppGlyphs.layers, tooltip: l10n.tmuxMenu, onPressed: _openTmuxPanel)
+              else
+                IconButtonData(glyph: AppGlyphs.layers, tooltip: l10n.tmuxMenu, onPressed: null, menuItems: _tmuxMenu),
             ],
             menuItems: [
               PopupMenuItem(label: l10n.paste, glyph: AppGlyphs.paste, onPressed: _paste),
@@ -496,6 +523,7 @@ class _TerminalPageState extends ConsumerState<TerminalPage> with WidgetsBinding
             ),
           ),
         ),
+        if (_tmux case final tmux?) TmuxStrip(controller: tmux, onOpenPanel: _openTmuxPanel),
         TerminalKeyBar(session: session, onToggleKeyboard: _toggleKeyboard),
       ],
     );

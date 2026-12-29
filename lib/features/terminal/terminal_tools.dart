@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +33,8 @@ Future<String?> askTmuxSessionName(AppLocalizations l10n) async {
   return name?.trim();
 }
 
-/// tmux 菜单：全部通过前缀键和 tmux 命令行（前缀 + :）完成，不依赖主控，原版 Komari 和 SSH 都能用。
+/// tmux 按键菜单：全部通过前缀键和 tmux 命令行（前缀 + :）完成，不需要被控端配合，原版 Komari 也能用。
+/// 能自动识别 tmux 时用可视化面板（features/tmux），这个菜单只在识别不了时兜底；[notice] 说明为什么识别不了。
 /// [requestKeyboard] 在 tmux 自己弹出输入行时（重命名、确认关闭）把软键盘叫出来。
 List<PopupMenuItem> tmuxMenuItems({
   required AppLocalizations l10n,
@@ -39,6 +42,7 @@ List<PopupMenuItem> tmuxMenuItems({
   required VoidCallback onStart,
   required VoidCallback requestKeyboard,
   required ValueChanged<int> onPrefix,
+  String? notice,
 }) {
   final prefix = input.tmuxPrefixByte;
   void keys(String keys, {bool typing = false}) {
@@ -47,7 +51,19 @@ List<PopupMenuItem> tmuxMenuItems({
   }
 
   return [
-    PopupMenuItem(label: l10n.tmuxStart, glyph: AppGlyphs.add, onPressed: onStart),
+    if (notice != null)
+      PopupMenuItem(
+        label: l10n.tmuxLegacyTitle,
+        subtitle: notice,
+        glyph: AppGlyphs.info,
+        onPressed: () => unawaited(Dialogs.alert(title: l10n.tmuxLegacyTitle, message: notice)),
+      ),
+    PopupMenuItem(
+      label: l10n.tmuxStart,
+      glyph: AppGlyphs.add,
+      section: notice == null ? null : const PopupMenuSection(),
+      onPressed: onStart,
+    ),
     PopupMenuItem(
       label: l10n.tmuxSession,
       glyph: AppGlyphs.layers,

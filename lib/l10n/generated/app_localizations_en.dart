@@ -3217,13 +3217,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terminalWaitingAgentHint => 'Waiting for the agent to connect…';
 
   @override
+  String get tmuxAttachSession => 'Attach to this session';
+
+  @override
+  String get tmuxAttachedElsewhere => 'Attached elsewhere';
+
+  @override
   String get tmuxClosePane => 'Close pane';
+
+  @override
+  String tmuxClosePaneMessage(String command) {
+    return '$command, running in this pane, will be closed.';
+  }
 
   @override
   String get tmuxCloseWindow => 'Close window';
 
   @override
+  String tmuxCloseWindowMessage(String name) {
+    return 'Window $name and the programs running in it will be closed.';
+  }
+
+  @override
+  String get tmuxCurrent => 'Current';
+
+  @override
+  String get tmuxCurrentWindow => 'Current window';
+
+  @override
   String get tmuxDetach => 'Detach (keeps running)';
+
+  @override
+  String get tmuxKillSession => 'Kill session';
+
+  @override
+  String tmuxKillSessionMessage(String name, int windows) {
+    String _temp0 = intl.Intl.pluralLogic(
+      windows,
+      locale: localeName,
+      other: 'All $windows windows',
+      one: 'The window',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      windows,
+      locale: localeName,
+      other: 'them',
+      one: 'it',
+    );
+    return '$_temp0 of session $name and the programs running in $_temp1 will be closed.';
+  }
+
+  @override
+  String get tmuxLayout => 'Next layout';
+
+  @override
+  String get tmuxLegacyAgent =>
+      'The agent on this node is too old to report tmux. Update it to see sessions, windows and panes here; until then the actions below are sent with the prefix key.';
+
+  @override
+  String get tmuxLegacySsh =>
+      'This server allows no second channel on the connection, so its tmux cannot be detected; the actions below are sent with the prefix key.';
+
+  @override
+  String get tmuxLegacyTitle => 'tmux is not detected';
 
   @override
   String get tmuxMenu => 'tmux';
@@ -3235,6 +3291,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmuxMouseHint => 'Tap panes and windows, swipe to scroll';
 
   @override
+  String get tmuxMouseToggle => 'Touch';
+
+  @override
+  String get tmuxNameInvalid => 'The name cannot be empty or start with -';
+
+  @override
+  String get tmuxNewSession => 'New session';
+
+  @override
   String get tmuxNewWindow => 'New window';
 
   @override
@@ -3244,12 +3309,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmuxNextWindow => 'Next window';
 
   @override
+  String get tmuxNoSessions => 'No sessions running';
+
+  @override
+  String get tmuxNoSessionsHint =>
+      'Programs started inside a tmux session keep running on the server after you disconnect, ready to pick up next time';
+
+  @override
   String tmuxNotAtShell(String process) {
     return '$process is in the foreground: go back to the shell to start tmux';
   }
 
   @override
+  String get tmuxNotAtShellUnknown =>
+      'A full-screen program is running in the terminal: go back to the shell to attach tmux';
+
+  @override
+  String get tmuxNotInstalled => 'tmux is not installed on the server';
+
+  @override
+  String get tmuxNotInstalledHint =>
+      'It is picked up here once installed. Debian / Ubuntu: apt install tmux; CentOS / Rocky: dnf install tmux; Alpine: apk add tmux';
+
+  @override
+  String get tmuxOptions => 'Options';
+
+  @override
   String get tmuxPane => 'Pane';
+
+  @override
+  String tmuxPaneCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count panes',
+      one: '1 pane',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tmuxPaneMapHint =>
+      'Tap a pane to focus it. The buttons act on the highlighted pane.';
 
   @override
   String get tmuxPrefix => 'Prefix key';
@@ -3267,7 +3368,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmuxScroll => 'Scroll back (q to quit)';
 
   @override
+  String get tmuxScrollEnter => 'Scroll back';
+
+  @override
+  String get tmuxScrollExit => 'Stop scrolling';
+
+  @override
   String get tmuxSession => 'Session';
+
+  @override
+  String get tmuxSessionCurrent => 'Current session';
 
   @override
   String get tmuxSessionName => 'Session name';
@@ -3292,13 +3402,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmuxStartTitle => 'tmux session';
 
   @override
+  String tmuxStripAttach(String name) {
+    return 'Attach to $name';
+  }
+
+  @override
+  String get tmuxStripHide => 'Hide';
+
+  @override
   String get tmuxSwitchSession => 'Sessions and windows';
+
+  @override
+  String get tmuxSwitchSession2 => 'Switch to this session';
+
+  @override
+  String get tmuxTimeout => 'tmux on the server did not respond';
+
+  @override
+  String get tmuxUnavailable =>
+      'The connection dropped, so the tmux action did not run';
 
   @override
   String get tmuxWindow => 'Window';
 
   @override
+  String get tmuxWindowName => 'Window name';
+
+  @override
+  String get tmuxZoomIn => 'Zoom';
+
+  @override
+  String get tmuxZoomOut => 'Unzoom';
+
+  @override
   String get tmuxZoomPane => 'Zoom / unzoom pane';
+
+  @override
+  String tmuxZoomedHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other panes are',
+      one: '1 other pane is',
+    );
+    return 'The pane is zoomed; $_temp0 hidden';
+  }
 
   @override
   String get trafficActualDown => 'Actual download';

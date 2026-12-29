@@ -2009,15 +2009,56 @@
   "terminalTwoFactorTitle": "需要两步验证",
   "terminalUnauthorized": "登录已失效，请重新登录",
   "terminalWaitingAgentHint": "等待被控端连接…",
+  "tmuxAttachSession": "接入此会话",
+  "tmuxAttachedElsewhere": "有其他终端接入",
   "tmuxClosePane": "关闭窗格",
+  "tmuxClosePaneMessage": "这个窗格里运行的 {command} 会被关闭。",
+  "@tmuxClosePaneMessage": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
   "tmuxCloseWindow": "关闭窗口",
+  "tmuxCloseWindowMessage": "窗口 {name} 和里面运行的程序会被关闭。",
+  "@tmuxCloseWindowMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmuxCurrent": "当前",
+  "tmuxCurrentWindow": "当前窗口",
   "tmuxDetach": "分离（在后台继续运行）",
+  "tmuxKillSession": "结束会话",
+  "tmuxKillSessionMessage": "会话 {name} 的 {windows} 个窗口和里面运行的程序都会被关闭。",
+  "@tmuxKillSessionMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "windows": {
+        "type": "int"
+      }
+    }
+  },
+  "tmuxLayout": "换布局",
+  "tmuxLegacyAgent": "这个节点的被控端版本较旧，识别不了服务器上的 tmux。升级被控端后会自动显示会话、窗口和窗格；在此之前，下面的操作通过前缀键发送。",
+  "tmuxLegacySsh": "这台服务器不允许在同一条连接上再开通道，识别不了它的 tmux；下面的操作通过前缀键发送。",
+  "tmuxLegacyTitle": "无法自动识别 tmux",
   "tmuxMenu": "tmux",
   "tmuxMouse": "开启触摸操作",
   "tmuxMouseHint": "点按切换窗格和窗口，滑动滚动内容",
+  "tmuxMouseToggle": "触摸操作",
+  "tmuxNameInvalid": "名称不能为空，也不能以 - 开头",
+  "tmuxNewSession": "新建会话",
   "tmuxNewWindow": "新建窗口",
   "tmuxNextPane": "切换窗格",
   "tmuxNextWindow": "下一个窗口",
+  "tmuxNoSessions": "没有正在运行的会话",
+  "tmuxNoSessionsHint": "在 tmux 会话里运行的程序，断开连接后仍在服务器上继续运行，下次连上可以接着用",
   "tmuxNotAtShell": "当前前台是 {process}，请先回到 Shell 再启动 tmux",
   "@tmuxNotAtShell": {
     "placeholders": {
@@ -2026,13 +2067,29 @@
       }
     }
   },
+  "tmuxNotAtShellUnknown": "终端里正在运行全屏程序，请先回到 Shell 再接入 tmux",
+  "tmuxNotInstalled": "服务器上没有安装 tmux",
+  "tmuxNotInstalledHint": "装好以后这里会自动识别。Debian / Ubuntu：apt install tmux；CentOS / Rocky：dnf install tmux；Alpine：apk add tmux",
+  "tmuxOptions": "选项",
   "tmuxPane": "窗格",
+  "tmuxPaneCount": "{count} 个窗格",
+  "@tmuxPaneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmuxPaneMapHint": "点按窗格切换焦点，按钮作用于高亮的窗格",
   "tmuxPrefix": "前缀键",
   "tmuxPrevWindow": "上一个窗口",
   "tmuxRenameSession": "重命名会话",
   "tmuxRenameWindow": "重命名窗口",
   "tmuxScroll": "滚动查看（q 退出）",
+  "tmuxScrollEnter": "滚动查看",
+  "tmuxScrollExit": "退出滚动",
   "tmuxSession": "会话",
+  "tmuxSessionCurrent": "当前会话",
   "tmuxSessionName": "会话名称",
   "tmuxSessionNameHint": "已有同名会话时直接接入；断开后 Codex、Claude Code 等仍在服务器上运行",
   "tmuxSessionNameInvalid": "只能用字母、数字、- 和 _",
@@ -2040,9 +2097,32 @@
   "tmuxSplitRight": "左右分屏",
   "tmuxStart": "新建或接入会话…",
   "tmuxStartTitle": "tmux 会话",
+  "tmuxStripAttach": "接入 {name}",
+  "@tmuxStripAttach": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmuxStripHide": "收起",
   "tmuxSwitchSession": "会话与窗口列表",
+  "tmuxSwitchSession2": "切换到此会话",
+  "tmuxTimeout": "服务器上的 tmux 没有响应",
+  "tmuxUnavailable": "连接已断开，tmux 操作没有执行",
   "tmuxWindow": "窗口",
+  "tmuxWindowName": "窗口名称",
+  "tmuxZoomIn": "放大",
+  "tmuxZoomOut": "还原",
   "tmuxZoomPane": "放大 / 还原窗格",
+  "tmuxZoomedHint": "窗格已放大，另有 {count} 个窗格被遮住",
+  "@tmuxZoomedHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "trafficActualDown": "实际下载",
   "trafficActualTotal": "实际总流量",
   "trafficActualUp": "实际上传",

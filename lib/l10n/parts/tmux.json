@@ -1,0 +1,210 @@
+{
+  "tmuxNotInstalled": {
+    "zh": "服务器上没有安装 tmux",
+    "zh_Hant": "伺服器上沒有安裝 tmux",
+    "en": "tmux is not installed on the server"
+  },
+  "tmuxNotInstalledHint": {
+    "zh": "装好以后这里会自动识别。Debian / Ubuntu：apt install tmux；CentOS / Rocky：dnf install tmux；Alpine：apk add tmux",
+    "zh_Hant": "裝好以後這裡會自動識別。Debian / Ubuntu：apt install tmux；CentOS / Rocky：dnf install tmux；Alpine：apk add tmux",
+    "en": "It is picked up here once installed. Debian / Ubuntu: apt install tmux; CentOS / Rocky: dnf install tmux; Alpine: apk add tmux"
+  },
+  "tmuxNoSessions": {
+    "zh": "没有正在运行的会话",
+    "zh_Hant": "沒有正在執行的工作階段",
+    "en": "No sessions running"
+  },
+  "tmuxNoSessionsHint": {
+    "zh": "在 tmux 会话里运行的程序，断开连接后仍在服务器上继续运行，下次连上可以接着用",
+    "zh_Hant": "在 tmux 工作階段裡執行的程式，斷線後仍在伺服器上繼續執行，下次連上可以接著用",
+    "en": "Programs started inside a tmux session keep running on the server after you disconnect, ready to pick up next time"
+  },
+  "tmuxNewSession": {
+    "zh": "新建会话",
+    "zh_Hant": "新增工作階段",
+    "en": "New session"
+  },
+  "tmuxAttachSession": {
+    "zh": "接入此会话",
+    "zh_Hant": "接入此工作階段",
+    "en": "Attach to this session"
+  },
+  "tmuxSwitchSession2": {
+    "zh": "切换到此会话",
+    "zh_Hant": "切換到此工作階段",
+    "en": "Switch to this session"
+  },
+  "tmuxKillSession": {
+    "zh": "结束会话",
+    "zh_Hant": "結束工作階段",
+    "en": "Kill session"
+  },
+  "tmuxKillSessionMessage": {
+    "zh": "会话 {name} 的 {windows} 个窗口和里面运行的程序都会被关闭。",
+    "zh_Hant": "工作階段 {name} 的 {windows} 個視窗和裡面執行的程式都會被關閉。",
+    "en": "{windows, plural, =1{The window} other{All {windows} windows}} of session {name} and the programs running in {windows, plural, =1{it} other{them}} will be closed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "windows": {
+        "type": "int"
+      }
+    }
+  },
+  "tmuxCloseWindowMessage": {
+    "zh": "窗口 {name} 和里面运行的程序会被关闭。",
+    "zh_Hant": "視窗 {name} 和裡面執行的程式會被關閉。",
+    "en": "Window {name} and the programs running in it will be closed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmuxClosePaneMessage": {
+    "zh": "这个窗格里运行的 {command} 会被关闭。",
+    "zh_Hant": "這個窗格裡執行的 {command} 會被關閉。",
+    "en": "{command}, running in this pane, will be closed.",
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "tmuxWindowName": {
+    "zh": "窗口名称",
+    "zh_Hant": "視窗名稱",
+    "en": "Window name"
+  },
+  "tmuxNameInvalid": {
+    "zh": "名称不能为空，也不能以 - 开头",
+    "zh_Hant": "名稱不能為空，也不能以 - 開頭",
+    "en": "The name cannot be empty or start with -"
+  },
+  "tmuxSessionCurrent": {
+    "zh": "当前会话",
+    "zh_Hant": "目前工作階段",
+    "en": "Current session"
+  },
+  "tmuxCurrent": {
+    "zh": "当前",
+    "zh_Hant": "目前",
+    "en": "Current"
+  },
+  "tmuxPaneCount": {
+    "zh": "{count} 个窗格",
+    "zh_Hant": "{count} 個窗格",
+    "en": "{count, plural, =1{1 pane} other{{count} panes}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmuxAttachedElsewhere": {
+    "zh": "有其他终端接入",
+    "zh_Hant": "有其他終端機接入",
+    "en": "Attached elsewhere"
+  },
+  "tmuxCurrentWindow": {
+    "zh": "当前窗口",
+    "zh_Hant": "目前視窗",
+    "en": "Current window"
+  },
+  "tmuxPaneMapHint": {
+    "zh": "点按窗格切换焦点，按钮作用于高亮的窗格",
+    "zh_Hant": "點按窗格切換焦點，按鈕作用於醒目提示的窗格",
+    "en": "Tap a pane to focus it. The buttons act on the highlighted pane."
+  },
+  "tmuxZoomedHint": {
+    "zh": "窗格已放大，另有 {count} 个窗格被遮住",
+    "zh_Hant": "窗格已放大，另有 {count} 個窗格被遮住",
+    "en": "The pane is zoomed; {count, plural, =1{1 other pane is} other{{count} other panes are}} hidden",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tmuxZoomIn": {
+    "zh": "放大",
+    "zh_Hant": "放大",
+    "en": "Zoom"
+  },
+  "tmuxZoomOut": {
+    "zh": "还原",
+    "zh_Hant": "還原",
+    "en": "Unzoom"
+  },
+  "tmuxLayout": {
+    "zh": "换布局",
+    "zh_Hant": "換版面",
+    "en": "Next layout"
+  },
+  "tmuxScrollEnter": {
+    "zh": "滚动查看",
+    "zh_Hant": "捲動檢視",
+    "en": "Scroll back"
+  },
+  "tmuxScrollExit": {
+    "zh": "退出滚动",
+    "zh_Hant": "離開捲動",
+    "en": "Stop scrolling"
+  },
+  "tmuxMouseToggle": {
+    "zh": "触摸操作",
+    "zh_Hant": "觸控操作",
+    "en": "Touch"
+  },
+  "tmuxOptions": {
+    "zh": "选项",
+    "zh_Hant": "選項",
+    "en": "Options"
+  },
+  "tmuxStripHide": {
+    "zh": "收起",
+    "zh_Hant": "收合",
+    "en": "Hide"
+  },
+  "tmuxStripAttach": {
+    "zh": "接入 {name}",
+    "zh_Hant": "接入 {name}",
+    "en": "Attach to {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tmuxNotAtShellUnknown": {
+    "zh": "终端里正在运行全屏程序，请先回到 Shell 再接入 tmux",
+    "zh_Hant": "終端機裡正在執行全螢幕程式，請先回到 Shell 再接入 tmux",
+    "en": "A full-screen program is running in the terminal: go back to the shell to attach tmux"
+  },
+  "tmuxUnavailable": {
+    "zh": "连接已断开，tmux 操作没有执行",
+    "zh_Hant": "連線已中斷，tmux 操作沒有執行",
+    "en": "The connection dropped, so the tmux action did not run"
+  },
+  "tmuxLegacyAgent": {
+    "zh": "这个节点的被控端版本较旧，识别不了服务器上的 tmux。升级被控端后会自动显示会话、窗口和窗格；在此之前，下面的操作通过前缀键发送。",
+    "zh_Hant": "這個節點的被控端版本較舊，識別不了伺服器上的 tmux。升級被控端後會自動顯示工作階段、視窗和窗格；在此之前，下面的操作透過前綴鍵傳送。",
+    "en": "The agent on this node is too old to report tmux. Update it to see sessions, windows and panes here; until then the actions below are sent with the prefix key."
+  },
+  "tmuxLegacySsh": {
+    "zh": "这台服务器不允许在同一条连接上再开通道，识别不了它的 tmux；下面的操作通过前缀键发送。",
+    "zh_Hant": "這台伺服器不允許在同一條連線上再開通道，識別不了它的 tmux；下面的操作透過前綴鍵傳送。",
+    "en": "This server allows no second channel on the connection, so its tmux cannot be detected; the actions below are sent with the prefix key."
+  },
+  "tmuxLegacyTitle": {
+    "zh": "无法自动识别 tmux",
+    "zh_Hant": "無法自動識別 tmux",
+    "en": "tmux is not detected"
+  },
+  "tmuxTimeout": {
+    "zh": "服务器上的 tmux 没有响应",
+    "zh_Hant": "伺服器上的 tmux 沒有回應",
+    "en": "tmux on the server did not respond"
+  }
+}

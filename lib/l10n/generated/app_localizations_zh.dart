@@ -3105,13 +3105,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terminalWaitingAgentHint => '等待被控端连接…';
 
   @override
+  String get tmuxAttachSession => '接入此会话';
+
+  @override
+  String get tmuxAttachedElsewhere => '有其他终端接入';
+
+  @override
   String get tmuxClosePane => '关闭窗格';
+
+  @override
+  String tmuxClosePaneMessage(String command) {
+    return '这个窗格里运行的 $command 会被关闭。';
+  }
 
   @override
   String get tmuxCloseWindow => '关闭窗口';
 
   @override
+  String tmuxCloseWindowMessage(String name) {
+    return '窗口 $name 和里面运行的程序会被关闭。';
+  }
+
+  @override
+  String get tmuxCurrent => '当前';
+
+  @override
+  String get tmuxCurrentWindow => '当前窗口';
+
+  @override
   String get tmuxDetach => '分离（在后台继续运行）';
+
+  @override
+  String get tmuxKillSession => '结束会话';
+
+  @override
+  String tmuxKillSessionMessage(String name, int windows) {
+    return '会话 $name 的 $windows 个窗口和里面运行的程序都会被关闭。';
+  }
+
+  @override
+  String get tmuxLayout => '换布局';
+
+  @override
+  String get tmuxLegacyAgent =>
+      '这个节点的被控端版本较旧，识别不了服务器上的 tmux。升级被控端后会自动显示会话、窗口和窗格；在此之前，下面的操作通过前缀键发送。';
+
+  @override
+  String get tmuxLegacySsh => '这台服务器不允许在同一条连接上再开通道，识别不了它的 tmux；下面的操作通过前缀键发送。';
+
+  @override
+  String get tmuxLegacyTitle => '无法自动识别 tmux';
 
   @override
   String get tmuxMenu => 'tmux';
@@ -3123,6 +3166,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmuxMouseHint => '点按切换窗格和窗口，滑动滚动内容';
 
   @override
+  String get tmuxMouseToggle => '触摸操作';
+
+  @override
+  String get tmuxNameInvalid => '名称不能为空，也不能以 - 开头';
+
+  @override
+  String get tmuxNewSession => '新建会话';
+
+  @override
   String get tmuxNewWindow => '新建窗口';
 
   @override
@@ -3132,12 +3184,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmuxNextWindow => '下一个窗口';
 
   @override
+  String get tmuxNoSessions => '没有正在运行的会话';
+
+  @override
+  String get tmuxNoSessionsHint => '在 tmux 会话里运行的程序，断开连接后仍在服务器上继续运行，下次连上可以接着用';
+
+  @override
   String tmuxNotAtShell(String process) {
     return '当前前台是 $process，请先回到 Shell 再启动 tmux';
   }
 
   @override
+  String get tmuxNotAtShellUnknown => '终端里正在运行全屏程序，请先回到 Shell 再接入 tmux';
+
+  @override
+  String get tmuxNotInstalled => '服务器上没有安装 tmux';
+
+  @override
+  String get tmuxNotInstalledHint =>
+      '装好以后这里会自动识别。Debian / Ubuntu：apt install tmux；CentOS / Rocky：dnf install tmux；Alpine：apk add tmux';
+
+  @override
+  String get tmuxOptions => '选项';
+
+  @override
   String get tmuxPane => '窗格';
+
+  @override
+  String tmuxPaneCount(int count) {
+    return '$count 个窗格';
+  }
+
+  @override
+  String get tmuxPaneMapHint => '点按窗格切换焦点，按钮作用于高亮的窗格';
 
   @override
   String get tmuxPrefix => '前缀键';
@@ -3155,7 +3234,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmuxScroll => '滚动查看（q 退出）';
 
   @override
+  String get tmuxScrollEnter => '滚动查看';
+
+  @override
+  String get tmuxScrollExit => '退出滚动';
+
+  @override
   String get tmuxSession => '会话';
+
+  @override
+  String get tmuxSessionCurrent => '当前会话';
 
   @override
   String get tmuxSessionName => '会话名称';
@@ -3180,13 +3268,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tmuxStartTitle => 'tmux 会话';
 
   @override
+  String tmuxStripAttach(String name) {
+    return '接入 $name';
+  }
+
+  @override
+  String get tmuxStripHide => '收起';
+
+  @override
   String get tmuxSwitchSession => '会话与窗口列表';
+
+  @override
+  String get tmuxSwitchSession2 => '切换到此会话';
+
+  @override
+  String get tmuxTimeout => '服务器上的 tmux 没有响应';
+
+  @override
+  String get tmuxUnavailable => '连接已断开，tmux 操作没有执行';
 
   @override
   String get tmuxWindow => '窗口';
 
   @override
+  String get tmuxWindowName => '窗口名称';
+
+  @override
+  String get tmuxZoomIn => '放大';
+
+  @override
+  String get tmuxZoomOut => '还原';
+
+  @override
   String get tmuxZoomPane => '放大 / 还原窗格';
+
+  @override
+  String tmuxZoomedHint(int count) {
+    return '窗格已放大，另有 $count 个窗格被遮住';
+  }
 
   @override
   String get trafficActualDown => '实际下载';
@@ -6631,13 +6750,56 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get terminalWaitingAgentHint => '等待被控端連線…';
 
   @override
+  String get tmuxAttachSession => '接入此工作階段';
+
+  @override
+  String get tmuxAttachedElsewhere => '有其他終端機接入';
+
+  @override
   String get tmuxClosePane => '關閉窗格';
+
+  @override
+  String tmuxClosePaneMessage(String command) {
+    return '這個窗格裡執行的 $command 會被關閉。';
+  }
 
   @override
   String get tmuxCloseWindow => '關閉視窗';
 
   @override
+  String tmuxCloseWindowMessage(String name) {
+    return '視窗 $name 和裡面執行的程式會被關閉。';
+  }
+
+  @override
+  String get tmuxCurrent => '目前';
+
+  @override
+  String get tmuxCurrentWindow => '目前視窗';
+
+  @override
   String get tmuxDetach => '分離（在背景繼續執行）';
+
+  @override
+  String get tmuxKillSession => '結束工作階段';
+
+  @override
+  String tmuxKillSessionMessage(String name, int windows) {
+    return '工作階段 $name 的 $windows 個視窗和裡面執行的程式都會被關閉。';
+  }
+
+  @override
+  String get tmuxLayout => '換版面';
+
+  @override
+  String get tmuxLegacyAgent =>
+      '這個節點的被控端版本較舊，識別不了伺服器上的 tmux。升級被控端後會自動顯示工作階段、視窗和窗格；在此之前，下面的操作透過前綴鍵傳送。';
+
+  @override
+  String get tmuxLegacySsh => '這台伺服器不允許在同一條連線上再開通道，識別不了它的 tmux；下面的操作透過前綴鍵傳送。';
+
+  @override
+  String get tmuxLegacyTitle => '無法自動識別 tmux';
 
   @override
   String get tmuxMenu => 'tmux';
@@ -6649,6 +6811,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tmuxMouseHint => '點按切換窗格和視窗，滑動捲動內容';
 
   @override
+  String get tmuxMouseToggle => '觸控操作';
+
+  @override
+  String get tmuxNameInvalid => '名稱不能為空，也不能以 - 開頭';
+
+  @override
+  String get tmuxNewSession => '新增工作階段';
+
+  @override
   String get tmuxNewWindow => '新增視窗';
 
   @override
@@ -6658,12 +6829,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tmuxNextWindow => '下一個視窗';
 
   @override
+  String get tmuxNoSessions => '沒有正在執行的工作階段';
+
+  @override
+  String get tmuxNoSessionsHint => '在 tmux 工作階段裡執行的程式，斷線後仍在伺服器上繼續執行，下次連上可以接著用';
+
+  @override
   String tmuxNotAtShell(String process) {
     return '目前前景是 $process，請先回到 Shell 再啟動 tmux';
   }
 
   @override
+  String get tmuxNotAtShellUnknown => '終端機裡正在執行全螢幕程式，請先回到 Shell 再接入 tmux';
+
+  @override
+  String get tmuxNotInstalled => '伺服器上沒有安裝 tmux';
+
+  @override
+  String get tmuxNotInstalledHint =>
+      '裝好以後這裡會自動識別。Debian / Ubuntu：apt install tmux；CentOS / Rocky：dnf install tmux；Alpine：apk add tmux';
+
+  @override
+  String get tmuxOptions => '選項';
+
+  @override
   String get tmuxPane => '窗格';
+
+  @override
+  String tmuxPaneCount(int count) {
+    return '$count 個窗格';
+  }
+
+  @override
+  String get tmuxPaneMapHint => '點按窗格切換焦點，按鈕作用於醒目提示的窗格';
 
   @override
   String get tmuxPrefix => '前綴鍵';
@@ -6681,7 +6879,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tmuxScroll => '捲動檢視（q 離開）';
 
   @override
+  String get tmuxScrollEnter => '捲動檢視';
+
+  @override
+  String get tmuxScrollExit => '離開捲動';
+
+  @override
   String get tmuxSession => '工作階段';
+
+  @override
+  String get tmuxSessionCurrent => '目前工作階段';
 
   @override
   String get tmuxSessionName => '工作階段名稱';
@@ -6706,13 +6913,44 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tmuxStartTitle => 'tmux 工作階段';
 
   @override
+  String tmuxStripAttach(String name) {
+    return '接入 $name';
+  }
+
+  @override
+  String get tmuxStripHide => '收合';
+
+  @override
   String get tmuxSwitchSession => '工作階段與視窗列表';
+
+  @override
+  String get tmuxSwitchSession2 => '切換到此工作階段';
+
+  @override
+  String get tmuxTimeout => '伺服器上的 tmux 沒有回應';
+
+  @override
+  String get tmuxUnavailable => '連線已中斷，tmux 操作沒有執行';
 
   @override
   String get tmuxWindow => '視窗';
 
   @override
+  String get tmuxWindowName => '視窗名稱';
+
+  @override
+  String get tmuxZoomIn => '放大';
+
+  @override
+  String get tmuxZoomOut => '還原';
+
+  @override
   String get tmuxZoomPane => '放大 / 還原窗格';
+
+  @override
+  String tmuxZoomedHint(int count) {
+    return '窗格已放大，另有 $count 個窗格被遮住';
+  }
 
   @override
   String get trafficActualDown => '實際下載';

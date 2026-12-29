@@ -5676,11 +5676,29 @@ abstract class AppLocalizations {
   /// **'等待被控端连接…'**
   String get terminalWaitingAgentHint;
 
+  /// No description provided for @tmuxAttachSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'接入此会话'**
+  String get tmuxAttachSession;
+
+  /// No description provided for @tmuxAttachedElsewhere.
+  ///
+  /// In zh, this message translates to:
+  /// **'有其他终端接入'**
+  String get tmuxAttachedElsewhere;
+
   /// No description provided for @tmuxClosePane.
   ///
   /// In zh, this message translates to:
   /// **'关闭窗格'**
   String get tmuxClosePane;
+
+  /// No description provided for @tmuxClosePaneMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个窗格里运行的 {command} 会被关闭。'**
+  String tmuxClosePaneMessage(String command);
 
   /// No description provided for @tmuxCloseWindow.
   ///
@@ -5688,11 +5706,65 @@ abstract class AppLocalizations {
   /// **'关闭窗口'**
   String get tmuxCloseWindow;
 
+  /// No description provided for @tmuxCloseWindowMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'窗口 {name} 和里面运行的程序会被关闭。'**
+  String tmuxCloseWindowMessage(String name);
+
+  /// No description provided for @tmuxCurrent.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前'**
+  String get tmuxCurrent;
+
+  /// No description provided for @tmuxCurrentWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前窗口'**
+  String get tmuxCurrentWindow;
+
   /// No description provided for @tmuxDetach.
   ///
   /// In zh, this message translates to:
   /// **'分离（在后台继续运行）'**
   String get tmuxDetach;
+
+  /// No description provided for @tmuxKillSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束会话'**
+  String get tmuxKillSession;
+
+  /// No description provided for @tmuxKillSessionMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'会话 {name} 的 {windows} 个窗口和里面运行的程序都会被关闭。'**
+  String tmuxKillSessionMessage(String name, int windows);
+
+  /// No description provided for @tmuxLayout.
+  ///
+  /// In zh, this message translates to:
+  /// **'换布局'**
+  String get tmuxLayout;
+
+  /// No description provided for @tmuxLegacyAgent.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个节点的被控端版本较旧，识别不了服务器上的 tmux。升级被控端后会自动显示会话、窗口和窗格；在此之前，下面的操作通过前缀键发送。'**
+  String get tmuxLegacyAgent;
+
+  /// No description provided for @tmuxLegacySsh.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台服务器不允许在同一条连接上再开通道，识别不了它的 tmux；下面的操作通过前缀键发送。'**
+  String get tmuxLegacySsh;
+
+  /// No description provided for @tmuxLegacyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法自动识别 tmux'**
+  String get tmuxLegacyTitle;
 
   /// No description provided for @tmuxMenu.
   ///
@@ -5712,6 +5784,24 @@ abstract class AppLocalizations {
   /// **'点按切换窗格和窗口，滑动滚动内容'**
   String get tmuxMouseHint;
 
+  /// No description provided for @tmuxMouseToggle.
+  ///
+  /// In zh, this message translates to:
+  /// **'触摸操作'**
+  String get tmuxMouseToggle;
+
+  /// No description provided for @tmuxNameInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'名称不能为空，也不能以 - 开头'**
+  String get tmuxNameInvalid;
+
+  /// No description provided for @tmuxNewSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建会话'**
+  String get tmuxNewSession;
+
   /// No description provided for @tmuxNewWindow.
   ///
   /// In zh, this message translates to:
@@ -5730,17 +5820,65 @@ abstract class AppLocalizations {
   /// **'下一个窗口'**
   String get tmuxNextWindow;
 
+  /// No description provided for @tmuxNoSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有正在运行的会话'**
+  String get tmuxNoSessions;
+
+  /// No description provided for @tmuxNoSessionsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'在 tmux 会话里运行的程序，断开连接后仍在服务器上继续运行，下次连上可以接着用'**
+  String get tmuxNoSessionsHint;
+
   /// No description provided for @tmuxNotAtShell.
   ///
   /// In zh, this message translates to:
   /// **'当前前台是 {process}，请先回到 Shell 再启动 tmux'**
   String tmuxNotAtShell(String process);
 
+  /// No description provided for @tmuxNotAtShellUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'终端里正在运行全屏程序，请先回到 Shell 再接入 tmux'**
+  String get tmuxNotAtShellUnknown;
+
+  /// No description provided for @tmuxNotInstalled.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器上没有安装 tmux'**
+  String get tmuxNotInstalled;
+
+  /// No description provided for @tmuxNotInstalledHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'装好以后这里会自动识别。Debian / Ubuntu：apt install tmux；CentOS / Rocky：dnf install tmux；Alpine：apk add tmux'**
+  String get tmuxNotInstalledHint;
+
+  /// No description provided for @tmuxOptions.
+  ///
+  /// In zh, this message translates to:
+  /// **'选项'**
+  String get tmuxOptions;
+
   /// No description provided for @tmuxPane.
   ///
   /// In zh, this message translates to:
   /// **'窗格'**
   String get tmuxPane;
+
+  /// No description provided for @tmuxPaneCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个窗格'**
+  String tmuxPaneCount(int count);
+
+  /// No description provided for @tmuxPaneMapHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点按窗格切换焦点，按钮作用于高亮的窗格'**
+  String get tmuxPaneMapHint;
 
   /// No description provided for @tmuxPrefix.
   ///
@@ -5772,11 +5910,29 @@ abstract class AppLocalizations {
   /// **'滚动查看（q 退出）'**
   String get tmuxScroll;
 
+  /// No description provided for @tmuxScrollEnter.
+  ///
+  /// In zh, this message translates to:
+  /// **'滚动查看'**
+  String get tmuxScrollEnter;
+
+  /// No description provided for @tmuxScrollExit.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出滚动'**
+  String get tmuxScrollExit;
+
   /// No description provided for @tmuxSession.
   ///
   /// In zh, this message translates to:
   /// **'会话'**
   String get tmuxSession;
+
+  /// No description provided for @tmuxSessionCurrent.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前会话'**
+  String get tmuxSessionCurrent;
 
   /// No description provided for @tmuxSessionName.
   ///
@@ -5820,11 +5976,41 @@ abstract class AppLocalizations {
   /// **'tmux 会话'**
   String get tmuxStartTitle;
 
+  /// No description provided for @tmuxStripAttach.
+  ///
+  /// In zh, this message translates to:
+  /// **'接入 {name}'**
+  String tmuxStripAttach(String name);
+
+  /// No description provided for @tmuxStripHide.
+  ///
+  /// In zh, this message translates to:
+  /// **'收起'**
+  String get tmuxStripHide;
+
   /// No description provided for @tmuxSwitchSession.
   ///
   /// In zh, this message translates to:
   /// **'会话与窗口列表'**
   String get tmuxSwitchSession;
+
+  /// No description provided for @tmuxSwitchSession2.
+  ///
+  /// In zh, this message translates to:
+  /// **'切换到此会话'**
+  String get tmuxSwitchSession2;
+
+  /// No description provided for @tmuxTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器上的 tmux 没有响应'**
+  String get tmuxTimeout;
+
+  /// No description provided for @tmuxUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接已断开，tmux 操作没有执行'**
+  String get tmuxUnavailable;
 
   /// No description provided for @tmuxWindow.
   ///
@@ -5832,11 +6018,35 @@ abstract class AppLocalizations {
   /// **'窗口'**
   String get tmuxWindow;
 
+  /// No description provided for @tmuxWindowName.
+  ///
+  /// In zh, this message translates to:
+  /// **'窗口名称'**
+  String get tmuxWindowName;
+
+  /// No description provided for @tmuxZoomIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'放大'**
+  String get tmuxZoomIn;
+
+  /// No description provided for @tmuxZoomOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'还原'**
+  String get tmuxZoomOut;
+
   /// No description provided for @tmuxZoomPane.
   ///
   /// In zh, this message translates to:
   /// **'放大 / 还原窗格'**
   String get tmuxZoomPane;
+
+  /// No description provided for @tmuxZoomedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'窗格已放大，另有 {count} 个窗格被遮住'**
+  String tmuxZoomedHint(int count);
 
   /// No description provided for @trafficActualDown.
   ///

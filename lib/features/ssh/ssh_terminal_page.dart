@@ -16,6 +16,10 @@ import '../terminal/terminal_key_bar.dart';
 import '../terminal/terminal_search.dart';
 import '../terminal/terminal_theme.dart';
 import '../terminal/terminal_tools.dart';
+import '../tmux/tmux_controller.dart';
+import '../tmux/tmux_host.dart';
+import '../tmux/tmux_panel_page.dart';
+import '../tmux/tmux_strip.dart';
 import 'ssh_keys_page.dart';
 import 'ssh_shell.dart';
 import 'ssh_store.dart';
@@ -33,6 +37,8 @@ class SshTerminalPage extends ConsumerStatefulWidget {
 
 class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
   late final SshShellSession _session;
+  late final TmuxController _tmux;
+  late final AppLifecycleListener _lifecycle;
   final _controller = TerminalController();
   final _focusNode = FocusNode();
   final _viewKey = GlobalKey<TerminalViewState>();
@@ -53,6 +59,12 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
       ..onExit = _exit
       ..onFocusKeyboard = _focusKeyboard
       ..addListener(_syncKeepAlive);
+    _tmux = TmuxController(_session);
+    // 切到后台时不再查询 tmux
+    _lifecycle = AppLifecycleListener(
+      onStateChange: (state) =>
+          _tmux.active = state == AppLifecycleState.resumed || state == AppLifecycleState.inactive,
+    );
     _search = TerminalSearch(
       terminal: _session.terminal,
       controller: _controller,
@@ -80,6 +92,8 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
   void dispose() {
     TerminalKeepAlive.release(this);
     _session.removeListener(_syncKeepAlive);
+    _lifecycle.dispose();
+    _tmux.dispose();
     _session.knownHosts.dispose();
     _session.dispose();
     // The search's highlight leaves the controller first.
@@ -216,6 +230,19 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
 
   List<PopupMenuItem> _fontMenu() => terminalFontMenu(context.l10n, _fontSize, _setFontSize);
 
+  // 连上服务器后自动识别它的 tmux，用标签栏和面板操作（features/tmux）；
+  // 服务器不让再开通道时退回按键菜单。
+
+  Future<void> _openTmuxPanel() async {
+    final typing = _focusNode.hasFocus;
+    await pushPage<void>(
+      context,
+      TmuxPanelPage(controller: _tmux, prefixByte: _session.tmuxPrefixByte, onPrefix: _setTmuxPrefix),
+    );
+    // 回到终端后接着打字
+    if (mounted && typing) _viewKey.currentState?.requestKeyboard();
+  }
+
   List<PopupMenuItem> _tmuxMenu() {
     final l10n = context.l10n;
     if (_session.phase != SshShellPhase.connected) return [PopupMenuItem(label: l10n.sshTmuxNeedsConnection)];
@@ -225,6 +252,7 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
       onStart: () => unawaited(_startTmux()),
       requestKeyboard: () => _viewKey.currentState?.requestKeyboard(),
       onPrefix: _setTmuxPrefix,
+      notice: _session.tmuxLink == TmuxLink.unsupported ? l10n.tmuxLegacySsh : null,
     );
   }
 
@@ -277,12 +305,15 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
                     onPressed: null,
                     menuItems: _fontMenu,
                   ),
-                  IconButtonData(
-                    glyph: AppGlyphs.layers,
-                    tooltip: l10n.tmuxMenu,
-                    onPressed: null,
-                    menuItems: _tmuxMenu,
-                  ),
+                  if (_session.tmuxLink == TmuxLink.ready)
+                    IconButtonData(glyph: AppGlyphs.layers, tooltip: l10n.tmuxMenu, onPressed: _openTmuxPanel)
+                  else
+                    IconButtonData(
+                      glyph: AppGlyphs.layers,
+                      tooltip: l10n.tmuxMenu,
+                      onPressed: null,
+                      menuItems: _tmuxMenu,
+                    ),
                 ],
                 menuItems: [
                   PopupMenuItem(label: l10n.paste, glyph: AppGlyphs.paste, onPressed: _paste),
@@ -382,6 +413,7 @@ class _SshTerminalPageState extends ConsumerState<SshTerminalPage> {
             ),
           ),
         ),
+        TmuxStrip(controller: _tmux, onOpenPanel: _openTmuxPanel),
         TerminalKeyBar(session: _session, onToggleKeyboard: _toggleKeyboard),
       ],
     );

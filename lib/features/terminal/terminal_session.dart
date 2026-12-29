@@ -12,6 +12,8 @@ import '../../l10n/l10n.dart';
 import '../../models/instance.dart';
 import '../../models/node.dart';
 import '../../util/json.dart';
+import '../tmux/tmux_host.dart';
+import '../tmux/tmux_model.dart';
 import 'terminal_input.dart';
 
 export 'terminal_input.dart';
@@ -24,6 +26,8 @@ export 'terminal_input.dart';
 //   - 二进制帧 = 终端输入输出；文本帧 = JSON 控制消息 {type: ...}
 //       服务端 → 客户端：assigned{request_id} / ready / heartbeat{id} / abort / meta{meta} / terminate
 //       客户端 → 服务端：resize{cols, rows} / heartbeat{id} / terminate
+//   - 自有被控端（meta 里带 tmux_rpc）另外接受 tmux{id, args}：带外执行 tmux 命令，
+//     结果放在 meta.tmux{id, code, out, err} 里带回（见 komari-agent terminal/tmux.go）。
 //   - 非 JSON 或没有 type 的文本帧按终端输出处理，不认识的 type 忽略。
 
 /// 终端连接阶段
@@ -98,10 +102,9 @@ class TerminalRecoverableSession {
 /// 发现可恢复会话时用户的选择
 enum TerminalRecoverChoice { resume, terminateAndStartNew, startNew }
 
-
 /// 一个节点的网页终端会话：WebSocket 连接、控制消息、重连、会话恢复与两步验证。
 /// 自己持有 xterm 的 [Terminal]，页面只负责显示与把用户操作转进来。
-class TerminalSession extends ChangeNotifier with TerminalInput {
+class TerminalSession extends ChangeNotifier with TerminalInput implements TmuxHost {
   TerminalSession({required this.client, required this.node}) {
     terminal = Terminal(
       maxLines: 5000,
@@ -144,6 +147,12 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
   String _title = '';
   String? _workingDirectory;
   String? _foregroundProcess;
+  int? _foregroundPid;
+  String? _tty;
+  bool _metaSeen = false;
+  bool _tmuxRpc = false;
+  int _tmuxSeq = 0;
+  final Map<String, Completer<TmuxResult>> _tmuxPending = {};
   List<TerminalRecoverableSession> _recoverable = const [];
 
   final String _clientId = _randomUuid();
@@ -392,6 +401,7 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
       _socketAssigned = false;
       socket.sink.add(jsonEncode({'type': 'terminate'}));
       _closeSink(socket, WebSocketStatus.normalClosure);
+      _failTmuxPending();
     } else {
       _closeSocket();
       if (id != null) {
@@ -439,6 +449,62 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
     if (process == null) return true;
     final name = process.split('/').last.replaceFirst(RegExp(r'^-'), '');
     return const {'bash', 'zsh', 'sh', 'fish', 'dash', 'ash', 'ksh', 'tcsh', 'csh', 'busybox'}.contains(name);
+  }
+
+  // MARK: - tmux
+  //
+  // 被控端在终端会话的控制通道里代为执行 tmux 命令：不占用屏幕，不依赖前缀键，也不需要另外的权限。
+
+  @override
+  TmuxLink get tmuxLink {
+    if (_phase.kind != TerminalPhaseKind.connected || !_socketAssigned || !_metaSeen) return TmuxLink.offline;
+    return _tmuxRpc ? TmuxLink.ready : TmuxLink.unsupported;
+  }
+
+  @override
+  Object? get tmuxContext => (_tty, _foregroundProcess, _foregroundPid);
+
+  @override
+  Future<TmuxResult> runTmux(List<String> args) {
+    if (tmuxLink != TmuxLink.ready) return Future.error(const TmuxUnavailableException());
+    final id = 't${++_tmuxSeq}';
+    final completer = Completer<TmuxResult>();
+    _tmuxPending[id] = completer;
+    _sendControl({'type': 'tmux', 'id': id, 'args': args});
+    return completer.future.timeout(
+      tmuxTimeout,
+      onTimeout: () {
+        _tmuxPending.remove(id);
+        throw TimeoutException('tmux');
+      },
+    );
+  }
+
+  /// 被控端自己的超时是 5 秒，这里再留一点往返的余量
+  static const tmuxTimeout = Duration(seconds: 9);
+
+  void _completeTmux(Map<String, dynamic> reply) {
+    final completer = _tmuxPending.remove(asString(reply['id']));
+    if (completer == null || completer.isCompleted) return;
+    completer.complete(
+      TmuxResult(
+        code: asInt(reply['code']) ?? -1,
+        out: asString(reply['out']) ?? '',
+        err: asString(reply['err']) ?? '',
+        tty: _tty,
+        foreground: _foregroundProcess,
+        foregroundPid: _foregroundPid,
+      ),
+    );
+  }
+
+  void _failTmuxPending() {
+    if (_tmuxPending.isEmpty) return;
+    final pending = _tmuxPending.values.toList();
+    _tmuxPending.clear();
+    for (final completer in pending) {
+      if (!completer.isCompleted) completer.completeError(const TmuxUnavailableException());
+    }
   }
 
   // MARK: - 尺寸、标题、工作目录
@@ -498,6 +564,9 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
     _terminated = false;
     _agentReady = false;
     _receivedOutput = false;
+    // 被控端在每次附着时都会重发 meta，由它重新说明支不支持 tmux 指令
+    _metaSeen = false;
+    _tmuxRpc = false;
     _decoder = _newDecoder();
     final current = ++_generation;
 
@@ -588,6 +657,7 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
         _agentReady = false;
         _latencyMs = null;
         _pendingHeartbeats.clear();
+        _failTmuxPending();
         _setPhase(TerminalPhase.waitingAgent);
       case 'meta':
         final meta = decoded['meta'];
@@ -662,7 +732,25 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
         changed = true;
       }
     }
+    final fgPid = asInt(meta['fg_pid']);
+    if (fgPid != null && fgPid != _foregroundPid) {
+      _foregroundPid = fgPid;
+      changed = true;
+    }
+    final tty = meta['tty'];
+    if (tty is String && tty.isNotEmpty && tty != _tty) {
+      _tty = tty;
+      changed = true;
+    }
+    final rpc = meta['tmux_rpc'] == true;
+    if (rpc != _tmuxRpc || !_metaSeen) {
+      _tmuxRpc = rpc;
+      _metaSeen = true;
+      changed = true;
+    }
     if (changed) _changed();
+    final reply = meta['tmux'];
+    if (reply is Map) _completeTmux(asMap(reply));
   }
 
   void _handleTerminate() {
@@ -691,6 +779,7 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
     _stopHeartbeat();
     _latencyMs = null;
     _pendingHeartbeats.clear();
+    _failTmuxPending();
     if (_terminated || _disposed) {
       _changed();
       return;
@@ -815,6 +904,7 @@ class TerminalSession extends ChangeNotifier with TerminalInput {
     _socketAssigned = false;
     _lastSentSize = null;
     _pendingHeartbeats.clear();
+    _failTmuxPending();
     if (_latencyMs != null) {
       _latencyMs = null;
       _changed();
